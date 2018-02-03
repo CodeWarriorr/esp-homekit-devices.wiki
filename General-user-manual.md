@@ -6,7 +6,9 @@ When device is connected to your network, LED turns on for a couple of seconds.
 If configured wifi network is unreachable, device will enter in AP mode to setup wifi again.
 
 ### 2. HomeKit setup:
-In your iOS, open Home App and follow normal steps to add a new accessory. Pairing code is:
+In your iOS, open Home App and follow normal steps to add a new accessory.
+
+**Pairing code:**
 ```shell
 021-82-017
 ```
