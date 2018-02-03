@@ -10,7 +10,9 @@ In your iOS, open Home App and follow normal steps to add a new accessory. Pairi
 ```shell
 021-82-017
 ```
-Pairing setup takes about a 30-40 seconds. Once pairing has finished right, LED turns on for a few seconds. Sometime pairing fails, in that case, you can unpower your device, repower it, and start HomeKit setup again (Wifi config keeps configured).
+Pairing setup takes about a 30-40 seconds. Once pairing has finished right, LED turns on for a few seconds.
+
+**_Note:** Sometime pairing fails, in that case, you can unpower your device, repower it, and start HomeKit setup again (Wifi config keeps configured)._
 
 ### 3. Resetting device to default:
 Push and hold down button at least 10 seconds, then release it. If LED turns on twice, all settings has been removed and device is restarting.
