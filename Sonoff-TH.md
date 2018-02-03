@@ -1,4 +1,5 @@
 Some initial notes:
+* Sonoff TH is recognized as a thermostat. If you want a normal switch without temperature sensor, you can flash the Sonoff_Basic firmware instead.
 * Compatible sensor is AM2301.
 * Sensor is read every 30 seconds.
 * Auto mode has no effect because device has only one relay.
