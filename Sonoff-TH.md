@@ -1,3 +1,5 @@
+[iTEAD Sonoff TH10/16](https://www.itead.cc/smart-home/sonoff-th.html)
+
 Some initial notes:
 * Sonoff TH is recognized as a thermostat. If you want a normal switch without temperature sensor, you can flash the Sonoff_Basic firmware instead.
 * Compatible sensor is AM2301.
