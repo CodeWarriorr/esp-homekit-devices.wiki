@@ -1,0 +1,13 @@
+If you don't want to compile by yourself, you can flash a compiled binary from releases.
+
+1. Download desired firmware from [releases](https://github.com/RavenSystem/esp-homekit-devices/releases).
+2. Connect your device to in flash-mode.
+3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
+
+`esptool.py -p <ESPPort> --baud 115200 write_flash -fs 8m -fm dout -ff 40m 0x0 <firmware.bin>`
+
+For example:
+
+`esptool.py -p /dev/ttyUSB0 --baud 115200 write_flash -fs 8m -fm dout -ff 40m 0x0 Sonoff_Basic_v0.1.0.bin`
+
+4. Disconnect your device. Now it's ready to use.
