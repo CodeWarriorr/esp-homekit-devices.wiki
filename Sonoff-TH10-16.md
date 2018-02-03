@@ -1,0 +1,10 @@
+Some initial notes:
+* Compatible sensor is AM2301.
+* Sensor is read every 30 seconds.
+* Auto mode has no effect because device has only one relay.
+* If you have connected a heater, then you must use Heat mode, and if you have connected a cooler, then you must use Cool mode.
+* If sensor fails, relay turn off automatically and LED will flash 5 times.
+* You can select operating mode using the Sonoff button. LED will tell you the selected mode:
+  * OFF: 1 LED flash
+  * HEAT: 2 LED flash
+  * COOL: 3 LED flash
