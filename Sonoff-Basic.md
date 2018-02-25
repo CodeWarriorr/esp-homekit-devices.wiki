@@ -2,4 +2,4 @@
 
 (...)
 
-Ypu can use an additional wall-switch connected to GPIO14 and GND.
+An additional wall-switch connected to GPIO14 and GND can be used to toggle Sonoff switch.
