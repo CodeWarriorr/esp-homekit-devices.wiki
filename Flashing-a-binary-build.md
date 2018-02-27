@@ -1,6 +1,6 @@
 If you don't want to compile by yourself, you can flash a compiled binary from releases.
 
-1. Download desired firmware from [releases](https://github.com/RavenSystem/esp-homekit-devices/releases).
+1. Download desired firmware file, rboot.bin and blank_config.bin from [releases](https://github.com/RavenSystem/esp-homekit-devices/releases).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
 
