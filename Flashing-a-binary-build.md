@@ -18,7 +18,7 @@ For example:
 
 ```shell
 esptool.py -p /dev/ttyUSB0 erase_flash
-esptool.py -p <ESPPort> --baud 115200 write_flash -fs 8m -fm dout -ff 40m \
+esptool.py -p /dev/ttyUSB0 --baud 115200 write_flash -fs 8m -fm dout -ff 40m \
 0x0 rboot.bin 0x1000 blank_config.bin 0x2000 Sonoff_Basic_v0.2.0.bin
 ```
 
