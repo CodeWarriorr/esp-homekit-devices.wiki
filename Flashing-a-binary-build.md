@@ -4,7 +4,7 @@ If you don't want to compile by yourself, you can flash a compiled binary from r
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
 
-_Note: If you want to do a fresh install, first you must erase flash and then you must put your device in flash-mode again (If you only want to update your actual RavenSystem firmware to keep your settings, skip this step and proceed flashing new firmware):_
+_Note: If you want to do a fresh install, first you must erase flash and then you must put your device in flash-mode again (If you only want to update your actual RavenSystem firmware keeping your settings, skip this step and proceed flashing new firmware):_
 ```shell
 esptool.py -p <ESPPort> erase_flash
 ```
