@@ -36,3 +36,8 @@ make -C devices/<device_name> monitor
 ```shell
 make -C devices/<device_name> rebuild
 ```
+
+* Erase flash:
+```shell
+make -C devices/<device_name> erase_flash
+```
