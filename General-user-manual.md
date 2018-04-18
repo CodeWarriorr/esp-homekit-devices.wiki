@@ -6,7 +6,7 @@ When device is connected to your network, LED turns on for a couple of seconds.
 If configured wifi network is unreachable, device will enter in AP mode to setup wifi again.
 
 ### 2. HomeKit setup:
-In your iOS, open Home App and follow normal steps to add a new accessory.
+In your iOS device, open Home App and follow normal steps to add a new accessory.
 
 **Pairing code:**
 ```shell
@@ -14,7 +14,7 @@ In your iOS, open Home App and follow normal steps to add a new accessory.
 ```
 Pairing setup takes about 60 seconds (30 secs with HOMEKIT_OVERCLOCK_PAIR_SETUP enabled). Once pairing has finished right, LED turns on for a few seconds.
 
-**_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit pair setup again (Wifi settings keeps configured)._
+**_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keeps configured)._
 
 ### 3. Resetting device to default:
 Push and hold down button at least 10 seconds, then release it. If LED turns on twice, all settings has been removed and device is restarting.
