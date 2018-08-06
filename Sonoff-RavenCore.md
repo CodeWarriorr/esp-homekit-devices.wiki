@@ -85,7 +85,7 @@ You can choose between those device types:
 5. Thermostat -> _for Sonoff TH with temp/hum sensor_
 6. Switch Basic + TH Sensor -> _for Sonoff TH with temp/hum sensor_
 7. Water Valve -> _for Sonoff Basic, TH w/o temp/hum sensor_
-8. Garage Door -> _for Sonoff SV_ INCOMPLETE
+8. Garage Door -> _for Sonoff SV_ **INCOMPLETE!!!**
 
 ### Reboot [Default: OFF]
 A reboot is performed when set to ON after 5 secs.
@@ -104,7 +104,7 @@ Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software
 Select the temp/hum sensor type connected to your device:
 1. DHT11
 2. DHT22
-3. Reserved
+3. Reserved, actually works like DHT22.
 
 ## Water Valve Settings
 ### Valve Type [Default: 0]
