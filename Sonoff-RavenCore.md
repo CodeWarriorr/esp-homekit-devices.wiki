@@ -78,10 +78,10 @@ You can choose between those device types:
 8. Garage Door -> for Sonoff SV **INCOMPLETE!!!**
 
 ### Reboot [Default: OFF]
-A reboot is performed when set to ON after 5 secs.
+When set to ON, a reboot is performed after 5 secs.
 
 ### Firmware Update [Default: OFF]
-When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub.
+When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes).
 
 You can check the firmware version number in details of your device, in Home App.
 
