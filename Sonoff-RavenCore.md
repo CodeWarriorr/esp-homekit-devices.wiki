@@ -45,6 +45,8 @@ RavenSystem/esp-homekit-devices
 sonoff_ravencore.bin
 ```
 
+Now click Join button and wait about 5 minutes until process finish. After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
+
 # HomeKit setup
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
@@ -52,7 +54,7 @@ In your iOS device, open Home App and follow normal steps to add a new accessory
 ```shell
 021-82-017
 ```
-Pairing setup takes about 60 seconds (30 secs with HOMEKIT_OVERCLOCK_PAIR_SETUP enabled). Once pairing has finished right, LED turns on for a few seconds.
+Pairing setup takes about 60 seconds. Once pairing has finished right, LED turns on for a few seconds.
 
 **_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keeps configured)._
 
