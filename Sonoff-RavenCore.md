@@ -93,6 +93,8 @@ A reboot is performed when set to ON after 5 secs.
 ### Firmware Update [Default: OFF]
 When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub.
 
+You can check the firmware version number in details of your device, in Home App.
+
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
 ## Switch Basic Settings
