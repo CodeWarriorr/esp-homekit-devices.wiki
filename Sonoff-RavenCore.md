@@ -6,7 +6,7 @@ Sonoff RavenCore is an unified firmware for several Sonoff devices, with OTA upd
 
 # Installation
 
-1. Download otaboot.bin, rboot.bin and blank_config.bin from [releases](https://github.com/RavenSystem/esp-homekit-devices/releases).
+1. Download otaboot.bin, rboot.bin and blank_config.bin from the [latest release](https://github.com/RavenSystem/esp-homekit-devices/releases/latest).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
 
