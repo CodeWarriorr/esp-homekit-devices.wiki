@@ -7,11 +7,11 @@ Supported device types:
 2. Switch Dual
 3. Button + Socket
 4. Switch 4ch
-
-TO-DO device types:
 5. Thermostat
 6. Switch Basic + TH Sensor
 7. Water Valve
+
+TO-DO device types:
 8. Garage Door
 
 # Installation
