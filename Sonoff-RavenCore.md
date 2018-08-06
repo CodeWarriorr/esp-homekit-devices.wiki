@@ -68,13 +68,13 @@ Show a virtual accessory that let you to configure your main accessory.
 Reboot required when changed.
 
 You can choose between those device types:
-1. Switch Basic -> for Sonoff Basic, TH w/o temp/hum sensor
+1. Switch Basic -> for Sonoff Basic and TH without temp/hum sensor
 2. Switch Dual -> for Sonoff Dual
-3. Button + Socket -> for Sonoff S20, S22
+3. Button + Socket -> for Sonoff S20 and S22 without temp/hum sensor
 4. Switch 4ch -> for Sonoff 4ch/pro
-5. Thermostat -> for Sonoff TH with temp/hum sensor
-6. Switch Basic + TH Sensor -> for Sonoff TH with temp/hum sensor
-7. Water Valve -> for Sonoff Basic, TH w/o temp/hum sensor
+5. Thermostat -> for Sonoff TH and S22, with temp/hum sensor
+6. Switch Basic + TH Sensor -> for Sonoff TH and S22, with temp/hum sensor
+7. Water Valve -> for Sonoff Basic and TH without temp/hum sensor
 8. Garage Door -> for Sonoff SV **INCOMPLETE!!!**
 
 ### Reboot [Default: OFF]
