@@ -1,7 +1,7 @@
 Once your device has the new firmware, you can power on and setup it.
 
 ### 1. Wifi setup:
-To configure wifi settings, device generates its own Wifi in AP mode. You must connect to it in order to setup your wifi network. Simply take your iOS device, go to Setting -> Wi-Fi, and search a SSID with the name of your device followed of last MAC address, connect to it, and wait a few seconds until a web appears showing you all wifi networks that the device has found. Select yours, enter password, and clic on Join button.
+To configure wifi settings, device generates its own Wifi in AP mode. You must connect to it in order to setup your wifi network. Simply take your iOS device, go to Setting -> Wi-Fi, and search a SSID with the name of your device followed of last MAC address, connect to it, and wait a few seconds until a web appears showing you all wifi networks that the device has found. Select yours, enter password, and click on Join button.
 When device is connected to your network, LED turns on for a couple of seconds.
 If configured wifi network is unreachable, device will enter in AP mode to setup wifi again.
 
