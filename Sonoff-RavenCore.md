@@ -16,7 +16,7 @@ esptool.py -p <ESPPort> erase_flash
 ```
 Flashing new firmware to your device:
 ```shell
-esptool.py -p <ESPPort> --baud 115200 write_flash -fs 8m -fm dout -ff 40m \
+esptool.py -p <ESPPort> --baud 115200 write_flash -fs 1M -fm dout -ff 40m \
 0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
 ```
 
