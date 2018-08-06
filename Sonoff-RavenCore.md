@@ -4,9 +4,6 @@ Sonoff RavenCore is an unified firmware for several Sonoff devices, with OTA upd
 
 [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/Sonoff-RavenCore#device-type-default-1)
 
-TO-DO device types:
-8. Garage Door
-
 # Installation
 
 1. Download otaboot.bin, rboot.bin and blank_config.bin from [releases](https://github.com/RavenSystem/esp-homekit-devices/releases).
