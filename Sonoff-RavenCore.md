@@ -1,6 +1,6 @@
 # Introduction
 
-Sonoff RavenCore is an unified firmware for several Sonoff devices, with OTA updates and some user settings. It uses an OTA update system called [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
+Sonoff RavenCore is an unified firmware for several Sonoff devices, with OTA updates and some user settings. It uses the OTA update system [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
 [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/Sonoff-RavenCore#device-type-default-1)
 
