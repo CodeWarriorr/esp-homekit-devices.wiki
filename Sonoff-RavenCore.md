@@ -92,7 +92,7 @@ If you flash Sonoff RavenCore firmware directly without OTA procedure, this opti
 Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software filter to avoid AC interferences.
 
 ## Thermostat and Switch Basic + TH Sensor Settings
-### Sensor [Default: 2]
+### Sensor Type [Default: 2]
 Select the temp/hum sensor type connected to your device:
 1. DHT11
 2. DHT22
