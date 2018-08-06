@@ -72,6 +72,8 @@ Reboot required when changed. An automatic reboot is performed when set to ON af
 
 Show a virtual accessory that let you to configure your main accessory.
 
+**It is highly recommended that you disable it when you finish the configuration.**
+
 ### Device Type [Default: 1]
 Reboot required when changed.
 
