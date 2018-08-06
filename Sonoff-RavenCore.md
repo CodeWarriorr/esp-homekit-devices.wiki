@@ -36,12 +36,12 @@ To configure wifi settings, device generates its own Wifi in AP mode. You must c
 Then, you must configure OTA repository as well. It's very important that you configure it right, because you can not change it in the future (If you make a mistake, you must erase and flash device again).
 
 * OTA repository:
-```
+```shell
 RavenSystem/esp-homekit-devices
 ```
 
 * OTA binary file:
-```
+```shell
 sonoff_ravencore.bin
 ```
 
@@ -58,7 +58,7 @@ Pairing setup takes about 60 seconds. Once pairing has finished right, LED turns
 
 **_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keeps configured)._
 
-# Resetting device to factory defaults
+### Resetting device to factory defaults
 Push and hold down button at least 10 seconds until LED turns on twice, all configured settings has been removed and device is restarting. This removes wifi settings and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **Sonoff-** followed of last MAC address), but NOT remove OTA repo settings.
 
 # User settings
