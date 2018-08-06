@@ -2,14 +2,7 @@
 
 Sonoff RavenCore is an unified firmware for several Sonoff devices, with OTA updates and some user settings. It uses a OTA update system called [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
-Supported device types:
-1. Switch Basic
-2. Switch Dual
-3. Button + Socket
-4. Switch 4ch
-5. Thermostat
-6. Switch Basic + TH Sensor
-7. Water Valve
+[Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/Sonoff-RavenCore#device-type-default-1)
 
 TO-DO device types:
 8. Garage Door
@@ -78,14 +71,14 @@ Show a virtual accessory that let you to configure your main accessory.
 Reboot required when changed.
 
 You can choose between those device types:
-1. Switch Basic -> _for Sonoff Basic, TH w/o temp/hum sensor_
-2. Switch Dual -> _for Sonoff Dual_
-3. Button + Socket -> _for Sonoff S20, S22_
-4. Switch 4ch -> _for Sonoff 4ch/pro_
-5. Thermostat -> _for Sonoff TH with temp/hum sensor_
-6. Switch Basic + TH Sensor -> _for Sonoff TH with temp/hum sensor_
-7. Water Valve -> _for Sonoff Basic, TH w/o temp/hum sensor_
-8. Garage Door -> _for Sonoff SV_ **INCOMPLETE!!!**
+1. Switch Basic -> for Sonoff Basic, TH w/o temp/hum sensor
+2. Switch Dual -> for Sonoff Dual
+3. Button + Socket -> for Sonoff S20, S22
+4. Switch 4ch -> for Sonoff 4ch/pro
+5. Thermostat -> for Sonoff TH with temp/hum sensor
+6. Switch Basic + TH Sensor -> for Sonoff TH with temp/hum sensor
+7. Water Valve -> for Sonoff Basic, TH w/o temp/hum sensor
+8. Garage Door -> for Sonoff SV **INCOMPLETE!!!**
 
 ### Reboot [Default: OFF]
 A reboot is performed when set to ON after 5 secs.
