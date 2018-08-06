@@ -66,3 +66,48 @@ Push and hold down button at least 10 seconds until LED turns on twice, all conf
 # User settings
 Sonoff RavenCore can be customized using [Elgato EVE App](https://itunes.apple.com/us/app/elgato-eve/id917695792).
 
+## Common Settings
+### Show Setup [Default: OFF]
+Reboot required when changed. An automatic reboot is performed when set to ON after 5 secs.
+
+Show a virtual accessory that let you to configure your main accessory.
+
+### Device Type [Default: 1]
+Reboot required when changed.
+
+You can choose between those device types:
+1. Switch Basic -> _for Sonoff Basic, TH w/o temp/hum sensor_
+2. Switch Dual -> _for Sonoff Dual_
+3. Button + Socket -> _for Sonoff S20, S22_
+4. Switch 4ch -> _for Sonoff 4ch/pro_
+5. Thermostat -> _for Sonoff TH with temp/hum sensor_
+6. Switch Basic + TH Sensor -> _for Sonoff TH with temp/hum sensor_
+7. Water Valve -> _for Sonoff Basic, TH w/o temp/hum sensor_
+8. Garage Door -> _for Sonoff SV_ INCOMPLETE
+
+### Reboot [Default: OFF]
+A reboot is performed when set to ON after 5 secs.
+
+### Firmware Update [Default: OFF]
+When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub.
+
+If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
+
+## Switch Basic Settings
+### GPIO14 Toggle [Default: ON]
+Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software filter to avoid AC interferences.
+
+## Thermostat and Switch Basic + TH Sensor Settings
+### Sensor [Default: 2]
+Select the temp/hum sensor type connected to your device:
+1. DHT11
+2. DHT22
+3. Reserved
+
+## Water Valve Settings
+### Valve Type [Default: 0]
+Select the water valve type icon to show:
+0. Water Valve
+1. Sprinkler
+2. Shower
+3. Tap
