@@ -51,7 +51,7 @@ Pairing setup takes about 60 seconds. Once pairing has finished right, LED turns
 **_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keep configured)._
 
 ### Resetting device to factory defaults
-Push and hold down button at least 10 seconds until LED turns on twice, all configured settings has been removed and device is restarting. This removes wifi settings and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **Sonoff-** followed of last MAC address), but NOT remove OTA repo settings.
+Push and hold down button at least 10 seconds until LED turns on twice, all configured settings has been removed and device is restarting. This removes HomeKit and wifi settings, and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **Sonoff-** followed of last MAC address), but NOT remove OTA repo settings.
 
 # User settings
 Sonoff RavenCore can be customized using [Elgato EVE App](https://itunes.apple.com/us/app/elgato-eve/id917695792).
