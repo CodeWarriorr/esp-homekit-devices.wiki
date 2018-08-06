@@ -107,6 +107,7 @@ Select the temp/hum sensor type connected to your device:
 ## Water Valve Settings
 ### Valve Type [Default: 0]
 Select the water valve type icon to show:
+
 0. Water Valve
 1. Sprinkler
 2. Shower
