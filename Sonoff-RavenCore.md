@@ -47,6 +47,8 @@ sonoff_ravencore.bin
 
 Now click Join button and wait about 5 minutes until process finish. After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
 
+**_Note:_** _If installation fails, you must start all process again from step 3._
+
 # HomeKit setup
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
