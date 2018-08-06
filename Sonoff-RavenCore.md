@@ -1,0 +1,62 @@
+# Introduction
+
+Sonoff RavenCore is an unified firmware for several Sonoff devices, with OTA updates and some user settings. It uses a OTA update system called [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from @HomeACessoryKid.
+
+Supported device types:
+1. Switch Basic
+2. Switch Dual
+3. Button + Socket
+4. Switch 4ch
+
+TO-DO device types:
+5. Thermostat
+6. Switch Basic + TH Sensor
+7. Water Valve
+8. Garage Door
+
+# Installation
+
+1. Download otaboot.bin, rboot.bin and blank_config.bin from [releases](https://github.com/RavenSystem/esp-homekit-devices/releases).
+2. Connect your device to your FTDI adapter in flash-mode (Normally hold down device button while connecting).
+3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
+
+First, erase flash:
+```shell
+esptool.py -p <ESPPort> erase_flash
+```
+Flashing new firmware to your device:
+```shell
+esptool.py -p <ESPPort> --baud 115200 write_flash -fs 8m -fm dout -ff 40m \
+0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
+```
+
+4. Now you must configure wifi network and OTA repository.
+To configure wifi settings, device generates its own Wifi in AP mode. You must connect to it in order to setup your wifi network. Simply take your iOS device, go to Setting -> Wi-Fi, and search a SSID with **OTA-** followed of last MAC address, connect to it, and wait a few seconds until a web appears showing you all wifi networks that the device has found. Select yours, and enter password. **Don't touch Join button yet!!**
+
+Then, you must configure OTA repository as well. It's very important that you configure it right, because you can not change it in the future (If you make a mistake, you must erase and flash device again).
+
+* OTA repository:
+```
+RavenSystem/esp-homekit-devices
+```
+
+* OTA binary file:
+```
+sonoff_ravencore.bin
+```
+
+# HomeKit setup
+In your iOS device, open Home App and follow normal steps to add a new accessory.
+
+**Pairing code:**
+```shell
+021-82-017
+```
+Pairing setup takes about 60 seconds (30 secs with HOMEKIT_OVERCLOCK_PAIR_SETUP enabled). Once pairing has finished right, LED turns on for a few seconds.
+
+**_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keeps configured)._
+
+# Resetting device to factory defaults
+Push and hold down button at least 10 seconds until LED turns on twice, all configured settings has been removed and device is restarting. This removes wifi settings and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **Sonoff-** followed of last MAC address), but NOT remove OTA repo settings.
+
+# User settings
