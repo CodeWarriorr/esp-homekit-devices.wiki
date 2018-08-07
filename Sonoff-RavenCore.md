@@ -88,7 +88,7 @@ You can check the firmware version number in details of your device, in Home App
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
 ## Switch Basic Settings
-### GPIO14 Toggle [Default: ON]
+### GPIO14 Toggle [Default: OFF]
 Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software filter to avoid AC interferences.
 
 ## Thermostat and Switch Basic + TH Sensor Settings
