@@ -75,7 +75,7 @@ You can choose between those device types:
 5. Thermostat -> for Sonoff TH and S22, with temp/hum sensor
 6. Switch Basic + TH Sensor -> for Sonoff TH and S22, with temp/hum sensor
 7. Water Valve -> for Sonoff Basic and TH without temp/hum sensor
-8. Garage Door -> for Sonoff SV **INCOMPLETE!!!**
+8. Garage Door -> for Sonoff SV **INCOMPLETE!!! WORK IN PROGRESS!!!**
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
