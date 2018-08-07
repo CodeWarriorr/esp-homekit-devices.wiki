@@ -81,7 +81,7 @@ You can choose between those device types:
 When set to ON, a reboot is performed after 5 secs.
 
 ### Firmware Update [Default: OFF]
-When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes).
+When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes). After you activate it, close Elgato App, open Home App and wait until accessory become responsive again.
 
 You can check the firmware version number in details of your device, in Home App.
 
