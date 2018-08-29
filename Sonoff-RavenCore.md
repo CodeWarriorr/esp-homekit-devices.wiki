@@ -79,7 +79,7 @@ You can choose between those device types:
 7. Water Valve -> for Sonoff Basic and TH without temp/hum sensor
 8. Garage Door -> for Sonoff SV **INCOMPLETE!!! WORK IN PROGRESS!!!**
 9. Socket + Button + TH Sensor -> for Sonoff S22 with temp/hum sensor
-10. ESP12 Switch + Button -> for ESP12 with a button connected to GPIO0 and a relay connected to GPIO2
+10. ESP01 Switch + Button -> for ESP01 with a button connected to GPIO0 and a relay connected to GPIO2
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
