@@ -21,6 +21,7 @@ Set your device in flash-mode again, and flash the new firmware:
 esptool.py -p <ESPPort> --baud 115200 write_flash -fs 1M -fm dout -ff 40m \
 0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
 ```
+Note: If you use an old version of esptool, you must change `-fs 1M` to `-fs 8m`.
 
 4. Now you must configure wifi network and OTA repository.
 To configure wifi settings, device generates its own Wifi in AP mode. You must connect to it in order to setup your wifi network. Simply take your iOS device, go to Setting -> Wi-Fi, and search a SSID with **OTA-** followed of last MAC address, connect to it, and wait a few seconds until a web appears showing you all wifi networks that the device has found. Select yours, and enter password. **Don't touch Join button yet!!**
