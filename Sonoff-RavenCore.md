@@ -72,7 +72,7 @@ Reboot required when changed.
 
 You can choose between those device types:
 1. Switch Basic -> for Sonoff Basic and TH without temp/hum sensor
-2. Switch Dual -> for Sonoff Dual
+2. Switch Dual -> for Sonoff Dual and T1-2C
 3. Socket + Button -> for Sonoff S20 and S22 without temp/hum sensor
 4. Switch 4ch -> for Sonoff 4ch/pro
 5. Thermostat -> for Sonoff TH and S22, with temp/hum sensor
