@@ -86,7 +86,9 @@ You can choose between those device types:
 When set to ON, a reboot is performed after 5 secs.
 
 ### Firmware Update [Default: OFF]
-When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes). After you activate it, close Elgato App, open Home App and wait until accessory become responsive again.
+When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes). After you activate it, close EVE App, open Home App and wait until accessory become responsive again.
+
+Sometimes, device keep in OTA process (no AP mode and no response). If you push device button and LED doesn't turn on, device is in OTA, and the only way without refresh is to wait 5 minutes, power off and on again, and wait 5 minutes, doing this until device button turn on led again, indicating that device has loaded RavenCore firmware instead OTA firmware.
 
 You can check the firmware version number in details of your device, in Home App.
 
