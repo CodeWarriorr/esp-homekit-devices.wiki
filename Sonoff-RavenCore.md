@@ -71,16 +71,16 @@ Show a virtual accessory that let you to configure your main accessory.
 Reboot required when changed.
 
 You can choose between those device types:
-1. Switch Basic -> for Sonoff Basic and TH without temp/hum sensor
-2. Switch Dual -> for Sonoff Dual and T1-2C
-3. Socket + Button -> for Sonoff S20 and S22 without temp/hum sensor
-4. Switch 4ch -> for Sonoff 4ch/pro
-5. Thermostat -> for Sonoff TH and S22, with temp/hum sensor
-6. Switch Basic + TH Sensor -> for Sonoff TH and S22, with temp/hum sensor
-7. Water Valve -> for Sonoff Basic and TH without temp/hum sensor
-8. Garage Door -> for Sonoff SV, Basic and TH, with isolated relay
-9. Socket + Button + TH Sensor -> for Sonoff S22 with temp/hum sensor
-10. ESP01 Switch + Button -> for ESP01 with a button connected to GPIO0 and a relay connected to GPIO2
+1. Switch Basic
+2. Switch Dual
+3. Socket + Button
+4. Switch 4ch
+5. Thermostat
+6. Switch Basic + TH Sensor
+7. Water Valve
+8. Garage Door
+9. Socket + Button + TH Sensor
+10. ESP01 Switch + Button
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
@@ -94,18 +94,46 @@ You can check the firmware version number in details of your device, in Home App
 
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
-## Switch Basic Settings
+## 1. Switch Basic
+A single HomeKit Switch. Works well with any Sonoff model.
+
 ### GPIO14 Toggle [Default: OFF]
 Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software filter to avoid AC interferences.
 
-## Thermostat and Switch Basic + TH Sensor Settings
+## 2. Switch Dual
+A dual HomeKit Switch. Works well with Sonoff Dual and T1-2C.
+
+In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
+
+## 3. Socket + Button
+A single HomeKit Switch combined with a Stateless HomeKit Button. Ideal for Sonoff S20 and S22.
+
+## 4. Switch 4ch
+Creates an accessory with 4 HomeKit switches, for Sonoff 4CH/Pro.
+
+## 5. Thermostat
+A fully working HomeKit Thermostat, reading temperature every 30 seconds. For Sonoff TH and S22, with temp/hum sensor. 
+
+If you connect a heater, select Heat mode; and if you connect a cooler, select Cool mode. Auto mode doesn't work because Sonoff TH/S22 has only 1 relay.
+
 ### Sensor Type [Default: 2]
 Select the temp/hum sensor type connected to your device:
 1. DHT11
 2. DHT22
 3. Reserved, actually works like DHT22.
 
-## Water Valve Settings
+## 6. Switch Basic + TH Sensor
+Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
+
+### Sensor Type [Default: 2]
+Select the temp/hum sensor type connected to your device:
+1. DHT11
+2. DHT22
+3. Reserved, actually works like DHT22.
+
+## 7. Water Valve
+Use your device as a HomeKit Water Valve or Irrigation System, with a built-in timer.
+
 ### Valve Type [Default: 0]
 Select the water valve type icon to show:
 
@@ -114,15 +142,15 @@ Select the water valve type icon to show:
 2. Shower
 3. Tap
 
-## Garage Door Settings
+## 8. Garage Door
 Converts you device into a HomeKit Garage Door Controller.
 
 You must use a Sonoff SV with isolated relay. And you can use another Sonoff like Basic or TH with isolated relay (you must do it cutting tracks) and using only a sensor for closed status attached to GPIO14.
 
 Connections:
-- GPIO14 -> Door closed sensor.
-- GPIO5 -> Door opened sensor (Optional, but recommended).
-- Relay (isolated) -> Action push button of you garage door mechanism.
+* GPIO14 -> Door closed sensor.
+* GPIO5 -> Door opened sensor (Optional, but recommended).
+* Relay (isolated) -> Action push button of you garage door mechanism.
 
 ### Has Opened Sensor [Default: OFF]
 Reboot required when changed.
@@ -143,3 +171,9 @@ By default, built-in Sonoff Button (GPIO0) only works to perform a factory reset
 
 ### Working Time [Default: 20]
 If an opened sensor is not used, it's necessary to set the time that garage door need to perform a complete opening operation. Requires Has Opened Sensor = OFF. The time is in seconds.
+
+## 9. Socket + Button + TH Sensor
+For Sonoff S22 with temp/hum sensor.
+
+## 10. ESP01 Switch + Button
+For ESP01 with a button connected to GPIO0 and a relay connected to GPIO2.
