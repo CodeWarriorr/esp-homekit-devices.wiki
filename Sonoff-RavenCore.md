@@ -124,3 +124,20 @@ Connections:
 
 ### Has Opened Sensor [Default: OFF]
 Reboot required when changed.
+
+If set to on, indicates that a sensor is connected to GPIO5 to control door status when is completely opened.
+
+## Has stop step [Default: OFF]
+If your garage door stops when is moving and you push action button, you must set it to on.
+
+## Sensor Close NC [Default: OFF]
+If your GPIO14 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
+
+## Sensor Open NC [Default: OFF]
+If your GPIO5 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
+
+## With Button-Control [Default: OFF]
+By default, built-in Sonoff Button (GPIO0) only works to perform a factory reset (Holding it for 10 seconds); but if you want to use it for control your garage door, set it to on. It's recommended to keep it turning off to avoid any kind of interference and avoid undesired openings, for security purposes.
+
+## Working Time [Default: 20]
+If an opened sensor is not used, it's necessary to set the time that garage door need to perform a complete opening operation. Requires Has Opened Sensor = OFF. The time is in seconds.
