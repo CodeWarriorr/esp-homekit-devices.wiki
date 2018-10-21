@@ -71,16 +71,17 @@ Show a virtual accessory that let you to configure your main accessory.
 Reboot required when changed.
 
 You can choose between those device types:
-1. Switch Basic
-2. Switch Dual
-3. Socket + Button
-4. Switch 4ch
-5. Thermostat
-6. Switch Basic + TH Sensor
-7. Water Valve
-8. Garage Door
-9. Socket + Button + TH Sensor
-10. ESP01 Switch + Button
+[1. Switch Basic](#1-switch-basic)
+[2. Switch Dual](#2-switch-dual)
+[3. Socket + Button](#3-socket--button)
+[4. Switch 4ch](#4-switch-4ch)
+[5. Thermostat](#5-thermostat)
+[6. Switch Basic + TH Sensor](#6-switch-basic--th-sensor)
+[7. Water Valve](#7-water-valve)
+[8. Garage Door](#8-garage-door)
+[9. Socket + Button + TH Sensor](#9-socket--button--th-sensor)
+[10. ESP01 Switch + Button](#10-esp01-switch--button)
+11. Shelly 1 -> Not implemented yet
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
