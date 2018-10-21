@@ -107,7 +107,7 @@ A dual HomeKit Switch. Works well with Sonoff Dual and T1-2C.
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
 ## 3. Socket + Button
-A single HomeKit Switch combined with a Stateless HomeKit Button. Ideal for Sonoff S20 and S22.
+A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20 and S22.
 
 ## 4. Switch 4ch
 Creates an accessory with 4 HomeKit switches, for Sonoff 4CH/Pro.
