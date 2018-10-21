@@ -78,7 +78,7 @@ You can choose between those device types:
 5. Thermostat -> for Sonoff TH and S22, with temp/hum sensor
 6. Switch Basic + TH Sensor -> for Sonoff TH and S22, with temp/hum sensor
 7. Water Valve -> for Sonoff Basic and TH without temp/hum sensor
-8. Garage Door -> for Sonoff SV **INCOMPLETE!!! WORK IN PROGRESS!!!**
+8. Garage Door -> for Sonoff SV, Basic and TH, with isolated relay
 9. Socket + Button + TH Sensor -> for Sonoff S22 with temp/hum sensor
 10. ESP01 Switch + Button -> for ESP01 with a button connected to GPIO0 and a relay connected to GPIO2
 
