@@ -150,7 +150,7 @@ You must use a Sonoff SV with isolated relay. And you can use another Sonoff lik
 
 Connections:
 * GPIO14 -> Door closed sensor.
-* GPIO5 -> Door opened sensor (Optional, but recommended).
+* GPIO4 -> Door opened sensor (Optional, but recommended).
 * Relay (isolated) -> Action push button of you garage door mechanism.
 
 ### Has Opened Sensor [Default: OFF]
@@ -165,7 +165,7 @@ If your garage door stops when is moving and you push action button, you must se
 If your GPIO14 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
 
 ### Sensor Open NC [Default: OFF]
-If your GPIO5 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
+If your GPIO4 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
 
 ### With Button-Control [Default: OFF]
 By default, built-in Sonoff Button (GPIO0) only works to perform a factory reset (Holding it for 10 seconds); but if you want to use it for control your garage door, set it to on. It's recommended to keep it turning off to avoid any kind of interference and avoid undesired openings, for security purposes.
