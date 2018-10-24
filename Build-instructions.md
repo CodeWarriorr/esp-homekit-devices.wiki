@@ -8,7 +8,7 @@ git submodule update --init --recursive
 
 4. Build:
 ```shell
-make -C devices/<device_name> all
+make -C devices/Sonoff_RavenCore all
 ```
 
 5. Set ESPPORT environment variable pointing to USB device your ESP8266 is attached to (assuming your device is at /dev/ttyUSB0):
@@ -18,26 +18,26 @@ export ESPPORT=/dev/ttyUSB0
 
 6. Upload firmware to ESP and then run it:
 ```shell
-make -C devices/<device_name> test
+make -C devices/Sonoff_RavenCore test
 ```
 
 Others:
 * Flash firmware:
 ```shell
-make -C devices/<device_name> flash
+make -C devices/Sonoff_RavenCore flash
 ```
 
 * Show UART output of connected device:
 ```shell
-make -C devices/<device_name> monitor
+make -C devices/Sonoff_RavenCore monitor
 ```
 
 * Clean and build from scratch:
 ```shell
-make -C devices/<device_name> rebuild
+make -C devices/Sonoff_RavenCore rebuild
 ```
 
 * Erase flash:
 ```shell
-make -C devices/<device_name> erase_flash
+make -C devices/Sonoff_RavenCore erase_flash
 ```
