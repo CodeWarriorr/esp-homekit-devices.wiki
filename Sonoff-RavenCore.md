@@ -109,6 +109,10 @@ In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work. And built-in butto
 ## 3. Socket + Button
 A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20 and S22.
 
+The Stateless HomeKit Button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
+
+To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
+
 ## 4. Switch 4ch
 Creates an accessory with 4 HomeKit switches, for Sonoff 4CH/Pro.
 
@@ -176,5 +180,13 @@ If an opened sensor is not used, it's necessary to set the time that garage door
 ## 9. Socket + Button + TH Sensor
 For Sonoff S22 with temp/hum sensor.
 
+The Stateless HomeKit Button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
+
+To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
+
 ## 10. ESP01 Switch + Button
 For ESP01 with a button connected to GPIO0 and a relay connected to GPIO2.
+
+The Stateless HomeKit Button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
+
+To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
