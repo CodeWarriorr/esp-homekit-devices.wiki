@@ -1,3 +1,0 @@
-A firmware with the suffix "button" (For example Sonoff_S20_Button) indicates that the push-button has a different behavior. Instead of performing its normal function, the button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
-
-To use the normal function of the button you have to make a long press of 3 seconds.
