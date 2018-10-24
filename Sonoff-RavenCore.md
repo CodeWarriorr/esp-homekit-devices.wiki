@@ -121,6 +121,13 @@ A fully working HomeKit Thermostat, reading temperature every 30 seconds. For So
 
 If you connect a heater, select Heat mode; and if you connect a cooler, select Cool mode. Auto mode doesn't work because Sonoff TH/S22 has only 1 relay.
 
+You can select operating mode using a single press of the Sonoff button. LED will tell you the selected mode:
+- OFF: 1 LED flash
+- HEAT: 2 LED flash
+- COOL: 3 LED flash
+
+If sensor fails, relay turn off automatically and LED will flash 5 times.
+
 ### Sensor Type [Default: 2]
 Select the temp/hum sensor type connected to your device:
 1. DHT11
