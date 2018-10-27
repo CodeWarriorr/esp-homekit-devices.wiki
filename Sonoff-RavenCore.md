@@ -42,6 +42,8 @@ Now click Join button and wait about 6 minutes until process finish (While insta
 
 **_Note:_** _If installation fails, you must start all process again from step 3._
 
+![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.png)
+
 # HomeKit setup
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
