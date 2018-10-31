@@ -1,3 +1,3 @@
 ESP HomeKit Devices
 
-All-In-One Firmware: [Sonoff RavenCore](https://github.com/RavenSystem/esp-homekit-devices/wiki/Sonoff-RavenCore).
+All-In-One Firmware: [RavenCore](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore).
