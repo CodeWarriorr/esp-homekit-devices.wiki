@@ -14,11 +14,11 @@ This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https
 
 First, erase flash:
 ```shell
-esptool.py -p <ESPPort> erase_flash
+esptool.py -p /dev/<your_ESPPort> erase_flash
 ```
-Set your device in flash-mode again, and flash the new firmware:
+Then, set your device in flash-mode again, and flash the new firmware:
 ```shell
-esptool.py -p <ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
+esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
 0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
 ```
 Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
