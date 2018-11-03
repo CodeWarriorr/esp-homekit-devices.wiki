@@ -16,6 +16,8 @@ First, erase flash:
 ```shell
 esptool.py -p /dev/<your_ESPPort> erase_flash
 ```
+_Normally, your ESPPort will be something like /dev/tty.USB0000_
+
 Then, set your device in flash-mode again, and flash the new firmware:
 ```shell
 esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
