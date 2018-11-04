@@ -4,7 +4,7 @@ RavenCore is an unified firmware for several Sonoff devices and others, with OTA
 
 This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from [@MaximKulkin](https://github.com/maximkulkin) for [ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos). And it uses the OTA update system [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
-#### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/Sonoff-RavenCore#device-type-default-1)
+#### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore#device-type-default-1)
 
 [Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
 
