@@ -102,7 +102,7 @@ You can check the firmware version number in details of your device, in Home App
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
 ## 1. Switch Basic
-A single HomeKit Switch. Works well with any Sonoff model.
+A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 
 ### GPIO14 Toggle [Default: OFF]
 Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software filter to avoid AC interferences.
@@ -113,7 +113,7 @@ A dual HomeKit Switch. Works well with Sonoff Dual and T1-2C.
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
 ## 3. Socket + Button
-A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20 and S22, but you can use a Sonoff Basic or TH too.
+A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20, S22 and S26, but you can use a Sonoff Basic or TH too.
 
 The Stateless HomeKit Button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
 
