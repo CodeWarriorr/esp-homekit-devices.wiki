@@ -9,8 +9,8 @@ A custom option will let you to setup initial state:
 ```
 - Optional GPIO14 as momentary switch in dev type 1.
 - Shelly 1 support.
+- Sonoff Touch T1 3CH.
 
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual or SV. Maybe 4ch for 2 shutters.
 - Sonoff B1 support, and maybe others RGB lights.
-- Sonoff Touch T1 3CH.
