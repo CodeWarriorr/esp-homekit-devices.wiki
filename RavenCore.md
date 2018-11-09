@@ -108,7 +108,7 @@ A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 Enables use of GPIO14 to connect a mount-wall switch. It incorporates a software filter to avoid AC interferences.
 
 ## 2. Switch Dual
-A dual HomeKit Switch. Works well with Sonoff Dual and T1-2C.
+A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
 
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
