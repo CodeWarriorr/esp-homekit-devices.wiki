@@ -13,3 +13,4 @@ A custom option will let you to setup initial state:
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual or SV. Maybe 4ch for 2 shutters.
 - Sonoff B1 support, and maybe others RGB lights.
+- Sonoff Touch T1 3CH.
