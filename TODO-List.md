@@ -1,6 +1,6 @@
 #### Version 0.5.0:
 - Saved last state:
-A custom option will let you to setup initial state:
+A custom option will let you to setup initial state of each switch:
 ```
 0. Off (default)
 1. On
