@@ -7,7 +7,6 @@ A custom option will let you to setup initial state of each switch:
 2. Last state
 3. Oposite to last state
 ```
-- Optional GPIO14 as momentary switch in dev type 1.
 - Shelly 1 support.
 - Sonoff Touch T1 3CH support.
 
