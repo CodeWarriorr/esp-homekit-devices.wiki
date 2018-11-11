@@ -180,9 +180,13 @@ If set to on, indicates that a sensor is connected to GPIO5 to control door stat
 If your garage door stops when is moving and you push action button, you must set it to on.
 
 ### Sensor Close NC [Default: OFF]
+Reboot required when changed.
+
 If your GPIO14 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
 
 ### Sensor Open NC [Default: OFF]
+Reboot required when changed.
+
 If your GPIO4 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
 
 ### With Button-Control [Default: OFF]
