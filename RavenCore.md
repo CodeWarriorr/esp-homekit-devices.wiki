@@ -106,7 +106,7 @@ If you flash Sonoff RavenCore firmware directly without OTA procedure, this opti
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 
 ### GPIO14 Toggle [Default: OFF]
-By default, you can connect an additional button to GPIO14 to turn on/off switch, but if you want to use a mount-wall switch, you must enable it. In toggle mode, it incorporates a software filter to avoid AC interferences.
+If you set it to ON, you can use a mount-wall switch connected to GPIO14 and GROUND. It incorporates a software filter to avoid AC interferences.
 
 ## 2. Switch Dual
 A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
