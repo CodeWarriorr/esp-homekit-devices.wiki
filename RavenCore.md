@@ -87,7 +87,7 @@ You can choose between those device types:
 8. [Garage Door](#8-garage-door)
 9. [Socket + Button + TH Sensor](#9-socket--button--th-sensor)
 10. [ESP01 Switch + Button](#10-esp01-switch--button)
-11. Shelly 1 -> Not implemented yet
+11. Shelly 1
 12. Sonoff Touch T1 3CH -> Not implemented yet
 
 ### Reboot [Default: OFF]
@@ -208,3 +208,5 @@ For ESP01 with a button connected to GPIO0 and a relay connected to GPIO2.
 The Stateless HomeKit Button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
 
 To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
+
+## 11. Shelly 1
