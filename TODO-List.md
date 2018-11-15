@@ -7,8 +7,8 @@ A custom option will let you to setup initial state of each switch:
 2. Last state
 3. Oposite to last state
 ```
-- Shelly 1 support.
 - Sonoff Touch T1 3CH support.
+- Sensor DS18B20 support.
 
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual or SV. Maybe 4ch for 2 shutters.
