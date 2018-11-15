@@ -87,7 +87,7 @@ You can choose between those device types:
 8. [Garage Door](#8-garage-door)
 9. [Socket + Button + TH Sensor](#9-socket--button--th-sensor)
 10. [ESP01 Switch + Button](#10-esp01-switch--button)
-11. Shelly 1
+11. [Shelly 1](11-shelly-1)
 12. Sonoff Touch T1 3CH -> Not implemented yet
 
 ### Reboot [Default: OFF]
