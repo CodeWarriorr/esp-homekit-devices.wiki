@@ -210,3 +210,5 @@ The Stateless HomeKit Button is part of another accessory called "Stateless Swit
 To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
 
 ## 11. Shelly 1
+
+## 12. Switch 3ch
