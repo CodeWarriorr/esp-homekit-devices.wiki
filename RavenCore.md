@@ -212,3 +212,4 @@ To use the normal function of the button to toggle socket on/off, you must use a
 ## 11. Shelly 1
 
 ## 12. Switch 3ch
+For Sonoff Touch T1 3ch.
