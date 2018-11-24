@@ -1,3 +1,4 @@
 # ESP HomeKit Devices
 
-All-In-One Firmware: [RavenCore](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore).
+All-In-One Firmware: [RavenCore](RavenCore).
+Shelly 1 Firmware: [RavenCore](KellyTron).
