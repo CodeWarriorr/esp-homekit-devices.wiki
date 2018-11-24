@@ -1,0 +1,1 @@
+Shelly 1 firmware with native Homekit support.
