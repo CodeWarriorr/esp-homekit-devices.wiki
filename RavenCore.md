@@ -103,6 +103,7 @@ If you flash Sonoff RavenCore firmware directly without OTA procedure, this opti
 
 ### Init State SW[1-4] [Default: 0]
 This option let you to setup initial state of each switch:
+
 0. Off (default)
 1. On
 2. Last state
@@ -143,6 +144,7 @@ If sensor fails, relay turn off automatically and LED will flash 5 times.
 
 ### Init State TH [Default: 0]
 This option let you to setup initial state if thermostat target state:
+
 0. Off (default)
 1. Heat
 2. Cool
