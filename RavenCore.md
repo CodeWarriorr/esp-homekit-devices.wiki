@@ -130,7 +130,7 @@ To use the normal function of the button to toggle socket on/off, you must use a
 ## 4. Switch 4ch
 Creates an accessory with 4 HomeKit switches, for Sonoff 4CH/Pro.
 
-With Sonoff 4CH Pro, set DYP switch:
+With Sonoff 4CH Pro, set DYP switch as follow:
 * S6: 1
 * K5: all 1
 * K6: all 0
