@@ -10,5 +10,6 @@ A custom option will let you to setup initial state of each switch:
 - Sensor DS18B20 support.
 
 #### Future versions:
-- Window rolling shutter, for Sonoff Dual or SV. Maybe 4ch for 2 shutters.
+- Window rolling shutter, for Sonoff Dual.
 - Sonoff B1 support, and maybe others RGB lights.
+- Lock Mechanism.
