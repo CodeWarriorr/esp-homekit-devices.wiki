@@ -34,12 +34,12 @@ Then, you must configure OTA repository as well. It's very important that you co
 
 * OTA repository:
 ```shell
-RavenSystem/esp-homekit-devices
+RavenSystem/ravencore
 ```
 
 * OTA binary file:
 ```shell
-sonoff_ravencore.bin
+main.bin
 ```
 
 Now click Join button and wait about 6 minutes until process finish (While installation is working, device doesn't show anything, and buttons don't work). After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
