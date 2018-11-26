@@ -101,6 +101,13 @@ You can check the firmware version number in details of your device, in Home App
 
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
+### Init State SW[1-4] [Default: 0]
+This option let you to setup initial state of each switch:
+0. Off (default)
+1. On
+2. Last state
+3. Oposite to last state
+
 ## 1. Switch Basic
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 
@@ -134,11 +141,18 @@ You can select operating mode using a single press of the Sonoff button. LED wil
 
 If sensor fails, relay turn off automatically and LED will flash 5 times.
 
+### Init State TH [Default: 0]
+This option let you to setup initial state if thermostat target state:
+0. Off (default)
+1. Heat
+2. Cool
+3. Last state
+
 ### Sensor Type [Default: 2]
 Select the temp/hum sensor type connected to your device:
 1. DHT11
 2. DHT22
-3. Reserved, actually works like DHT22.
+3. DS18B20
 
 ## 6. Switch Basic + TH Sensor
 Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
@@ -147,7 +161,7 @@ Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonof
 Select the temp/hum sensor type connected to your device:
 1. DHT11
 2. DHT22
-3. Reserved, actually works like DHT22.
+3. DS18B20
 
 ## 7. Water Valve
 Use your device as a HomeKit Water Valve or Irrigation System, with a built-in timer.
@@ -200,6 +214,12 @@ For Sonoff S22 with temp/hum sensor.
 The Stateless HomeKit Button is part of another accessory called "Stateless Switch", which has 3 events configurable by the user in the Home App (Single press, double press and long press).
 
 To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
+
+### Sensor Type [Default: 2]
+Select the temp/hum sensor type connected to your device:
+1. DHT11
+2. DHT22
+3. DS18B20
 
 ## 10. ESP01 Switch + Button
 For ESP01 with a button connected to GPIO0 and a relay connected to GPIO2.
