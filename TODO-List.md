@@ -1,6 +1,8 @@
 ## RavenCore
-#### Future versions:
+#### 0.5.X
 - Custom option to hide Humidity service.
+
+#### Future versions:
 - Window rolling shutter, for Sonoff Dual.
 - Sonoff B1 support, and maybe others RGB lights.
 - Lock Mechanism.
