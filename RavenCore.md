@@ -107,7 +107,7 @@ This option let you to setup initial state of each switch:
 0. Off
 1. On
 2. Last state
-3. Oposite to last state
+3. Opposite to last state
 
 ## 1. Switch Basic
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
