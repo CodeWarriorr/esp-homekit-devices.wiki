@@ -27,10 +27,10 @@ esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff
 ```
 Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
 
-4. Now you must configure wifi network and OTA repository.
+4. You must configure wifi network and OTA repository.
 To configure wifi settings, device generates its own Wifi in AP mode. You must connect to it in order to setup your wifi network. Simply take your iOS device, go to Setting -> Wi-Fi, and search a SSID with **OTA-** followed of last MAC address, connect to it, and wait a few seconds until a web appears showing you all wifi networks that the device has found. Select yours, and enter password. **Don't touch Join button yet!!**
 
-Then, you must configure OTA repository as well. It's very important that you configure it right, because you can not change it in the future (If you make a mistake, you must erase and flash device again).
+Now, you must configure OTA repository as well. It's very important that you configure it right, because you can not change it in the future (If you make a mistake, you must erase and flash device again).
 
 * OTA repository:
 ```shell
@@ -42,7 +42,7 @@ RavenSystem/ravencore
 main.bin
 ```
 
-Now click Join button and wait about 6 minutes until process finish (While installation is working, device doesn't show anything, and buttons don't work). After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
+5. To finish initial setup, click Join button and wait about 7 minutes until process finish (While installation is working, device doesn't show anything, and buttons don't work). After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
 
 **_Note:_** _If installation fails, you must start all process again from step 2._
 
