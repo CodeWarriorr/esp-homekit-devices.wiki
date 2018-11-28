@@ -44,7 +44,7 @@ main.bin
 
 Now click Join button and wait about 6 minutes until process finish (While installation is working, device doesn't show anything, and buttons don't work). After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
 
-**_Note:_** _If installation fails, you must start all process again from step 3._
+**_Note:_** _If installation fails, you must start all process again from step 2._
 
 ![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.png)
 
