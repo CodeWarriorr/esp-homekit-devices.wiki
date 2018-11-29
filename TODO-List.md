@@ -1,6 +1,7 @@
 ## RavenCore
 #### 0.5.X
 - Custom option to hide Humidity service.
+- Custom option to configure temperature reading interval, from 3 to 60 seconds.
 
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual.
