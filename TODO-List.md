@@ -1,5 +1,7 @@
 ## RavenCore
 #### 0.5.X
+- Fix AC interferences.
+- Fix Siri and Garage Door closing a closed door and opening an opened door.
 - Custom option to hide Humidity service.
 - Custom option to configure temperature reading interval, from 3 to 60 seconds.
 
