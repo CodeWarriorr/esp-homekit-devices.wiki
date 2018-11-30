@@ -52,7 +52,7 @@ main.bin
 
 Download main.bin from [Binary Releases](https://github.com/RavenSystem/ravencore/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 
-Then, continue with point 2 of _Installation with OTA_, and ignore OTA configuration part. 
+Then, continue with point 2 of [Installation with OTA](#installation-with-ota) replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part. 
 
 # HomeKit setup
 In your iOS device, open Home App and follow normal steps to add a new accessory.
