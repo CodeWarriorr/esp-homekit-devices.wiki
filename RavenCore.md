@@ -8,7 +8,7 @@ This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https
 
 [Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
 
-# Installation
+# Installation with OTA
 
 1. Download [otaboot.bin](https://github.com/HomeACcessoryKid/ota/releases/download/0.1.0/otaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down device button while connecting).
@@ -47,6 +47,12 @@ main.bin
 **_Note:_** _If installation fails, you must start all process again from step 2._
 
 ![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.png)
+
+# Installation without OTA
+
+Download main.bin from [Binary Releases](https://github.com/RavenSystem/ravencore/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+
+Then, continue with point 2 of _Installation with OTA_, and ignore OTA configuration part. 
 
 # HomeKit setup
 In your iOS device, open Home App and follow normal steps to add a new accessory.
