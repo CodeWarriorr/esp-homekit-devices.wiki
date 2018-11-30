@@ -142,7 +142,7 @@ With Sonoff 4CH Pro, set DYP switches as follow:
 * K6: all 0
 
 ## 5. Thermostat
-A fully working HomeKit Thermostat, reading temperature every 30 seconds. For Sonoff TH and S22, with temp/hum sensor. 
+A fully working HomeKit Thermostat, reading temperature every 30 seconds by default. For Sonoff TH and S22, with temp/hum sensor. 
 
 If you connect a heater, select Heat mode; and if you connect a cooler, select Cool mode. Auto mode doesn't work because Sonoff TH/S22 has only 1 relay.
 
