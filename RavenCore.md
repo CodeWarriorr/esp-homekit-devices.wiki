@@ -167,6 +167,11 @@ Select the temp/hum sensor type connected to your device:
 2. DHT22
 3. DS18B20
 
+### TH Period [Default: 30]
+Reboot required when changed.
+
+Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
+
 ## 6. Switch Basic + TH Sensor
 Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
 
@@ -176,10 +181,17 @@ Select the temp/hum sensor type connected to your device:
 2. DHT22
 3. DS18B20
 
+### TH Period [Default: 30]
+Reboot required when changed.
+
+Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
+
 ## 7. Water Valve
 Use your device as a HomeKit Water Valve or Irrigation System, with a built-in timer.
 
 ### Valve Type [Default: 0]
+Reboot required when changed.
+
 Select the water valve type icon to show:
 
 0. Water Valve
@@ -233,6 +245,11 @@ Select the temp/hum sensor type connected to your device:
 1. DHT11
 2. DHT22
 3. DS18B20
+
+### TH Period [Default: 30]
+Reboot required when changed.
+
+Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
 
 ## 10. ESP01 Switch + Button
 For ESP01 with a button connected to GPIO0 and a relay connected to GPIO2.
