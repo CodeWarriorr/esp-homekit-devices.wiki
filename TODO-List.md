@@ -1,7 +1,6 @@
 ## RavenCore
 #### 0.5.X
 - Custom option to hide Humidity service.
-- Custom option to hide Switch service in Device Type 6.
 
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual.
