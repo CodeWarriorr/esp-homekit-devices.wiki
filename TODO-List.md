@@ -1,6 +1,7 @@
 ## RavenCore
 #### 0.5.X
-- Custom option to hide Humidity service.
+- Hide Humidity service when DS18B20 sensor is selected.
+- Custom option to set offset temp for calibrating.
 
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual.
