@@ -4,8 +4,10 @@
 - Hide Humidity service when DS18B20 sensor is selected.
 - Custom option to set offset temp for calibrating.
 
+#### 0.6.0
+- Alarm, motion, occupancy, water leak... sensor device.
+
 #### Future versions:
-- Alarm and motion sensor device.
 - Window rolling shutter, for Sonoff Dual.
 - Garage Door with up and down buttons, for Sonoff Dual.
 - Sonoff B1 support, and maybe others RGB lights.
