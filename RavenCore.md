@@ -212,7 +212,7 @@ Connections:
 ### Has Opened Sensor [Default: OFF]
 Reboot required when changed.
 
-If set to on, indicates that a sensor is connected to GPIO5 to control door status when is completely opened.
+If set to on, indicates that a sensor is connected to GPIO4 to control door status when is completely opened.
 
 ### Has stop step [Default: OFF]
 If your garage door stops when is moving and you push action button, you must set it to on.
