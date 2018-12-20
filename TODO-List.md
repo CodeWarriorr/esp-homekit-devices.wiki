@@ -1,6 +1,5 @@
 ## RavenCore
 #### 0.5.X
-- Option to change GPIO14 to GPIO2 for new generation Sonoff devices.
 - Hide Humidity service when DS18B20 sensor is selected.
 - Custom option to set offset temp for calibrating.
 - Option to change relays to reverse output.
