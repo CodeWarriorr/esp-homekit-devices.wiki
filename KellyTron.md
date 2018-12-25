@@ -7,7 +7,9 @@ KellyTron is a Shelly-1 firmware with native HomeKit, OTA updates and some user 
 # Installation with OTA
 
 1. Download [otaboot.bin](https://github.com/HomeACcessoryKid/ota/releases/download/0.1.0/otaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
-2. Connect your device to your FTDI adapter in flash-mode (wiring GPIO0 and GND before connecting).
+
+2. Connect your device to your FTDI adapter in flash-mode (wiring GPIO0 and GND before connecting). [Shelly-1 Header](http://shelly-api-docs.shelly.cloud/#shelly1-flash-debug-power-options)
+
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
 
 First, erase flash:
