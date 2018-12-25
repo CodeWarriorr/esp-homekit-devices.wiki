@@ -14,5 +14,5 @@
 - Lock Mechanism.
 
 ## KellyTron
-#### 0.0.2
-- Nothing to do...
+#### 0.0.X
+- Option to change relays to reverse output.
