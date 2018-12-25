@@ -1,6 +1,7 @@
 ## RavenCore
 #### 0.5.X
-- Custom option to set offset temp for calibrating.
+- Custom option to set offset temperature for calibrating.
+- Custom option to set offset humidity for calibrating.
 - Custom option to change relays to reverse output.
 - Custom option to configure time for the relay to be pulled in Garage Door when activating.
 
