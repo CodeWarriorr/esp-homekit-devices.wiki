@@ -2,8 +2,6 @@
 
 KellyTron is a Shelly-1 firmware with native HomeKit, OTA updates and some user settings.
 
-This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from [@MaximKulkin](https://github.com/maximkulkin) for [ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos). And it uses the OTA update system [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
-
 [Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
 
 # Installation with OTA
