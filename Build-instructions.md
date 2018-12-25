@@ -1,3 +1,10 @@
+## Capture logs:
+If you don't want to compile firmware by yourself, and you only want to see UART output to get logs, you can use `screen` command after connecting your device to computer (non 230VAC):
+```shell
+screen /dev/<your_device> 115200
+```
+
+## Build instructions
 1. After cloning repo, initialize and sync all submodules (recursively):
 ```shell
 git submodule update --init --recursive
@@ -28,13 +35,6 @@ make -C devices/KellyTron test
 ```
 
 Others:
-* Capture log:
-
-You can use `screen` command after connecting your device to computer (non 230VAC):
-```shell
-screen /dev/<your_device> 115200
-```
-
 * Flash firmware:
 ```shell
 make -C devices/RavenCore flash
