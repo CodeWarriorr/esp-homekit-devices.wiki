@@ -8,6 +8,10 @@ git submodule update --init --recursive
 ```shell
 make -C devices/RavenCore all
 ```
+or
+```shell
+make -C devices/KellyTron all
+```
 
 4. Set ESPPORT environment variable pointing to USB device your ESP8266 is attached to (assuming your device is at /dev/ttyUSB0):
 ```shell
@@ -17,6 +21,10 @@ export ESPPORT=/dev/ttyUSB0
 5. Upload firmware to ESP and then run it:
 ```shell
 make -C devices/RavenCore test
+```
+or
+```shell
+make -C devices/KellyTron test
 ```
 
 Others:
