@@ -88,7 +88,7 @@ You can check the firmware version number in details of your device, in Home App
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
 ### Init State SW1 [Default: 0]
-This option let you to setup initial state of each switch:
+This option let you to setup initial state of switch:
 
 0. Off
 1. On
