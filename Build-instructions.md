@@ -20,7 +20,7 @@ make -C devices/RavenCore test
 ```
 
 Others:
-* Capture logs:
+* Capture log:
 
 You can use `screen` command after connecting your device to computer (non 230VAC):
 ```shell
@@ -32,7 +32,7 @@ screen /dev/<your_device> 115200
 make -C devices/RavenCore flash
 ```
 
-* Show UART output of connected device:
+* Show UART output of connected device (Same as capture log):
 ```shell
 make -C devices/RavenCore monitor
 ```
