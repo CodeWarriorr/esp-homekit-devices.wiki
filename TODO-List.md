@@ -14,9 +14,5 @@
 - Lock Mechanism.
 
 ## KellyTron
-#### 0.0.1
-- Shelly 1 support.
-
-## DragonCore
-#### 0.0.1
-- ElectroDragon support.
+#### 0.0.2
+- Nothing to do...
