@@ -20,7 +20,8 @@ make -C devices/RavenCore test
 ```
 
 Others:
-* Capture logs:
+# Capture logs:
+
 You can use `screen` command after connecting your device to computer (non 230VAC):
 ```shell
 screen /dev/<your_device> 115200
