@@ -1,5 +1,5 @@
 ## Capture logs:
-If you don't want to compile firmware by yourself, and you only want to see UART output to get logs, you can use `screen` command after connecting your device to computer (non 230VAC):
+If you don't want to compile firmware by yourself, and you only want to see UART output to get logs, you can use `screen` command under macOS and GNU/Linux after connecting your device to computer (non 230VAC):
 ```shell
 screen /dev/<your_device> 115200
 ```
