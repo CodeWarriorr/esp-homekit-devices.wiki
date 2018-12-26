@@ -4,6 +4,7 @@
 - Custom option to set offset humidity for calibrating.
 - Custom option to change relays to reverse output.
 - Custom option to configure time for the relay to be pulled in Garage Door when activating.
+- Restring factory reset to first 120 seconds since device boots.
 
 #### 0.6.0
 - Alarm, motion, occupancy, water leak... sensor device.
