@@ -13,6 +13,7 @@
 - Garage Door with up and down buttons, for Sonoff Dual.
 - Sonoff B1 support, and maybe others RGB lights.
 - Lock Mechanism.
+- Humidifier.
 
 ## KellyTron
 #### 0.0.X
