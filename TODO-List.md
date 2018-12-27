@@ -1,5 +1,6 @@
 ## RavenCore
 #### 0.5.X
+- Enable very first TH sensor read on boot.
 - Custom option to set offset temperature for calibrating.
 - Custom option to set offset humidity for calibrating.
 - Custom option to change relays to reverse output.
