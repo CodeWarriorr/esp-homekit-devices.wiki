@@ -62,7 +62,7 @@ Pairing setup takes about 60 seconds. Once pairing has finished right, relay wil
 **_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keep configured)._
 
 ### Resetting device to factory defaults
-To perform a factory reset, toggle external switch quickly, 13 times in 3 seconds. After relay will do some clicks. Now all configured settings has been removed and device is restarting. This removes HomeKit and wifi settings, and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **KellyTron-** followed of last MAC address), but NOT remove OTA repo settings.
+To perform a factory reset, toggle external switch quickly, 10 times in 3 seconds within 2 first minutes since device boots. Then, relay will do some clicks. Now all configured settings has been removed and device is restarting. This removes HomeKit and wifi settings, and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **KellyTron-** followed of last MAC address), but NOT remove OTA repo settings.
 
 # User settings
 KellyTron can be customized using [Eve for HomeKit](https://itunes.apple.com/us/app/eve-for-homekit/id917695792) App.
