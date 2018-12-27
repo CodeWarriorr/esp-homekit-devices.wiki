@@ -19,4 +19,5 @@
 
 ## KellyTron
 #### 0.0.X
+- Restring factory reset to first 120 seconds since device boots.
 - Option to change relays to reverse output.
