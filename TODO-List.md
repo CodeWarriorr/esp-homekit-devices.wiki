@@ -6,7 +6,7 @@
 - Custom option to change relays to reverse output.
 - Custom option to configure time for the relay to be pulled in Garage Door when activating. DONE
 - Restring factory reset to first 120 seconds since device boots. DONE
-- Add obstruction sensor to Garage Door.
+- Add obstruction sensor to Garage Door. DONE
 
 #### 0.6.0
 - Alarm, motion, occupancy, water leak... sensor device.
