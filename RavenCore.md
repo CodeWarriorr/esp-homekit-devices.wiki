@@ -79,6 +79,13 @@ Show a virtual accessory that let you to configure your main accessory.
 
 **It is highly recommended that you disable it when you finish the configuration.**
 
+### Board Type [Default: 1]
+Reboot required when changed.
+
+You can choose between those board types:
+1. Sonoff classic board layout: Uses GPIO14.
+2. Sonoff new board layout: Uses GPIO2 instead GPIO14.
+
 ### Device Type [Default: 1]
 Reboot required when changed.
 
