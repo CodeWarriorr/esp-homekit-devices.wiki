@@ -56,6 +56,7 @@ Then, continue with point 2 of [Installation with OTA](#installation-with-ota) r
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
 **Pairing code:**
+
 ![Pairing code image](https://i.imgur.com/C2FdT39.jpg)
 ```shell
 021-82-017
