@@ -125,8 +125,8 @@ This option let you to setup initial state of each switch:
 ## 1. Switch Basic
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 
-### GPIO14 Toggle [Default: OFF]
-If you set it to ON, you can use a mount-wall switch connected to GPIO14 and GROUND. It incorporates a software filter to avoid AC interferences.
+### External Toggle [Default: OFF]
+If you set it to ON, you can use a mount-wall switch connected to GPIO14/GPIO2 and GROUND. It incorporates a software filter to avoid AC interferences.
 
 ## 2. Switch Dual
 A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
@@ -169,7 +169,7 @@ This option let you to setup initial state if thermostat target state:
 3. Last state
 
 ### Sensor Type [Default: 2]
-Select the temp/hum sensor type connected to your device:
+Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
 3. DS18B20
@@ -183,7 +183,7 @@ Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
 Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
 
 ### Sensor Type [Default: 2]
-Select the temp/hum sensor type connected to your device:
+Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
 3. DS18B20
@@ -249,7 +249,7 @@ The Stateless HomeKit Button is part of another accessory called "Stateless Swit
 To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
 
 ### Sensor Type [Default: 2]
-Select the temp/hum sensor type connected to your device:
+Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
 3. DS18B20
