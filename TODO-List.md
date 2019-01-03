@@ -18,6 +18,7 @@
 - Sonoff B1 support, and maybe others RGB lights.
 - Lock Mechanism.
 - Humidifier.
+- Dimmer.
 
 ## KellyTron
 #### 0.0.X
