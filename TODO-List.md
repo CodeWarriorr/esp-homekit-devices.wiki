@@ -8,7 +8,7 @@
 - Optimize code to reduce flash size.
 - Improve way to store custom settings.
 - Add Shelly-1 (Dev type 12) and Shelly-2 (Dev type 13) support, with automatic detection based on flash size. (Shelly devices have 2MB flash)
-- Improve External Toggle mechanism.
+- Improve External Toggle mechanism: Now you can select between these working styles: 0 off, 1 button, 2 toggle.
 - Add new External Toggle to Device type 2.
 - Board type 2 now has button and relay GPIOs swapped for device type 10 (ESP-01).
 
