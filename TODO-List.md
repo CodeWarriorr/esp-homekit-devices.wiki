@@ -4,6 +4,8 @@
 - Custom option to configure time for the relay to be pulled in Garage Door when activating.
 - Restring factory reset to first 120 seconds since device boots.
 - Add obstruction sensor to Garage Door.
+- Optimize code to reduce flash size.
+- Improve way to store custom settings.
 
 #### 0.5.X
 - Custom option to set offset temperature for calibrating.
