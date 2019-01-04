@@ -3,6 +3,7 @@
 - Enable very first TH sensor read on boot.
 - Custom option to configure time for the relay to be pulled in Garage Door when activating.
 - Restring factory reset to first 120 seconds since device boots.
+- Add option to factory reset toggling switch1 10 times within 3 seconds.
 - Add obstruction sensor to Garage Door.
 - Optimize code to reduce flash size.
 - Improve way to store custom settings.
