@@ -6,7 +6,7 @@
 - Add obstruction sensor to Garage Door.
 - Optimize code to reduce flash size.
 - Improve way to store custom settings.
-- Add Shelly-1 (Dev type 12) and Shelly-2 (Dev type 13) support, with automatic detection based on flash size.
+- Add Shelly-1 (Dev type 12) and Shelly-2 (Dev type 13) support, with automatic detection based on flash size. (Shelly devices have 2MB flash)
 - Improve External Toggle mechanism.
 - Add new External Toggle to Device type 2.
 - Board type 2 now has swapped button and relay GPIOs in device type 10.
