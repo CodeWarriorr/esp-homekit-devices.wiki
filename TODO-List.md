@@ -9,6 +9,7 @@
 - Add Shelly-1 (Dev type 12) and Shelly-2 (Dev type 13) support, with automatic detection based on flash size.
 - Improve External Toggle mechanism.
 - Add new External Toggle to Device type 2.
+- Board type 2 now has swapped button and relay GPIOs in device type 10.
 
 #### 0.5.X
 - Custom option to set offset temperature for calibrating.
