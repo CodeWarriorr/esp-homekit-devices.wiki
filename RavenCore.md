@@ -217,10 +217,16 @@ Connections:
 * GPIO5 -> Door obstruction sensor (Optional, not implemented yet)
 * Relay (isolated) -> Action push button of you garage door mechanism.
 
-### Has Opened Sensor [Default: OFF]
+### Has Opened Sensor [Default: 0]
 Reboot required when changed.
 
-If set to on, indicates that a sensor is connected to GPIO4 to control door status when is completely opened.
+Indicates if a sensor is connected to GPIO4 to control door status when is completely opened.
+
+Sensor type:
+
+0. Not used
+1. NO: Normal-Opened
+2. NC: Normal-Closed
 
 ### Has stop step [Default: OFF]
 If your garage door stops when is moving and you push action button, you must set it to on.
@@ -229,11 +235,6 @@ If your garage door stops when is moving and you push action button, you must se
 Reboot required when changed.
 
 If your GPIO14 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
-
-### Sensor Open NC [Default: OFF]
-Reboot required when changed.
-
-If your GPIO4 sensor is NO (Normal-Opened), set it to off; but if your sensor is NC (Normal-Closed), set it to on.
 
 ### With Button-Control [Default: OFF]
 By default, built-in Sonoff Button (GPIO0) only works to perform a factory reset (Holding it for 10 seconds); but if you want to use it for control your garage door, set it to on. It's recommended to keep it turning off to avoid any kind of interference and avoid undesired openings, for security purposes.
@@ -268,3 +269,8 @@ To use the normal function of the button to toggle socket on/off, you must use a
 
 ## 11. Switch 3ch
 For Sonoff Touch T1 3ch.
+
+## 12. Shelly1 Switch
+
+
+## 13. Shelly2 Switch
