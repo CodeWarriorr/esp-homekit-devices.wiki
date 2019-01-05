@@ -10,7 +10,6 @@ This work is focused on specific devices, like several Sonoff devices and Shelly
 
 ## Available Firmwares:
 * All-In-One Sonoff Firmware: [RavenCore](RavenCore)
-* Shelly-1 Firmware: [KellyTron](KellyTron)
 
 ## About issues:
 - Before opening a new issue, check if there is another of same topic.
