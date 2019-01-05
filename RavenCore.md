@@ -124,11 +124,17 @@ This option let you to setup initial state of each switch:
 2. Last state
 3. Opposite to last state
 
+### External Toggle[1-2] [Default: 0]
+Reboot required when changed.
+
+Use an additional button or switch connected to GPIO14/GPIO2 and GROUND.
+
+0. Not used
+1. Use a button.
+2. Use a mount-wall toggle switch. It incorporates a software filter to avoid AC interferences.
+
 ## 1. Switch Basic
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
-
-### External Toggle [Default: OFF]
-If you set it to ON, you can use a mount-wall switch connected to GPIO14/GPIO2 and GROUND. It incorporates a software filter to avoid AC interferences.
 
 ## 2. Switch Dual
 A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
@@ -171,6 +177,8 @@ This option let you to setup initial state if thermostat target state:
 3. Last state
 
 ### Sensor Type [Default: 2]
+Reboot required when changed.
+
 Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
