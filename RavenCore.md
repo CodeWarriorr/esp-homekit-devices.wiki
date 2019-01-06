@@ -84,7 +84,7 @@ Reboot required when changed.
 
 You can choose between those board types:
 1. Sonoff classic board layout: Uses GPIO14.
-2. Sonoff new board layout: Uses GPIO2 instead GPIO14.
+2. Sonoff new board layout: Uses GPIO2 instead GPIO14. Device type 10 has swapped relay and button GPIOs.
 
 ### Device Type [Default: 1]
 Reboot required when changed.
@@ -130,7 +130,7 @@ Reboot required when changed.
 Use an additional button or switch connected to GPIO14/GPIO2 and GROUND.
 
 0. Not used
-1. Use a button.
+1. Use a button. It incorporates a software filter to avoid AC interferences.
 2. Use a mount-wall toggle switch. It incorporates a software filter to avoid AC interferences.
 
 ## 1. Switch Basic
@@ -139,7 +139,7 @@ A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 ## 2. Switch Dual
 A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
 
-In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
+In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work and can be configured with External Toggle option. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
 ## 3. Socket + Button
 A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20, S22 and S26, but you can use a Sonoff Basic or TH too.
