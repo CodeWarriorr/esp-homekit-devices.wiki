@@ -4,7 +4,7 @@
 
 #### 0.5.X
 - Custom option to select log type: 0. off, 1. UART.
-- Custom option to install beta firmwares.
+- Custom option to install beta firmwares through LCM.
 - Custom option to set offset temperature for calibrating.
 - Custom option to set offset humidity for calibrating.
 - Custom option to change relays to reverse output.
