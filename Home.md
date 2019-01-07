@@ -9,7 +9,7 @@ Although already forbidden by the sources and subsequent licensing, it is not al
 This work is focused on specific devices, like several Sonoff and Shelly devices. Any suggestion is welcome, but only official Apple HomeKit characteristics will be considered (Those that work with stock Apple Home App), and custom HomeKit characteristics that use third-party Apps will be rejected.
 
 ## Available Firmwares:
-* All-In-One Sonoff Firmware: [RavenCore](RavenCore)
+* All-In-One Firmware: [RavenCore](RavenCore)
 
 ## About issues:
 - Before opening a new issue, check if there is another of same topic.
