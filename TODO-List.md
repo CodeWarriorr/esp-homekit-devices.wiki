@@ -1,6 +1,7 @@
 ## RavenCore
 #### 0.5.8 Done tasks
 - Fixed a bug that sometimes avoids to save TH sensor poll period.
+- Fixed Shelly 2 missing switch 2.
 
 #### 0.5.X
 - Custom option to select log type: 0. off, 1. UART.
