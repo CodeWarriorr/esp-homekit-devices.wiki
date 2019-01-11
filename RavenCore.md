@@ -231,7 +231,7 @@ Connections:
 * GPIO14/GPIO2 -> Door closed sensor.
 * GPIO4 -> Door opened sensor (Optional, but recommended).
 * GPIO5 -> Door obstruction sensor (Optional, not implemented yet)
-* Relay (isolated) -> Action push button of you garage door mechanism.
+* Relay (isolated) -> Action push button of your garage door mechanism.
 
 ### Has Opened Sensor [Default: 0]
 Reboot required when changed.
