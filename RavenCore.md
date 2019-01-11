@@ -96,8 +96,8 @@ You can choose between those board types:
 Reboot required when changed.
 
 You can choose between those device types:
-1. [Switch Basic](#1-switch-basic)
-2. [Switch Dual](#2-switch-dual)
+1. [Switch 1ch](#1-switch-1ch)
+2. [Switch 2ch](#2-switch-2ch)
 3. [Socket + Button](#3-socket--button)
 4. [Switch 4ch](#4-switch-4ch)
 5. [Thermostat](#5-thermostat)
@@ -139,10 +139,10 @@ Use an additional button or switch connected to GPIO14/GPIO2 and GROUND.
 1. Use a button. It incorporates a software filter to avoid AC interferences.
 2. Use a mount-wall toggle switch. It incorporates a software filter to avoid AC interferences.
 
-## 1. Switch Basic
+## 1. Switch 1ch
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
 
-## 2. Switch Dual
+## 2. Switch 2ch
 A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
 
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work and can be configured with External Toggle option. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
