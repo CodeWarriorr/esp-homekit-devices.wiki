@@ -3,9 +3,9 @@
 - Fixed a bug that sometimes avoids to save TH sensor poll period.
 - Fixed Shelly 2 missing switch 2.
 - Fixed External Toggle bug when set to 1.
+- Custom option to select log type: 0. off, 1. UART.
 
 #### 0.5.X
-- Custom option to select log type: 0. off, 1. UART.
 - Custom option to install beta firmwares through LCM.
 - Custom option to set offset temperature for calibrating.
 - Custom option to set offset humidity for calibrating.
