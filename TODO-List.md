@@ -1,5 +1,5 @@
 ## RavenCore
-#### 0.5.8 Done tasks
+#### 0.5.9 Done tasks
 - Fixed a bug that sometimes avoids to save TH sensor poll period.
 - Fixed Shelly 2 missing switch 2.
 - Fixed External Toggle bug when set to 1.
