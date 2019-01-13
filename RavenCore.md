@@ -92,6 +92,8 @@ You can choose between those board types:
 1. Sonoff classic board layout: Uses GPIO14.
 2. Sonoff new board layout: Uses GPIO2 instead GPIO14. Device type 10 has swapped relay and button GPIOs.
 
+* GPIO2 must be free or high in order to let ESP to boot.
+
 ### Device Type [Default: 1]
 Reboot required when changed.
 
