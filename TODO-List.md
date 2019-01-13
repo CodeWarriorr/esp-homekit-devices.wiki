@@ -21,3 +21,4 @@
 - Lock Mechanism.
 - Humidifier.
 - Dimmer.
+- Sonoff IFan02.
