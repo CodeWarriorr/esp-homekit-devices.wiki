@@ -4,6 +4,7 @@
 - Fixed Shelly 2 missing switch 2.
 - Fixed External Toggle bug when set to 1.
 - Custom option to select log type: 0. off, 1. UART.
+- Show device IP address info in setup.
 
 #### 0.5.X
 - Custom option to install beta firmwares through LCM.
