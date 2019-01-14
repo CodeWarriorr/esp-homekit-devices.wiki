@@ -5,7 +5,7 @@
 - Fixed External Toggle bug when set to 1.
 - Custom option to select log type: 0. off, 1. UART.
 - Show device IP address info in setup.
-- Add option to reset wifi setting from HomeKit third-party Apps (ex: EVE App).
+- Add option to reset wifi setting in setup.
 
 #### 0.5.X
 - Custom option to install beta firmwares through LCM.
