@@ -332,6 +332,7 @@ To use the normal function of the button to toggle socket on/off, you must use a
 For Sonoff Touch T1 3ch.
 
 ## 12. Shelly1 Switch
-
+You must configure device type BEFORE connecting Shelly to 230VAC.
 
 ## 13. Shelly2 Switch
+You must configure device type BEFORE connecting Shelly to 230VAC.
