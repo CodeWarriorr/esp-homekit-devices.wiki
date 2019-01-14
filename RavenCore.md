@@ -83,7 +83,7 @@ Reboot required when changed. An automatic reboot is performed when set to ON af
 
 Show a virtual accessory that let you to configure your main accessory.
 
-**IMPORTANT:**
+**VERY IMPORTANT:**
 
 **It is highly recommended that you disable it when you finish the configuration.**
 
@@ -140,6 +140,8 @@ Allow to install BETA versions and test new features. BETA versions are marked a
 ### Log output [Default: 1]
 Reboot required when changed.
 
+If you are using your device connected to 230VAC, it is recommended set this to 0.
+
 Custom option to select log type:
 
 0. OFF
@@ -160,11 +162,11 @@ Configure relay to set the opposite state of the HomeKit switch.
 ### External Toggle[1-2] [Default: 0]
 Reboot required when changed.
 
-Use an additional button or switch connected to GPIO14/GPIO2 and GROUND.
+Use an additional button or switch connected to GPIO14/GPIO2 and GROUND. It incorporates a software filter to avoid AC interferences.
 
 0. Not used
-1. Use a button. It incorporates a software filter to avoid AC interferences.
-2. Use a mount-wall toggle switch. It incorporates a software filter to avoid AC interferences.
+1. Use a button
+2. Use a mount-wall toggle switch
 
 ## 1. Switch 1ch
 A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
@@ -332,7 +334,7 @@ To use the normal function of the button to toggle socket on/off, you must use a
 For Sonoff Touch T1 3ch.
 
 ## 12. Shelly1 Switch
-You must configure device type BEFORE connecting Shelly to 230VAC.
-
 ## 13. Shelly2 Switch
 You must configure device type BEFORE connecting Shelly to 230VAC.
+
+**It is highly recommended set "Log output" to 0 when it is connected to 230VAC.**
