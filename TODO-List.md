@@ -6,11 +6,11 @@
 - Custom option to select log type: 0. off, 1. UART.
 - Show device IP address info in setup.
 - Add option to reset wifi setting in setup.
+- Custom option to set offset temperature +/-15ºC for calibrating.
+- Custom option to set offset humidity +/-15% for calibrating.
 
 #### 0.5.X
 - Custom option to install beta firmwares through LCM.
-- Custom option to set offset temperature for calibrating.
-- Custom option to set offset humidity for calibrating.
 - Custom option to change relays to reverse output.
 
 #### 0.6.0
