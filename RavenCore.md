@@ -78,10 +78,12 @@ All configured settings has been removed and device is restarting. This removes 
 RavenCore can be customized using [Eve for HomeKit](https://itunes.apple.com/us/app/eve-for-homekit/id917695792) App.
 
 ## Common Settings
-### Show Setup [Default: OFF]
+### Show Setup [Default: ON]
 Reboot required when changed. An automatic reboot is performed when set to ON after 5 secs.
 
 Show a virtual accessory that let you to configure your main accessory.
+
+**IMPORTANT:**
 
 **It is highly recommended that you disable it when you finish the configuration.**
 
@@ -92,7 +94,7 @@ You can choose between those board types:
 1. Sonoff classic board layout: Uses GPIO14.
 2. Sonoff new board layout: Uses GPIO2 instead GPIO14. Device type 10 has swapped relay and button GPIOs.
 
-* GPIO2 must be free or high in order to let ESP to boot.
+* GPIO2 must be free or high in order to let ESP device to boot.
 
 ### Device Type [Default: 1]
 Reboot required when changed.
@@ -115,6 +117,14 @@ You can choose between those device types:
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
 
+### Wifi IP Addr
+Shows actual IP address for device wifi network interface.
+
+### Wifi Reset [Default: OFF]
+Reboot required when changed.
+
+Set it to ON to remove actual wifi settings with the next reboot.
+
 ### Firmware Update [Default: OFF]
 When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes). After you activate it, close EVE App, open Home App and wait until accessory become responsive again.
 
@@ -124,6 +134,9 @@ You can check the firmware version number in details of your device, in Home App
 
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
+### Install BETA [Default: OFF]
+Allow to install BETA versions and test new features. BETA versions are marked as pre-release.
+
 ### Init State SW[1-4] [Default: 0]
 This option let you to setup initial state of each switch:
 
@@ -131,6 +144,9 @@ This option let you to setup initial state of each switch:
 1. On
 2. Last state
 3. Opposite to last state
+
+### Reverse SW[1-4] [Default: OFF]
+Configure relay to set the opposite state of the HomeKit switch.
 
 ### External Toggle[1-2] [Default: 0]
 Reboot required when changed.
@@ -197,6 +213,12 @@ Reboot required when changed.
 
 Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
 
+### Offset HUM [Default: 0]
+Select an offset humidity to calibrate sensor.
+
+### Offset TEMP [Default: 0]
+Select an offset temperature to calibrate sensor.
+
 ## 6. Switch Basic + TH Sensor
 Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
 
@@ -210,6 +232,12 @@ Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 Reboot required when changed.
 
 Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
+
+### Offset HUM [Default: 0]
+Select an offset humidity to calibrate sensor.
+
+### Offset TEMP [Default: 0]
+Select an offset temperature to calibrate sensor.
 
 ## 7. Water Valve
 Use your device as a HomeKit Water Valve or Irrigation System, with a built-in timer.
@@ -277,6 +305,12 @@ Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 Reboot required when changed.
 
 Select the interval between sensor reads, in seconds. From 3 to 60 seconds.
+
+### Offset HUM [Default: 0]
+Select an offset humidity to calibrate sensor.
+
+### Offset TEMP [Default: 0]
+Select an offset temperature to calibrate sensor.
 
 ## 10. ESP01 Switch + Button
 For ESP01 with a button connected to GPIO0 and a relay connected to GPIO2.
