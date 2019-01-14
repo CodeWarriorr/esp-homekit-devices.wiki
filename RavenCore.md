@@ -137,6 +137,15 @@ If you flash Sonoff RavenCore firmware directly without OTA procedure, this opti
 ### Install BETA [Default: OFF]
 Allow to install BETA versions and test new features. BETA versions are marked as pre-release.
 
+### Log output [Default: 1]
+Reboot required when changed.
+
+Custom option to select log type:
+
+0. OFF
+1. UART
+2. Not in use/Reserved
+
 ### Init State SW[1-4] [Default: 0]
 This option let you to setup initial state of each switch:
 
