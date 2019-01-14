@@ -9,9 +9,9 @@
 - Custom option to set offset temperature +/-15ºC for calibrating.
 - Custom option to set offset humidity +/-15% for calibrating.
 - Custom option to install beta firmwares through LCM.
+- Custom option to change relays to reverse output.
 
 #### 0.5.X
-- Custom option to change relays to reverse output.
 
 #### 0.6.0
 - Alarm, motion, occupancy, water leak... sensor device.
