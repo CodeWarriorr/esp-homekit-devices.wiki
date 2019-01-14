@@ -1,5 +1,6 @@
 ## RavenCore
 #### 0.6.0 Done tasks
+- None yet.
 
 #### 0.6.0
 - Alarm, motion, occupancy, water leak... sensor device.
