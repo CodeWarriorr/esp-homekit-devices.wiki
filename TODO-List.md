@@ -11,8 +11,6 @@
 - Custom option to install beta firmwares through LCM.
 - Custom option to change relays to reverse output.
 
-#### 0.5.X
-
 #### 0.6.0
 - Alarm, motion, occupancy, water leak... sensor device.
 
