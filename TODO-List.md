@@ -5,6 +5,9 @@
 #### 0.6.0
 - Alarm, motion, occupancy, water leak... sensor device.
 
+#### 0.6.X
+- Auto turn off switch after user defined time.
+
 #### Future versions:
 - Window rolling shutter, for Sonoff Dual.
 - Garage Door with up and down buttons, for Sonoff Dual.
