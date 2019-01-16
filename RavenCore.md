@@ -93,6 +93,7 @@ Reboot required when changed.
 You can choose between those board types:
 1. Sonoff classic board layout: Uses GPIO14.
 2. Sonoff new board layout: Uses GPIO2 instead GPIO14. Device type 10 has swapped relay and button GPIOs.
+3. Shelly board layout: You must configure device type BEFORE connecting Shelly to 230VAC.
 
 * GPIO2 must be free or high in order to let ESP device to boot.
 
@@ -169,10 +170,10 @@ Use an additional button or switch connected to GPIO14/GPIO2 and GROUND. It inco
 2. Use a mount-wall toggle switch
 
 ## 1. Switch 1ch
-A single HomeKit Switch. Works well with any Sonoff model to control 1 relay.
+A single HomeKit Switch. Works well with any Sonoff model and Shelly-1 to control 1 relay.
 
 ## 2. Switch 2ch
-A dual HomeKit Switch. Works well with Sonoff Dual and Touch T1 2CH.
+A dual HomeKit Switch. Works well with Sonoff Dual, Touch T1 2CH and Shelly-2.
 
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work and can be configured with External Toggle option. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
@@ -332,9 +333,3 @@ To use the normal function of the button to toggle socket on/off, you must use a
 
 ## 11. Switch 3ch
 For Sonoff Touch T1 3ch.
-
-## 12. Shelly1 Switch
-## 13. Shelly2 Switch
-You must configure device type BEFORE connecting Shelly to 230VAC.
-
-**It is highly recommended set "Log output" to 0 when it is connected to 230VAC.**
