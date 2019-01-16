@@ -175,6 +175,8 @@ A dual HomeKit Switch. Works well with Sonoff Dual, Touch T1 2CH and Shelly-2.
 
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work and can be configured with External Toggle option. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
+_Important note: Using External Toggle 1 = 2 must require additional hardware to avoid set to LOW BUTTON 0 (GPIO0) and enter in flash mode._
+
 ## 3. Socket + Button
 A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20, S22 and S26, but you can use a Sonoff Basic or TH too.
 
