@@ -112,8 +112,6 @@ You can choose between those device types:
 9. [Socket + Button + TH Sensor](#9-socket--button--th-sensor)
 10. [ESP01 Switch + Button](#10-esp01-switch--button)
 11. [Switch 3ch](#11-switch-3ch)
-12. [Shelly1 Switch](#12-shelly1-switch)
-13. [Shelly2 Switch](#13-shelly2-switch)
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
