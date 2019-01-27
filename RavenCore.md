@@ -94,8 +94,9 @@ You can choose between those board types:
 1. Sonoff classic board layout: Uses GPIO14.
 2. Sonoff new board layout: Uses GPIO2 instead GPIO14. Device type 10 has swapped relay and button GPIOs.
 3. Shelly board layout: You must configure board and device type BEFORE connecting Shelly to 230VAC.
+4. Sonoff new board layout: Uses GPIO3/RX instead GPIO14.
 
-* GPIO2 must be free or high in order to let ESP device to boot.
+* GPIO0 and GPIO2 must be free or high in order to let ESP device to boot.
 
 ### Device Type [Default: 1]
 Reboot required when changed.
