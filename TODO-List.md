@@ -20,8 +20,8 @@ Features to add:
 ## RavenCore
 This firmware will be updated only to fix bugs. No new features will be added.
 
-#### 0.6.0 Done tasks
+#### 0.6.1 Done tasks
 - None yet.
 
-#### 0.6
-- Update HomeKit framework.
+#### 0.6.X
+- Possible bug fixes.
