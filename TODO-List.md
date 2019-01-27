@@ -21,7 +21,7 @@ Features to add:
 This firmware will be updated only to fix bugs. No new features will be added.
 
 #### 0.6.1 Done tasks
-- None yet.
+- Change Sonoff Dual Button-0 GPIO from 0 to 3 with Board type 4, to allow using a toggle switch.
 
 #### 0.6.X
 - Possible bug fixes.
