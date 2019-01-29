@@ -4,6 +4,12 @@ If you don't want to compile firmware by yourself, and you only want to see UART
 screen /dev/<your_device> 115200
 ```
 
+### LCM (OTA) logs:
+You can capture logs from LCM directly from your network with this command:
+```shell
+nc -kulnw0 45678
+```
+
 ## Build instructions
 1. After cloning repo, initialize and sync all submodules (recursively):
 ```shell
