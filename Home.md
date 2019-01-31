@@ -18,4 +18,4 @@ This work is focused on specific devices, like several Sonoff and Shelly devices
 ## Helping
 All kind of help is welcome. Feedbacks of new devices, testing, documentation about hardware...
 
-Additionally, you can provide project directly with some hardware: http://amzn.eu/02wuKCg
+Additionally, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
