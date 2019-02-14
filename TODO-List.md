@@ -18,10 +18,10 @@ Features to add:
 - Sonoff IFan02.
 
 ## RavenCore
-This firmware will be updated only to fix bugs. No new features will be added.
+This firmware will be updated only to fix bugs. No big new features will be added.
 
-#### 0.6.1 Done tasks
-- Change Sonoff Dual Button-0 GPIO from 0 to 3 with Board type 4, to allow using a toggle switch.
+#### 0.6.2 Done tasks
+- Fixed external toggle 2 pull-up resistor in Switch 2ch.
 
 #### 0.6.X
 - Possible bug fixes.
