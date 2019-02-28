@@ -290,16 +290,10 @@ Sensor type:
 ### Has stop step [Default: OFF]
 If your garage door stops when is moving and you push action button, you must set it to on.
 
-### Sensor Close NC [Default: 0]
+### Sensor Close NC [Default: OFF]
 Reboot required when changed.
 
-Indicates the sensor type connected to GPIO14 to control door status when is completely closed.
-
-Sensor type:
-
-0. NO: Normal-Opened
-1. NC: Normal-Closed
-2. Reserved value for possible future options.
+If your GPIO14 sensor is NO (Normal-Opened), set it to OFF; but if your sensor is NC (Normal-Closed), set it to ON.
 
 ### With Button-Control [Default: OFF]
 By default, built-in Sonoff Button (GPIO0) only works to perform a factory reset (Holding it for 10 seconds); but if you want to use it for control your garage door, set it to on. It's recommended to keep it turning off to avoid any kind of interference and avoid undesired openings, for security purposes.
