@@ -271,9 +271,9 @@ Converts you device into a HomeKit Garage Door Controller.
 You must use a Sonoff SV with isolated relay. Instead, you can use other Sonoff model, like Basic or TH with isolated relay (you must do it cutting tracks) with only a sensor for closed status attached to GPIO14/GPIO2 (Board type 1 or 2).
 
 Connections:
-* GPIO14/GPIO2 -> Door closed sensor.
+* GPIO14 -> Door closed sensor.
 * GPIO4 -> Door opened sensor (Optional, but recommended).
-* GPIO5 -> Door obstruction sensor (Optional, not implemented yet)
+* GPIO5 -> Door obstruction sensor (Optional. When obstruction is detected, relay is disabled).
 * Relay (isolated) -> Action push button of your garage door mechanism.
 
 ### Has Opened Sensor [Default: 0]
