@@ -165,7 +165,7 @@ Reboot required when changed.
 Use an additional button or switch connected to GPIO14/GPIO2 and GROUND. It incorporates a software filter to avoid AC interferences.
 
 0. Not used
-1. Use a button
+1. Use a button or a tactile touch
 2. Use a mount-wall toggle switch
 
 ## 1. Switch 1ch
