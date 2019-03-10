@@ -349,6 +349,8 @@ For Sonoff Dual, Touch T1 2CH and Shelly-2.
 
 It requires to use a motor with automatic end stops.
 
+With [External Toggle 1](#external-toggle1-2-default-0), you can configure the way that both external buttons/switches will work. Remember that for Sonoff Touch, you must set it to 1 in order to built-in touch buttons work.
+
 ### Cover Type [Default: 0]
 Reboot required when changed.
 
