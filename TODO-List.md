@@ -20,8 +20,5 @@ Features to add:
 ## RavenCore
 This firmware will be updated only to fix bugs. No big new features will be added.
 
-#### 0.6.X
-- Possible bug fixes.
-
-#### 0.7
+#### 0.7.0
 - Window covering and door.
