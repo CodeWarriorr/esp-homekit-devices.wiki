@@ -113,7 +113,7 @@ You can choose between those device types:
 9. [Socket + Button + TH Sensor](#9-socket--button--th-sensor)
 10. [ESP01 Switch + Button](#10-esp01-switch--button)
 11. [Switch 3ch](#11-switch-3ch)
-12. [Covering](#12-covering)
+12. [Window Covering](#12-window-covering)
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
@@ -342,7 +342,7 @@ To use the normal function of the button to toggle socket on/off, you must use a
 ## 11. Switch 3ch
 For Sonoff Touch T1 3ch.
 
-## 12. Covering
+## 12. Window Covering
 A fully stand-alone driver to manage windows, doors and window coverings (rolling shutters).
 
 For Sonoff Dual, Touch T1 2CH and Shelly-2.
