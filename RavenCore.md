@@ -113,6 +113,7 @@ You can choose between those device types:
 9. [Socket + Button + TH Sensor](#9-socket--button--th-sensor)
 10. [ESP01 Switch + Button](#10-esp01-switch--button)
 11. [Switch 3ch](#11-switch-3ch)
+12. [Covering](#12-covering)
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
@@ -162,7 +163,7 @@ Configure relay to set the opposite state of the HomeKit switch.
 ### External Toggle[1-2] [Default: 0]
 Reboot required when changed.
 
-Use an additional button or switch connected to GPIO14/GPIO2 and GROUND. It incorporates a software filter to avoid AC interferences.
+Use an additional button or switch connected to GPIO14 and GROUND. It incorporates a software filter to avoid AC interferences.
 
 0. Not used
 1. Use a button or a tactile touch
@@ -176,7 +177,9 @@ A dual HomeKit Switch. Works well with Sonoff Dual, Touch T1 2CH and Shelly-2.
 
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work and can be configured with External Toggle option. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
-_Important note: Using External Toggle 1 = 2 must require additional hardware to avoid set to LOW BUTTON 0 (GPIO0) and enter in flash mode._
+In Sonoff Touch T1 2CH, [External Toggle 1 and 2](#external-toggle1-2-default-0) must be set to 1 in order to built-in touch buttons work.
+
+_Important note: Using [External Toggle 1](#external-toggle1-2-default-0) = 2 must require additional hardware to avoid set to LOW BUTTON 0 (GPIO0) and enter in flash mode (See [Board Type](#board-type-default-1) to get a software solution)._
 
 ## 3. Socket + Button
 A single HomeKit Socket combined with a Stateless HomeKit Button. Ideal for Sonoff S20, S22 and S26, but you can use a Sonoff Basic or TH too.
@@ -268,13 +271,17 @@ Select the water valve type icon to show:
 ## 8. Garage Door
 Converts you device into a HomeKit Garage Door Controller.
 
-You must use a Sonoff SV with isolated relay. Instead, you can use other Sonoff model, like Basic or TH with isolated relay (you must do it cutting tracks) with only a sensor for closed status attached to GPIO14/GPIO2 (Board type 1 or 2).
+You must use a Sonoff SV with isolated relay. Instead, you can use other Sonoff model, like Basic or TH with isolated relay (you must do it cutting tracks) with only a sensor for closed status attached to GPIO14.
 
 Connections:
 * GPIO14 -> Door closed sensor.
 * GPIO4 -> Door opened sensor (Optional, but recommended).
 * GPIO5 -> Door obstruction sensor (Optional. When obstruction is detected, relay is disabled).
 * Relay (isolated) -> Action push button of your garage door mechanism.
+
+At least closed sensor is necessary because if you don't use it, HomeKit doesn't know real door status when it is opened with a RF remote or wall push-button. And the idea is the possibility to get notifications when your garage door is opened, for security purposes.
+
+When obstruction sensor is triggered, HomeKit system is notified and relay is disabled to avoid possible damages until obstruction is removed.
 
 ### Has Opened Sensor [Default: 0]
 Reboot required when changed.
@@ -334,3 +341,27 @@ To use the normal function of the button to toggle socket on/off, you must use a
 
 ## 11. Switch 3ch
 For Sonoff Touch T1 3ch.
+
+## 12. Covering
+A fully stand-alone driver to manage windows, doors and window coverings (rolling shutters).
+
+For Sonoff Dual, Touch T1 2CH and Shelly-2.
+
+It requires to use a motor with automatic end stops.
+
+### Cover Type [Default: 0]
+Reboot required when changed.
+
+0. Window Covering (Rolling Shutter)
+1. Window
+2. Door
+
+### Time Open [Default: 30]
+Reboot required when changed.
+
+Time necessary to completely open from a fully closed status.
+
+### Time Close [Default: 30]
+Reboot required when changed.
+
+Time necessary to completely close from a fully opened status.
