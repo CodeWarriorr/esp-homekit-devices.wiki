@@ -21,4 +21,4 @@ Features to add:
 This firmware will be updated only to fix bugs. No big new features will be added.
 
 #### 0.7.0
-- Window covering and door.
+- Window coverings (rolling shutters), windows and doors.
