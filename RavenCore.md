@@ -74,6 +74,9 @@ Within 2 first minutes since device boots, wait about 10 seconds to allow device
 
 All configured settings has been removed and device is restarting. This removes HomeKit and wifi settings, and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **RavenCore-** followed of last MAC address), but NOT remove OTA repo settings.
 
+### Entering Wifi AP mode
+When a power cycle occurs, device will try to connect to its known wifi network. If after 3 minutes wifi network is unreachable, device will enter in AP mode so you can connect to it and reconfigure wifi settings.
+
 # User settings
 RavenCore can be customized using [Eve for HomeKit](https://itunes.apple.com/us/app/eve-for-homekit/id917695792) App.
 
