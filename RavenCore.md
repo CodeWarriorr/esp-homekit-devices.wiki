@@ -348,7 +348,7 @@ For Sonoff Touch T1 3ch.
 ## 12. Window Covering
 A fully stand-alone driver to manage windows, doors and window coverings (rolling shutters).
 
-For Sonoff Dual, Touch T1 2CH and Shelly-2.
+For Sonoff Dual and Touch T1 2CH.
 
 It requires to use a motor with automatic end stops.
 
