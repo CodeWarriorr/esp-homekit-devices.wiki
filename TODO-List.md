@@ -18,7 +18,7 @@ Features to add:
 - Sonoff IFan02.
 
 ## RavenCore
-This firmware will be updated only to fix bugs. No big new features will be added.
+This firmware will be updated only to fix bugs. No new big features will be added.
 
 #### 0.7.X
 - Possible bug fixes.
