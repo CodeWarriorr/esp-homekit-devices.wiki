@@ -373,3 +373,6 @@ Time necessary to completely open from a fully closed status.
 Reboot required when changed.
 
 Time necessary to completely close from a fully opened status.
+
+## 13. Lock Mechanism
+A lock mechanism accessory that activates an inching relay to open electro-locks.
