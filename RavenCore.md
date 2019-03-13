@@ -120,6 +120,7 @@ You can choose between those device types:
 10. [ESP01 Switch + Button](#10-esp01-switch--button)
 11. [Switch 3ch](#11-switch-3ch)
 12. [Window Covering](#12-window-covering)
+13. [Lock Mechanism](#13-lock-mechanism)
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
