@@ -24,5 +24,5 @@ Additionally, you can provide directly some hardware from here: http://amzn.eu/0
 ## Community
 Some big groups of HomeKit enthusiastic people who use RavenCore in their devices. Feel free to join and share experiences:
 
-- [Italian Facebook Group](https://m.facebook.com/groups/1009804482553681)
+- [Italian Facebook Group](https://www.facebook.com/groups/1009804482553681)
 - [Spanish Telegram Group](https://t.me/Apple_Homekit)
