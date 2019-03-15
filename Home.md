@@ -22,4 +22,7 @@ All kind of help is welcome. Feedbacks of new devices, testing, documentation ab
 Additionally, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
 
 ## Community
-- [Spanish Telegram Group](https://t.me/Apple_Homekit): A big group of HomeKit enthusiastic Spanish people who use RavenCore in their devices. Feel free to join and share experiences.
+Some big groups of HomeKit enthusiastic people who use RavenCore in their devices. Feel free to join and share experiences:
+
+- [Italian Facebook Group](https://m.facebook.com/groups/1009804482553681)
+- [Spanish Telegram Group](https://t.me/Apple_Homekit)
