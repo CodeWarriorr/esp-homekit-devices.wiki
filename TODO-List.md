@@ -25,3 +25,4 @@ This firmware will be updated only to fix bugs. No new big features will be adde
 - https://github.com/RavenSystem/esp-homekit-devices/issues/289
 - https://github.com/RavenSystem/esp-homekit-devices/issues/310
 - https://github.com/RavenSystem/esp-homekit-devices/issues/319
+- https://github.com/RavenSystem/esp-homekit-devices/issues/321 UNFINISHED
