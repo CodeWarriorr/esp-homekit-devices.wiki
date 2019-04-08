@@ -20,5 +20,8 @@ Features to add:
 ## RavenCore
 This firmware will be updated only to fix bugs. No new big features will be added.
 
-#### 0.7.X
-- Possible bug fixes.
+#### 0.8.0
+- https://github.com/RavenSystem/esp-homekit-devices/issues/267
+- https://github.com/RavenSystem/esp-homekit-devices/issues/289
+- https://github.com/RavenSystem/esp-homekit-devices/issues/310
+- https://github.com/RavenSystem/esp-homekit-devices/issues/319
