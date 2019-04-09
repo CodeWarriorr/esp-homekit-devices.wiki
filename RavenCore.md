@@ -385,7 +385,7 @@ Time necessary to completely close from a fully opened status.
 A lock mechanism accessory that activates an inching relay to open electro-locks.
 
 ## 14. RGB/W lights
-A color light or led strip device.
+A PWM compatible color light or led strip device (aka Magic Home).
 
 ### Pins R, G, B, W
 Reboot required when changed.
