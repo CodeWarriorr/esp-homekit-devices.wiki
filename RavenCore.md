@@ -243,6 +243,9 @@ Select an offset humidity to calibrate sensor.
 ### Offset TEMP [Default: 0]
 Select an offset temperature to calibrate sensor.
 
+### Deadband [Default: 0]
+Select a deadband temperature between 0 and 3ºC to adjust how thermostat works.
+
 ## 6. Switch Basic + TH Sensor
 Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
 
