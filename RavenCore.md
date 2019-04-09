@@ -121,6 +121,7 @@ You can choose between those device types:
 11. [Switch 3ch](#11-switch-3ch)
 12. [Window Covering](#12-window-covering)
 13. [Lock Mechanism](#13-lock-mechanism)
+14. [RGB/W](#14-rgbw)
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
@@ -275,6 +276,9 @@ Select the water valve type icon to show:
 2. Shower
 3. Tap
 
+### Has Stop [Default: ON]
+Enable the internal timer to stop automatically.
+
 ## 8. Garage Door
 Converts you device into a HomeKit Garage Door Controller.
 
@@ -301,7 +305,7 @@ Sensor type:
 1. NO: Normal-Opened
 2. NC: Normal-Closed
 
-### Has stop step [Default: OFF]
+### Has Stop [Default: ON]
 If your garage door stops when is moving and you push action button, you must set it to on.
 
 ### Sensor Close NC [Default: OFF]
@@ -377,3 +381,12 @@ Time necessary to completely close from a fully opened status.
 
 ## 13. Lock Mechanism
 A lock mechanism accessory that activates an inching relay to open electro-locks.
+
+## 14. RGB/W lights
+A color light or led strip device.
+
+### Pins R, G, B, W:
+Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
+
+### Color Boost [Default: 1]
+Set the color boost level from 1 to 3. (1 means disabled).
