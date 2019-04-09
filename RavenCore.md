@@ -277,6 +277,8 @@ Select the water valve type icon to show:
 3. Tap
 
 ### Has Stop [Default: ON]
+Reboot required when changed.
+
 Enable the internal timer to stop automatically.
 
 ## 8. Garage Door
@@ -385,7 +387,9 @@ A lock mechanism accessory that activates an inching relay to open electro-locks
 ## 14. RGB/W lights
 A color light or led strip device.
 
-### Pins R, G, B, W:
+### Pins R, G, B, W
+Reboot required when changed.
+
 Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
 ### Color Boost [Default: 1]
