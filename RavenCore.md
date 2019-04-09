@@ -393,4 +393,7 @@ Reboot required when changed.
 Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
 ### Color Boost [Default: 1]
-Set the color boost level from 1 to 3. (1 means disabled).
+Set the color boost level:
+1. Disabled
+2. Normal Color Boost
+3. Ultra Color Boost
