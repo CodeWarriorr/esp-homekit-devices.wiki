@@ -19,7 +19,7 @@ This work is focused on specific devices, like several Sonoff and Shelly devices
 ## Helping and Supporting
 All kind of help is welcome. Feedbacks of new devices, testing, documentation about hardware...
 
-Additionally, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
+Additionally, if you are in Spain, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
 
 ## Community
 Some big groups of HomeKit enthusiastic people who use RavenCore in their devices. Feel free to join and share experiences (In alphabetical order):
