@@ -78,7 +78,7 @@ All configured settings has been removed and device is restarting. This removes 
 If wifi network becomes unreachable, device will keep searching wifi automatically until it can connect again when wifi becomes available.
 
 ### Entering Wifi AP mode
-When a power cycle occurs, device will try to connect to its known wifi network. If after 3 minutes wifi network is unreachable, device will enter in AP mode so you can connect to it and reconfigure wifi settings.
+When a power cycle occurs, device will try to connect to its known wifi network. If after 5 minutes wifi network is unreachable, device will enter in AP mode so you can connect to it and reconfigure wifi settings.
 
 # User settings
 RavenCore can be customized using [Eve for HomeKit](https://itunes.apple.com/us/app/eve-for-homekit/id917695792) App.
