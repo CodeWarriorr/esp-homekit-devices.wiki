@@ -177,6 +177,11 @@ Use an additional button or switch connected to GPIO14 and GROUND. It incorporat
 1. Use a button or a tactile touch
 2. Use a mount-wall toggle switch
 
+### Inching time [Default: 0]
+Configure the activation time for a momentary turn on of relay 1. Not available for all device types.
+
+Set it to 0 to disable.
+
 ## 1. Switch 1ch
 A single HomeKit Switch. Works well with any Sonoff model and Shelly-1 to control 1 relay.
 
@@ -395,8 +400,5 @@ Reboot required when changed.
 
 Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
-### Color Boost [Default: 1]
-Set the color boost level:
-1. Disabled
-2. Normal Color Boost
-3. Ultra Color Boost
+### Color Boost [Default: 0]
+Set the color boost level from 0 to 100%.
