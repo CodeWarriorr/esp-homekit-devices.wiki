@@ -123,6 +123,7 @@ You can choose between those device types:
 12. [Window Covering](#12-window-covering)
 13. [Lock Mechanism](#13-lock-mechanism)
 14. [RGB/W Lights](#14-rgbw-lights)
+15. Sensor, not ready yet.
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
@@ -187,7 +188,7 @@ Set it to 0 to disable.
 A single HomeKit Switch. Works well with any Sonoff model and Shelly-1 to control 1 relay.
 
 ## 2. Switch 2ch
-A dual HomeKit Switch. Works well with Sonoff Dual, Touch T1 2CH and Shelly-2.
+A dual HomeKit Switch. Works well with Sonoff Dual, Touch T1 2CH, Shelly 2 and Shelly 2.5.
 
 In Sonoff Dual, internal pins for BUTTON 0 and BUTTON 1 work and can be configured with External Toggle option. And built-in button can trigger relay 1 with a single press, and relay 2 with double press.
 
@@ -367,7 +368,7 @@ For Sonoff Touch T1 3ch.
 ## 12. Window Covering
 A fully stand-alone driver to manage windows, doors and window coverings (rolling shutters).
 
-For Sonoff Dual, Touch T1 2CH and Shelly 2.
+For Sonoff Dual, Touch T1 2CH, Shelly 2 and Shelly 2.5.
 
 It requires to use a motor with automatic end stops.
 
