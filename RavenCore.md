@@ -177,8 +177,8 @@ Use an additional button or switch connected to GPIO14 and GROUND. It incorporat
 1. Use a button or a tactile touch
 2. Use a mount-wall toggle switch
 
-### Inching time [Default: 0]
-Configure the activation time for a momentary turn on of relay 1. Not available for all device types.
+### Inching Time[1-4] [Default: 0]
+Configure the activation time for a momentary turn on of relay 1-4. Not available for all device types.
 
 Set it to 0 to disable.
 
