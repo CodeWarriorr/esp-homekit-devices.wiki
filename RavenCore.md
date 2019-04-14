@@ -403,4 +403,6 @@ Reboot required when changed.
 Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
 ### Color Boost [Default: 0]
+Increase the intensity of the colors.
+
 Set the color boost level from 0 to 100%.
