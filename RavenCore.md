@@ -70,7 +70,7 @@ Within 2 first minutes since device boots, wait about 10 seconds to allow device
 - Push and hold down button at least 10 seconds.
 
   or
-- Toggle external switch quickly, 10 times in 3 seconds within 2 first minutes since device boots.
+- Toggle external switch quickly, 10 times in 3 seconds.
 
 All configured settings has been removed and device is restarting. This removes HomeKit and wifi settings, and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **RavenCore-** followed of last MAC address), but NOT remove OTA repo settings.
 
@@ -101,6 +101,7 @@ You can choose between those board types:
 2. Sonoff new board layout: Uses GPIO2 instead GPIO14. Device type 10 has swapped relay and button GPIOs.
 3. Shelly board layout: You must configure board and device type BEFORE connecting Shelly to 230VAC.
 4. Sonoff new board layout: Uses GPIO3/RX instead GPIO14.
+5. Shelly 2.5.
 
 * GPIO0 and GPIO2 must be free or high in order to let ESP device to boot.
 
