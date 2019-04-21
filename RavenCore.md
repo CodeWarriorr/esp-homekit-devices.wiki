@@ -184,6 +184,13 @@ Configure the activation time for a momentary turn on of relay 1-4. Not availabl
 
 Set it to 0 to disable.
 
+### Dummy Switch [Default: OFF]
+Reboot required when changed.
+
+When set to ON, it creates a virtual HomeKit switch that doesn't control any relay, and appears as an additional accessory. It is useful for complex automations.
+
+Init State DM and Inching Time DM can be configured in the same way that normal switches.
+
 ## 1. Switch 1ch
 A single HomeKit Switch. Works well with any Sonoff model and Shelly-1 to control 1 relay.
 
