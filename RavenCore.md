@@ -189,7 +189,7 @@ Reboot required when changed.
 
 When set to ON, it creates a virtual HomeKit switch that doesn't control any relay, and appears as an additional accessory. It is useful for complex automations.
 
-[Init State DM](init-state1-4-default-0) and [Inching Time DM](#inching-time1-4-default-0) can be configured in the same way that normal switches.
+[Init State DM](#init-state1-4-default-0) and [Inching Time DM](#inching-time1-4-default-0) can be configured in the same way that normal switches.
 
 ## 1. Switch 1ch
 A single HomeKit Switch. Works well with any Sonoff model and Shelly-1 to control 1 relay.
