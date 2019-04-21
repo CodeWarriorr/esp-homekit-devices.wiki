@@ -2,12 +2,12 @@
 
 RavenCore is an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
 
-Read this in other languages:
-- [Italian](https://www.twibuk.com/read-blog/22_guida-completa-in-italiano-del-firmware-ravencore.html)
-
 #### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore#board-type-default-1)
 
 [Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
+
+Read this guide in other languages:
+- [Italian](https://www.twibuk.com/read-blog/22_guida-completa-in-italiano-del-firmware-ravencore.html)
 
 # Installation with OTA
 
