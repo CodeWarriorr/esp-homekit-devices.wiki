@@ -402,6 +402,8 @@ Reboot required when changed.
 
 Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
+GPIOs 6, 7 and 8 are not allowed.
+
 ### Color Boost [Default: 0]
 Increase the intensity of the colors.
 
