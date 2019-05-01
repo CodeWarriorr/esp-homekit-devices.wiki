@@ -418,3 +418,13 @@ GPIOs 6, 7 and 8 are not allowed.
 Increase the intensity of the colors.
 
 Set the color boost level from 0 to 100%.
+
+## 15. Stateless Programmable Button
+The Stateless HomeKit Button is an accessory that has 3 events configurable by the user in the Home App (Single press, double press and long press). Button must be connected to GND and selected GPIO (Pin W).
+
+### Pin W
+Reboot required when changed.
+
+Set the GPIO used by button.
+
+GPIOs 6, 7 and 8 are not allowed.
