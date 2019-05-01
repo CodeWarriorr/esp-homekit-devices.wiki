@@ -126,7 +126,8 @@ You can choose between those device types:
 12. [Window Covering](#12-window-covering)
 13. [Lock Mechanism](#13-lock-mechanism)
 14. [RGB/W Lights](#14-rgbw-lights)
-15. Sensor, not ready yet.
+15. [Stateless Button](#15-stateless-programmable-button)
+16. Sensor, not ready yet.
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
