@@ -24,4 +24,4 @@ This firmware will be updated only to fix bugs. No new big features will be adde
 - Possible bug fixes.
 
 #### 0.9.0
-- Device type 15: Alarm, motion, occupancy, water leak... sensor device.
+- Device type 16: Alarm, motion, occupancy, water leak... sensor device.
