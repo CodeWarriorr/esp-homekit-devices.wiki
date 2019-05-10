@@ -1,2 +1,2 @@
-HomeKit Accessory Architect
+Home Accessory Architect
 
