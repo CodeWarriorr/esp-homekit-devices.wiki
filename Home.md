@@ -10,7 +10,7 @@ This work is focused on specific devices, like several Sonoff and Shelly devices
 
 ## Available Firmwares:
 * All-In-One Firmware: [RavenCore](RavenCore)
-* HomeKit Accessory Architect: Not ready yet
+* Home Accessory Architect: Something is coming...
 
 ## Helping and Supporting
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/ravensystem)
