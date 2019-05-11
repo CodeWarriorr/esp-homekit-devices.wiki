@@ -16,7 +16,7 @@ Within first minute since device boots, wait about 10 seconds to allow device to
 - Push and hold down button at least 10 seconds.
 
   or
-- Toggle external switch quickly, 10 times in 3 seconds.
+- Toggle any switch quickly (from Home App or from external switches), 10 times in 3 seconds.
 
 All configured settings has been removed and device is restarting. This removes HomeKit and wifi settings, and your device will go to Access Point mode next time in order to reconfigure wifi (Now device is called **RavenCore-** followed of last MAC address), but NOT remove OTA repo settings.
 
