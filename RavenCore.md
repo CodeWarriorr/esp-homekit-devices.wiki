@@ -12,7 +12,7 @@ _Read this guide in other languages:_
 ## [Installation](Installation)
 
 ### Resetting device to factory defaults
-Within 2 first minutes since device boots, wait about 10 seconds to allow device to boot completely, and then:
+Within first minute since device boots, wait about 10 seconds to allow device to boot completely, and then:
 - Push and hold down button at least 10 seconds.
 
   or
