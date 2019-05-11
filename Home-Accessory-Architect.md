@@ -14,3 +14,4 @@ If wifi network becomes unreachable, device will keep searching wifi automatical
 
 And when a power cycle occurs, device will try to connect to its known wifi network. If after 10 minutes wifi network is unreachable, device will enter Setup mode so you can connect to it and reconfigure settings.
 
+# Configuration
