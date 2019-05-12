@@ -22,12 +22,12 @@ To configure wifi settings, device generates its own Wifi in AP mode. You must c
 
 Now, you must configure OTA repository as well. It's very important that you configure it right, because you can not change it in the future (If you make a mistake, you must erase and flash device again).
 
-* OTA repository for RavenCore:
+* OTA repository for **RavenCore**:
 ```shell
 RavenSystem/ravencore
 ```
 
-* OTA repository for HAA:
+* OTA repository for **Home Accessory Architect**:
 ```shell
 RavenSystem/haa
 ```
