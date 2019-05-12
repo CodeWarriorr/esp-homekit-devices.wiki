@@ -225,7 +225,7 @@ Select an offset humidity to calibrate sensor.
 Select an offset temperature to calibrate sensor.
 
 ## 7. Water Valve
-Use your device as a HomeKit Water Valve or Irrigation System, with a built-in timer.
+Use your device as a HomeKit Water Valve or Irrigation System, with a built-in timer. It supports Shelly1 and any Sonoff with one relay.
 
 ### Valve Type [Default: 0]
 Reboot required when changed.
