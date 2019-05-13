@@ -71,6 +71,10 @@ Each button has these options:
 #### "g": Button GPIO:
 - Mandatory. GPIO connected to the button.
 
+#### "p": Internal pull-up resistor:
+- 0: Default. Disable.
+- 1: Enable.
+
 #### "i": Inverted button:
 - 0: Default. Normal.
 - 1: Inverted.
@@ -84,4 +88,3 @@ You can have a same button (same GPIO) with different type attached to different
 - 3: Long press.
 - 4: Very long press.
 - 5: Hold press.
-
