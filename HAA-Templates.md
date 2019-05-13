@@ -2,54 +2,53 @@
 * {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":0},{"g":14,"t":1}]}]}
 
 ```
-{
-  "c": {
-    "o": 1,
-    "l": 13,
-    "i": 1
-  },
-  "a": [
-    {
-      "t": 1,
-      "r": [
-        {
-          "g": 12
-        }
-      ],
-      "b": [
-        {
-          "g": 0,
-          "p": 1,
-          "t": 1
-        },
-        {
-          "g": 14,
-          "p": 1,
-          "t": 0
-        },
-        {
-          "g": 14,
-          "t": 1
-        }
-      ]
-    }
-  ]
-}
+{                 <- Start of JSON
+  "c": {          <- General config section
+    "o": 1,       <- Enable UART log output
+    "l": 13,      <- Enable status LED at GPIO 13
+    "i": 1        <- Set status LED to inverted mode
+  },              <- End of general config section
+  "a": [          <- Accessory section. Must be an array
+    {             <- First accessory, and the only
+      "t": 1,     <- Accessory type 1 (Switch)
+      "r": [      <- Relays. Must be an array
+        {         <- First relay, and the only
+          "g": 12 <- Relay connected to GPIO 12
+        }         <- End of first relay
+      ],          <- End of relays array
+      "b": [      <- Buttons. Must be an array
+        {         <- First button
+          "g": 0, <- First button at GPIO 0
+          "p": 1, <- Enable internal pull-up resistor
+          "t": 1  <- Set button to single press type
+        },        <- End of first button
+        {         <- Second button
+          "g": 14,<- Second button at GPIO 14
+          "p": 1, <- Enable internal pull-up resistor
+          "t": 0  <- Set button to single press opposite to 1 type
+        },        <- End of second button
+        {         <- Third button
+          "g": 14,<- Third button at GPIO 14, same as second button
+          "t": 1  <- Set button to single press type
+        }         <- End of third button
+      ]           <- End of buttons array
+    }             <- End of first accessory
+  ]               <- End of accessories array
+}                 <- End of JSON
 ```
 
 #### Two Dummy Switches, and nothing more:
 * {"a":[{"t":1},{"t":1}]}
 
 ```
-{
-  "a": [
-    {
-      "t": 1
-    },
-    {
-      "t": 1
-    }
-  ]
-}
+{                 <- Start of JSON
+  "a": [          <- Accessory section. Must be an array
+    {             <- First accessory
+      "t": 1      <- Accessory type Switch
+    },            <- End of first accessory
+    {             <- Second accessory
+      "t": 1      <- Accessory type Switch
+    }             <- End of second accessory
+  ]               <- End of accessories array
+}                 <- End of JSON
 ```
-
