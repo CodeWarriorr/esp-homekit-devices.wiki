@@ -63,6 +63,23 @@ Each relay has these options:
 - 0: Default. Normal.
 - 1: Inverted.
 
+### "b": Array of buttons attached to the switch.
+Each button has these options:
 
-...
-I will continue writing this after...
+#### "g": Button GPIO:
+- Mandatory. GPIO connected to the button.
+
+#### "i": Inverted button:
+- 0: Default. Normal.
+- 1: Inverted.
+
+#### "t": Press type:
+You can have a same button (same GPIO) with different type attached to different accessories or functions.
+
+- 0: Single press, opposite to 1.
+- 1: Default. Single press.
+- 2: Double press.
+- 3: Long press.
+- 4: Very long press.
+- 5: Hold press.
+
