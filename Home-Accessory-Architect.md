@@ -32,7 +32,37 @@ It contains info about general setup of device. Keys are:
 - 1: Enable UART log output.
 
 #### "l" Status LED:
+- Default: none.
 - Set GPIO number where a status LED is connected.
+
+#### "i" Inverted status LED:
+- 0: Default. Normal.
+- 1: Inverted.
+
+### "a" Accessories
+This section is mandatory. It contains an array of HomeKit accessories.
+
+#### "t" Type:
+Select accessory type:
+- 1: Default. Switch.
+- 2: Outlet.
+- 3: ...
+
+Depending of selected accessory type, there will be different options to configure.
+
+## Type 1:
+A standard HomeKit switch.
+
+### "r": Array of relays attached to the switch.
+Each relay has these options:
+
+#### "g": Relay GPIO:
+- Mandatory. GPIO connected to relay.
+
+#### "i": Inverted relay:
+- 0: Default. Normal.
+- 1: Inverted.
+
 
 ...
 I will continue writing this after...
