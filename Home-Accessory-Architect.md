@@ -22,6 +22,8 @@ Once device is in setup mode, you can access to a webGUI connecting to device IP
 ## JSON config:
 To configure your device, it is necessary to create a JSON string that contains all information about accessories, GPIOs, button, relays, sensors, LEDs, displays...
 
+**[See here some examples and templates](HAA-Templates)**
+
 Not all keys are mandatories, and default values will be applied when optional keys are not present.
 
 JSON has 2 main sections: "c" and "a".
