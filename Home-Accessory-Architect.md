@@ -24,7 +24,7 @@ To configure your device, it is necessary to create a JSON string that contains 
 
 **[See here some examples and templates](HAA-Templates)**
 
-Not all keys are mandatories, and default values will be applied when optional keys are not present.
+Not all keys are mandatories, and default values will be applied when optional keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator) to check your string.
 
 JSON has 2 main sections: "c" and "a".
 ### "c" General Config
