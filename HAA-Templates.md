@@ -37,7 +37,7 @@
 }                 <- End of JSON
 ```
 
-#### Two Dummy Switches, and nothing more:
+#### A Dummy Switch and a Dummy Outlet, and nothing more:
 * {"a":[{"t":1},{"t":1}]}
 
 ```
@@ -47,7 +47,7 @@
       "t": 1      <- Accessory type Switch
     },            <- End of first accessory
     {             <- Second accessory
-      "t": 1      <- Accessory type Switch
+      "t": 2      <- Accessory type Outlet
     }             <- End of second accessory
   ]               <- End of accessories array
 }                 <- End of JSON
