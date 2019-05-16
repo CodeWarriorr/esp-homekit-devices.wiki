@@ -37,6 +37,7 @@
 }                 <- End of JSON
 ```
 
+
 #### A Dummy Switch and a Dummy Outlet, and nothing more:
 * {"a":[{"t":1},{"t":2}]}
 
@@ -52,6 +53,7 @@
   ]               <- End of accessories array
 }                 <- End of JSON
 ```
+
 
 #### Sonoff S20 without UART output, with status LED and working button:
 * {"c":{"l":13,"i":1},"a":[{"t":2,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1}]}]}
