@@ -38,7 +38,7 @@
 ```
 
 #### A Dummy Switch and a Dummy Outlet, and nothing more:
-* {"a":[{"t":1},{"t":1}]}
+* {"a":[{"t":1},{"t":2}]}
 
 ```
 {                 <- Start of JSON
