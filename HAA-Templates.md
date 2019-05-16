@@ -55,7 +55,7 @@
 ```
 
 
-#### Sonoff S20 without UART output, with status LED and working button:
+#### Sonoff S20/S26 without UART output, with status LED and working button:
 * {"c":{"l":13,"i":1},"a":[{"t":2,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1}]}]}
 
 ```
