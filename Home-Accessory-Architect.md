@@ -90,3 +90,6 @@ You can have a same button (same GPIO) with different type attached to different
 - 3: Long press.
 - 4: Very long press.
 - 5: Hold press.
+
+## Type 2
+A standard HomeKit outlet/plug. Options are same of [Type 1](Type-1)
