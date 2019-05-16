@@ -38,6 +38,7 @@
 ```
 
 
+
 #### A Dummy Switch and a Dummy Outlet, and nothing more:
 * {"a":[{"t":1},{"t":2}]}
 
@@ -53,6 +54,37 @@
   ]               <- End of accessories array
 }                 <- End of JSON
 ```
+
+
+
+#### Shelly1 Switch with external toggle connected. Note that "t":1 is not present because is the default option:
+* {"a":[{"r":[{"g":4}],"b":[{"g":5,"p":0,"t":0},{"g":5,"t":1}]}]}
+
+```
+{
+  "a": [
+    {
+      "r": [
+        {
+          "g": 4
+        }
+      ],
+      "b": [
+        {
+          "g": 5,
+          "p": 0,
+          "t": 0
+        },
+        {
+          "g": 5,
+          "t": 1
+        }
+      ]
+    }
+  ]
+}
+```
+
 
 
 #### Sonoff S20/S26 without UART output, with status LED and working button:
