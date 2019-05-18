@@ -1,6 +1,6 @@
 # Introduction
 
-RavenCore is an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
+RavenCore (aka RC) is an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
 
 #### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore#board-type-default-1)
 
