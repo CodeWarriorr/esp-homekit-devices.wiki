@@ -1,6 +1,9 @@
 #### Sonoff Basic Switch with UART output, status LED, working button, and external toggle connected to GPIO 14:
 * {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":0},{"g":14,"t":1}]}]}
 
+* Simplified version, removing default values:
+{"c":{"o":1,"l":13,"i":1},"a":[{"r":[{"g":12}],"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}
+
 ```
 {                 <- Start of JSON
   "c": {          <- General config section
@@ -56,7 +59,7 @@
 
 
 #### Shelly1 Switch with external toggle. Note that "t":1 is not present because is the default option:
-* {"a":[{"r":[{"g":4}],"b":[{"g":5,"p":0,"t":0},{"g":5,"t":1}]}]}
+* {"a":[{"r":[{"g":4}],"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
 
 ```
 {
@@ -70,12 +73,11 @@
       "b": [
         {
           "g": 5,
-          "p": 0,
-          "t": 0
+          "p": 0
         },
         {
           "g": 5,
-          "t": 1
+          "t": 0
         }
       ]
     }
@@ -85,7 +87,7 @@
 
 
 #### Sonoff S20/S26 without UART output, with status LED and working button:
-* {"c":{"l":13,"i":1},"a":[{"t":2,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1}]}]}
+* {"c":{"l":13,"i":1},"a":[{"t":2,"r":[{"g":12}],"b":[{"g":0}]}]}
 
 ```
 {
@@ -103,9 +105,7 @@
       ],
       "b": [
         {
-          "g": 0,
-          "p": 1,
-          "t": 1
+          "g": 0
         }
       ]
     }
@@ -115,7 +115,8 @@
 
 
 #### Tuya SWA1 with esp8266 Smart plug:
-* {"c":{"l":4,"i":1},"a":[{"t":2,"r":[{"g":5}],"b":[{"g":13,"p":1,"t":1}]}]}
+* {"c":{"l":4,"i":1},"a":[{"t":2,"r":[{"g":5}],"b":[{"g":13}]}]}
+
 ```
 {
   "c": {
@@ -132,9 +133,7 @@
       ],
       "b": [
         {
-          "g": 13,
-          "p": 1,
-          "t": 1
+          "g": 13
         }
       ]
     }
