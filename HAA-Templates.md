@@ -1,5 +1,5 @@
 #### Sonoff Basic Switch with UART output, status LED, working button, and external toggle connected to GPIO 14:
-* {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":0},{"g":14,"t":1}]}]}
+* {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":1},{"g":14,"t":0}]}]}
 
 * Simplified version, removing all default values:
 {"c":{"o":1,"l":13,"i":1},"a":[{"r":[{"g":12}],"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}
@@ -28,11 +28,11 @@
         {         <- Second button
           "g": 14,<- Second button at GPIO 14
           "p": 1, <- Enable internal pull-up resistor
-          "t": 0  <- Set button to single press opposite to 1 type
+          "t": 1  <- Set button to single press type
         },        <- End of second button
         {         <- Third button
           "g": 14,<- Third button at GPIO 14, same as second button
-          "t": 1  <- Set button to single press type
+          "t": 0  <- Set button to single press opposite to 1 type
         }         <- End of third button
       ]           <- End of buttons array
     }             <- End of first accessory
