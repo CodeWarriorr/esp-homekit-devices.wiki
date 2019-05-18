@@ -1,6 +1,6 @@
 # Introduction
 
-Home Accessory Architect (aka HAA) is an advanced firmware for any device with an esp8266 controller, with OTA updates and fully customizable using a JSON string. It supports multiroom, that means you can put different services/accessories of same device in different HomeKit rooms.
+Home Accessory Architect (aka HAA) is an advanced firmware to bring native HomeKit to any device with an esp8266 controller, with OTA updates and fully customizable using a JSON string. It supports multiroom, that means you can put different services/accessories of same device in different HomeKit rooms.
 
 [Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
 
