@@ -76,8 +76,8 @@ Each button has these options:
 - Mandatory. GPIO connected to the button.
 
 #### "p": Internal pull-up resistor:
-- 0: Default. Disable.
-- 1: Enable.
+- 0: Disable.
+- 1: Default. Enable.
 
 #### "i": Inverted button:
 - 0: Default. Normal.
