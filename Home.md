@@ -10,7 +10,7 @@ This work is focused on specific devices, like several Sonoff and Shelly devices
 
 ## Available Firmwares:
 * [![RavenCore download](https://img.shields.io/github/downloads/RavenSystem/ravencore/total.svg)](https://github.com/RavenSystem/ravencore/releases/latest) [RavenCore](RavenCore): All-in-One firmware
-* [![Home Accessory Architect download](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](https://github.com/RavenSystem/ravencore/releases/latest) [Home Accessory Architect](Home-Accessory-Architect): Advanced firmware
+* [![Home Accessory Architect download](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](https://github.com/RavenSystem/haa/releases/latest) [Home Accessory Architect](Home-Accessory-Architect): Advanced firmware
 
 ## Helping and Supporting
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/ravensystem)
