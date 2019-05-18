@@ -26,6 +26,8 @@ To configure your device, it is necessary to create a JSON string that contains 
 
 Not all keys are mandatories, and default values will be applied when optional keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator) to check your string.
 
+_JSON can be written in multiple lines, but it is highly recommended to do in a single line because uses less memory size._
+
 JSON has 2 main sections: "c" and "a".
 ### "c" General Config
 This section is optional, and default values will be used if you don't use it.
