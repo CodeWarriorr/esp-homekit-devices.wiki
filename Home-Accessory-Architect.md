@@ -59,7 +59,7 @@ Depending of selected accessory type, there will be different options to configu
 ## Type 1
 A standard HomeKit switch.
 
-### "r": Array of relays attached to the switch.
+### "r": Array of relays (or any binary outputs) attached to the switch.
 Each relay has these options:
 
 #### "g": Relay GPIO:
@@ -69,7 +69,7 @@ Each relay has these options:
 - 0: Default. Normal.
 - 1: Inverted.
 
-### "b": Array of buttons attached to the switch.
+### "b": Array of buttons (or any binary inputs) attached to the switch.
 Each button has these options:
 
 #### "g": Button GPIO:
