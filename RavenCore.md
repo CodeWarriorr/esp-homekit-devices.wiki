@@ -349,6 +349,11 @@ Reboot required when changed.
 
 Time necessary to completely close from a fully opened status.
 
+### Boost [Default: 0]
+Change only when window covering is fully closed.
+
+By default, position is calculated as linear. With this option, you can modify the curve of the percentage to calculate the real position of a rolling shutter when it has a drum to roll it.
+
 ## 13. Lock Mechanism
 A lock mechanism accessory that activates an inching relay to open electro-locks.
 
@@ -362,7 +367,7 @@ Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
 GPIOs 6, 7 and 8 are not allowed.
 
-### Color Boost [Default: 0]
+### Boost [Default: 0]
 Increase the intensity of the colors.
 
 Set the color boost level from 0 to 100%.
