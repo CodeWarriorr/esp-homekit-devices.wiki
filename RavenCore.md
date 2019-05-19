@@ -72,6 +72,12 @@ You can choose between those device types:
 15. [Stateless Button](#15-stateless-programmable-button)
 16. Sensor, not ready yet.
 
+### Button Filter [Default: 0]
+Reboot required when changed.
+
+Determines the grade of hardness of the interferences filter used to manage buttons, toggles and reed sensors.
+0 is the softest value, with a quick response, and 100 is the hardest with a slow response.
+
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
 
