@@ -76,6 +76,7 @@ You can choose between those device types:
 Reboot required when changed.
 
 Determines the grade of hardness of the interferences filter used to manage buttons, toggles and reed sensors.
+
 0 is the softest value, with a quick response, and 100 is the hardest with a slow response.
 
 ### Reboot [Default: OFF]
