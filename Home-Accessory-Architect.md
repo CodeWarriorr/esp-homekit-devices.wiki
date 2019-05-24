@@ -59,7 +59,7 @@ Select accessory type:
 
 Depending of selected accessory type, there will be different options to configure.
 
-## Type 1
+## Type 1: SWITCH
 A standard HomeKit switch.
 
 ### "r": Array of relays (or any binary outputs) attached to the switch.
@@ -96,5 +96,35 @@ You can have a same button (same GPIO) with different type attached to different
 - 4: Very long press.
 - 5: Hold press.
 
-## Type 2
+## Type 2: OUTLET
 A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1)
+
+## Type 3: STATELESS BUTTON
+A stateless HomeKit button.
+
+### "b": Array of 3 buttons (or any binary inputs) attached to the stateless button.
+Each button has these options, and order is very important:
+- 1º: attached to stateless button single press event.
+- 2º: attached to stateless button double press event.
+- 3º: attached to stateless button long press event.
+
+#### "g": Button GPIO:
+- Mandatory. GPIO connected to the button.
+
+#### "p": Internal pull-up resistor:
+- 0: Disable.
+- 1: Default. Enable.
+
+#### "i": Inverted button:
+- 0: Default. Normal.
+- 1: Inverted.
+
+#### "t": Press type:
+You can have a same button (same GPIO) with different type attached to different accessories or functions.
+
+- 0: Single press, opposite to 1.
+- 1: Default. Single press.
+- 2: Double press.
+- 3: Long press.
+- 4: Very long press.
+- 5: Hold press.
