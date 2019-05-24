@@ -8,16 +8,6 @@
 - Custom initial states.
 - ...
 
-## RavenCore
-This firmware will be updated only to fix bugs. No new big features will be added.
-
-#### 0.8.X
-- Attach Dummy Switch to Garage Door and Lock Mechanism.
-- Possible bug fixes.
-
-#### 0.9.0
-- Device type 16:
-```
 // Sensors
 #define CONTACT_SENSOR                  0
 #define MOTION_SENSOR                   1
@@ -27,4 +17,13 @@ This firmware will be updated only to fix bugs. No new big features will be adde
 #define CARBON_MONOXIDE_SENSOR          5
 #define CARBON_DIOXIDE_SENSOR           6
 #define FILTER_CHANGE_SENSOR            7
-```
+
+## RavenCore
+This firmware will be updated only to fix bugs. No new big features will be added.
+
+#### 0.8.X
+- Possible bug fixes.
+
+#### 0.9.0
+- Optional contact sensor attached to lock mechanism device type.
+- Dummy switch to secure lock mechanism and garage door.
