@@ -97,7 +97,7 @@ You can have a same button (same GPIO) with different type attached to different
 - 5: Hold press.
 
 ## Type 2: OUTLET
-A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1)
+A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1-switch)
 
 ## Type 3: STATELESS BUTTON
 A stateless HomeKit button.
