@@ -1,7 +1,6 @@
 ## Home Accessory Architect
 
 #### Next versions:
-- Accessory type 3: Stateless programmable button.
 - Inching mode in switches/outles and relays.
 - Custom interferences filter buttons.
 - Wifi status LED.
