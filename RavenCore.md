@@ -357,6 +357,17 @@ By default, position is calculated as linear. With this option, you can modify t
 ## 13. Lock Mechanism
 A lock mechanism accessory that activates an inching relay to open electro-locks.
 
+### Has Opened Sensor [Default: 0]
+Reboot required when changed.
+
+Indicates if a contact sensor is connected to GPIO4 to control door/window status.
+
+Sensor type:
+
+0. Not used
+1. NO: Normal-Opened
+2. NC: Normal-Closed
+
 ## 14. RGB/W lights
 A PWM compatible color light or led strip device (aka Magic Home).
 
