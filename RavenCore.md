@@ -359,7 +359,7 @@ Change only when window covering is fully closed.
 By default, position is calculated as linear. With this option, you can modify the curve of the percentage to calculate the real position of a rolling shutter when it has a drum to roll it.
 
 ## 13. Lock Mechanism
-A lock mechanism accessory that activates a relay to open electro-locks.
+A HomeKit lock mechanism accessory that activates a relay to open electro-locks. Focused to use in a Sonoff SV, but compatible with any one-relay Sonoff model, or Shelly 1.
 
 If Dummy Switch is enabled, it is used to secure your lock mechanism.
 
