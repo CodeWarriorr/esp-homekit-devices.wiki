@@ -22,9 +22,6 @@
 ## RavenCore
 This firmware will be updated only to fix bugs. No new big features will be added.
 
-#### 0.8.X
-- Possible bug fixes.
-
 #### 0.9.0
 - Optional contact sensor attached to lock mechanism device type.
 - Dummy switch to secure lock mechanism and garage door.
