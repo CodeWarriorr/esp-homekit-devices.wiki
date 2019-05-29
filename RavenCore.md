@@ -140,6 +140,8 @@ Reboot required when changed.
 
 When set to ON, it creates a virtual HomeKit switch that doesn't control any relay, and appears as an additional accessory. It is useful for complex automations.
 
+_Important: Dummy Switch has a different function when is used with Garage Door or Lock Mechanism device type._
+
 [Init State DM](#init-state-sw1-4-default-0) and [Inching Time DM](#inching-time1-4-default-0) can be configured in the same way that normal switches.
 
 ## 1. Switch 1ch
@@ -264,6 +266,8 @@ At least closed sensor is necessary because if you don't use it, HomeKit doesn't
 
 When obstruction sensor is triggered, HomeKit system is notified and relay is disabled to avoid possible damages until obstruction is removed.
 
+If Dummy Switch is enabled, it is used to secure your garage door.
+
 ### Has Opened Sensor [Default: 0]
 Reboot required when changed.
 
@@ -332,7 +336,7 @@ It requires to use a motor with automatic end stops.
 
 With [External Toggle 1](#external-toggle1-2-default-0), you can configure the way that both external buttons/switches will work. Remember that for Sonoff Touch, you must set it to 1 in order to built-in touch buttons work.
 
-### Cover Type [Default: 0]
+### Type [Default: 0]
 Reboot required when changed.
 
 0. Window Covering (Rolling Shutter)
@@ -355,12 +359,14 @@ Change only when window covering is fully closed.
 By default, position is calculated as linear. With this option, you can modify the curve of the percentage to calculate the real position of a rolling shutter when it has a drum to roll it.
 
 ## 13. Lock Mechanism
-A lock mechanism accessory that activates an inching relay to open electro-locks.
+A lock mechanism accessory that activates a relay to open electro-locks.
+
+If Dummy Switch is enabled, it is used to secure your lock mechanism.
 
 ### Has Opened Sensor [Default: 0]
 Reboot required when changed.
 
-Indicates if a contact sensor is connected to GPIO4 to control door/window status.
+Creates an additional HomeKit contact sensor. It must be connected to GPIO4 to control open/close status.
 
 Sensor type:
 
