@@ -26,5 +26,5 @@ Additionally, if you are in Spain, you can provide directly some hardware from h
 ## Community
 Some big groups of HomeKit enthusiastic people who use RavenCore and HAA in their devices. I am not affiliated to any of these groups, but feel free to join and share experiences (In alphabetical order):
 
-- [Italian Facebook Group](https://www.facebook.com/groups/homekititalia/) and [Twibuk Account](https://www.twibuk.com/homekititalia)
+- [Italian Platform "HomeKit Italia Group"](https://www.homekititalia.group)
 - [Spanish Telegram Group](https://t.me/Apple_Homekit)
