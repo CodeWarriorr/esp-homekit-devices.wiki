@@ -66,7 +66,6 @@ You can choose between those device types:
 13. [Lock Mechanism](#13-lock-mechanism)
 14. [RGB/W Lights](#14-rgbw-lights)
 15. [Stateless Button](#15-stateless-programmable-button)
-16. Sensor, not ready yet.
 
 ### Button Filter [Default: 0]
 Reboot required when changed.
