@@ -178,6 +178,13 @@ You can select operating mode using a single press of the Sonoff button. LED wil
 
 If sensor fails, relay turn off automatically and LED will flash 5 times.
 
+### Type [Default: 0]
+Reboot required when changed.
+
+0. Heater/Cooler
+1. Heater
+2. Cooler
+
 ### Init State TH [Default: 0]
 This option let you to setup initial state in thermostat target state:
 
