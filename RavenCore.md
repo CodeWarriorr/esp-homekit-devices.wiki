@@ -72,7 +72,7 @@ Reboot required when changed.
 
 Determines the grade of hardness of the interferences filter used to manage buttons, toggles and reed sensors.
 
-0 is the softest value, with a quick response, and 100 is the hardest with a slow response.
+0 is the softest value, with a quick response, and 200 is the hardest with a slow response. Higher values are recommended when sensors are used instead buttons (garage door and lock mechanism).
 
 ### Reboot [Default: OFF]
 When set to ON, a reboot is performed after 5 secs.
