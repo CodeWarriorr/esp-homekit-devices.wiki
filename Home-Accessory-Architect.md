@@ -87,7 +87,7 @@ Each button has these options:
 - 1: Inverted.
 
 #### "t": Press type:
-You can have a same button (same GPIO) with different type attached to different accessories or functions.
+You can have a same button (same GPIO) with different type attached to different accessories or functions. To create a toggle, you must declare 2 button types with same button/GPIO, type 0 and 1. Type 1 is the default, and it is triggered when you up button; and type 0 is triggered when you down button.
 
 - 0: Single press, opposite to 1.
 - 1: Default. Single press.
