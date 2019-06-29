@@ -24,6 +24,9 @@ Additionally, if you are in Spain, you can provide directly some hardware from h
 - If you have bugs, please, attach a .txt file with logs. Read [how to capture logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
 
 ## Community
+Official Chat:
+[![Chat](https://img.shields.io/discord/479389167382691863.svg)](https://discord.gg/v8hyxj2)
+
 Some big groups of HomeKit enthusiastic people who use RavenCore and HAA in their devices. I am not affiliated to any of these groups, but feel free to join and share experiences (In alphabetical order):
 
 - [Italian Platform "HomeKit Italia Group"](https://www.homekititalia.group)
