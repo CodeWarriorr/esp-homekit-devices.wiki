@@ -27,6 +27,6 @@ Additionally, if you are in Spain, you can provide directly some hardware from h
 [![Chat](https://img.shields.io/discord/594630635696553994.svg)](https://discord.gg/v8hyxj2)
 
 ## Community
-Some big groups of HomeKit enthusiastic people who use RavenCore and HAA in their devices. I am not affiliated to any of these groups, but feel free to join and share experiences (In alphabetical order):
+Some big groups of HomeKit enthusiastic people who use my firmwares in their devices. I am not affiliated to any of these groups, but feel free to join and share experiences (In alphabetical order):
 
 - [Italian Platform "HomeKit Italia Group"](https://www.homekititalia.group)
