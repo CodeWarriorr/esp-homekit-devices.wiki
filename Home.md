@@ -19,12 +19,14 @@ All kind of help is welcome. Feedbacks of new devices, testing, documentation ab
 
 Additionally, if you are in Spain, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
 
+## Official Chat
+Here y can share experiences with other users who use my firmwares:
+
+[![Chat](https://img.shields.io/discord/594630635696553994.svg)](https://discord.gg/v8hyxj2)
+
 ## About issues:
 - Before opening a new issue, check if there is another of same topic.
 - If you have bugs, please, attach a .txt file with logs. Read [how to capture logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
-
-## Official Chat
-[![Chat](https://img.shields.io/discord/594630635696553994.svg)](https://discord.gg/v8hyxj2)
 
 ## Community
 Some big groups of HomeKit enthusiastic people who use my firmwares in their devices. I am not affiliated to any of these groups, but feel free to join and share experiences (In alphabetical order):
