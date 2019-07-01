@@ -1,6 +1,6 @@
 # ESP HomeKit Devices
 
-Add native HomeKit support, OTA updates and some user settings to several Sonoff and Shelly devices. This means that bridges like HomeBridge are not necessary.
+Add native HomeKit support, OTA updates and some custom settings to any device with an ESP8266 chip. This means that bridges like HomeBridge are not necessary.
 
 This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from [@MaximKulkin](https://github.com/maximkulkin) for [ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos). And it uses the OTA update system [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
