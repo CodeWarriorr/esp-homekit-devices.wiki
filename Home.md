@@ -20,7 +20,7 @@ All kind of help is welcome. Feedbacks of new devices, testing, documentation ab
 Additionally, if you are in Spain, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
 
 ## Official Chat
-Here y can share experiences with other users who use my firmwares:
+Here you can share experiences with other users who use my firmwares:
 
 [![Chat](https://img.shields.io/discord/594630635696553994.svg)](https://discord.gg/v8hyxj2)
 
