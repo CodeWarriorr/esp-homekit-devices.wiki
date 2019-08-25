@@ -23,7 +23,7 @@ make -C devices/RavenCore all
 ```
 or
 ```shell
-make -C devices/KellyTron all
+make -C devices/HAA all
 ```
 
 4. Set ESPPORT environment variable pointing to USB device your ESP8266 is attached to (assuming your device is at /dev/ttyUSB0):
