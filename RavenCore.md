@@ -19,9 +19,6 @@ All configured settings has been removed and device is restarting. This removes 
 ### Reconnecting to Wifi network
 If wifi network becomes unreachable, device will keep searching wifi automatically until it can connect again when wifi becomes available.
 
-### Entering Wifi AP mode
-When a power cycle occurs, device will try to connect to its known wifi network. If after 5 minutes wifi network is unreachable, device will enter in AP mode so you can connect to it and reconfigure wifi settings.
-
 # User settings
 RavenCore can be customized using [Eve for HomeKit](https://itunes.apple.com/us/app/eve-for-homekit/id917695792) App.
 
@@ -83,7 +80,7 @@ Shows actual IP address for device wifi network interface.
 ### Wifi Reset [Default: OFF]
 Reboot required when changed.
 
-Set it to ON to remove actual wifi settings with the next reboot.
+Set it to ON to remove actual wifi settings with the next reboot. Device will enter in AP mode so you can connect to it and reconfigure wifi settings.
 
 ### Firmware Update [Default: OFF]
 When set to ON, after 5 secs device reboot and load OTA firmware that search for new version of firmware in GitHub. If a new version is found, it will be downloaded and installed (This process can take some minutes). After you activate it, close EVE App, open Home App and wait until accessory become responsive again.
@@ -193,13 +190,14 @@ This option let you to setup initial state in thermostat target state:
 2. Cool
 3. Last state
 
-### Sensor Type [Default: 2]
+### TH Sensor Type [Default: 2]
 Reboot required when changed.
 
 Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
 3. DS18B20
+4. Si7021
 
 ### TH Period [Default: 30]
 Reboot required when changed.
@@ -218,11 +216,12 @@ Select a deadband temperature between 0 and 3ºC to adjust how thermostat works.
 ## 6. Switch Basic + TH Sensor
 Creates a HomeKit Switch, a Temperature sensor, and a Humidity sensor. For Sonoff TH and S22, with temp/hum sensor.
 
-### Sensor Type [Default: 2]
+### TH Sensor Type [Default: 2]
 Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
 3. DS18B20
+4. Si7021
 
 ### TH Period [Default: 30]
 Reboot required when changed.
@@ -302,11 +301,12 @@ The Stateless HomeKit Button is part of another accessory called "Stateless Swit
 
 To use the normal function of the button to toggle socket on/off, you must use a long press of 3 seconds.
 
-### Sensor Type [Default: 2]
+### TH Sensor Type [Default: 2]
 Select the temp/hum sensor type connected to your device (GPIO14/GPIO2):
 1. DHT11
 2. DHT22
 3. DS18B20
+4. Si7021
 
 ### TH Period [Default: 30]
 Reboot required when changed.
@@ -377,7 +377,9 @@ Sensor type:
 2. NC: Normal-Closed
 
 ## 14. RGB/W lights
-A PWM compatible color light or led strip device (aka Magic Home).
+A PWM compatible color light or led strip device (Shelly RGBW2, Magic Home...).
+
+If you use a Shelly RGBW2, you can set Device Board = 3 to use the external switch.
 
 ### Pins R, G, B, W
 Reboot required when changed.
@@ -385,6 +387,12 @@ Reboot required when changed.
 Set the GPIOs used by RGBW pins. If W pin is not used, set it to 0.
 
 GPIOs 6, 7 and 8 are not allowed.
+
+Shelly RGBW2 pins:
+- R: 15
+- G: 12
+- B: 14
+- W: 4 (optional, set to 0 if your LED strip does not use white channel).
 
 ### Boost [Default: 0]
 Increase the intensity of the colors.
