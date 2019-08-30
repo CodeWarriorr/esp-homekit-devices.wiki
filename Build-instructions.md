@@ -37,7 +37,7 @@ make -C devices/RavenCore test
 ```
 or
 ```shell
-make -C devices/KellyTron test
+make -C devices/HAA test
 ```
 
 Others:
