@@ -31,7 +31,7 @@ Not all keys are mandatories, and default values will be applied when optional k
 
 _JSON can be written in multiple lines, but it is highly recommended to do in a single line because uses less memory size._
 
-JSON has 2 main sections: "c" and "a".
+JSON has 2 main sections: "c" and "h".
 ### "c" General Config
 This section is optional, and default values will be used if you don't use it.
 
@@ -48,7 +48,7 @@ It contains info about general setup of device. Keys are:
 - 0: Default. Normal.
 - 1: Inverted.
 
-### "a" Accessories
+### "h" HomeKit Accessories
 This section is mandatory. It contains an array of HomeKit accessories.
 
 #### "t" Type:
@@ -57,10 +57,10 @@ Select accessory type:
 - 2: Outlet.
 - 3: ...
 
-Depending of selected accessory type, there will be different options to configure.
+#### "a" Actions:
+Actions performed on each state of the accessory. Are defined by a integer number.
 
-## Type 1: SWITCH
-A standard HomeKit switch.
+Depending of selected accessory type, there will be different options to configure.
 
 ### "r": Array of relays (or any binary outputs) attached to the switch.
 Each relay has these options:
@@ -68,9 +68,12 @@ Each relay has these options:
 #### "g": Relay GPIO:
 - Mandatory. GPIO connected to relay.
 
-#### "i": Inverted relay:
-- 0: Default. Normal.
-- 1: Inverted.
+#### "v": Value:
+- 0: Low, normally off.
+- 1: High, normally on.
+
+## Type 1: SWITCH
+A standard HomeKit switch.
 
 ### "b": Array of buttons (or any binary inputs) attached to the switch.
 Each button has these options:
