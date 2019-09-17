@@ -72,6 +72,53 @@
 #### Sonoff Mini with external toggle and built-in button configure to enter in setup mode when hold it:
 * {"c":{"l":13,"i":1,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12,"v":0}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":4},{"g":4,"t":0}]}]}
 
+```
+{
+  "c": {
+    "l": 13,
+    "i": 1,
+    "b": [
+      {
+        "g": 0,
+        "t": 5
+      }
+    ]
+  },
+  "a": [
+    {
+      "0": {
+        "r": [
+          {
+            "g": 12,
+            "v": 0
+          }
+        ]
+      },
+      "1": {
+        "r": [
+          {
+            "g": 12,
+            "v": 1
+          }
+        ]
+      },
+      "b": [
+        {
+          "g": 0
+        },
+        {
+          "g": 4
+        },
+        {
+          "g": 4,
+          "t": 0
+        }
+      ]
+    }
+  ]
+}
+```
+
 
 #### Shelly1 Switch with external toggle. Note that "t":1 is not present because is the default option:
 * {"a":[{"0":{"r":[{"g":4,"v":0}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
