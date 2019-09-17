@@ -14,7 +14,7 @@
   "a": [          <- Accessory section. Must be an array
     {             <- First accessory, and the only
       "t": 1,     <- Accessory type 1 (Switch)
-      "0": {      <- Actions triggered when HomeKit switch set to OFF
+      "0": {      <- Actions triggered when HomeKit switch is set to OFF
         "r": [    <- Digital outputs. Must be an array
           {       <- First digital output (a relay), and the only
             "g": 12, <- Relay connected to GPIO 12
@@ -22,7 +22,7 @@
           }       <- End of first relay
         ]         <- End of relays array
       },
-      "1": {      <- Actions triggered when HomeKit switch set to ON
+      "1": {      <- Actions triggered when HomeKit switch is set to ON
         "r": [    <- Digital outputs. Must be an array
           {       <- First digital output (a relay), and the only
             "g": 12, <- Relay connected to GPIO 12
