@@ -1,10 +1,9 @@
 ## Home Accessory Architect
 
 #### Next versions:
-- Inching mode in switches/outles and relays.
-- Custom interferences filter buttons.
 - Wifi status LED.
 - Custom initial states.
+- More HomeKit accessory types.
 - ...
 
 ```
@@ -21,6 +20,3 @@
 
 ## RavenCore
 This firmware will be updated only to fix bugs. No new big features will be added.
-
-#### 0.9.X
-- Bug fixes.
