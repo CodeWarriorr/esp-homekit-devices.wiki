@@ -1,10 +1,8 @@
-_**OUTDATED**_
-
 #### Sonoff Basic Switch with UART output, status LED, working button, and external toggle connected to GPIO 14:
-* {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"r":[{"g":12}],"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":1},{"g":14,"t":0}]}]}
+* {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"0":{"r":[{"g":12,"v":0}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":1},{"g":14,"t":0}]}]}
 
 * Simplified version, removing all default values:
-{"c":{"o":1,"l":13,"i":1},"a":[{"r":[{"g":12}],"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}
+{"c":{"o":1,"l":13,"i":1},"a":[{"0":{"r":[{"g":12,"v":0}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}
 
 ```
 {                 <- Start of JSON
@@ -16,11 +14,22 @@ _**OUTDATED**_
   "a": [          <- Accessory section. Must be an array
     {             <- First accessory, and the only
       "t": 1,     <- Accessory type 1 (Switch)
-      "r": [      <- Relays. Must be an array
-        {         <- First relay, and the only
-          "g": 12 <- Relay connected to GPIO 12
-        }         <- End of first relay
-      ],          <- End of relays array
+      "0": {      <- Actions triggered when HomeKit switch set to OFF
+        "r": [    <- Digital outputs. Must be an array
+          {       <- First digital output (a relay), and the only
+            "g": 12, <- Relay connected to GPIO 12
+            "v": 0   <- Value assigned to the relay
+          }       <- End of first relay
+        ]         <- End of relays array
+      },
+      "1": {      <- Actions triggered when HomeKit switch set to ON
+        "r": [    <- Digital outputs. Must be an array
+          {       <- First digital output (a relay), and the only
+            "g": 12, <- Relay connected to GPIO 12
+            "v": 1   <- Value assigned to the relay
+          }       <- End of first relay
+        ]         <- End of relays array
+      },
       "b": [      <- Buttons. Must be an array
         {         <- First button
           "g": 0, <- First button at GPIO 0
@@ -61,17 +70,28 @@ _**OUTDATED**_
 
 
 #### Shelly1 Switch with external toggle. Note that "t":1 is not present because is the default option:
-* {"a":[{"r":[{"g":4}],"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
+* {"a":[{"0":{"r":[{"g":4,"v":0}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
 
 ```
 {
   "a": [
     {
-      "r": [
-        {
-          "g": 4
-        }
-      ],
+      "0": {
+        "r": [
+          {
+            "g": 4,
+            "v": 0
+          }
+        ]
+      },
+      "1": {
+        "r": [
+          {
+            "g": 4,
+            "v": 1
+          }
+        ]
+      },
       "b": [
         {
           "g": 5,
@@ -89,7 +109,7 @@ _**OUTDATED**_
 
 
 #### Shelly2.5 Switch with external toggles and status LED:
-* {"c":{"l":0,"i":1},"a":[{"r":[{"g":4}],"b":[{"g":13,"p":0},{"g":13,"t":0}]},{"r":[{"g":15}],"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
+* {"c":{"l":0,"i":1},"a":[{"0":{"r":[{"g":4,"v":0}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":13,"p":0},{"g":13,"t":0}]},{"0":{"r":[{"g":15,"v":0}]},"1":{"r":[{"g":15,"v":1}]},"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
 
 ```
 {
@@ -99,11 +119,22 @@ _**OUTDATED**_
   },
   "a": [
     {
-      "r": [
-        {
-          "g": 4
-        }
-      ],
+      "0": {
+        "r": [
+          {
+            "g": 4,
+            "v": 0
+          }
+        ]
+      },
+      "1": {
+        "r": [
+          {
+            "g": 4,
+            "v": 1
+          }
+        ]
+      },
       "b": [
         {
           "g": 13,
@@ -116,11 +147,22 @@ _**OUTDATED**_
       ]
     },
     {
-      "r": [
-        {
-          "g": 15
-        }
-      ],
+      "0": {
+        "r": [
+          {
+            "g": 15,
+            "v": 0
+          }
+        ]
+      },
+      "1": {
+        "r": [
+          {
+            "g": 15,
+            "v": 1
+          }
+        ]
+      },
       "b": [
         {
           "g": 5,
@@ -138,7 +180,7 @@ _**OUTDATED**_
 
 
 #### Sonoff S20/S26 without UART output, with status LED and working button:
-* {"c":{"l":13,"i":1},"a":[{"t":2,"r":[{"g":12}],"b":[{"g":0}]}]}
+* {"c":{"l":13,"i":1},"a":[{"t":2,"0":{"r":[{"g":12,"v":0}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0}]}]}
 
 ```
 {
@@ -148,12 +190,23 @@ _**OUTDATED**_
   },
   "a": [
     {
+      "0": {
+        "r": [
+          {
+            "g": 12,
+            "v": 0
+          }
+        ]
+      },
+      "1": {
+        "r": [
+          {
+            "g": 12,
+            "v": 1
+          }
+        ]
+      },
       "t": 2,
-      "r": [
-        {
-          "g": 12
-        }
-      ],
       "b": [
         {
           "g": 0
@@ -166,7 +219,7 @@ _**OUTDATED**_
 
 
 #### Tuya SWA1 with esp8266 Smart plug:
-* {"c":{"l":4,"i":1},"a":[{"t":2,"r":[{"g":5}],"b":[{"g":13}]}]}
+* {"c":{"l":4,"i":1},"a":[{"t":2,"0":{"r":[{"g":5,"v":0}]},"1":{"r":[{"g":5,"v":1}]},"b":[{"g":13}]}]}
 
 ```
 {
@@ -176,12 +229,23 @@ _**OUTDATED**_
   },
   "a": [
     {
+      "0": {
+        "r": [
+          {
+            "g": 5,
+            "v": 0
+          }
+        ]
+      },
+      "1": {
+        "r": [
+          {
+            "g": 5,
+            "v": 1
+          }
+        ]
+      },
       "t": 2,
-      "r": [
-        {
-          "g": 5
-        }
-      ],
       "b": [
         {
           "g": 13
