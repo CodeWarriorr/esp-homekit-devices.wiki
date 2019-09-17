@@ -31,7 +31,7 @@ Not all keys are mandatories, and default values will be applied when optional k
 
 _JSON can be written in multiple lines, but it is highly recommended to do in a single line because uses less memory size._
 
-JSON has 2 main sections: "c" and "h".
+JSON has 2 main sections: "c" and "a".
 ### "c" General Config
 This section is optional, and default values will be used if you don't use it.
 
@@ -48,7 +48,17 @@ It contains info about general setup of device. Keys are:
 - 0: Default. Normal.
 - 1: Inverted.
 
-### "h" HomeKit Accessories
+### "b": Array of buttons (or any binary inputs) to enter setup mode. See [buttons declarations](#buttons-declaration).
+
+#### "f" Button filter:
+- Default: 10.
+- Set button filter parameter from 10 (soft) to 210 (hard) to avoid interferences. This is applied to all buttons.
+
+#### "h" Enable HomeKit Server:
+- 0: Disable.
+- 1: Default: Enable.
+
+### "a" Accessories
 This section is mandatory. It contains an array of HomeKit accessories.
 
 #### "t" Type:
@@ -57,25 +67,55 @@ Select accessory type:
 - 2: Outlet.
 - 3: ...
 
-#### "a" Actions:
+#### "0", "1", "2", "3" ... Actions:
 Actions performed on each state of the accessory. Are defined by a integer number.
 
 Depending of selected accessory type, there will be different options to configure.
 
-### "r": Array of relays (or any binary outputs) attached to the switch.
-Each relay has these options:
+### "r": Array of digital outputs (relays) attached to the switch.
+Each digital output has these options:
 
-#### "g": Relay GPIO:
-- Mandatory. GPIO connected to relay.
+#### "g": Digital output GPIO:
+- Mandatory. GPIO used.
 
 #### "v": Value:
+Mandatory. Value assigned to digital output:
 - 0: Low, normally off.
 - 1: High, normally on.
+
+#### "i": Inching:
+Optional. Value in seconds to trigger digital output automatically to its previous state. You can use 2 decimals if you need.
+- Min value: 0.02
+- Max value: unknown, maybe near to infinite.
 
 ## Type 1: SWITCH
 A standard HomeKit switch.
 
-### "b": Array of buttons (or any binary inputs) attached to the switch.
+### Actions:
+- "0": OFF.
+- "1": ON.
+
+### "b": Array of buttons (or any binary inputs) attached to the switch. See [buttons declarations](#buttons-declaration).
+
+#### "i": Inching:
+Value in seconds to turn off HomeKit switch automatically. You can use 2 decimals if you need.
+- Min value: 0.02
+- Max value: unknown, maybe near to infinite.
+
+## Type 2: OUTLET
+A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1-switch)
+
+## Type 3: STATELESS BUTTON
+A stateless HomeKit button.
+
+### "b": Array of 3 buttons (or any binary inputs) attached to the stateless button. See [buttons declarations](#buttons-declaration).
+Each button has these options, and order is very important:
+- 1º: attached to stateless button single press event.
+- 2º: attached to stateless button double press event.
+- 3º: attached to stateless button long press event.
+
+
+### Buttons declaration:
 Each button has these options:
 
 #### "g": Button GPIO:
@@ -91,39 +131,6 @@ Each button has these options:
 
 #### "t": Press type:
 You can have a same button (same GPIO) with different type attached to different accessories or functions. To create a toggle, you must declare 2 button types with same button/GPIO, type 0 and 1. Type 1 is the default, and it is triggered when you up button; and type 0 is triggered when you down button.
-
-- 0: Single press, opposite to 1.
-- 1: Default. Single press.
-- 2: Double press.
-- 3: Long press.
-- 4: Very long press.
-- 5: Hold press.
-
-## Type 2: OUTLET
-A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1-switch)
-
-## Type 3: STATELESS BUTTON
-A stateless HomeKit button.
-
-### "b": Array of 3 buttons (or any binary inputs) attached to the stateless button.
-Each button has these options, and order is very important:
-- 1º: attached to stateless button single press event.
-- 2º: attached to stateless button double press event.
-- 3º: attached to stateless button long press event.
-
-#### "g": Button GPIO:
-- Mandatory. GPIO connected to the button.
-
-#### "p": Internal pull-up resistor:
-- 0: Disable.
-- 1: Default. Enable.
-
-#### "i": Inverted button:
-- 0: Default. Normal.
-- 1: Inverted.
-
-#### "t": Press type:
-You can have a same button (same GPIO) with different type attached to different accessories or functions.
 
 - 0: Single press, opposite to 1.
 - 1: Default. Single press.
