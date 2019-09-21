@@ -91,6 +91,13 @@ You can check the firmware version number in details of your device, in Home App
 
 If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
 
+### Firmware HAA [Default: OFF]
+When set to ON, replaces the current RavenCore firmware with the last version of [Home Accessory Architect firmware](Home-Accessory-Architect) when you trigger "Firmware Update" to ON.
+
+**Be careful and check if [HAA firmware](Home-Accessory-Architect) has all functions that you need.**
+
+If you flash Sonoff RavenCore firmware directly without OTA procedure, this option will not be available.
+
 ### Log output [Default: 1]
 Reboot required when changed.
 
