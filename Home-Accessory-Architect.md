@@ -79,9 +79,9 @@ Each digital output has these options:
 - Mandatory. GPIO used.
 
 #### "v": Value:
-Mandatory. Value assigned to digital output:
-- 0: Low, normally off.
-- 1: High, normally on.
+Value assigned to digital output:
+- 0: Default. Low, usually off.
+- 1: High, usually on.
 
 #### "i": Inching:
 Optional. Value in seconds to trigger digital output automatically to its previous state. You can use 2 decimals if you need.
@@ -94,6 +94,12 @@ A standard HomeKit switch.
 ### Actions:
 - "0": OFF.
 - "1": ON.
+
+### "s": Initial state:
+- "0": OFF.
+- "1": ON.
+- "5": Last state.
+- "6": Opposite to last state.
 
 ### "b": Array of buttons (or any binary inputs) attached to the switch. See [buttons declarations](#buttons-declaration).
 
