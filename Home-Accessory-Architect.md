@@ -50,7 +50,7 @@ It contains info about general setup of device. Keys are:
 - 0: Default. Normal.
 - 1: Inverted.
 
-### "b": Array of buttons (or any binary inputs) to enter setup mode. See [buttons declarations](#buttons-declaration).
+#### "b": Array of buttons (or any binary inputs) to enter setup mode. See [buttons declarations](#buttons-declaration).
 
 #### "f" Button filter:
 - Default: 10.
