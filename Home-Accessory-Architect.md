@@ -12,6 +12,8 @@ _Read this guide in other languages:_
 ### Entering Setup Mode
 Within 30 first seconds since device boots, wait about 5 seconds to allow device to boot completely, and then toggle quickly any switch/button 10 times (physical or from Home App).
 
+Additionally, you can declare a physical method to enter setup mode.
+
 ### Reconnecting to Wifi network
 If wifi network becomes unreachable, device will keep searching wifi automatically until it can connect again when wifi becomes available.
 
