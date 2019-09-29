@@ -105,7 +105,7 @@ A standard HomeKit switch.
 
 ### "b": Array of buttons (or any binary inputs) attached to the switch. See [buttons declarations](#buttons-declaration).
 
-#### "i": Inching:
+### "i": Inching:
 Value in seconds to turn off HomeKit switch automatically. You can use 2 decimals if you need.
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
