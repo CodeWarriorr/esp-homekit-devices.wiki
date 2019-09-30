@@ -122,6 +122,29 @@ Each button has these options, and order is very important:
 - 2º: attached to stateless button double press event.
 - 3º: attached to stateless button long press event.
 
+## Type 4: LOCK MECHANISM
+A HomeKit Lock Mechanism.
+
+### Actions:
+- "0": UNLOCK.
+- "1": LOCK.
+
+### "s": Initial state:
+- "0": Unlocked.
+- "1": Locked.
+- "5": Last state.
+- "6": Opposite to last state.
+
+### "b": Array of buttons (or any binary inputs) attached to the lock. See [buttons declarations](#buttons-declaration).
+
+### "i": Inching:
+Value in seconds to lock it automatically. You can use 2 decimals if you need.
+- Min value: 0.02
+- Max value: unknown, maybe near to infinite.
+
+## Type 5: SECURED LOCK MECHANISM
+A HomeKit Lock Mechanism attached to a switch to allow block or manage it. Options are same of [Type 4](#type-4-lock-mechanism), except initial state, that is always locked.
+
 
 ### Buttons declaration:
 Each button has these options:
