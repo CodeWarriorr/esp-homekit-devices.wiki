@@ -58,7 +58,7 @@ It contains info about general setup of device. Keys are:
 
 #### "h" Enable HomeKit Server:
 - 0: Disable.
-- 1: Default: Enable.
+- 1: Default. Enable.
 
 ### "a" Accessories
 This section is mandatory. It contains an array of HomeKit accessories.
@@ -98,7 +98,7 @@ A standard HomeKit switch.
 - "1": ON.
 
 ### "s": Initial state:
-- "0": OFF.
+- "0": Default. OFF.
 - "1": ON.
 - "5": Last state.
 - "6": Opposite to last state.
@@ -131,7 +131,7 @@ A HomeKit Lock Mechanism.
 
 ### "s": Initial state:
 - "0": Unlocked.
-- "1": Locked.
+- "1": Default. Locked.
 - "5": Last state.
 - "6": Opposite to last state.
 
