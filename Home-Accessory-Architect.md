@@ -56,6 +56,9 @@ It contains info about general setup of device. Keys are:
 - Default: 10.
 - Set button filter parameter from 10 (soft) to 210 (hard) to avoid interferences. This is applied to all buttons.
 
+#### "m" Time in seconds to allow to enter into Setup Mode:
+- Default: 0. There are not time limitations.
+
 #### "h" Enable HomeKit Server:
 - 0: Disable.
 - 1: Default. Enable.
@@ -73,6 +76,13 @@ Select accessory type:
 Actions performed on each state of the accessory. Are defined by a integer number.
 
 Depending of selected accessory type, there will be different options to configure.
+
+#### "k": Kill Switches:
+Creates simple HomeKit switches to enable or disable the attached accessory or a part of its functions.
+- 0: Default: No Kill Switches are used.
+- 1: Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
+- 2: Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
+- 3: Secure Switch and Kids Switch.
 
 ### "r": Array of digital outputs (relays) attached to the switch.
 Each digital output has these options:
