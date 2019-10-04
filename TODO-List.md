@@ -2,7 +2,6 @@
 
 #### Next versions:
 - Wifi status LED.
-- Custom initial states.
 - More HomeKit accessory types.
 - ...
 
@@ -19,4 +18,4 @@
 ```
 
 ## RavenCore
-This firmware will be updated only to fix bugs. No new big features will be added.
+Deprecated. This firmware will not be updated anymore.
