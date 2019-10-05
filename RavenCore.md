@@ -1,3 +1,6 @@
+# IMPORTANT NOTICE
+RavenCore will not be updated anymore. Reasons are because I want to focus all my efforts to develop Home Accessory Architect firmware.
+
 # Introduction
 
 RavenCore (aka RC) is an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
