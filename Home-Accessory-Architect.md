@@ -10,7 +10,7 @@ _Read this guide in other languages:_
 # [Installation](Installation)
 
 ### Entering Setup Mode
-Within 30 first seconds since device boots, wait about 5 seconds to allow device to boot completely, and then toggle quickly any switch/button 10 times (physical or from Home App).
+To enter setup mode, you must toggle quickly any action switch/button 10 times (physical or from Home App). You can secure this method [declaring a timeout](m-time-in-seconds-to-allow-to-enter-into-setup-mode) since device boots to perform it.
 
 Additionally, you can declare a [physical method to enter setup mode](#b-array-of-buttons-or-any-binary-inputs-to-enter-setup-mode-see-buttons-declarations).
 
