@@ -86,7 +86,31 @@ Creates simple HomeKit switches to enable or disable the attached accessory or a
 - 2: Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
 - 3: Secure Switch and Kids Switch.
 
-### "r": Array of digital outputs (relays) attached to the switch.
+### Buttons declaration:
+Each button has these options:
+
+#### "g": Button GPIO:
+- Mandatory. GPIO connected to the button.
+
+#### "p": Internal pull-up resistor:
+- 0: Disable.
+- 1: Default. Enable.
+
+#### "i": Inverted button:
+- 0: Default. Normal.
+- 1: Inverted.
+
+#### "t": Press type:
+You can have a same button (same GPIO) with different type attached to different accessories or functions. To create a toggle, you must declare 2 button types with same button/GPIO, type 0 and 1. Type 1 is the default, and it is triggered when you up button; and type 0 is triggered when you down button.
+
+- 0: Single press, opposite to 1.
+- 1: Default. Single press.
+- 2: Double press.
+- 3: Long press.
+- 4: Very long press.
+- 5: Hold press.
+
+### "r": Array of digital outputs (relays) attached to an action.
 Each digital output has these options:
 
 #### "g": Digital output GPIO:
@@ -169,28 +193,3 @@ A HomeKit Contact Sensor.
 Value in seconds to deactivate it automatically. You can use 2 decimals if you need.
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
-
-
-### Buttons declaration:
-Each button has these options:
-
-#### "g": Button GPIO:
-- Mandatory. GPIO connected to the button.
-
-#### "p": Internal pull-up resistor:
-- 0: Disable.
-- 1: Default. Enable.
-
-#### "i": Inverted button:
-- 0: Default. Normal.
-- 1: Inverted.
-
-#### "t": Press type:
-You can have a same button (same GPIO) with different type attached to different accessories or functions. To create a toggle, you must declare 2 button types with same button/GPIO, type 0 and 1. Type 1 is the default, and it is triggered when you up button; and type 0 is triggered when you down button.
-
-- 0: Single press, opposite to 1.
-- 1: Default. Single press.
-- 2: Double press.
-- 3: Long press.
-- 4: Very long press.
-- 5: Hold press.
