@@ -9,8 +9,8 @@ Although already forbidden by the sources and subsequent licensing, it is not al
 This work is focused on specific devices, like several Sonoff and Shelly devices. Any suggestion is welcome, but only official Apple HomeKit characteristics will be considered (Those that work with stock Apple Home App), and custom HomeKit characteristics that use third-party Apps will be rejected.
 
 ## Available Firmwares:
-* [![RavenCore downloads](https://img.shields.io/github/downloads/RavenSystem/ravencore/total.svg?label=RavenCore&logo=RavenCore)](RavenCore) All-in-One firmware
 * [![Home Accessory Architect downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg?label=Home%20Accessory%20Architect&logo=Home%20Accessory%20Architect)](Home-Accessory-Architect) Advanced firmware
+* [![RavenCore downloads](https://img.shields.io/github/downloads/RavenSystem/ravencore/total.svg?label=RavenCore&logo=RavenCore)](RavenCore) All-in-One firmware. **DEPRECATED**
 
 ## Helping and Supporting
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/ravensystem)
