@@ -85,21 +85,21 @@ Creates simple HomeKit switches to enable or disable the attached accessory or a
 - 3: Secure Switch and Kids Switch.
 
 ### Buttons declaration:
-Each button has these options:
+Each digital input (aka button) has these options:
 
-#### "g": Button GPIO:
-- Mandatory. GPIO connected to the button.
+#### "g": Digital input GPIO:
+- Mandatory. GPIO connected to the digital input.
 
 #### "p": Internal pull-up resistor:
 - 0: Disable.
 - 1: Default. Enable.
 
-#### "i": Inverted button:
+#### "i": Inverted digital input:
 - 0: Default. Normal.
 - 1: Inverted.
 
 #### "t": Press type:
-You can have a same button (same GPIO) with different type attached to different accessories or functions. To create a toggle, you must declare 2 button types with same button/GPIO, type 0 and 1. Type 1 is the default, and it is triggered when you up button; and type 0 is triggered when you down button.
+You can have a same digital input (same GPIO) with different type attached to different accessories or functions. To create a toggle, you must declare 2 digital input types with same button/GPIO, type 0 and 1. Type 1 is the default, and it is triggered when you up button; and type 0 is triggered when you down button.
 
 - 0: Single press, opposite to 1.
 - 1: Default. Single press.
