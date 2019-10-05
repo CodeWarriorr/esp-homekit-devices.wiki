@@ -154,7 +154,7 @@ Value in seconds to lock it automatically. You can use 2 decimals if you need.
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
 
-## Type 4: LOCK MECHANISM
+## Type 5: CONTACT SENSOR
 A HomeKit Contact Sensor.
 
 ### Actions:
