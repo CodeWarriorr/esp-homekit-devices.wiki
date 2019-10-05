@@ -17,8 +17,6 @@ Additionally, you can declare a [physical method to enter setup mode](#b-array-o
 ### Reconnecting to Wifi network
 If wifi network becomes unreachable, device will keep searching wifi automatically until it can connect again when wifi becomes available.
 
-And when a power cycle occurs, device will try to connect to its known wifi network. If after 10 minutes wifi network is unreachable, device will enter Setup mode so you can connect to it and reconfigure settings.
-
 # Setup Mode
 This mode is used to configure device. You can setup Wifi settings, JSON config, and reset HomeKit ID accessory.
 
