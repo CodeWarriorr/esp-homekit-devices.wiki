@@ -193,4 +193,22 @@ Value in seconds to deactivate it automatically. You can use 2 decimals if you n
 - Max value: unknown, maybe near to infinite.
 
 ## Type 6: OCCUPANCY SENSOR
-A HomeKit Occupancy Sensor. Options are same of [Type 1](#type-5-contact-sensor)
+A HomeKit Occupancy Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 7: LEAK SENSOR
+A HomeKit Water Leak Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 8: SMOKE SENSOR
+A HomeKit Smoke Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 9: CARBON MONOXIDE SENSOR
+A HomeKit Carbon Monoxide Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 10: CARBON DIOXIDE SENSOR
+A HomeKit Carbon Dioxide Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 11: FILTER CHANGE SENSOR
+A HomeKit Filter Change Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 12: MOTION SENSOR
+A HomeKit Motion Sensor. Options are same of [Type 5](#type-5-contact-sensor)
