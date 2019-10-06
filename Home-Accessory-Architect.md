@@ -191,3 +191,6 @@ A HomeKit Contact Sensor.
 Value in seconds to deactivate it automatically. You can use 2 decimals if you need.
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
+
+## Type 6: OCCUPANCY SENSOR
+A HomeKit Occupancy Sensor. Options are same of [Type 1](#type-5-contact-sensor)
