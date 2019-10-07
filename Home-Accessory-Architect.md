@@ -139,6 +139,10 @@ A standard HomeKit switch.
 
 ### "b": Array of buttons (or any binary inputs) attached to the switch. See [buttons declarations](#buttons-declaration).
 
+### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
+- "f0": Turns off switch.
+- "f1": Turns on switch.
+
 ### "i": Inching:
 Value in seconds to turn off HomeKit switch automatically. You can use 2 decimals if you need.
 - Min value: 0.02
