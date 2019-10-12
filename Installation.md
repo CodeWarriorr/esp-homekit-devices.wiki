@@ -45,7 +45,7 @@ main.bin
 
 # Installation without OTA
 
-Download RavenCore **main.bin** from [RavenCore Binary Releases](https://github.com/RavenSystem/ravencore/releases/latest) or Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest) or RavenCore **main.bin** from [RavenCore Binary Releases](https://github.com/RavenSystem/ravencore/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 
 Then, continue with point 2 of [Installation with OTA](#installation-with-ota) replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part. 
 
