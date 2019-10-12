@@ -6,11 +6,12 @@ This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https
 
 Although already forbidden by the sources and subsequent licensing, it is not allowed to use or distribute this software for a commercial purpose.
 
-This work is focused on specific devices, like several Sonoff and Shelly devices. Any suggestion is welcome, but only official Apple HomeKit characteristics will be considered (Those that work with stock Apple Home App), and custom HomeKit characteristics that use third-party Apps will be rejected.
+This work is focused on any device that uses an esp8266 chip, like Sonoff, Shelly, and custom devices. Any suggestion is welcome, but only official Apple HomeKit characteristics will be considered (Those that work with stock Apple Home App), and custom HomeKit characteristics that use third-party Apps will be rejected.
 
-## Available Firmwares:
-* [![Home Accessory Architect downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg?label=Home%20Accessory%20Architect&logo=Home%20Accessory%20Architect)](Home-Accessory-Architect) Advanced firmware
-* [![RavenCore downloads](https://img.shields.io/github/downloads/RavenSystem/ravencore/total.svg?label=RavenCore&logo=RavenCore)](RavenCore) All-in-One firmware. **DEPRECATED**
+### Home Accessory Architect Firmware:
+[![downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](Home-Accessory-Architect)
+
+It is an advanced firmware that lets you to configure any kind of device using a JSON string.
 
 ## Helping and Supporting
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/ravensystem)
