@@ -134,6 +134,7 @@ A standard HomeKit switch.
 ### "s": Initial state:
 - "0": Default. OFF.
 - "1": ON.
+- "4": Defined by fixed inputs.
 - "5": Last state.
 - "6": Opposite to last state.
 
@@ -154,11 +155,9 @@ A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1-switch)
 ## Type 3: STATELESS BUTTON
 A stateless HomeKit button.
 
-### "b": Array of 3 buttons (or any binary inputs) attached to the stateless button. See [buttons declarations](#buttons-declaration).
-Each button has these options, and order is very important:
-- 1º: attached to stateless button single press event.
-- 2º: attached to stateless button double press event.
-- 3º: attached to stateless button long press event.
+### "f0": Array of buttons (or any binary inputs) attached to the stateless button single press event. See [buttons declarations](#buttons-declaration).
+### "f1": Array of buttons (or any binary inputs) attached to the stateless button double press event. See [buttons declarations](#buttons-declaration).
+### "f2": Array of buttons (or any binary inputs) attached to the stateless button long press event. See [buttons declarations](#buttons-declaration).
 
 ## Type 4: LOCK MECHANISM
 A HomeKit Lock Mechanism.
@@ -167,9 +166,14 @@ A HomeKit Lock Mechanism.
 - "0": UNLOCK.
 - "1": LOCK.
 
+### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
+- "f0": Unlocked.
+- "f1": Locked.
+
 ### "s": Initial state:
 - "0": Unlocked.
 - "1": Default. Locked.
+- "4": Defined by fixed inputs.
 - "5": Last state.
 - "6": Opposite to last state.
 
