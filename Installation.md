@@ -50,6 +50,8 @@ Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https:
 Then, continue with point 2 of [Installation with OTA](#installation-with-ota) replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part. 
 
 # HomeKit setup
+Once you configure your JSON string in Home Accessory Architect firmware, you will can pair your device with HomeKit.
+
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
 **Pairing code:**
