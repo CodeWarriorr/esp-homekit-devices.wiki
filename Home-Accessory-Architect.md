@@ -14,6 +14,8 @@ To enter setup mode, you must toggle quickly any action switch/button 10 times (
 
 Additionally, you can declare a [physical method to enter setup mode](#b-array-of-buttons-or-any-binary-inputs-to-enter-setup-mode-see-buttons-declarations).
 
+**If an invalid JSON string is detected, device will enter setup mode atomically.**
+
 ### Reconnecting to Wifi network
 If wifi network becomes unreachable, device will keep searching wifi automatically until it can connect again when wifi becomes available.
 
