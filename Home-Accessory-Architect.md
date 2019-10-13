@@ -35,6 +35,8 @@ Not all keys are mandatories, and default values will be applied when optional k
 
 _**JSON can be written in multiple lines, but it is highly recommended to do in a single line because uses less memory size.**_
 
+_**If you make changes in your JSON that involve accessory types, number of used accessories or change order of them, you must remove your device from HomeKit and must pair it again.**_
+
 JSON has 2 main sections: "c" and "a".
 ### "c" General Config
 This section is optional, and default values will be used if you don't use it.
