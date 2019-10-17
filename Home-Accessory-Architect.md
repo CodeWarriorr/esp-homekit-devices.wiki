@@ -224,3 +224,39 @@ A HomeKit Filter Change Sensor. Options are same of [Type 5](#type-5-contact-sen
 
 ## Type 12: MOTION SENSOR
 A HomeKit Motion Sensor. Options are same of [Type 5](#type-5-contact-sensor)
+
+## Type 20: WATER VALVE
+A HomeKit Water Valve or Irrigation System.
+
+### "w" Valve Type:
+- 0: Default. Water Valve.
+- 1: Sprinkler.
+- 2: Shower.
+- 3: Tap.
+
+### "d" Maximum time in seconds to use with the valve. Don't use decimals:
+- Min value: 0. It means disabled time.
+- Default: 3600.
+- Max value: unknown, maybe near to infinite.
+
+### Actions:
+- "0": OFF.
+- "1": ON.
+
+### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
+- "f0": Off.
+- "f1": On.
+
+### "s": Initial state:
+- 0: Default. Off.
+- 1: On.
+- 4: Defined by fixed inputs.
+- 5: Last state.
+- 6: Opposite to last state.
+
+### "b": Array of buttons (or any binary inputs) attached to the water valve. See [buttons declarations](#buttons-declaration).
+
+### "i": Inching:
+Value in seconds to turn off it automatically. You can use 2 decimals if you need.
+- Min value: 0.02
+- Max value: unknown, maybe near to infinite.
