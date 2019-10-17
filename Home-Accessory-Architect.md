@@ -136,11 +136,11 @@ A standard HomeKit switch.
 - "1": ON.
 
 ### "s": Initial state:
-- "0": Default. OFF.
-- "1": ON.
-- "4": Defined by fixed inputs.
-- "5": Last state.
-- "6": Opposite to last state.
+- 0: Default. OFF.
+- 1: ON.
+- 4: Defined by fixed inputs.
+- 5: Last state.
+- 6: Opposite to last state.
 
 ### "b": Array of buttons (or any binary inputs) attached to the switch. See [buttons declarations](#buttons-declaration).
 
@@ -175,11 +175,11 @@ A HomeKit Lock Mechanism.
 - "f1": Locked.
 
 ### "s": Initial state:
-- "0": Unlocked.
-- "1": Default. Locked.
-- "4": Defined by fixed inputs.
-- "5": Last state.
-- "6": Opposite to last state.
+- 0: Unlocked.
+- 1: Default. Locked.
+- 4: Defined by fixed inputs.
+- 5: Last state.
+- 6: Opposite to last state.
 
 ### "b": Array of buttons (or any binary inputs) attached to the lock. See [buttons declarations](#buttons-declaration).
 
