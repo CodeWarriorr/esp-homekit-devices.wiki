@@ -31,6 +31,10 @@ To configure your device, it is necessary to create a JSON string that contains 
 
 **[See here some examples and templates](HAA-Templates)**
 
+Also, you can use the tool [Maximilian Beck](https://github.com/glumb) is developing:
+
+**[JSON Configurator Tool](https://github.com/glumb/haa-configurator)**
+
 Not all keys are mandatories, and default values will be applied when optional keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator) to check your string.
 
 _**JSON can be written in multiple lines, but it is highly recommended to do in a single line because uses less memory size.**_
