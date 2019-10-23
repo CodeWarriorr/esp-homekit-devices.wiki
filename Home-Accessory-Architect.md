@@ -329,3 +329,11 @@ A HomeKit Thermostat. It requires a compatible temperature sensor.
 - "f2": Set mode cooler.
 - "f3": Change target temperature by +0.5º.
 - "f4": Change target temperature by -0.5º.
+
+### "s": Initial state:
+- 0: Default. Off.
+- 1: Heating.
+- 2: Cooling.
+- 4: Defined by fixed inputs.
+- 5: Last state.
+
