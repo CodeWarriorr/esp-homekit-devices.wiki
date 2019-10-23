@@ -80,17 +80,20 @@ Select accessory type:
 - 2: Outlet.
 - 3: ...
 
-#### "0", "1", "2", "3" ... Actions:
-Actions performed on each state of the accessory. Are defined by a integer number.
-
-Depending of selected accessory type, there will be different options to configure.
-
 #### "k": Kill Switches:
 Creates simple HomeKit switches to enable or disable the attached accessory or a part of its functions.
 - 0: Default: No Kill Switches are used.
 - 1: Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
 - 2: Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
 - 3: Secure Switch and Kids Switch.
+
+#### "0", "1", "2", "3" ... Actions:
+Actions performed on each state of the accessory. Are defined by a integer number.
+
+Depending of selected accessory type, there will be different actions to configure.
+
+You can copy actions from other Action declaration with "a", for example:
+If you have `"0":{"r":[{"g":12,"v":1}]}`, you can declare `"3":{"a":0}` and action "3" will do same actions of "0".
 
 ### Buttons declaration:
 Each digital input (aka button) has these options:
@@ -116,7 +119,7 @@ You can have a same digital input (same GPIO) with different type attached to di
 - 4: Very long press.
 - 5: Hold press.
 
-### "r": Array of digital outputs (relays) attached to an action.
+### "r": Array of digital outputs (relays/LEDs) attached to an action.
 Each digital output has these options:
 
 #### "g": Digital output GPIO:
@@ -232,6 +235,10 @@ A HomeKit Motion Sensor. Options are same of [Type 5](#type-5-contact-sensor)
 ## Type 20: WATER VALVE
 A HomeKit Water Valve or Irrigation System.
 
+### Actions:
+- "0": OFF.
+- "1": ON.
+
 ### "w" Valve Type:
 - 0: Default. Water Valve.
 - 1: Sprinkler.
@@ -242,10 +249,6 @@ A HomeKit Water Valve or Irrigation System.
 - Min value: 0. It means disabled time.
 - Default: 3600.
 - Max value: unknown, maybe near to infinite.
-
-### Actions:
-- "0": OFF.
-- "1": ON.
 
 ### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
 - "f0": Off.
@@ -264,3 +267,65 @@ A HomeKit Water Valve or Irrigation System.
 Value in seconds to turn off it automatically. You can use 2 decimals if you need.
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
+
+## Type 21: THERMOSTAT
+A HomeKit Thermostat. It requires a compatible temperature sensor.
+
+### Actions:
+- "0": Total OFF.
+- "1": Thermostat ON, but heating OFF.
+- "2": Thermostat ON, cooling OFF.
+- "3": Heating ON.
+- "4": Cooling ON.
+
+### "g": Sensor GPIO connected to device. It is Mandatory. Only, One-Wire sensors are supported.
+
+### "n": Sensor type:
+1. DHT11.
+2. Default. DHT22.
+3. DS18B20.
+4. Si7021.
+
+### "z": Temperature offset. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "h": Humidity offset. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "w": Thermostat type:
+1. Default. Heater.
+2. Cooler.
+3. Heater and cooler.
+
+### "m": Minimum temperature in ºC you can set. You can use 2 decimals if you need:
+- Default: 10.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "x": Maximum temperature in ºC you can set. You can use 2 decimals if you need:
+- Default: 38.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "d": Temperature deadband to adjust how thermostat works. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "j": Temperature poll period, in seconds:
+- Default: 30
+- Min value: 3.
+- Max value: 65535.
+
+### "b": Array of buttons (or any binary inputs) attached to the thermostat to cycling current mode. See [buttons declarations](#buttons-declaration).
+
+### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
+- "f0": Set mode OFF.
+- "f1": Set mode heater.
+- "f2": Set mode cooler.
+- "f3": Change target temperature by +0.5º.
+- "f4": Change target temperature by -0.5º.
