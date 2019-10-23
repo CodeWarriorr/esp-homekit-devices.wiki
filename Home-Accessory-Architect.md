@@ -277,6 +277,7 @@ A HomeKit Thermostat. It requires a compatible temperature sensor.
 - "2": Thermostat ON, cooling OFF.
 - "3": Heating ON.
 - "4": Cooling ON.
+- "5": Sensor error.
 
 ### "g": Sensor GPIO connected to device. It is Mandatory. Only, One-Wire sensors are supported.
 
