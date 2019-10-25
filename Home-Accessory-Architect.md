@@ -269,7 +269,7 @@ Value in seconds to turn off it automatically. You can use 2 decimals if you nee
 - Max value: unknown, maybe near to infinite.
 
 ## Type 21: THERMOSTAT
-A HomeKit Thermostat. It requires a compatible temperature sensor.
+A HomeKit Thermostat. It requires a compatible sensor.
 
 ### Actions:
 - "0": Total OFF.
@@ -317,7 +317,7 @@ A HomeKit Thermostat. It requires a compatible temperature sensor.
 - Min value: unknown, maybe near to -infinite
 - Max value: unknown, maybe near to infinite.
 
-### "j": Temperature poll period, in seconds:
+### "j": Sensor poll period, in seconds:
 - Default: 30
 - Min value: 3.
 - Max value: 65535.
@@ -338,3 +338,79 @@ A HomeKit Thermostat. It requires a compatible temperature sensor.
 - 4: Defined by fixed inputs.
 - 5: Last state.
 
+## Type 22: TEMPERATURE SENSOR
+A HomeKit Temperature sensor. It requires a compatible sensor.
+
+### Actions:
+- "5": Sensor error.
+
+### "g": Sensor GPIO connected to device. It is Mandatory. Only, One-Wire sensors are supported.
+
+### "n": Sensor type:
+1. DHT11.
+2. Default. DHT22.
+3. DS18B20.
+4. Si7021.
+
+### "z": Temperature offset. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "j": Sensor poll period, in seconds:
+- Default: 30
+- Min value: 3.
+- Max value: 65535.
+
+## Type 23: HUMIDITY SENSOR
+A HomeKit Temperature sensor. It requires a compatible sensor.
+
+### Actions:
+- "5": Sensor error.
+
+### "g": Sensor GPIO connected to device. It is Mandatory. Only, One-Wire sensors are supported.
+
+### "n": Sensor type:
+1. DHT11.
+2. Default. DHT22.
+3. DS18B20.
+4. Si7021.
+
+### "h": Humidity offset. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "j": Sensor poll period, in seconds:
+- Default: 30
+- Min value: 3.
+- Max value: 65535.
+
+## Type 24: TEMPERATURE AND HUMIDITY SENSOR
+A HomeKit Temperature and Humidity sensor. It requires a compatible sensor.
+
+### Actions:
+- "5": Sensor error.
+
+### "g": Sensor GPIO connected to device. It is Mandatory. Only, One-Wire sensors are supported.
+
+### "n": Sensor type:
+1. DHT11.
+2. Default. DHT22.
+3. DS18B20.
+4. Si7021.
+
+### "z": Temperature offset. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "h": Humidity offset. You can use 2 decimals if you need:
+- Default: 0.0
+- Min value: unknown, maybe near to -infinite
+- Max value: unknown, maybe near to infinite.
+
+### "j": Sensor poll period, in seconds:
+- Default: 30
+- Min value: 3.
+- Max value: 65535.
