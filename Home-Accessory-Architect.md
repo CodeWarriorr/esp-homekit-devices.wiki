@@ -363,7 +363,7 @@ A HomeKit Temperature sensor. It requires a compatible sensor.
 - Max value: 65535.
 
 ## Type 23: HUMIDITY SENSOR
-A HomeKit Temperature sensor. It requires a compatible sensor.
+A HomeKit Humidity sensor. It requires a compatible sensor.
 
 ### Actions:
 - "5": Sensor error.
