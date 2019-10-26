@@ -8,7 +8,7 @@ Although already forbidden by the sources and subsequent licensing, it is not al
 
 This work is focused on any device that uses an esp8266 chip, like Sonoff, Shelly, and custom devices. Any suggestion is welcome, but only official Apple HomeKit characteristics will be considered (Those that work with stock Apple Home App), and custom HomeKit characteristics that use third-party Apps will be rejected.
 
-### Home Accessory Architect Firmware:
+### [Home Accessory Architect Firmware](Home-Accessory-Architect)
 [![downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](Home-Accessory-Architect)
 
 It is an advanced firmware that lets you to configure any kind of device using a JSON string.
@@ -18,21 +18,20 @@ It is an advanced firmware that lets you to configure any kind of device using a
 
 All kind of help is welcome. Feedbacks of new devices, testing, documentation about hardware...
 
-Additionally, if you are in Spain, you can provide directly some hardware from here: http://amzn.eu/02wuKCg
-
 ## Official Twitter and Chat
+
+### Follow me on Twitter to stay tuned with last news and releases:
+
+[Official Twitter](https://twitter.com/RavenSystem)
 
 [![Twitter](https://img.shields.io/twitter/follow/RavenSystem.svg?style=social)](https://twitter.com/RavenSystem)
 
-Here you can share experiences with other users who use my firmwares:
+### Here you can ask for help and share experiences with other users who use my firmwares:
 
-[![Chat](https://img.shields.io/discord/594630635696553994.svg)](https://discord.gg/v8hyxj2)
+[Join Official Community Chat](https://discord.gg/v8hyxj2)
 
-## About issues:
+[![Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.gg/v8hyxj2)
+
+## About issues
 - Before opening a new issue, check if there is another of same topic.
 - If you have bugs, please, attach a .txt file with logs. Read [how to capture logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
-
-## Community
-Some big groups of HomeKit enthusiastic people who use my firmwares in their devices. I am not affiliated to any of these groups, but feel free to join and share experiences (In alphabetical order):
-
-- [Italian Platform "HomeKit Italia Group"](https://www.homekititalia.group)
