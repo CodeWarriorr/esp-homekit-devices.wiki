@@ -55,8 +55,8 @@ It contains info about general setup of device. Keys are:
 - Set GPIO number where a status LED is connected.
 
 #### "i" Inverted status LED:
-- 0: Default. Normal.
-- 1: Inverted.
+- 0: Normal.
+- 1: Default. Inverted.
 
 #### "b": Array of buttons (or any binary inputs) to enter setup mode. See [buttons declarations](#buttons-declaration).
 
