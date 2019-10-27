@@ -51,7 +51,6 @@
 }                 <- End of JSON
 ```
 
-
 #### A Dummy Switch and a Dummy Outlet, and nothing more:
 * {"a":[{"t":1},{"t":2}]}
 
@@ -68,6 +67,8 @@
 }                 <- End of JSON
 ```
 
+#### Sonoff Basic/SV/Mini/TH/POW Standard Switch:
+* {"c":{"l":13,"i":1,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0}]}]}
 
 #### Sonoff Mini with external toggle and built-in button configure to enter in setup mode when hold it:
 * {"c":{"l":13,"i":1,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":4},{"g":4,"t":0}]}]}
