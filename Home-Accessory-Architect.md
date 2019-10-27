@@ -373,6 +373,7 @@ A HomeKit Humidity sensor. It requires a compatible sensor.
 ### "n": Sensor type:
 1. DHT11.
 2. Default. DHT22.
+3. None.
 4. Si7021.
 
 ### "h": Humidity offset. You can use 2 decimals if you need:
@@ -396,6 +397,7 @@ A HomeKit Temperature and Humidity sensor. It requires a compatible sensor.
 ### "n": Sensor type:
 1. DHT11.
 2. Default. DHT22.
+3. None.
 4. Si7021.
 
 ### "z": Temperature offset. You can use 2 decimals if you need:
