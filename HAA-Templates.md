@@ -1,3 +1,6 @@
+### [User Templates](https://github.com/RavenSystem/esp-homekit-devices/issues?utf8=✓&q=label%3A%22HAA+Template%22)
+
+
 #### Sonoff Basic Switch with UART output, status LED, working button, and external toggle connected to GPIO 14:
 * {"c":{"o":1,"l":13,"i":1},"a":[{"t":1,"0":{"r":[{"g":12,"v":0}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0,"p":1,"t":1},{"g":14,"p":1,"t":1},{"g":14,"t":0}]}]}
 
