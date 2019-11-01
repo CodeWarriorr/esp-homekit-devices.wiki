@@ -70,12 +70,11 @@
 }                 <- End of JSON
 ```
 
-#### Sonoff Basic Switch with external toggle connected to GPIO 14:
-* {"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}
-
-
 #### Sonoff Basic/SV/Mini/TH/POW Standard Switch:
 * {"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0}]}]}
+
+#### Sonoff Basic Switch with external toggle connected to GPIO 14:
+* {"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}
 
 #### Sonoff Mini with external toggle and built-in button configure to enter in setup mode when hold it:
 * {"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":4},{"g":4,"t":0}]}]}
