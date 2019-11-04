@@ -7,11 +7,6 @@ RavenCore (aka RC) is an unified firmware for several Sonoff devices and others,
 
 #### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore#board-type-default-1)
 
-[Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
-
-_Read this guide in other languages:_
-- [Italian](https://www.twibuk.com/read-blog/22_guida-completa-in-italiano-del-firmware-ravencore.html)
-
 ## [Installation](Installation)
 
 ### Resetting device to factory defaults
