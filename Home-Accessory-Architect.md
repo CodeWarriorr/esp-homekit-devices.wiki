@@ -4,9 +4,6 @@ Home Accessory Architect (aka HAA) is an advanced firmware to bring native HomeK
 
 [Future features](https://github.com/RavenSystem/esp-homekit-devices/wiki/TODO-List)
 
-_Read this guide in other languages:_
-- [Italian](https://www.twibuk.com/read-blog/30_guida-completa-in-italiano-del-firmware-haa.html)
-
 # [Installation](Installation)
 
 # Setup Mode
