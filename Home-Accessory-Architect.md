@@ -282,7 +282,7 @@ A HomeKit Thermostat. It requires a compatible sensor.
 1. DHT11.
 2. Default. DHT22.
 3. DS18B20.
-4. Si7021.
+4. Si7021 (Not recommended).
 
 ### "z": Temperature offset. You can use 2 decimals if you need:
 - Default: 0.0
@@ -347,7 +347,7 @@ A HomeKit Temperature sensor. It requires a compatible sensor.
 1. DHT11.
 2. Default. DHT22.
 3. DS18B20.
-4. Si7021.
+4. Si7021 (Not recommended).
 
 ### "z": Temperature offset. You can use 2 decimals if you need:
 - Default: 0.0
@@ -371,7 +371,7 @@ A HomeKit Humidity sensor. It requires a compatible sensor.
 1. DHT11.
 2. Default. DHT22.
 3. None.
-4. Si7021.
+4. Si7021 (Not recommended).
 
 ### "h": Humidity offset. You can use 2 decimals if you need:
 - Default: 0.0
@@ -395,7 +395,7 @@ A HomeKit Temperature and Humidity sensor. It requires a compatible sensor.
 1. DHT11.
 2. Default. DHT22.
 3. None.
-4. Si7021.
+4. Si7021 (Not recommended).
 
 ### "z": Temperature offset. You can use 2 decimals if you need:
 - Default: 0.0
