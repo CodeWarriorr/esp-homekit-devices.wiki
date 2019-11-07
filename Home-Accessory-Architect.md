@@ -411,3 +411,36 @@ A HomeKit Temperature and Humidity sensor. It requires a compatible sensor.
 - Default: 30
 - Min value: 3.
 - Max value: 65535.
+
+## Type 30: LIGHTBULB
+A HomeKit Dimmable Lightbulb. It can be Single Color, RGB or RGBW.
+**Hardware must be PWM controlled.**
+
+### GPIO Channels: You must define them based on lightbulb type you want:
+- "r": Red channel.
+- "g": Green channel.
+- "v": Blue channel.
+- "w": White channel.
+
+- Single color: declare only "w".
+- RGB: declare "r", "g" and "v".
+- RGBW: declare "r", "g", "v" and "w".
+
+### Actions:
+- "0": OFF.
+- "1": ON.
+
+### "s": Initial state:
+- 0: Default. OFF.
+- 1: ON.
+- 4: Defined by fixed inputs.
+- 5: Last state.
+- 6: Opposite to last state.
+
+### "b": Array of buttons (or any binary inputs) attached to the lightbulb. See [buttons declarations](#buttons-declaration).
+
+### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
+- "f0": Turns off lightbulb.
+- "f1": Turns on lightbulb.
+- "f2": Increase brightness by 10%.
+- "f3": Decrease brightness by 10%.
