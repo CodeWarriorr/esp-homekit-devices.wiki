@@ -115,5 +115,5 @@
 #### Shelly RGBW2 with external switch:
 * {"a":[{"t":30,"r":15,"g":12,"v":14,"w":4,"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
 
-#### MagicHome RGBW Lights (R pin 15, G pin 13, B pin 12, W pin 14):
+#### MagicHome RGBW LED Strip Controller (R pin 15, G pin 13, B pin 12, W pin 14):
 * {"c":{"b":[{"g":0,"t":5}]},"a":[{"t":30,"r":15,"g":13,"v":12,"w":14,"b":[{"g":0}]}]}
