@@ -117,3 +117,7 @@
 
 #### MagicHome RGBW LED Strip Controller (R pin 15, G pin 13, B pin 12, W pin 14):
 * {"c":{"b":[{"g":0,"t":5}]},"a":[{"t":30,"r":15,"g":13,"v":12,"w":14,"b":[{"g":0}]}]}
+
+#### MagicHome RGB LED Strip Controller (R pin 15, G pin 13, B pin 12):
+* {"c":{"b":[{"g":0,"t":5}]},"a":[{"t":30,"r":15,"g":13,"v":12,"b":[{"g":0}]}]}
+
