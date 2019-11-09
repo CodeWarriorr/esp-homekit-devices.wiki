@@ -414,7 +414,7 @@ A HomeKit Temperature and Humidity sensor. It requires a compatible sensor.
 
 ## Type 30: LIGHTBULB
 A HomeKit Dimmable Lightbulb. It can be Single Color, RGB or RGBW.
-**Hardware must be PWM controlled.**
+**Hardware must be PWM controlled. Max total channels are 8.**
 
 ### GPIO Channels: You must define them based on lightbulb type you want:
 - "r": Red channel.
