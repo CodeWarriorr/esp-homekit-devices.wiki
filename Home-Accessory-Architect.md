@@ -413,7 +413,7 @@ A HomeKit Temperature and Humidity sensor. It requires a compatible sensor.
 - Max value: 65535.
 
 ## Type 30: LIGHTBULB
-A HomeKit Dimmable Lightbulb. It can be Single Color, RGB or RGBW.
+A HomeKit Dimmable Lightbulb. It can be Single Color, 2-channels selectable temperature color, RGB or RGBW.
 **Hardware must be PWM controlled. Max total channels are 8.**
 
 ### GPIO Channels: You must define them based on lightbulb type you want:
@@ -423,8 +423,10 @@ A HomeKit Dimmable Lightbulb. It can be Single Color, RGB or RGBW.
 - "w": White channel.
 
 - Single color: declare only "w".
-- RGB: declare "r", "g" and "v".
-- RGBW: declare "r", "g", "v" and "w".
+- 2-channels selectable temperature color: declare "v" for cool white and "w" for warm white.
+- RGB: declare "r", "g" and "v" for Red, Green and Blue colors.
+- RGBW: declare "r", "g", "v" and "w" for Red, Green, Blue and White colors.
+
 
 ### Actions:
 - "0": OFF.
