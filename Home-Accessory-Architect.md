@@ -61,6 +61,10 @@ It contains info about general setup of device. Keys are:
 - Default: 10.
 - Set button filter parameter from 10 (soft) to 210 (hard) to avoid interferences. This is applied to all buttons.
 
+#### "q" PWM Frequency:
+- Default: 800.
+- Set PWM frequency from 100 to 65535.
+
 #### "m" Time in seconds to allow to enter into Setup Mode:
 - Default: 0. There are not time limitations.
 
@@ -429,6 +433,17 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 - 2-channels selectable temperature color: declare "v" for cool white and "w" for warm white.
 - RGB: declare "r", "g" and "v" for Red, Green and Blue colors.
 - RGBW: declare "r", "g", "v" and "w" for Red, Green, Blue and White colors.
+
+### RGBW Factor: Define the factor to be applied to the color target value.
+- Default: 1
+- Min value: 0.01
+- Max value: unknown, maybe near to infinite.
+
+- "fr": Red factor.
+- "fg": Green factor.
+- "fv": Blue factor.
+- "fw": White factor.
+
 
 ### Actions:
 - "0": OFF.
