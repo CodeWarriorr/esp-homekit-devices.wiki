@@ -16,7 +16,7 @@ Once device is in setup mode, you can access to a webGUI connecting to device IP
 If you installed it using OTA procedure, there is an option called "Auto OTA Updates" that allows to search updates every time device enters in setup mode, 90 seconds pasts, and setup web page is not loaded.
 
 ### Entering Setup Mode
-To enter setup mode, you must toggle quickly any action switch/button 10 times (physical or from Home App). You can secure this method [declaring a timeout](#m-time-in-seconds-to-allow-to-enter-into-setup-mode) since device boots to perform it.
+To enter setup mode, you must toggle quickly any action switch/button 8 times (physical or from Home App). You can secure this method [declaring a timeout](#m-time-in-seconds-to-allow-to-enter-into-setup-mode) since device boots to perform it.
 
 Additionally, you can declare a [physical method to enter setup mode](#b-array-of-buttons-or-any-binary-inputs-to-enter-setup-mode-see-buttons-declarations).
 
