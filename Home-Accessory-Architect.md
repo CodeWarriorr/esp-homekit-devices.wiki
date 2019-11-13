@@ -63,7 +63,7 @@ It contains info about general setup of device. Keys are:
 
 #### "q" PWM Frequency:
 - Default: 800.
-- Set PWM frequency from 100 to 65535.
+- Set PWM frequency from 101 to 65535.
 
 #### "m" Time in seconds to allow to enter into Setup Mode:
 - Default: 0. There are not time limitations.
@@ -434,7 +434,7 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 - RGB: declare "r", "g" and "v" for Red, Green and Blue colors.
 - RGBW: declare "r", "g", "v" and "w" for Red, Green, Blue and White colors.
 
-### RGBW Factor: Define the factor to be applied to the color target value.
+### RGBW Factor: Define the factor to be applied to the color target value. You can use 2 decimals if you need:
 - Default: 1
 - Min value: 0.01
 - Max value: unknown, maybe near to infinite.
@@ -444,6 +444,20 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 - "fv": Blue factor.
 - "fw": White factor.
 
+### "p": Step value applied to color transitions:
+- Default: 1024.
+- Min value: 1.
+- Max value: 65535.
+
+### "d": Autodimmer delay between each step, in miliseconds:
+- Default: 1000.
+- Min value: 10.
+- Max value: 65535.
+
+### "d": Autodimmer step percentage:
+- Default: 10.
+- Min value: 1.
+- Max value: 50.
 
 ### Actions:
 - "0": OFF.
