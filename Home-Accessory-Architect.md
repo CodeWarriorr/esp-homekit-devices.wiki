@@ -454,7 +454,7 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 - Min value: 0.01
 - Max value: 65.5
 
-### "d": Autodimmer step percentage:
+### "e": Autodimmer step percentage:
 - Default: 10.
 - Min value: 1.
 - Max value: 50.
