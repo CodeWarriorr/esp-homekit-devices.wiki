@@ -449,10 +449,10 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 - Min value: 1.
 - Max value: 65535.
 
-### "d": Autodimmer delay between each step, in miliseconds:
-- Default: 1000.
-- Min value: 10.
-- Max value: 65535.
+### "d": Autodimmer delay between each step, in seconds. You can use 2 decimals if you need:
+- Default: 1.0
+- Min value: 0.01
+- Max value: 65.5
 
 ### "d": Autodimmer step percentage:
 - Default: 10.
