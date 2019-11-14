@@ -62,7 +62,7 @@ It contains info about general setup of device. Keys are:
 - Set button filter parameter from 10 (soft) to 210 (hard) to avoid interferences. This is applied to all buttons.
 
 #### "q" PWM Frequency:
-- Default: 800.
+- Default: 300.
 - Set PWM frequency from 101 to 65535.
 
 #### "m" Time in seconds to allow to enter into Setup Mode:
