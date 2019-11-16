@@ -20,6 +20,8 @@ To enter setup mode, you must toggle quickly any action switch/button 8 times (p
 
 Additionally, you can declare a [physical method to enter setup mode](#b-array-of-buttons-or-any-binary-inputs-to-enter-setup-mode-see-buttons-declarations).
 
+**Emergency Setup Mode:** If device is powered cut or freezes before 3 seconds since boots, next time it boots will enter in Setup Mode.
+
 ### Reconnecting to Wifi network
 If wifi network becomes unreachable, device will keep searching wifi automatically until it can connect again when wifi becomes available.
 
@@ -169,6 +171,11 @@ A stateless HomeKit button.
 ### "f0": Array of buttons (or any binary inputs) attached to the stateless button single press event. See [buttons declarations](#buttons-declaration).
 ### "f1": Array of buttons (or any binary inputs) attached to the stateless button double press event. See [buttons declarations](#buttons-declaration).
 ### "f2": Array of buttons (or any binary inputs) attached to the stateless button long press event. See [buttons declarations](#buttons-declaration).
+
+### Actions:
+- "0": Stateless button single press event.
+- "1": Stateless button double press event.
+- "2": Stateless button long press event.
 
 ## Type 4: LOCK MECHANISM
 A HomeKit Lock Mechanism.
