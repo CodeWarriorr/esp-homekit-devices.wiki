@@ -54,6 +54,11 @@ Once you configure your JSON string in Home Accessory Architect firmware using i
 
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
+**HAA QR-Code:**
+
+![HAA](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/haa_qrcode.png)
+
+
 **Pairing code:**
 
 ![Pairing code image](https://i.imgur.com/C2FdT39.jpg)
