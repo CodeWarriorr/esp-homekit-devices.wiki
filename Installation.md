@@ -49,6 +49,11 @@ Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https:
 
 Then, continue with point 2 of [Installation with OTA](#installation-with-ota) replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part. 
 
+# Third-Party Installation Tools:
+Following software can be use to install HAA firmware. It is developed and supported by their respective authors. If you have any suggestion or issue, feel free to contact them in their GitHub repositories.
+- [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases)
+- [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/issues/389)
+
 # HomeKit setup
 Once you configure your JSON string in Home Accessory Architect firmware using its [Setup Mode](Home-Accessory-Architect#setup-mode), you will can pair your device with HomeKit.
 
