@@ -59,7 +59,7 @@ In your iOS device, open Home App and follow normal steps to add a new accessory
 ![HAA](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/haa_qrcode.png)
 
 
-**Pairing code:**
+**RaveCore Normal Code:**
 
 ![Pairing code image](https://i.imgur.com/C2FdT39.jpg)
 ```shell
