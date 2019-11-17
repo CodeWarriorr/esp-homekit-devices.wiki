@@ -51,7 +51,7 @@ Then, continue with point 2 of [Installation with OTA](#installation-with-ota) r
 
 # Third-Party Installation Tools:
 Following software can be use to install HAA firmware. It is developed and supported by their respective authors. If you have any suggestion or issue, feel free to contact them in their GitHub repositories.
-- [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases)
+- [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases/latest)
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/issues/389)
 
 # HomeKit setup
