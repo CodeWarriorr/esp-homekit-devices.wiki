@@ -299,11 +299,6 @@ A HomeKit Thermostat. It requires a compatible sensor.
 - Min value: unknown, maybe near to -infinite
 - Max value: unknown, maybe near to infinite.
 
-### "h": Humidity offset. You can use 2 decimals if you need:
-- Default: 0.0
-- Min value: unknown, maybe near to -infinite
-- Max value: unknown, maybe near to infinite.
-
 ### "w": Thermostat type:
 1. Default. Heater.
 2. Cooler.
@@ -332,11 +327,15 @@ A HomeKit Thermostat. It requires a compatible sensor.
 ### "b": Array of buttons (or any binary inputs) attached to the thermostat to cycling current mode. See [buttons declarations](#buttons-declaration).
 
 ### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
-- "f0": Set mode OFF.
-- "f1": Set mode heater.
-- "f2": Set mode cooler.
+- "f0": OFF.
+- "f1": ON.
 - "f3": Change target temperature by +0.5º.
 - "f4": Change target temperature by -0.5º.
+
+Use these fixed input instead "f1" when you select "w":3 as thermostat type:
+- "f5": ON. Mode Heater.
+- "f6": ON. Mode Cooler.
+- "f7": ON. Mode Auto.
 
 ### "s": Initial state:
 - 0: Default. Off.
