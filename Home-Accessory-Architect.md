@@ -233,6 +233,10 @@ A HomeKit Contact Sensor.
 - "0": Sensor deactivated.
 - "1": Sensor activated.
 
+### Orders to be received:
+- 0: Sensor deactivated.
+- 1: Sensor activated.
+
 ### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
 - "f0": Sensor deactivated.
 - "f1": Sensor activated.
@@ -269,6 +273,10 @@ A HomeKit Water Valve or Irrigation System.
 ### Actions:
 - "0": OFF.
 - "1": ON.
+
+### Orders to be received:
+- 0: OFF.
+- 1: ON.
 
 ### "w" Valve Type:
 - 0: Default. Water Valve.
@@ -309,6 +317,15 @@ A HomeKit Thermostat. It requires a compatible sensor.
 - "3": Heating ON.
 - "4": Cooling ON.
 - "5": Sensor error.
+
+### Orders to be received:
+- 0.01: OFF.
+- 0.02: ON.
+- 0.03: Heater mode.
+- 0.04: Cooler mode.
+- 0.05: Auto mode.
+- XX.Y0: Set heater temperature to XX.Yº.
+- XX.Y1: Set cooler temperature to XX.Yº.
 
 ### "g": Sensor GPIO connected to device. It is Mandatory. Only, One-Wire sensors are supported.
 
@@ -491,6 +508,10 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 ### Actions:
 - "0": OFF.
 - "1": ON.
+
+### Orders to be received:
+- 0: OFF.
+- 1: ON.
 
 ### "s": Initial state:
 - 0: Default. OFF.
