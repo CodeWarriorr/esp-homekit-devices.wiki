@@ -162,7 +162,7 @@ A standard HomeKit switch.
 - "1": ON.
 
 ### Orders to be received:
-- 0: OFF.
+- 0: Default. OFF.
 - 1: ON.
 
 ### "s": Initial state:
@@ -199,7 +199,7 @@ A stateless HomeKit button.
 - "2": Stateless button long press event.
 
 ### Orders to be received:
-- 0: Single press event.
+- 0: Default. Single press event.
 - 1: Double press event.
 - 2: Long press even.
 
@@ -211,7 +211,7 @@ A HomeKit Lock Mechanism.
 - "1": LOCK.
 
 ### Orders to be received:
-- 0: UNLOCK.
+- 0: Default. UNLOCK.
 - 1: LOCK.
 
 ### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
@@ -240,7 +240,7 @@ A HomeKit Contact Sensor.
 - "1": Sensor activated.
 
 ### Orders to be received:
-- 0: Sensor deactivated.
+- 0: Default. Sensor deactivated.
 - 1: Sensor activated.
 
 ### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
@@ -281,7 +281,7 @@ A HomeKit Water Valve or Irrigation System.
 - "1": ON.
 
 ### Orders to be received:
-- 0: OFF.
+- 0: Default. OFF.
 - 1: ON.
 
 ### "w" Valve Type:
@@ -516,7 +516,7 @@ To activate it, ensure that light is on. Then, toggle twice switch or double pre
 - "1": ON.
 
 ### Orders to be received:
-- 0: OFF.
+- 0: Default. OFF.
 - 1: ON.
 
 ### "s": Initial state:
