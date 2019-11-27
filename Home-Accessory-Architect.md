@@ -192,12 +192,21 @@ A stateless HomeKit button.
 - "1": Stateless button double press event.
 - "2": Stateless button long press event.
 
+### Orders to be received:
+- 0: Single press event.
+- 1: Double press event.
+- 2: Long press even.
+
 ## Type 4: LOCK MECHANISM
 A HomeKit Lock Mechanism.
 
 ### Actions:
 - "0": UNLOCK.
 - "1": LOCK.
+
+### Orders to be received:
+- 0: UNLOCK.
+- 1: LOCK.
 
 ### "f0", "f1" ...: Arrays of buttons (or any binary inputs) attached to a specific status. See [buttons declarations](#buttons-declaration).
 - "f0": Unlocked.
