@@ -93,14 +93,6 @@ Creates simple HomeKit switches to enable or disable the attached accessory or a
 - 2: Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
 - 3: Secure Switch and Kids Switch.
 
-#### "0", "1", "2", "3" ... Actions:
-Actions performed on each state of the accessory. Are defined by a integer number.
-
-Depending of selected accessory type, there will be different actions to configure.
-
-You can copy actions from other Action declaration with "a", for example:
-If you have `"0":{"r":[{"g":12,"v":1}]}`, you can declare `"3":{"a":0}` and action "3" will do same actions of "0".
-
 ### Buttons declaration:
 Each digital input (aka button) has these options:
 
@@ -125,6 +117,14 @@ You can have a same digital input (same GPIO) with different type attached to di
 - 4: Very long press.
 - 5: Hold press.
 
+## "0", "1", "2", "3" ... Actions:
+Actions performed on each state of the accessory. Are defined by a integer number.
+
+Depending of selected accessory type, there will be different actions to configure.
+
+You can copy actions from other Action declaration with "a", for example:
+If you have `"0":{"r":[{"g":12,"v":1}]}`, you can declare `"3":{"a":0}` and action "3" will do same actions of "0".
+
 ### "r": Array of digital outputs (relays/LEDs) attached to an action.
 Each digital output has these options:
 
@@ -141,12 +141,23 @@ Optional. Value in seconds to trigger digital output automatically to its previo
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
 
+### "m": Array of orders to manage other accessories from same device:
+Each has these options:
+
+#### "g": Target Accessory number: Accessories are defined in the same order of JSON, first is 1:
+
+#### "v": Value: Target status that target accessory receives. See "Orders to be received" from each Accessory Type to know what values are valid.
+
 ## Type 1: SWITCH
 A standard HomeKit switch.
 
 ### Actions:
 - "0": OFF.
 - "1": ON.
+
+### Orders to be received:
+- 0: OFF.
+- 1: ON.
 
 ### "s": Initial state:
 - 0: Default. OFF.
