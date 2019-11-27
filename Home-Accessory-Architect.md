@@ -77,6 +77,12 @@ It contains info about general setup of device. Keys are:
 - 0: Default. Disable.
 - 1: Enable.
 
+You can use commands like these:
+`curl -X GET http://device_ip_address:5556`
+`curl -X POST http://device_ip_address:5556/identify`
+`curl -X PUT -d '[{HomeKit JSON}]' http://device_ip_address:5556/characteristic`
+You can download HomeKit specifications to know how to build its JSON from here: https://developer.apple.com/homekit/specification/
+
 ### "a" Accessories
 This section is mandatory. It contains an array of HomeKit accessories.
 
