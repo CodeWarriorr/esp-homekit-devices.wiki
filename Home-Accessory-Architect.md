@@ -77,12 +77,18 @@ It contains info about general setup of device. Keys are:
 - 0: Default. Disable.
 - 1: Enable.
 
+Enabling this is not recommended for security reasons, because your accessory will be exposed without any security mechanism, but you can use this feature to manage it under other domestic systems.
+
 You can use commands like these:
+
 Get current accessory status:
+
 `curl -X GET http://device_ip_address:5556`
 
 Set a "turn on" status of accessory with aid 1 and iid 9:
+
 `curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://device_ip_address:5556/characteristic`
+
 
 You can download HomeKit specifications to know how to build its JSON from here: https://developer.apple.com/homekit/specification/
 
