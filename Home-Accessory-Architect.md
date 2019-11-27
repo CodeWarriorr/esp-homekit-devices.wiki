@@ -78,9 +78,12 @@ It contains info about general setup of device. Keys are:
 - 1: Enable.
 
 You can use commands like these:
+Get current accessory status:
 `curl -X GET http://device_ip_address:5556`
-`curl -X POST http://device_ip_address:5556/identify`
-`curl -X PUT -d '[{HomeKit JSON}]' http://device_ip_address:5556/characteristic`
+
+Set a "turn on" status of accessory with aid 1 and iid 9:
+`curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://device_ip_address:5556/characteristic`
+
 You can download HomeKit specifications to know how to build its JSON from here: https://developer.apple.com/homekit/specification/
 
 ### "a" Accessories
