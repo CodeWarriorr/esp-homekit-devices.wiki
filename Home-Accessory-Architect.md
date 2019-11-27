@@ -73,6 +73,10 @@ It contains info about general setup of device. Keys are:
 - 0: Disable.
 - 1: Default. Enable.
 
+#### "u" Enable HomeKit rest API to use with third-party tools without an encrypted connection or authentication.
+- 0: Default. Disable.
+- 1: Enable.
+
 ### "a" Accessories
 This section is mandatory. It contains an array of HomeKit accessories.
 
