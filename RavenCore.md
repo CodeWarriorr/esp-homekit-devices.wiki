@@ -1,5 +1,5 @@
 # IMPORTANT NOTICE
-### Using this firmware is NOT recommended because it has a severe network security issue.
+### Using this firmware is NOT recommended because it has a severe network security issue. Recommended to update to HAA firmware as soon as possible.
 
 RavenCore will not be updated anymore. Reasons are because I want to focus all my efforts to develop Home Accessory Architect firmware.
 
