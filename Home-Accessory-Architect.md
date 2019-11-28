@@ -156,7 +156,7 @@ Optional. Value in seconds to trigger digital output automatically to its previo
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
 
-### "m": Array of orders, attached to an action, to manage other accessories from same device:
+### "m": Accessory Manager Actions: Array of orders, attached to an action, to manage other accessories from same device:
 Each has these options:
 
 #### "g": Target Accessory number: Accessories are defined in the same order of JSON, first is 1:
