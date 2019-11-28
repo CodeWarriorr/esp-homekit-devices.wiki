@@ -136,7 +136,7 @@ You can have a same digital input (same GPIO) with different type attached to di
 - 2: Double press.
 - 3: Long press.
 - 4: Very long press.
-- 5: Hold press.
+- 5: Hold press during 8 seconds.
 
 ## "0", "1", "2", "3" ... Actions:
 Actions performed on each state of the accessory. Are defined by a integer number.
