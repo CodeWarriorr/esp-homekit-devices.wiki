@@ -79,8 +79,11 @@
 #### Sonoff Mini with external toggle and built-in button configure to enter in setup mode when hold it:
 * {"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":4},{"g":4,"t":0}]}]}
 
-#### Shelly1 Switch with external toggle. Note that "t":1 is not present because is the default option:
+#### Shelly1 Switch with external toggle switch. Note that "t":1 is not present because is the default option:
 * {"a":[{"0":{"r":[{"g":4}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":5,"p":0},{"g":5,"t":0}]}]}
+
+#### Shelly1 Switch with external push button.
+* {"c":{"b":[{"g":5,"p":0,"t":5}]},"a":[{"0":{"r":[{"g":4}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":5}]}]}
 
 #### Shelly2.5 Switch with external toggles and status LED:
 * {"c":{"l":0,"b":[{"g":2,"p":0,"t":5}]},"a":[{"0":{"r":[{"g":15}]},"1":{"r":[{"g":15,"v":1}]},"b":[{"g":5,"p":0},{"g":5,"t":0}]},{"0":{"r":[{"g":4}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":13,"p":0},{"g":13,"t":0}]}]}
