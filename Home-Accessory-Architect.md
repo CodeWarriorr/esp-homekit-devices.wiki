@@ -198,6 +198,10 @@ Value in seconds to turn off HomeKit switch automatically. You can use 2 decimal
 - Min value: 0.02
 - Max value: unknown, maybe near to infinite.
 
+### "d" Maximum time in seconds to use with the switch (Timer is only accessible with third-party HomeKit clients). Don't use decimals:
+- Default: 0. It means disabled timer.
+- Max value: unknown, maybe near to infinite.
+
 ## Type 2: OUTLET
 A standard HomeKit outlet/plug. Options are same of [Type 1](#type-1-switch)
 
@@ -306,7 +310,7 @@ A HomeKit Water Valve or Irrigation System.
 - 3: Tap.
 
 ### "d" Maximum time in seconds to use with the valve. Don't use decimals:
-- Min value: 0. It means disabled time.
+- Min value: 0. It means disabled timer.
 - Default: 3600.
 - Max value: unknown, maybe near to infinite.
 
