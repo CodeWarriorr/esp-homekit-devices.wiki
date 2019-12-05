@@ -72,6 +72,10 @@ It contains info about general setup of device. Keys are:
 #### "q" Custom PWM Frequency:
 - Set a custom PWM frequency, from 1 to 65535.
 
+#### "n" Custom Hostname:
+- Default: HAA-XXXXXX
+- Set a custom network hostname. It must be between quotes and must not use special characters or blank spaces.
+
 #### "m" Time in seconds to allow to enter into Setup Mode:
 - Default: 0. There are not time limitations.
 
