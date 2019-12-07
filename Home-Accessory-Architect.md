@@ -14,7 +14,7 @@ _**If an invalid JSON string is detected, device will enter setup mode atomicall
 Once device is in setup mode, you can access to a webGUI connecting to device IP address or hostname http://HAA-XXXXXX (in case a WiFi is configured) or connecting directly to a WiFi AP generated (HAA-XXXXXX) if configured WiFi network is not available.
 
 ```
-http://HAA-1A2B3C
+http://haa-1a2b3c
 ```
 
 If you installed it using OTA procedure, there is an option called "Auto OTA Updates" that allows to search updates every time device enters in setup mode, 90 seconds pasts, and setup web page is not loaded.
@@ -70,7 +70,7 @@ It contains info about general setup of device. Keys are:
 #### "q" Custom PWM Frequency:
 - Set a custom PWM frequency, from 1 to 65535.
 
-#### "n" Custom Hostname:
+#### "n" Custom Hostname. It does not work in setup mode (in that case, default hostname is used):
 - Default: HAA-XXXXXX
 - Set a custom network hostname. It must be between quotes and must not use special characters or blank spaces.
 
