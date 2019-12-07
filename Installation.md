@@ -29,11 +29,6 @@ Now, you must configure OTA repository as well. It's very important that you con
 RavenSystem/haa
 ```
 
-* OTA repository for **RavenCore** (DEPRECATED):
-```shell
-RavenSystem/ravencore
-```
-
 * OTA binary file:
 ```shell
 main.bin
