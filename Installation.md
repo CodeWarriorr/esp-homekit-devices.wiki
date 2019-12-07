@@ -47,14 +47,14 @@ main.bin
 
 # Installation without OTA
 
-Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest) or RavenCore **main.bin** from [RavenCore Binary Releases](https://github.com/RavenSystem/ravencore/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 
 Then, continue with point 2 of [Installation with OTA](#installation-with-ota) replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part. 
 
 # Third-Party Installation Tools
 Following software can be use to install HAA firmware. It is developed and supported by their respective authors. If you have any suggestion or issue, feel free to contact them in their GitHub repositories.
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases/latest)
-- [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/issues/389)
+- [Tuya-Convert OTA Version](https://www.reddit.com/r/HomeKit/comments/dwiaws/flashing_tuya_devices_to_be_supported_natively/)
 
 # HomeKit setup
 Once you configure your JSON string in Home Accessory Architect firmware using its [Setup Mode](Home-Accessory-Architect#setup-mode), you will can pair your device with HomeKit.
@@ -65,13 +65,6 @@ In your iOS device, open Home App and follow normal steps to add a new accessory
 
 ![HAA](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/haa_qrcode.png)
 
-
-**RaveCore Normal Code:**
-
-![Pairing code image](https://i.imgur.com/C2FdT39.jpg)
-```shell
-021-82-017
-```
 Pairing setup takes about 30 seconds.
 
 **_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keep configured)._
