@@ -555,3 +555,6 @@ Setting it to 0 will disable autodimmer.
 - "f1": Turns on lightbulb.
 - "f2": Increase brightness by 10%.
 - "f3": Decrease brightness by 10%.
+
+## Type 40: GARAGE DOOR
+I am writing this just now...
