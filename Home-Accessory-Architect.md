@@ -557,4 +557,48 @@ Setting it to 0 will disable autodimmer.
 - "f3": Decrease brightness by 10%.
 
 ## Type 40: GARAGE DOOR
-I am writing this just now...
+A HomeKit Garage Door accessory. This can be used to manage your actual garage door driver, or be a stand-alone fully working driver.
+
+If you don't use any sensor, or use only one, working time will be used to determine door state. If you use both sensors (for open and close: "f2" to "f5"), working time will be used as security measure alerting like a obstruction is detected if door does not complete operation before working time.
+
+### "d" Working time needed by door to complete a fully opening. Don't use decimals:
+- Default: 30.
+- Min: 1.
+- Max value: unknown, maybe near to infinite.
+
+### Actions:
+- "0": Door is opened and receives closing order.
+- "1": Door is closed and receives opening order.
+- "2": Door is opening and receives closing order.
+- "3": Door is closing and receives opening order.
+- "4": Sensor detects opened door.
+- "5": Sensor detects closed door.
+- "6": Sensor detects opening door.
+- "7": Sensor detects closing door.
+- "8": Obstruction not detected.
+- "9": Obstruction detected.
+- "10": Emergency stop.
+
+### Orders to be received:
+- 0: Default. Close.
+- 1: Open.
+- 2: Emergency stop.
+
+### "s": Initial state:
+- 0: Opened.
+- 1: Default. Closed.
+- 5: Last state.
+- 6: Opposite to last state.
+
+### "f0", "f1" ...: Arrays of buttons, sensors or any binary inputs attached to a specific status. See [buttons declarations](#buttons-declaration).
+- "f0": Set garage door to open.
+- "f1": Set garage door to close.
+- "f2": Indicates that garage door is opened.
+- "f3": Indicates that garage door is closed.
+- "f4": Indicates that garage door is opening.
+- "f5": Indicates that garage door is closing.
+- "f6": Indicates that there is not obstruction.
+- "f7": Indicates that there is obstruction.
+- "f8": Emergency stop.
+
+### "b": Array of buttons (or any binary inputs) attached to the garage door to open and close it. See [buttons declarations](#buttons-declaration).
