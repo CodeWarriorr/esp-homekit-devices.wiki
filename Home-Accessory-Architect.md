@@ -580,8 +580,8 @@ If you don't use any sensor, or use only one, working time will be used to deter
 - "10": Emergency stop.
 
 ### Orders to be received:
-- 0: Default. Close.
-- 1: Open.
+- 0: Default. Open.
+- 1: Close.
 - 2: Emergency stop.
 
 ### "s": Initial state:
