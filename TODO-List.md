@@ -1,7 +1,6 @@
 ## Home Accessory Architect
 
 #### Next versions:
-- Garage Door.
 - Window covers (rolling shutters).
 - IR commands.
 - HTTP GET commands.
