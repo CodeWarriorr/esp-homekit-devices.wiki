@@ -1,0 +1,121 @@
+A HomeKit Garage Door accessory. This can be used to manage your actual garage door driver, or be a stand-alone fully working driver.
+
+If you don't use any sensor, or use only one, working time will be used to determine door state. If you use both sensors (for open and close: "f2" to "f5"), working time will be used as security measure alerting like a obstruction is detected if door does not complete operation before working time.
+
+When an obstruction is detected, door stops and can not be operated until obstruction is removed.
+
+| Type | Device Type |
+|:----:|:------------|
+| 40 | Garage Door
+
+
+## Example
+
+```json
+{
+  "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
+  "a": [{
+    "t": 40,
+    "d": 18,
+    "0": { "r": [{ "g": 12, "v": 1, "i": 0.5 }] },
+    "1": { "a": 0 },
+    "2": { "r": [{ "g": 12, "i": 1.5 }, { "g": 12, "v": 1, "i": 0.5 }, { "g": 12, "v": 1, "i": 2 }] },
+    "3": { "a": 2 },
+    "f3": [{ "g": 14, "t": 0 }],
+    "f4": [{ "g": 14 }]
+  }]
+}
+```
+**TODO: Document a specific garage door example**
+
+
+## Actions
+A garage door has a number of actions as documented below:
+
+| Name | Action | Description |
+|:------:|:------|:------------|
+| "0" | Door is opened and receives closing order |
+| "1" | Door is closed and receives opening order |
+| "2" | Door is opening and receives closing order |
+| "3" | Door is closing and receives opening order |
+| "4" | Sensor detects opened door |
+| "5" | Sensor detects closed door |
+| "6" | Sensor detects opening door |
+| "7" | Sensor detects closing door |
+| "8" | Obstruction not detected |
+| "9" | Obstruction detected |
+| "10" | Emergency stop |
+
+The [digital output array](Accessory-Configuration#digital-output-array)
+`"r": [{}]` for each should be configured to attain the desired state.
+
+
+## Door Opening Time
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+| "d" | 30 | **Doors takes 30 seconds to open (_default_)**
+|  | 1 - 65535 | Integer value specifying number of seconds
+
+This option specifies the time needed for the garage door to completely open.
+It is an integer (no decimals).
+
+
+## HomeKit Notifications
+The list of notifications supported by a garage door are as follows:
+
+| Value | Notification |
+|:-----:|:------------|
+| 0 | **Door open (_default_)**
+| 1 | Door close
+| 2 | Emergency stop
+| 3 | Obstruction removed
+| 4 | Obstruction detected
+
+HomeKit Notifications work two ways; A device state change initiate a notification
+message to HomeKit, or the HomeApp can initiate a HomeKit message to
+notify the device to make a state change.
+
+When a change of state occurs with the device a notification will be sent to
+HomeKit.
+
+
+## Initial State
+
+| Name | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | Open
+| | 1 | **Closed (_default_)**
+| | 5 | Last state before restart
+| | 6 | Opposite to last state before restart
+
+The initial state that a garage enters on boot can be set using the
+`"s"` option.
+
+
+## Fixed State Inputs
+
+| Name | Event |
+|:------:|:-----|
+| "f0" | Set garage door to open
+| "f1" | Set garage door to close
+| "f2" | Indicates that garage door is open
+| "f3" | Indicates that garage door is closed
+| "f4" | Indicates that garage door is opening
+| "f5" | Indicates that garage door is closing
+| "f6" | Indicates that there is not obstruction
+| "f7" | Indicates that there is obstruction
+| "f8" | Emergency stop
+
+Additionally an accessory can have button(s) or binary input(s) associated with
+a specific state. When this state occurs a fixed HomeKit event is triggered.
+
+Refer to [Fixed State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
+more detail and examples.
+
+## Buttons
+Each switch accessory must have a button(s), or binary input(s) defined to invoke the
+specified actions. The `"b"` option is used to define these.
+See [Buttons](Accessory-Configuration#buttons) for details on how to define
+this mandatory option.
+

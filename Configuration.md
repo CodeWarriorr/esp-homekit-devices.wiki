@@ -1,0 +1,50 @@
+To configure your device, it is necessary to create a JSON string that contains
+all information about accessories, GPIOs, button, relays, sensors, LEDs,
+displays...
+
+The JSON data has two sections:
+
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Config](General-Configuration) | "c" | Section containing all the objects & name / value pairs for configuration of the device |
+| [Accessories](Accessory-Configuration) | "a" | Section containing all the accessory objects controlled by the device |
+
+## JSON Layout
+The JSON configuration is made of up two distinct sections:
+```
+{
+  "c": {
+    // Configuration options
+  },
+  "a": [
+    // Accessories
+  ]
+}
+```
+
+Refer to the [Config](General-Configuration) and [Accessories](Accessory-Configuration)
+for details on the options available for each of these sections.
+
+_**JSON can be written in multiple lines, but it is highly recommended to use
+only a single line because it will result in a smaller in size and use less
+device memory.**_
+
+**NOTE: _If you make changes in your JSON that involve accessory types,
+number of used accessories or change the order of them, you must check
+[Reset HomeKit ID](Setup-Mode#Reset-HomeKit-ID) from within setup mode
+and remove your device from HomeKit; and then you must pair it again._**
+
+**[See here some examples and templates](HAA-Templates)**
+
+**TODO: Add a full _Examples_ section to the Wiki**
+
+Also, you can use the tool [Maximilian Beck](https://github.com/glumb) is
+developing:
+
+**[JSON Configurator Tool (Beta)](https://github.com/glumb/haa-configurator)**
+
+Not all keys are mandatories, and default values will be applied when optional
+keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator)
+to check your string.
+
+**TODO: Add a seperate section on configuration tools**

@@ -1,10 +1,10 @@
 ## Home Accessory Architect
 
 #### Next versions:
-- Window covers (rolling shutters).
-- IR commands.
-- HTTP GET commands.
-- More HomeKit accessory types.
-- Actions based on WiFi status.
+- Window covers (rolling shutters)
+- IR commands
+- HTTP GET commands
+- More HomeKit accessory types
+- Actions based on WiFi status
 - Custom target colors for lightbulbs (https://github.com/RavenSystem/esp-homekit-devices/issues/640#issuecomment-562668972)
 - ...

@@ -1,16 +1,31 @@
-## Capture logs:
-If you don't want to compile firmware by yourself, and you only want to see UART output to get logs, you can use `screen` command under macOS and GNU/Linux after connecting your device to computer (non 230VAC):
+## Capture Logs:
+If you don't want to compile firmware by yourself, and you only want to see UART
+output to get logs, you can use `screen` command under macOS and GNU/Linux after
+connecting your device to computer (non 230VAC):
+
+If you only want to watch the output of the debug logs then use the following
+command:
 ```shell
 screen /dev/<your_device> 115200
 ```
 
-### LCM (OTA) logs:
+To capture the debug logs into a text file for further analysis then
+use the following command. The logs will be recorded into a file named
+`screenlog.0`.
+```shell
+screen -L /dev/<your_device> 115200
+```
+
+To exit screen mode type: `Ctl-a k` and answer 'y'.
+
+
+### LCM (OTA) Logs:
 You can capture logs from LCM directly from your network with this command:
 ```shell
 nc -kulnw0 45678
 ```
 
-## Build instructions
+## Build Instructions
 1. After cloning repo, initialize and sync all submodules (recursively):
 ```shell
 git submodule update --init --recursive

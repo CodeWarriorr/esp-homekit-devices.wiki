@@ -1,0 +1,27 @@
+A number of different accessory types are supported. Set the `"'t"` option to
+one of the predefined types and then refer to the type specific information.
+
+| Option | Type | Description
+|:----:|:-----:|:---
+| "t" | 1 | **[Switch](Switches) (_default_)**
+| | 2 | [Outlet](Switches)
+| | 3 | [Stateless Button](Stateless-button)
+| | 4 | [Lock Mechanism](Lock-Mechanism)
+| | 5 | [Contact Sensor](Sensors)
+| | 6 | [Occupancy Sensor](Sensors)
+| | 7 | [Leak Sensor](Sensors)
+| | 8 | [Smoke Sensor](Sensors)
+| | 9 | [Carbon Monoxide Sensor](Sensors)
+| | 10 | [Carbon Dioxide Sensor](Sensors)
+| | 11 | [Filter Change Sensor](Sensors)
+| | 12 | [Motion Sensor](Sensors)
+| | 20 | [Water Valve](Water-Valve)
+| | 21 | [Thermostat](Thermostat)
+| | 22 | [Temperature Sensor](Temperature-and-Humidity-Sensors)
+| | 23 | [Humidity Sensor](Temperature-and-Humidity-Sensors)
+| | 24 | [Temperature & Humidity Sensor](Temperature-and-Humidity-Sensors)
+| | 30 | [Lightbulb](Lightbulb)
+| | 40 | [Garage Door](Garage-Door)
+
+Click on the accessory type to get detailed information on the options supported
+by the accessory and examples of how to configure it.

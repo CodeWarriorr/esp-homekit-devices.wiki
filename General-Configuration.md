@@ -1,0 +1,211 @@
+This section is optional, and default values will be used if you don't use it.
+
+| Option | Name | Default | Description
+|--------|:----:|---------|---
+| [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | Array of inputs that can be used to enter setup mode
+| [Button Filter](#Button-filter) | "f" | 10 | Button debounce filter
+| [HomeKit Server](#Enable-HomeKit-Server) | "h" | 0 | Enable / Disable HomeKit Server
+| [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | Invert status LED GPIO
+| [Status LED GPIO](#Status-LED ) | "l" | none | GPIO pin for status LED
+| [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | Time after boot setup mode can be invoked
+| [Custom Hostname](#Custom-Hostname) | "n" | none | Set a cusotm hostname in DHCP request
+| [Log output](#Log-output) | "o" | 0 | UART log output
+| [Custom PWM](#Custom-PWM-Frequency) | "q" | none | Enable custom PWM frequencies
+| [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
+
+Each of the above configuration options are described below, along with their default values
+
+
+## Log Output
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "o" | 0 | **Disable UART log output (_default_)**
+| | 1 | Enable UART log output
+
+Enable / Disable UART log output for debug. Enabling log output is only useful
+if you have connected your PC serial port to the device UART. Leave this option
+as the default unless you are debugging a device.
+
+
+## Status LED
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "l" | none | **No status LED  (_default_)**
+| | GPIO # | GPIO line the status LED is connected to
+
+Set the GPIO pin used for LED status information. If you are using Sonoff
+devices the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
+
+
+## Invert Status LED Signal
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "i" | 0 | Do not invert
+| | 1 | **Invert (_default_)**
+
+Set the activation level for the LED GPIO output. On a Sonoff device the LED
+GPIO is usually active low, so you will need to invert the output of the GPIO
+in order to ensure the LED lights when enabling the output e.g. `{"i": 1}`,
+but since the default is `1` this option can be omitted from the string to save
+device memory.
+
+
+## Buttons to Invoke Setup Mode
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "b" | none | **No button array (_default_)**
+
+If your device has one or more buttons and you want to use any of them to have
+a physical means of invoking the setup mode then you will need to define `"b"`
+to contain a list of those buttons and the action that will cause setup mode
+to be entered e.g.
+
+```json
+{
+  "c": {
+    "l": 13,
+    "b": [{ "g": 0, "t": 5 }]
+  }
+}
+```
+
+In this example the button `"b"` object contains a single definition of a
+button connected to GPIO 0 (`"g": 0`) and configured with a press type of
+`Hold for 8 seconds` (`"t": 5`).
+
+To understand more about defining button inputs refer to
+[buttons declarations](Accessory-Configuration#Buttons).
+
+
+## Button Filter
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "f" | 10 | **Soft debounce (_default_)**
+
+The button filter `"f"` can be set to any integer value between 10 (soft)
+and 210 (hard) to avoid interference such as debounce from the button when
+pressed.
+
+**NOTE: The button filter value is used for all buttons defined in the JSON
+configuration.**
+
+
+## Custom Hostname
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "n" | string | Custom hostname to use for the device
+
+This option enables you to change the hostname of a device. By default the
+hostname is set to `HAA-XXXXXX` where "XXXXXX" are the last 6 characters of the
+Ethernet MAC address of the device.
+
+If you want to use a friendly name to identify your device in your router's DHCP
+list etc. then put it in this option.
+
+```json
+{
+  "c": {
+    "l": 13,
+    "b": [{ "g": 0, "t": 5 }],
+    "n": "sonoff-laptop"
+  }
+}
+```
+
+In the above example the device hostname has been set to a _friendly name_ of
+"sonoff-laptop".
+The custom hostname must be in quotes and and must not use special characters or
+blank spaces.
+
+**NOTE: During initial device setup i.e. after factory reset or very first
+boot, the name will be `HAA-XXXXXX`.**
+
+**TODO: Check what is meant by special characters**
+
+
+## Custom PWM Frequency
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "q" | none | **No custom PWM (_default_)**
+
+This option enables the setting of a custom PWM frequency. The value can be set
+from 1 to 65535. There is no default.
+
+**TODO: Add some text here to explain why the user would want to set a custom PWM**
+
+
+## Setup Mode Timer
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "m" | 0 | **Disable. Always respond to setup mode requests (_default_)**
+
+This option specifies the time in seconds that the user has to enter setup mode
+after a device boot. Any value between `0` (disable) and `65535` can be set.
+See [Setup Mode](Setup-Mode#Entering-Setup-Mode) for details on how to enter the mode.
+
+If this option is set then once the time has passed after a reset the user will
+not be able to enter setup mode without rebooting the device.
+
+```json
+{
+  "c": {
+    "l": 13,
+    "b": [{ "g": 0, "t": 5 }],
+    "m": 10
+  }
+}
+```
+In this example the Setup Mode Timer has been set to `10 seconds` (`"m": 10`).
+Beware not to set it to a value to less than 8 if you are using option `"b"`
+with a long press button of 8 seconds (`"t": 5`)...
+
+
+## Enable HomeKit Server
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "h" | 0 | Disable
+| | 1 | **Enable HomeKit Server (_default_)**
+
+The `"h"` option allows you to completely disable the HomeKit server component
+of the device. Doing this will stop all HomeKit notifications and events being
+processed. You device will also no longer be seen and accessible from the
+HomeApp.
+
+
+## Enable HomeKit Rest API
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "u" | 0 | **Disable Rest API (_default_)**
+| | 1 | Enable Rest API
+
+This option enables the use of third-party tools without an encrypted connection or authentication.
+
+Enabling this is not recommended for security reasons, because your accessory will be exposed without any security mechanism, but you can use this feature to manage it under other domestic systems.
+
+You can use commands like these:
+
+Get current accessory status:
+
+```
+curl -X GET http://device_ip_address:5556
+```
+
+Set a "turn on" status of accessory with aid 1 and iid 9:
+
+```
+curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://device_ip_address:5556/characteristic
+```
+
+You can download HomeKit specifications to know how to build its JSON from here: https://developer.apple.com/homekit/specification/
+
+**TODO: Add a new section on controlling your device via the REST API**
