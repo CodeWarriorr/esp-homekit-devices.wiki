@@ -561,7 +561,7 @@ A HomeKit Garage Door accessory. This can be used to manage your actual garage d
 
 If you don't use any sensor, or use only one, working time will be used to determine door state. If you use both sensors (for open and close: "f2" to "f5"), working time will be used as security measure alerting like a obstruction is detected if door does not complete operation before working time.
 
-When an obstruction is detected, door stops and can not be operated until obstruction is removed.
+When an obstruction is detected, door can not be operated until obstruction is removed. To remove obstruction, you can open or close door completely is it has sensors, can use "Orders to be received: 3" or can use "f6" digital input.
 
 ### "d" Working time needed by door to complete a fully opening. Don't use decimals:
 - Default: 30.
