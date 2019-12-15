@@ -68,6 +68,10 @@ like the [haa-configurator](https://github.com/glumb/haa-configurator) tool bein
 developed by Maximilian Beck to create your configuration string and then
 copy / paste into the `JSON Config` field.
 
+![Basic Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Configured_Setup_Mode_Page.jpg)
+
+The above image shows Setup Mode with a configuration string entered and ready
+for `Save` to be pressed.
 
 # Reset HomeKit ID
 When you make edits to your JSON configuration that involve changes to the
