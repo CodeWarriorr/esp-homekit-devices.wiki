@@ -122,7 +122,7 @@ action performed on the first button press.
 | [Output GPIO](#output-gpio) | "g" | none | GPIO changed on result of an action
 | [Value](#value ) | "v" | 0 | Digital level to apply to the output GPIO
 | [Inching](#Inching) | "i" | none | Time period before returning pin to previous state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | none | Time period before returning pin to previous state
+| [Accessory Notifications](#Accessory-Notifications) | "m" | none | Send a notofication to anotther accessory
 
 The digital output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
@@ -156,7 +156,7 @@ In this example we have an action `"0"` with a defined digital output array `"r"
 The action sets GPIO 12 (`"g": 12`) to value `1` (`"v": 1`) with an _inching_
 time of `0.15s` after which GPIO 12 will return to value `0`.
 Additionally the action has an [accessory notification](#Accessory-Notifications)
-`"m"` that sends a HomeKit notification with value `1` to the 3rd accessory in
+`"m"` that sends a notification with value `1` to the 3rd accessory in
 the list.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
@@ -205,10 +205,10 @@ The time can be specified in hundreths of seconds.
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Accessory](#Target-Accessory-number) | "g" | none | Accessory index
-| [Value](#Target-Accessory-Value ) | "v" | 0 | Value of notification to send to HomeKit
+| [Value](#Target-Accessory-Value ) | "v" | 0 | Value of notification to send to accessory
 
-Accessory notifications are notifications to send to a HomeKit accessory when
-an action is invoked and are defined by the `"m"` option e.g. Send HomeKit notify
+Accessory notifications are notifications to send to another accessory when
+an action is invoked and are defined by the `"m"` option e.g. Send a notification
 to the 2nd accessory defined in the accessory array `{"m": [{"g": 2, "v": 1}]}`
 
 Accessory notifications contain a list of notifications to send i.e. a list
