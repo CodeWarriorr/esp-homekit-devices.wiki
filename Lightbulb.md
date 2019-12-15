@@ -144,7 +144,7 @@ See [Buttons](Accessory-Configuration#buttons) for details on how to define
 this mandatory option.
 
 
-## Fixed State Inputs
+## State Inputs
 
 | Name | Event |
 |:------:|:-----|
@@ -157,7 +157,7 @@ Additionally an accessory can have button(s) or binary input(s) associated with
 a specific state. When a specific state occurs then a fixed HomeKit event is
 triggered.
 
-Refer to [Fixed State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
+Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
 See [Buttons](Accessory-Configuration#buttons) for details on how to define

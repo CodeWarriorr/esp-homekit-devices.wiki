@@ -5,7 +5,7 @@ available on your device.
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | Teh actions perferformed by the device
 | [Buttons](#Buttons) | "b" | The buttons available on the device
-| [Fix State Inputs](#Fixed-State-Inputs) | "fx" | Inputs that trigger a fixed event
+| [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The phyiscal type of the accessory
 
@@ -338,9 +338,9 @@ triggered when you down button. e.g.
 **NOTE: review above paragrpah and reword or give a more specific example**
 
 
-## Fixed State Inputs
+## State Inputs
 Additionally an accessory can have button(s) or binary input(s) associated with
-a specific state. When a specific state occurs then a fixed HomeKit event is
+a specific state. When a specific state occurs then a defined HomeKit event is
 triggered e.g.
 
 ```json
@@ -355,8 +355,8 @@ triggered e.g.
 ```
 In this example of a lock mechanism fixed state `"f0"` is defined as GPIO `14`
 being low and `"f1"` is defined as GPIO `14` being high.
-When either of these states occur the specific event will be triggered and sent
-to HomeKit.
+When either of these states occur the specific HomeKit event will be triggered
+and sent.
 
 ```json
 {

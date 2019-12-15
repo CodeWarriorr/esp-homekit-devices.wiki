@@ -93,7 +93,7 @@ The initial state that a garage enters on boot can be set using the
 `"s"` option.
 
 
-## Fixed State Inputs
+## State Inputs
 
 | Name | Event |
 |:------:|:-----|
@@ -110,7 +110,7 @@ The initial state that a garage enters on boot can be set using the
 Additionally an accessory can have button(s) or binary input(s) associated with
 a specific state. When this state occurs a fixed HomeKit event is triggered.
 
-Refer to [Fixed State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
+Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
 ## Buttons
