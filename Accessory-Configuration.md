@@ -51,39 +51,31 @@ to use for the `"t"` option.
 Actions are performed to change the state of the accessory. An action is defined
 by a integer number. There can be multiple actions defined for each accessory.
 
-Depending on selected accessory type, different actions will need to be configured.
+Depending on selected accessory type, different actions will need to be
+configured.
+pageSee each device type for the list of actions. Refer to the **Actions** section
+in each device page.
 
-**Example 1:** A basic [switch](Switches) will have two actions to configure:
-- Action `"0"` to switch the relay on when a button is pressed
-- Action `"1"` to switch the relay off when the button is pressed again
+Action definitions consist of one or more action types:
 
-```json
-```
+| Name | Action Type | Description |
+|:----:|:------------|:------------|
+| "a" | Copy Action | Shorthand format for copying an action
+| "r" | Digital Output Array | List of GPIO actions to perform
+| "m" | Accessory Notification Array | List of notifications to send when action occurs
 
-**Example 2:** A [thermostat](Thermostat) has 6 actions to configure:
+**NOTE: In any action you can either define a copy action `"a"` or a combination
+of other action types, but not both.**
 
-- Action `"0"` turns off all components of the thermostat
-- Action `"1"` turn on thermostat but for cooling only
-- Action `"2"` turn on thermostat but for heating only
-- Action `"3"` turn on heater and ignore the thermostat temperature
-- Action `"4"` turn on cooler and ignore the thermostat temperature
-- Action `"5"` A sensor error has occured
-
-
-Each action requires an [array of digital outputs `"r"`](#Digital-Output-Array)
-affected by the action and value to set these outputs to. Additionally an
-output can have an "_inching_" modifier to automatically trigger the output to
-return to its previous state after a period of time has expired.
-
-Example action definition:
+### Example 1:
 ```json
 {
-  "c": {},
+  "c": { "l": 13 },
   "a": [{
     "t": 1,
-    "0": { "r": [{ "g": 12 }] },
+    "0": { "r": [{ "g": 12, "v": 0 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0 }]
+    "b": [{ "g": 0, "t": 1 }]
   }]
 }
 ```
@@ -91,11 +83,38 @@ Example action definition:
 In this example we have defined an accessory of type "Switch" with two actions;
 action `"0"` sets GPIO 12 to a value of 0 and action `"1"` sets GPIO 12
 to a value of 1. These actions are performed when the button `"b"` attached to
-GPIO 0 is pressed with a single press (the default button type is [`"t": 1`](#Press-Type)
-and is omitted to save config memory.)
+GPIO 0 is pressed with a single press.
 
-Additionally, to save on configuration size and memory you can link an action to a previously
-defined action. This can be done using `"a"`, for example:
+For the example the device type [`"t": 1`](Accessory-Types), the value
+[`"v": 0`](#Value) and the button press type [`"t": 1`](#Press-Type) are
+included for clarity, but as they are the default values they can be omitted
+from the config to save device memory.
+
+### Example 2:
+```json
+{
+  "c": { "l": 13 },
+  "a": [
+    {
+      "t": 1,
+      "0": { "r": [{ "g": 12, "v": 0 }] },
+      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }] },
+      "b": [{ "g": 0, "t": 1 }]
+    },
+    { "t": 1 },
+    { "t": 2 }
+  ]
+}
+```
+
+In this we have added a couple of extra accessories and an
+[accessory notification](#Accessory-Notifications) to the second action `"1"` that
+sends a notification with value `1` to the 3rd accessory in the list.
+
+**NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
+have not been shown**
+
+### Example 3:
 ```json
 {
   "c": {},
@@ -109,10 +128,9 @@ defined action. This can be done using `"a"`, for example:
 }
 ```
 
-In this example the action performed on the 3rd button press (action `"2"`) is the same as the
-action performed on the first button press.
-
-**TODO: Give a real world example of where this can be useful**
+In this the third action `"2"` is the same as the second action `"0"`.
+Using the `"a"` shortcut to copy an action reduces the size of the JSON
+configuration string.
 
 
 ## Digital Output Array
@@ -120,9 +138,8 @@ action performed on the first button press.
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Output GPIO](#output-gpio) | "g" | none | GPIO changed on result of an action
-| [Value](#value ) | "v" | 0 | Digital level to apply to the output GPIO
 | [Inching](#Inching) | "i" | none | Time period before returning pin to previous state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | none | Send a notofication to anotther accessory
+| [Value](#Value ) | "v" | 0 | Digital level to apply to the output GPIO
 
 The digital output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
@@ -135,32 +152,6 @@ this case the digital output array will have multiple entries in its list e.g.
 Each defined action has an array of digital outputs `"r"` e.g. relays, LEDs etc.
 These outputs have a number of different configuration options defined below.
 
-```json
-{
-  "c": {},
-  "a": [
-    {
-      "t": 1,
-      "0": {
-        "r": [{ "g": 12, "v": 1, "i": 0.15 }],
-        "m": [{ "g": 3, "v": 1 }],
-        "b": [{ "g": 0 }]
-      }
-    },
-    { "t": 1 },
-    { "t": 2 }
-  ]
-}
-```
-In this example we have an action `"0"` with a defined digital output array `"r"`.
-The action sets GPIO 12 (`"g": 12`) to value `1` (`"v": 1`) with an _inching_
-time of `0.15s` after which GPIO 12 will return to value `0`.
-Additionally the action has an [accessory notification](#Accessory-Notifications)
-`"m"` that sends a notification with value `1` to the 3rd accessory in
-the list.
-
-**NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
-have not been shown**
 
 ### Output GPIO
 
@@ -316,13 +307,10 @@ The `"i"` option can be used to invert / leave the input signal.
 
 This option defines the type of press required on the button to initiate an action.
 
-You can have the same digital input (same GPIO) with different press types
+You can have the same digital input / GPIO with different press types
 attached to different accessories or functions.
-To create a toggle, you must declare two digital input types with same
-GPIO, type 0 and 1.
-Type 1 is the default, and it is triggered when you up button and type 0 is
-triggered when you down button. e.g.
 
+### Example:
 ```json
 {
   "c": { "l": 13 },
@@ -330,34 +318,46 @@ triggered when you down button. e.g.
     "t": 1,
     "0": { "r": [{ "g": 12, "v": 0 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [ { "g": 0, "t": 0 }, { "g": 0, "t": 1 }]
+    "b": [ { "g": 14, "p": 1, "t": 1 }, { "g": 14, "t": 0 }]
   }]
 }
 ```
 
-**NOTE: review above paragrpah and reword or give a more specific example**
+In this example we have created a toggle switch by declaring two digital input
+types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
+When you press the button _down_ type `"t": 0` is triggered and on button _up_
+type `"t": 1` is triggered (**_the default type_**)
 
 
 ## State Inputs
 Additionally an accessory can have button(s) or binary input(s) associated with
-a specific state. When a specific state occurs then a defined HomeKit event is
-triggered e.g.
+a specific state. When a specific state occurs then a defined action is
+triggered.
 
+Specific states are defined using the `"fx"` option (where 'x' is an action number
+e.g. `"f0"`).
+Each device has its own set of actions and these are mapped to the state inputs.
+Check the device page for details of the specific states.
+
+
+### Example 1:
 ```json
 {
   "c": { "l": 13 },
   "a": [{
     "t": 4,
-    "f0": [{ "g": 14, "v": 0 }],
-    "f1": [{ "g": 14, "v": 1 }],
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "f0": [{ "g": 14, "t": 2 }]
   }]
 }
 ```
-In this example of a lock mechanism fixed state `"f0"` is defined as GPIO `14`
-being low and `"f1"` is defined as GPIO `14` being high.
-When either of these states occur the specific HomeKit event will be triggered
-and sent.
+In this fictitious example of a lock mechanism fixed state `"f0"` is defined as a
+double press on the button connected to GPIO `14`. When the button is double
+pressed action `"0"` will be triggered.
 
+
+### Example 2:
 ```json
 {
   "c": { "l": 13 },
@@ -374,12 +374,11 @@ and sent.
 }
 ```
 In this example of a garage door fixed state `"f3"` is defined for a garage door
-as being when GPIO `14` is pressed and `"f4"` is defined as being the opposite
+as being when the button/sensor connected to GPIO `14` is released (goes high) and
+`"f4"` is defined as being when the button/sensor is pressed (goes low)
 press.
-Either a `garage door is closed` or `garage door is opening` HomeKit
-event is triggered and sent.
-
-**TODO: Review with Jose and make sure I've understood this correctly**
+Either a `door is closing and receives opening order`
+action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"4"'`.
 
 See [Buttons](Accessory-Configuration#buttons) for details on how to define
 this option.
