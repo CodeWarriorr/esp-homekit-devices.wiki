@@ -137,10 +137,10 @@ See the table below for a list of possible initial states.
 | | 6 | Opposite to last state before restart
 
 
-## Buttons
-Each switch accessory must have a button(s), or binary input(s) defined to invoke the
+## Digital Inputs Array
+Each switch accessory must have a button(s), or digital input(s) defined to invoke the
 specified actions. The `"b"` option is used to define these.
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this mandatory option.
 
 
@@ -153,12 +153,12 @@ this mandatory option.
 | "f2" | Increase brightness by 10%
 | "f3" | Decrease brightness by 10%
 
-Additionally an accessory can have button(s) or binary input(s) associated with
+Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a fixed HomeKit event is
 triggered.
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this option.

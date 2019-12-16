@@ -157,10 +157,10 @@ latest values. These values are then posted to HomeKit. If this option is not
 specified then the sensor will be polled once every 30 seconds.
 
 
-## Buttons
-Each thermostat accessory must have a button(s), or binary input(s) defined to invoke the
+## Digital Inputs Array
+Each thermostat accessory must have a button(s), or digital input(s) defined to invoke the
 specified actions. The `"b"` option is used to define these.
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this mandatory option.
 
 
@@ -176,7 +176,7 @@ this mandatory option.
 | "f5" | Cooler mode `ON`
 | "f6" | Auto mode `ON`
 
-Additionally an accessory can have button(s) or binary input(s) associated with
+Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a fixed HomeKit event is
 triggered.
 
@@ -186,8 +186,8 @@ type `3` is selected (`"w": 3`)**
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this option.
 
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this option.

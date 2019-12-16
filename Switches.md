@@ -80,10 +80,10 @@ HomeKit.
 The initial state that a switch enters on boot can be set using the `"s"` option.
 
 
-## Buttons
-Each switch accessory must have a button(s), or binary input(s) defined to invoke the
+## Digital Inputs Array
+Each switch accessory must have a button(s), or digital input(s) defined to invoke the
 specified actions. The `"b"` option is used to define these.
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this mandatory option.
 
 
@@ -94,14 +94,14 @@ this mandatory option.
 | "f0" | Switch ON event
 | "f1" | Switch Off event
 
-Additionally an accessory can have button(s) or binary input(s) associated with
+Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a fixed HomeKit event is
 triggered.
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this option.
 
 

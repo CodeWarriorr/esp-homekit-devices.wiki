@@ -3,7 +3,7 @@ This section is optional, and default values will be used if you don't use it.
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | Array of inputs that can be used to enter setup mode
-| [Button Filter](#Button-filter) | "f" | 10 | Button debounce filter
+| [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | Digital input debounce filter
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 0 | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | Invert status LED GPIO
 | [Status LED GPIO](#Status-LED ) | "l" | none | GPIO pin for status LED
@@ -73,25 +73,25 @@ to be entered e.g.
 }
 ```
 
-In this example the button `"b"` object contains a single definition of a
+In this example the digital input `"b"` object contains a single definition of a
 button connected to GPIO 0 (`"g": 0`) and configured with a press type of
 `Hold for 8 seconds` (`"t": 5`).
 
-To understand more about defining button inputs refer to
-[buttons declarations](Accessory-Configuration#Buttons).
+To understand more about defining digital inputs refer to
+[digital input declarations](Accessory-Configuration#Digital-Inputs-Array).
 
 
-## Button Filter
+## Digital Input Filter
 
 | Name | Value | Description |
 |:----:|:-----:|:---|
 | "f" | 10 | **Soft debounce (_default_)**
 
-The button filter `"f"` can be set to any integer value between 10 (soft)
-and 210 (hard) to avoid interference such as debounce from the button when
+The digital input filter `"f"` can be set to any integer value between 10 (soft)
+and 210 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
-**NOTE: The button filter value is used for all buttons defined in the JSON
+**NOTE: The digital input filter value is used for all inputs defined in the JSON
 configuration.**
 
 

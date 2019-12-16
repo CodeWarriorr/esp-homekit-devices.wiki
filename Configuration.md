@@ -1,5 +1,5 @@
 To configure your device, it is necessary to create a JSON string that contains
-all information about accessories, GPIOs, button, relays, sensors, LEDs,
+all information about accessories, GPIOs, buttons, relays, sensors, LEDs,
 displays...
 
 The JSON data has two sections:

@@ -3,16 +3,17 @@ available on your device.
 
 | Section | Name | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | Teh actions perferformed by the device
-| [Buttons](#Buttons) | "b" | The buttons available on the device
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [Digital Inputs Array](#Digital-Inputs-Array) | "b" | The inputs available on the device
 | [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
-| [Accessory Type](#Accessory-Type) | "t" | The phyiscal type of the accessory
+| [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
 
 Each element of the array is made of an accessory type
-definition, a set of actions to perform when buttons are pressed and the buttons
-that cause the actions to occur. Multiple accessories can be defined for the same
-device. A configuration file should have the following layout e.g.
+definition, a set of actions to perform when digital inputs change state and the
+digial inputs that cause the actions to occur.
+Multiple accessories can be defined for the same device.
+A configuration file should have the following layout e.g.
 
 ```
 {
@@ -21,7 +22,7 @@ device. A configuration file should have the following layout e.g.
     {                  <-- First accessory
       "0": { ... },    <-- Action definition
       "1": { ... },    <-- Action definition
-      "b": [{ ... }]   <-- Button definitions
+      "b": [{ ... }]   <-- Digital definitions
       "k": 0           <-- Kill Switches
       "f0": [{ ... }]  <-- HomeKit Notifications
     },
@@ -33,7 +34,7 @@ device. A configuration file should have the following layout e.g.
 The above outline example shows the layout for the configuration settings.
 The first accessory has been expanded to show the different objects that can be
 defined for an accessory. The documentation below details the generic information,
-but refer to each specific device type to understand the actions, buttons and
+but refer to each specific device type to understand the actions, digial inputs and
 notifications available for it.
 
 
@@ -226,11 +227,11 @@ in the details of each accessory, in the "**HomeKit Notifications**" section. Ch
 this section in each accessory to determine the valid values that can be used.
 
 
-# Buttons
-Buttons are contained within the `"b"` object and are an array of objects defining
-the GPIO the button uses, configuration of the GPIO e.g. whether or not
-it needs a pull up resistor, and the state of the button input e.g. normal or
-inverted signal.
+# Digital Inputs Array
+Digital inputs array e.g. buttons, are contained within the `"b"` object and
+are an array of objects defining the GPIOs the inputs use,
+configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
+the state of the input e.g. normal or inverted signal.
 
 ```json
 {
@@ -253,8 +254,9 @@ In the above example the button is attached to GPIO 0 (`"g": 0`), the internal
 GPIO pull-up resistor is enabled (`"p": 1`), the GPIO logic is not inverted
 (`"i": 0`) and the button is activated by a single press (`"t": 1`).
 
-**NOTE: The example above has entries for the default values. It is recommended these are ommitted
-in an actual configuration as it will result in a smaller in size and use less memory.**
+**NOTE: The example above has entries for the default values. It is recommended
+these are ommitted in an actual configuration as it will result in a smaller in
+size and use less memory.**
 
 These options are explained in more detail below.
 
@@ -265,8 +267,8 @@ These options are explained in more detail below.
 |:----:|:-----:|:---
 | "g" | integer | GPIO connected to the digial input source
 
-This option is mandatory for each button definition and must contain the GPIO
-number of the input the button is connected to.
+This option is mandatory for each digital input definition and must contain the GPIO
+number the input is connected to.
 
 
 ## Internal Pull-Up Resistor
@@ -276,7 +278,7 @@ number of the input the button is connected to.
 | "p" | 0 | No pull-up resistor required
 | | 1 | **Enable pull-up resistor on GPIO input (_default_)**
 
-Depending on the hardware attached to a button GPIO there may be a need for
+Depending on the hardware attached to a GPIO there may be a need for
 enabling an internal pull-up resistor. The `"p"` option can be used to enable /
 disable the pull-up.
 
@@ -290,7 +292,7 @@ disable the pull-up.
 
 With some peripherals and hardware the actual GPIO signal may need to be inverted
 to ensure the correct action is performed when the GPIO changes state. This is
-normal for buttons that are active _low_.
+normal for digital inputs that are active _low_.
 The `"i"` option can be used to invert / leave the input signal.
 
 
@@ -305,7 +307,7 @@ The `"i"` option can be used to invert / leave the input signal.
 | | 4 | Very long press
 | | 5 | Hold press during 8 seconds
 
-This option defines the type of press required on the button to initiate an action.
+This option defines the type of press required on an input to initiate an action.
 
 You can have the same digital input / GPIO with different press types
 attached to different accessories or functions.
@@ -330,7 +332,7 @@ type `"t": 1` is triggered (**_the default type_**)
 
 
 ## State Inputs
-Additionally an accessory can have button(s) or binary input(s) associated with
+Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a defined action is
 triggered.
 
@@ -380,7 +382,7 @@ press.
 Either a `door is closing and receives opening order`
 action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"4"'`.
 
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this option.
 
 

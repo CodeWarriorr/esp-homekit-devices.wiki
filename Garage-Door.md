@@ -107,15 +107,16 @@ The initial state that a garage enters on boot can be set using the
 | "f7" | Indicates that there is obstruction
 | "f8" | Emergency stop
 
-Additionally an accessory can have button(s) or binary input(s) associated with
+Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When this state occurs a fixed HomeKit event is triggered.
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-## Buttons
-Each switch accessory must have a button(s), or binary input(s) defined to invoke the
+
+## Digital Inputs Array
+Each switch accessory must have a button(s), or digital input(s) defined to invoke the
 specified actions. The `"b"` option is used to define these.
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this mandatory option.
 

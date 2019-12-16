@@ -65,13 +65,13 @@ HomeKit.
 | "f1" | Double press event
 | "f2" | Long press event
 
-Additionally an accessory can have button(s) or binary input(s) associated with
+Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a fixed HomeKit event is
 triggered.
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Buttons](Accessory-Configuration#buttons) for details on how to define
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
 this option.
 
