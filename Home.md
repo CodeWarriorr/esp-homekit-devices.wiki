@@ -1,12 +1,24 @@
 # ESP HomeKit Devices
 
-Add native HomeKit support, OTA updates and some custom settings to any device with an ESP8266 chip. This means that bridges like HomeBridge are not necessary.
+Add native HomeKit support, OTA updates and some custom settings to any device
+with an ESP8266 chip. This means that bridges like HomeBridge are not necessary.
 
-This project uses the Apple HomeKit accessory server library [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from [@MaximKulkin](https://github.com/maximkulkin) for [ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos). And it uses the OTA update system [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager) from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
+This project uses the Apple HomeKit accessory server library
+[ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from
+[@MaximKulkin](https://github.com/maximkulkin) for
+[ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos). And it uses the
+OTA update system
+[Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager)
+from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
-This work is focused on any device that uses an esp8266 chip, like Sonoff, Shelly, and custom devices. Any suggestion is welcome, but only official Apple HomeKit characteristics will be considered (Those that work with stock Apple Home App), and custom HomeKit characteristics that use third-party Apps will be rejected.
+This work is focused on any device that uses an esp8266 chip, like Sonoff,
+Shelly, and custom devices. Any suggestion is welcome, but only official Apple
+HomeKit characteristics will be considered (Those that work with stock Apple
+Home App), and custom HomeKit characteristics that use third-party Apps will
+be rejected.
 
-Although already forbidden by the sources and subsequent licensing, it is not allowed to use or distribute this software for a commercial purpose.
+Although already forbidden by the sources and subsequent licensing, it is not
+allowed to use or distribute this software for a commercial purpose.
 
 <img src="https://raw.githubusercontent.com/AchimPieters/ESP8266-HomeKit-Fountain-light/master/Images/apple_logo.png" width="20"/>
 
@@ -17,14 +29,18 @@ Although already forbidden by the sources and subsequent licensing, it is not al
 ###### Copyright © 2019 Apple Inc. All rights reserved.
 
 ### [Home Accessory Architect Firmware](Home-Accessory-Architect)
+
 [![downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](Home-Accessory-Architect)
 
-It is an advanced firmware that lets you to configure any kind of device using a JSON string.
+It is an advanced firmware that lets you to configure any kind of device using
+a JSON string.
 
 ## Helping and Supporting
+
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/ravensystem)
 
-All kind of help is welcome. Feedbacks of new devices, testing, documentation about hardware...
+All kind of help is welcome. Feedbacks of new devices, testing, documentation
+about hardware...
 
 ## Official Twitter and Chat
 
@@ -41,6 +57,7 @@ All kind of help is welcome. Feedbacks of new devices, testing, documentation ab
 [![Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.gg/v8hyxj2)
 
 ## About issues
-- Before opening a new issue, check if there is another of same topic.
-- If you have bugs, please, attach a .txt file with logs. Read [how to capture logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
 
+- Before opening a new issue, check if there is another of same topic.
+- If you have bugs, please, attach a .txt file with logs. Read [how to capture
+  logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)

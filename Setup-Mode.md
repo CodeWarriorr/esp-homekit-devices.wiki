@@ -6,6 +6,7 @@ similar to the following:
 **NOTE: "⟲ WiFi Networks" will search for & show a list of networks discoverable by your device**
 
 This mode is used to configure the device and you can perform the following:
+
 - [Change WiFi settings](#change-WiFi-network)
 - [Input / Edit JSON configuration string](#Inputting-Configuration)
 - [Reset HomeKit ID](#Reset-HomeKit-ID)
@@ -16,8 +17,8 @@ This mode is used to configure the device and you can perform the following:
 _**NOTE: If an invalid JSON string or no JSON string is detected during boot,
 the device will enter setup mode automatically.**_
 
-
 # Device Connection
+
 If a device is already configured for a WiFi network then once it is in setup
 mode you can access  its webGUI by connecting to the device IP address or its
 hostname `http://HAA-XXXXXX` e.g. http://HAA-123CB7 (Note: some routers may
@@ -31,8 +32,8 @@ The [OTA Update](#Request-OTA-Update) & [Auto OTA Updates](#Automatic-OTA-Update
 options are only valid if you installed the initial firmware using the
 [OTA method](Installation#Installation-with-OTA).
 
-
 # Entering Setup Mode
+
 To enter setup mode, you must quickly toggle any action switch/button 8 times
 (physical or from Home App). You can secure this method by
 [declaring a time](General-Configuration#Enter-Setup-Mode-Timer) after device
@@ -43,8 +44,8 @@ Additionally, you can declare a [physical method to enter setup mode](General-Co
 **Emergency Setup Mode:** If a device has its power cut or freezes within 3
 seconds of boot, next time it boots it will go directly to setup mode.
 
-
 # Change WiFi Network
+
 The setup mode page presents a list of WiFi networks within range of the device.
 The list can be refreshed by clicking the `⟲ WiFi Networks` button. If you want
 to change the network the device currently connects to on boot then select one
@@ -54,13 +55,13 @@ If your SSID is hidden then you can enter its details manually by clicking on th
 `Enter SSID manually` button. You will then be prompted to enter an SSID and a
 password. Make sure you enter both correctly.
 
-
 ## Reconnecting to WiFi Network
+
 If the WiFi network becomes unreachable, the device will continually retry its
 connection until it becomes available again.
 
-
 # Inputting Configuration
+
 Device configuration is set by inputting a JSON configuration string into the
 Setup Mode page. See the section on [Configuration](Configuration) for details
 on how to create the configuration string. Ideally you will have used something
@@ -74,6 +75,7 @@ The above image shows Setup Mode with a configuration string entered and ready
 for `Save` to be pressed.
 
 # Reset HomeKit ID
+
 When you make edits to your JSON configuration that involve changes to the
 accessory type or number of used accessories you will have to remove & re-add
 your device from HomeKit and the Home App.
@@ -90,31 +92,31 @@ this procedure:
 4. Select `Save`
 5. Pair the device with your Home App again
 
-
 # Remove WiFi Settings
+
 You can remove any currently saved WiFi settings by enabling the
 `Remove WiFi Settings` option and then clicking `Save`.
 The device will remove any previously stored SSID and password then reboot.
 As no WiFi settings will be available on reboot the device will immediately
 enter `Setup Mode`.
 
-
 # Request OTA Update
+
 A manual request for an OTA update can be performed by enabling the `OTA Update`
 option and then clicking `Save`.
 The device will then check the configured OTA repository for an updated firmware,
 download it if available and then restart.
 
-
 # Automatic OTA Updates
+
 Enabling the `Auto OTA Updates` option causes the firmware to search for an OTA
 update from the configured OTA repository every time the setup mode is selected and
 the setup webpage has not been loaded in a browser within 90 seconds.
 
-**NOTE: The search is only performed if the original firmware was installed using the
-OTA procedure.**
-
+**NOTE: The search is only performed if the original firmware was installed
+using the OTA procedure.**
 
 # Saving Changes
+
 Clicking `Save` will save any changes you have made while in setup mode,
 apply them and reboot the device to use them.

@@ -4,15 +4,15 @@ A HomeKit Thermostat. It requires a compatible sensor.
 |:----:|:------------|
 | 21 | Thermostat
 
-
 ## Example
 
 ```json
 ```
+
 **TODO: Add an example here when you understand this more**
 
-
 ## Sensor Type
+
 A variety of one-wire sensors are available and supported by HAA.
 
 | Name | Type | Description |
@@ -22,7 +22,6 @@ A variety of one-wire sensors are available and supported by HAA.
 | | 3 | DS18B20
 | | 4 | Si7021
 
-
 ## Digital Input GPIO
 
 | Name | Value | Description |
@@ -31,7 +30,6 @@ A variety of one-wire sensors are available and supported by HAA.
 
 Home Accessory Architect only supports one-wire temperature sensors.
 This is a mandatory option that specifies the GPIO the sensor is attached to.
-
 
 ## Actions
 
@@ -47,8 +45,8 @@ This is a mandatory option that specifies the GPIO the sensor is attached to.
 Multiple actions are supported by a thermostat. The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-
 ## HomeKit Notifications
+
 The list of notifications supported by a switch are as follows:
 
 | Value | Notification |
@@ -69,7 +67,6 @@ When a change of state occurs with the device a notification will be sent to
 HomeKit.
 **TODO: Add examples and descriptions of what these notification are**
 
-
 ## Initial State
 
 | Name | State | Description |
@@ -82,7 +79,6 @@ HomeKit.
 | | 6 | Opposite to last state before restart
 
 The initial state that a switch enters on boot can be set using the `"s"` option.
-
 
 ## Temperature Offset
 
@@ -98,7 +94,6 @@ offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
-
 ## Thermostat Type
 
 | Name | Type | Description |
@@ -110,7 +105,6 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 The `"w"'` option is used to select the type of thermostat controlled by the
 device.
 
-
 ## Minimum Temperature
 
 | Name | Value | Description |
@@ -121,7 +115,6 @@ device.
 The `"m"` option is used to set the minimum temperature in ºC you can set. The
 value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 
-
 ## Maximum Temperature
 
 | Name | Value | Description |
@@ -131,7 +124,6 @@ value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 
 The `"x"` option is used to set the maximum temperature in ºC you can set. The
 value is a floating point variable accurate to 2 decimal places e.g. 10.04.
-
 
 ## Temperature Deadband to adjust how thermostat works
 
@@ -144,7 +136,6 @@ The `"d"` option is used to set the temperature deadband in ºC  to adjust how
 thermostat works. The value is a floating point variable accurate to 2 decimal
 places e.g. 10.04.
 
-
 # Sensor Polling Time
 
 | Name | Value | Description |
@@ -156,13 +147,12 @@ The thermostat temperature is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
 specified then the sensor will be polled once every 30 seconds.
 
-
 ## Digital Inputs Array
-Each thermostat accessory must have a button(s), or digital input(s) defined to invoke the
-specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this mandatory option.
 
+Each thermostat accessory must have a button(s), or digital input(s) defined
+to invoke the specified actions. The `"b"` option is used to define these.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this mandatory option.
 
 ## State Inputs
 
@@ -186,8 +176,8 @@ type `3` is selected (`"w": 3`)**
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.

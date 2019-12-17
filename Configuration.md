@@ -10,8 +10,10 @@ The JSON data has two sections:
 | [Accessories](Accessory-Configuration) | "a" | Section containing all the accessory objects controlled by the device |
 
 ## JSON Layout
+
 The JSON configuration is made of up two distinct sections:
-```
+
+``` text
 {
   "c": {
     // Configuration options

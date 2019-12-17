@@ -4,7 +4,6 @@ A HomeKit Lock Mechanism.
 |:----:|:------------|
 | 4 | Lock Mechanism
 
-
 ## Example
 
 ```json
@@ -19,12 +18,13 @@ A HomeKit Lock Mechanism.
   }]
 }
 ```
+
 This is an example of a lock mechanism... ???
 
 **TODO: Add a specific lock mechanism example**
 
-
 ## Actions
+
 A lock mechanism has two actions.
 
 | Action | Press | Description |
@@ -36,6 +36,7 @@ The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
 ## HomeKit Notifications
+
 The list of notifications supported by a switch are as follows:
 
 | Value | Notification |
@@ -50,7 +51,6 @@ notify the device to make a state change.
 When a change of state occurs with the device a notification will be sent to
 HomeKit.
 
-
 ## Initial State
 
 | Name | State | Description |
@@ -63,7 +63,6 @@ HomeKit.
 
 The initial state that a lock mechanism enters on boot can be set using the
 `"s"` option.
-
 
 ## State Inputs
 
@@ -79,9 +78,8 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
-
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.
 
 ## Inching
 
@@ -90,4 +88,3 @@ this option.
 | "i" | 0.02 to very large | The time in seconds to wait
 
 See [Inching](Accessory-Configuration#inching) for details of this option.
-

@@ -1,8 +1,13 @@
-A HomeKit Garage Door accessory. This can be used to manage your actual garage door driver, or be a stand-alone fully working driver.
+A HomeKit Garage Door accessory. This can be used to manage your actual garage
+door driver, or be a stand-alone fully working driver.
 
-If you don't use any sensor, or use only one, working time will be used to determine door state. If you use both sensors (for open and close: "f2" to "f5"), working time will be used as security measure alerting like a obstruction is detected if door does not complete operation before working time.
+If you don't use any sensor, or use only one, working time will be used to
+determine door state. If you use both sensors (for open and close: "f2"
+to "f5"), working time will be used as security measure alerting like a
+obstruction is detected if door does not complete operation before working time.
 
-When an obstruction is detected, door stops and can not be operated until obstruction is removed.
+When an obstruction is detected, door stops and can not be operated until
+obstruction is removed.
 
 | Type | Device Type |
 |:----:|:------------|
@@ -26,10 +31,11 @@ When an obstruction is detected, door stops and can not be operated until obstru
   }]
 }
 ```
+
 **TODO: Document a specific garage door example**
 
-
 ## Actions
+
 A garage door has a number of actions as documented below:
 
 | Name | Action | Description |
@@ -49,7 +55,6 @@ A garage door has a number of actions as documented below:
 The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-
 ## Door Opening Time
 
 | Name | Value | Description |
@@ -60,8 +65,8 @@ The [digital output array](Accessory-Configuration#digital-output-array)
 This option specifies the time needed for the garage door to completely open.
 It is an integer (no decimals).
 
-
 ## HomeKit Notifications
+
 The list of notifications supported by a garage door are as follows:
 
 | Value | Notification |
@@ -79,7 +84,6 @@ notify the device to make a state change.
 When a change of state occurs with the device a notification will be sent to
 HomeKit.
 
-
 ## Initial State
 
 | Name | State | Description |
@@ -91,7 +95,6 @@ HomeKit.
 
 The initial state that a garage enters on boot can be set using the
 `"s"` option.
-
 
 ## State Inputs
 
@@ -113,10 +116,10 @@ a specific state. When this state occurs a fixed HomeKit event is triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-
 ## Digital Inputs Array
-Each switch accessory must have a button(s), or digital input(s) defined to invoke the
-specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this mandatory option.
 
+Each switch accessory must have a button(s), or digital input(s) defined to
+invoke the specified actions. The `"b"` option is used to define these.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define
+this mandatory option.

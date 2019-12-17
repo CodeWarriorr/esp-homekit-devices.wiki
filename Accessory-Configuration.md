@@ -11,11 +11,11 @@ available on your device.
 
 Each element of the array is made of an accessory type
 definition, a set of actions to perform when digital inputs change state and the
-digial inputs that cause the actions to occur.
+digital inputs that cause the actions to occur.
 Multiple accessories can be defined for the same device.
 A configuration file should have the following layout e.g.
 
-```
+``` text
 {
   "c": { ... },        <-- Configurarion definition
   "a": [
@@ -31,12 +31,12 @@ A configuration file should have the following layout e.g.
   ]
 }
 ```
+
 The above outline example shows the layout for the configuration settings.
 The first accessory has been expanded to show the different objects that can be
 defined for an accessory. The documentation below details the generic information,
 but refer to each specific device type to understand the actions, digial inputs and
 notifications available for it.
-
 
 # Accessory Type
 
@@ -45,7 +45,6 @@ type of device that the hardware supports e.g. switch, sensor, thermostat etc.
 
 Refer to the list of [accessory types](Accessory-Types) to determine the value
 to use for the `"t"` option.
-
 
 # Actions
 
@@ -68,8 +67,9 @@ Action definitions consist of one or more action types:
 **NOTE: In any action you can either define a copy action `"a"` or a combination
 of other action types, but not both.**
 
-### Example 1:
-```json
+### Example 1
+
+``` json
 {
   "c": { "l": 13 },
   "a": [{
@@ -91,8 +91,9 @@ For the example the device type [`"t": 1`](Accessory-Types), the value
 included for clarity, but as they are the default values they can be omitted
 from the config to save device memory.
 
-### Example 2:
-```json
+### Example 2
+
+``` json
 {
   "c": { "l": 13 },
   "a": [
@@ -115,8 +116,9 @@ sends a notification with value `1` to the 3rd accessory in the list.
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
 
-### Example 3:
-```json
+### Example 3
+
+``` json
 {
   "c": {},
   "a": [{
@@ -132,7 +134,6 @@ have not been shown**
 In this the third action `"2"` is the same as the second action `"0"`.
 Using the `"a"` shortcut to copy an action reduces the size of the JSON
 configuration string.
-
 
 ## Digital Output Array
 
@@ -164,7 +165,6 @@ This option is mandatory for each action defined. The `"g"` specifies a GPIO
 to use as the digital output for the action performed e.g. `"g": 12` specifies
 GPIO 12 to be used as the digital output.
 
-
 ### Value
 
 | Name | Value | Description
@@ -175,7 +175,6 @@ GPIO 12 to be used as the digital output.
 This option specifies the level to drive the GPIO output pin. Driving the pin low
 normally results in an "_off_" state and a high normally results in an "_on_"
 state.
-
 
 ### Inching
 
@@ -190,7 +189,6 @@ seconds e.g. `{ "i": 1.34 }` will result in a period of 1.34 seconds elapsing
 before the output pin is returned to its previous state.
 The time can be specified in hundreths of seconds.
 **NOTE: Positive values only are allowed**
-
 
 ## Accessory Notifications
 
@@ -208,8 +206,8 @@ of notifications can be created `{"m": [{"g": 2, "v": 1}, {"g": 1, "v": 0}]}`. I
 more than one notification is contained in the list then the nofications will be
 sent in the order they appear in the list.
 
-
 ### Target Accessory Number
+
 The target accessory number is the index into the list of accessories in the `"a"`
 object. The target accessory index number begins with `1` i.e. the first accessory
 in the `"a"` object.
@@ -220,20 +218,21 @@ specifies the first accessory and a value of _`n`_ specifies the last accessory.
 The accessory number is specified using the `"g"` option.
 
 ### Target Accessory Value
+
 The target accessory value is the value to send as part of the HomeKit notification.
 
 The value of the `"v"` option is determined by the accessory type and is defined
 in the details of each accessory, in the "**HomeKit Notifications**" section. Check
 this section in each accessory to determine the valid values that can be used.
 
-
 # Digital Inputs Array
+
 Digital inputs array e.g. buttons, are contained within the `"b"` object and
 are an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
 the state of the input e.g. normal or inverted signal.
 
-```json
+``` json
 {
   "c": {},
   "a": [{
@@ -255,11 +254,10 @@ GPIO pull-up resistor is enabled (`"p": 1`), the GPIO logic is not inverted
 (`"i": 0`) and the button is activated by a single press (`"t": 1`).
 
 **NOTE: The example above has entries for the default values. It is recommended
-these are ommitted in an actual configuration as it will result in a smaller in
+these are omitted in an actual configuration as it will result in a smaller in
 size and use less memory.**
 
 These options are explained in more detail below.
-
 
 ## Digital Input GPIO
 
@@ -269,7 +267,6 @@ These options are explained in more detail below.
 
 This option is mandatory for each digital input definition and must contain the GPIO
 number the input is connected to.
-
 
 ## Internal Pull-Up Resistor
 
@@ -282,7 +279,6 @@ Depending on the hardware attached to a GPIO there may be a need for
 enabling an internal pull-up resistor. The `"p"` option can be used to enable /
 disable the pull-up.
 
-
 ## Inverted Digital Input
 
 | Name | Value | Description
@@ -294,7 +290,6 @@ With some peripherals and hardware the actual GPIO signal may need to be inverte
 to ensure the correct action is performed when the GPIO changes state. This is
 normal for digital inputs that are active _low_.
 The `"i"` option can be used to invert / leave the input signal.
-
 
 ## Press Type
 
@@ -312,8 +307,9 @@ This option defines the type of press required on an input to initiate an action
 You can have the same digital input / GPIO with different press types
 attached to different accessories or functions.
 
-### Example:
-```json
+### Example
+
+``` json
 {
   "c": { "l": 13 },
   "a": [{
@@ -330,8 +326,8 @@ types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
 
-
 ## State Inputs
+
 Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a defined action is
 triggered.
@@ -341,9 +337,9 @@ e.g. `"f0"`).
 Each device has its own set of actions and these are mapped to the state inputs.
 Check the device page for details of the specific states.
 
+### Example 1
 
-### Example 1:
-```json
+``` json
 {
   "c": { "l": 13 },
   "a": [{
@@ -358,9 +354,9 @@ In this fictitious example of a lock mechanism fixed state `"f0"` is defined as 
 double press on the button connected to GPIO `14`. When the button is double
 pressed action `"0"` will be triggered.
 
+### Example 2
 
-### Example 2:
-```json
+``` json
 {
   "c": { "l": 13 },
   "a": [{
@@ -375,6 +371,7 @@ pressed action `"0"` will be triggered.
   }]
 }
 ```
+
 In this example of a garage door fixed state `"f3"` is defined for a garage door
 as being when the button/sensor connected to GPIO `14` is released (goes high) and
 `"f4"` is defined as being when the button/sensor is pressed (goes low)
@@ -382,9 +379,8 @@ press.
 Either a `door is closing and receives opening order`
 action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"4"'`.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
-
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.
 
 # Kill Switch
 
@@ -400,7 +396,7 @@ or a part of its functions e.g. `"k": 1` will create an additional switch
 within the HomeApp for this accessory. All actions of this accessory will then
 work when the _Kill Switch_ is enabled.
 
-```json
+``` json
 {
   "c":{ "l":13 },
   "a":[{
@@ -411,6 +407,7 @@ work when the _Kill Switch_ is enabled.
   }]
 }
 ```
+
 In this example a secure kill switch has been added to the first accessory. When
 viewed in the HomeApp an extra switch will show up that can be used to disable
 operation of the accessory defined in this device.
@@ -419,5 +416,6 @@ operation of the accessory defined in this device.
 with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**
 
 # Next
+
 Now you know all about Accessory Configuration it is time to discover
 [Accessory Types](Accessory-Types)

@@ -7,7 +7,6 @@ are grouped here.
 | 23 | Humidity Sensor
 | 24 | Temperature & Humidity Sensor
 
-
 ## Example
 
 ```json
@@ -28,6 +27,7 @@ are grouped here.
   }]
 }
 ```
+
 This is an example of a Sonoff TH10 unit with a temperature & humidity sensor
 connected to GPIO 14 and an LED connected to GPIO 13 (`"l": 13`).
 The device also has a switch output (`"t": 1`) connected to GPIO 12 with
@@ -48,8 +48,8 @@ action `"0"` will be performed because of the inching time option (`"i": 10`)
 default options but are included to make the example more readable:**
 `"t": 1`, `"v": 0` & `"j": 30`
 
-
 ## Sensor Type
+
 A variety of one-wire sensors are available and supported by HAA.
 
 | Name | Type | Description |
@@ -64,7 +64,6 @@ Sonoff product and older types branded as ASAIR and other names.
 The older types should be configured as DHT22 Type 1 `"n": 2` and the newer Sonoff
 branded type should be configured as a DHT22 Type 2 `"n": 4`.
 
-
 ## Digital Input GPIO
 
 | Name | Value | Description |
@@ -74,7 +73,6 @@ branded type should be configured as a DHT22 Type 2 `"n": 4`.
 Home Accessory Architect only supports one-wire temperature and humidity sensors.
 This is a mandatory option that specifies the GPIO the sensor is attached to.
 
-
 ## Actions
 
 | Action | State | Description |
@@ -82,7 +80,6 @@ This is a mandatory option that specifies the GPIO the sensor is attached to.
 | "5" | Sensor Error | Action to perform when there is a sensor error
 
 Temperature and humidity sensors only have one action.
-
 
 ## Sensor Polling Time
 
@@ -94,7 +91,6 @@ Temperature and humidity sensors only have one action.
 A temperature and/or humidity sensor is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
 specified then the sensor will be polled once every 30 seconds.
-
 
 ## Temperature Offset
 
@@ -111,7 +107,6 @@ option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
-
 
 ## Humidity Offset
 

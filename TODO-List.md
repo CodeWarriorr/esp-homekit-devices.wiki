@@ -1,6 +1,7 @@
 ## Home Accessory Architect
 
 #### Next versions:
+
 - Window covers (rolling shutters)
 - IR commands
 - HTTP GET commands

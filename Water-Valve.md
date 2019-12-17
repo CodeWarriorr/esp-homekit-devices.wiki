@@ -4,7 +4,6 @@ A HomeKit water valve.
 |:----:|:------------|
 | 20 | Water Value
 
-
 ## Example
 
 ```json
@@ -19,10 +18,10 @@ A HomeKit water valve.
   }]
 }
 ```
+
 This is an example of a water valve... ???
 
 **TODO: Add a specific water valve example**
-
 
 # Sensor Type
 
@@ -35,7 +34,6 @@ This is an example of a water valve... ???
 
 A variety of one-wire sensors are available and supported by HAA.
 
-
 ## Actions
 
 | Name | Action | Description |
@@ -46,8 +44,8 @@ A variety of one-wire sensors are available and supported by HAA.
 A water valve has two actions. The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-
 ## HomeKit Notifications
+
 The list of notifications supported by a water valve are as follows:
 
 | Value | Notification |
@@ -62,7 +60,6 @@ notify the device to make a state change.
 When a change of state occurs with the device a notification will be sent to
 HomeKit.
 
-
 ## Initial State
 
 | Name | State | Description |
@@ -75,7 +72,6 @@ HomeKit.
 
 The initial state that a water valve enters on boot can be set using the
 `"s"` option.
-
 
 ## Maximum Use Time
 
@@ -94,7 +90,6 @@ use time has elapsed.
 
 **TODO: Find out what happens to the timer is the device is rebooted**
 
-
 ## State Inputs
 
 | Name | Event |
@@ -109,8 +104,8 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.
 
 ## Inching
 
@@ -119,4 +114,3 @@ this option.
 | "i" | 0.02 to very large | The time in seconds to wait
 
 See [Inching](Accessory-Configuration#inching) for details of this option.
-

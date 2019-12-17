@@ -7,23 +7,23 @@ color, RGB or RGBW.
 |:----:|:------------|
 | 30 | Lightbulb
 
-
 ## Example
 
 ```json
 ```
+
 **TODO: Add an example here when you understand this more**
 
-
 ## Auto Dimmer
+
 The lightbulb device has an automatic dimmer function that will continuously
 apply the next brightness step, with a delay between each step.
 
 To activate it, ensure that light is on. Then, toggle twice switch or double
 press button. To stop, press it again once.
 
-
 ## GPIO Channels
+
 Depending on the lightbulb type connected to the device you will need to define
 the GPIO channels to control it. Available channels are:
 
@@ -45,8 +45,8 @@ The rules for setting these channels are as follows:
 
 **NOTE: A two colour light is a light with 2 channels to enable a colour temperature**
 
-
 ## RGBW Factor
+
 Define the factor to be applied to the color target value.
 
 Available factors are:
@@ -64,7 +64,6 @@ to `∞`.
 The value for each factor uses is a floating point value, accurate to 2 decimal
 places e.g. 1.14
 
-
 ## Colour Transition Step
 
 | Name | Value | Description |
@@ -74,7 +73,6 @@ places e.g. 1.14
 
 The `"p"` option defines the colour step value. This is the increment that will be
 applied to a colour value each time a step is requested.
-
 
 ## Automatic Dimmer Step Delay
 
@@ -88,7 +86,6 @@ dimmer step.
 
 The option uses is a floating point value, accurate to 2 decimal places e.g. 1.14
 
-
 ## Automatic Dimmer Step
 
 | Name | Value | Description |
@@ -99,8 +96,8 @@ The option uses is a floating point value, accurate to 2 decimal places e.g. 1.1
 The `"e"` defines the brightness step percentage that will be applied to each
 automatic dimmer step.
 
-
 ## Actions
+
 | Action | State | Description |
 |:------:|:------|:------------|
 | "0" | Off | The default action after boot unless the Initial State has been set
@@ -109,8 +106,8 @@ automatic dimmer step.
 A lightbulb has two actions. The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-
 ## HomeKit Notifications
+
 The list of notifications supported by a lightbulb are as follows:
 
 | Value | Notification |
@@ -125,8 +122,8 @@ notify the device to make a state change.
 When a change of state occurs with the device a notification will be sent to
 HomeKit.
 
-
 ## Initial State
+
 The initial state that a switch enters on boot can be set using the `"s"` option.
 See the table below for a list of possible initial states.
 
@@ -138,13 +135,12 @@ See the table below for a list of possible initial states.
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
 
-
 ## Digital Inputs Array
-Each switch accessory must have a button(s), or digital input(s) defined to invoke the
-specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this mandatory option.
 
+Each switch accessory must have a button(s), or digital input(s) defined to
+invoke the specified actions. The `"b"` option is used to define these.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this mandatory option.
 
 ## State Inputs
 
@@ -162,5 +158,5 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.

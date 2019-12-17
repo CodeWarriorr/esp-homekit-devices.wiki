@@ -6,7 +6,6 @@ set of options available to them.
 | 1 | Switch
 | 2 | Outlet
 
-
 ## Example
 
 ```json
@@ -20,6 +19,7 @@ set of options available to them.
   }]
 }
 ```
+
 This is an example of a Sonoff Basic unit configured as a switch (`"t": 1`),
 using GPIO 12 as the digital output to control the power relay in the device.
 The LED is defined as being connected to GPIO 13. A button is also defined
@@ -39,7 +39,6 @@ strip.
 default options but are included to make the example more readable:**
 `"t": 1` & `"v": 0`
 
-
 ## Actions
 
 | Name | Action | Description |
@@ -50,8 +49,8 @@ default options but are included to make the example more readable:**
 A switch has two actions. The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-
 ## HomeKit Notifications
+
 The list of notifications supported by a switch are as follows:
 
 | Value | Notification |
@@ -66,7 +65,6 @@ notify the device to make a state change.
 When a change of state occurs with the device a notification will be sent to
 HomeKit.
 
-
 ## Initial State
 
 | Name | State | Description |
@@ -79,13 +77,12 @@ HomeKit.
 
 The initial state that a switch enters on boot can be set using the `"s"` option.
 
-
 ## Digital Inputs Array
-Each switch accessory must have a button(s), or digital input(s) defined to invoke the
-specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this mandatory option.
 
+Each switch accessory must have a button(s), or digital input(s) defined to
+invoke the specified actions. The `"b"` option is used to define these.
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this mandatory option.
 
 ## State Inputs
 
@@ -101,9 +98,8 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
-
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.
 
 ## Inching
 
@@ -112,7 +108,6 @@ this option.
 | "i" | 0.02 to very large | The time in seconds to wait
 
 See [Inching](Accessory-Configuration#inching) for details of this option.
-
 
 ## Maximum Use Time
 

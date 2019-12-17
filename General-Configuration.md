@@ -13,8 +13,8 @@ This section is optional, and default values will be used if you don't use it.
 | [Custom PWM](#Custom-PWM-Frequency) | "q" | none | Enable custom PWM frequencies
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
 
-Each of the above configuration options are described below, along with their default values
-
+Each of the above configuration options are described below, along with their
+default values
 
 ## Log Output
 
@@ -27,7 +27,6 @@ Enable / Disable UART log output for debug. Enabling log output is only useful
 if you have connected your PC serial port to the device UART. Leave this option
 as the default unless you are debugging a device.
 
-
 ## Status LED
 
 | Name | Value | Description |
@@ -37,7 +36,6 @@ as the default unless you are debugging a device.
 
 Set the GPIO pin used for LED status information. If you are using Sonoff
 devices the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
-
 
 ## Invert Status LED Signal
 
@@ -51,7 +49,6 @@ GPIO is usually active low, so you will need to invert the output of the GPIO
 in order to ensure the LED lights when enabling the output e.g. `{"i": 1}`,
 but since the default is `1` this option can be omitted from the string to save
 device memory.
-
 
 ## Buttons to Invoke Setup Mode
 
@@ -80,7 +77,6 @@ button connected to GPIO 0 (`"g": 0`) and configured with a press type of
 To understand more about defining digital inputs refer to
 [digital input declarations](Accessory-Configuration#Digital-Inputs-Array).
 
-
 ## Digital Input Filter
 
 | Name | Value | Description |
@@ -93,7 +89,6 @@ pressed.
 
 **NOTE: The digital input filter value is used for all inputs defined in the JSON
 configuration.**
-
 
 ## Custom Hostname
 
@@ -128,7 +123,6 @@ boot, the name will be `HAA-XXXXXX`.**
 
 **TODO: Check what is meant by special characters**
 
-
 ## Custom PWM Frequency
 
 | Name | Value | Description |
@@ -139,7 +133,6 @@ This option enables the setting of a custom PWM frequency. The value can be set
 from 1 to 65535. There is no default.
 
 **TODO: Add some text here to explain why the user would want to set a custom PWM**
-
 
 ## Setup Mode Timer
 
@@ -163,10 +156,10 @@ not be able to enter setup mode without rebooting the device.
   }
 }
 ```
+
 In this example the Setup Mode Timer has been set to `10 seconds` (`"m": 10`).
 Beware not to set it to a value to less than 8 if you are using option `"b"`
 with a long press button of 8 seconds (`"t": 5`)...
-
 
 ## Enable HomeKit Server
 
@@ -180,7 +173,6 @@ of the device. Doing this will stop all HomeKit notifications and events being
 processed. You device will also no longer be seen and accessible from the
 HomeApp.
 
-
 ## Enable HomeKit Rest API
 
 | Name | Value | Description |
@@ -188,24 +180,28 @@ HomeApp.
 | "u" | 0 | **Disable Rest API (_default_)**
 | | 1 | Enable Rest API
 
-This option enables the use of third-party tools without an encrypted connection or authentication.
+This option enables the use of third-party tools without an encrypted
+connection or authentication.
 
-Enabling this is not recommended for security reasons, because your accessory will be exposed without any security mechanism, but you can use this feature to manage it under other domestic systems.
+Enabling this is not recommended for security reasons, because your accessory
+will be exposed without any security mechanism, but you can use this feature
+to manage it under other domestic systems.
 
 You can use commands like these:
 
 Get current accessory status:
 
-```
+``` text
 curl -X GET http://device_ip_address:5556
 ```
 
 Set a "turn on" status of accessory with aid 1 and iid 9:
 
-```
+``` text
 curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://device_ip_address:5556/characteristic
 ```
 
-You can download HomeKit specifications to know how to build its JSON from here: https://developer.apple.com/homekit/specification/
+You can download HomeKit specifications to know how to build its JSON from
+here: <https://developer.apple.com/homekit/specification/>
 
 **TODO: Add a new section on controlling your device via the REST API**

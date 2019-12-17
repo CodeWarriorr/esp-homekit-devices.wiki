@@ -13,7 +13,6 @@ defined here along with their available options.
 | 11 | Filter Change Sensor
 | 12 | Motion Sensor
 
-
 ## Example
 
 ```json
@@ -31,6 +30,7 @@ defined here along with their available options.
   }]
 }
 ```
+
 This is an example of a Sonoff Basic unit with a motion sensor (`"t": 12`)
 connected to GPIO 14 (`"f1": [{ "g": 14 }]`) and an LED connected to GPIO 13
 (`"l": 13`).
@@ -47,6 +47,7 @@ default options but are included to make the example more readable:**
 `"t": 1` & `"v": 0`
 
 ## Actions
+
 A sensor has two actions.
 
 | Action | State | Description |
@@ -58,6 +59,7 @@ The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
 ## HomeKit Notifications
+
 The list of notifications supported by a sensor are as follows:
 
 | Value | Notification |
@@ -71,7 +73,6 @@ notify the device to make a state change.
 
 When a change of state occurs with the device a notification will be sent to
 HomeKit.
-
 
 ## State Inputs
 
@@ -87,9 +88,8 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for details on how to define
-this option.
-
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+details on how to define this option.
 
 ## Inching
 
@@ -98,5 +98,3 @@ this option.
 | "i" | 0.02 to very large | The time in seconds to wait
 
 See [Inching](Accessory-Configuration#inching) for details of this option.
-
-
