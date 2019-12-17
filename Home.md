@@ -28,12 +28,16 @@ allowed to use or distribute this software for a commercial purpose.
 
 ###### Copyright © 2019 Apple Inc. All rights reserved.
 
-### [Home Accessory Architect Firmware](Home-Accessory-Architect)
+## [Home Accessory Architect Firmware](Home-Accessory-Architect)
 
 [![downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](Home-Accessory-Architect)
 
 It is an advanced firmware that lets you to configure any kind of device using
 a JSON string.
+
+## Documentation
+
+Documentation is written and is maintained by [@WizBangCrash](https://github.com/WizBangCrash)
 
 ## Helping and Supporting
 
