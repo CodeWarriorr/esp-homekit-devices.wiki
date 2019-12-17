@@ -52,17 +52,41 @@ default options but are included to make the example more readable:**
 
 A variety of one-wire sensors are available and supported by HAA.
 
-| Name | Type | Description |
-|:----:|:-----|:------------|
-| "n" | 1 | DHT11 |
-| | 2 | **DHT22 Type 1 (_default_)** |
-| | 3 | None |
-| | 4 | Si7021 and DHT22 Type 2 |
+| Name | Type | Device Type Support | Description |
+|:----:|:-----|:--------------------|-------------|
+| "n" | 1 | 22 | DHT11 Temperature sensor
+| | 2 | 22, 23 & 24 | **DHT22 Type 1 (_default_) Temperature & humidity sensor**
+| | 3 | 22 | [DS18B20](https://sonoff.tech/product/accessories/ds18b20) Temperature sensor
+| | 4 | 22, 23 & 24 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301) Temperature and humidity sensor
+
+Sensor types 1 & 3 can only be used with Device type 22 (`Temperature Sensor`),
+but sensor types 2 & 4 can be used with any Device type as they contain both
+a temperature sensor and a humidity sensor.
 
 The DHT22 sensor seems to be available in two forms; a new type branded as a
 Sonoff product and older types branded as ASAIR and other names.
 The older types should be configured as DHT22 Type 1 `"n": 2` and the newer Sonoff
 branded type should be configured as a DHT22 Type 2 `"n": 4`.
+
+The Sonoff Si7021 sensor chip is an I<sup>2</sup>C device. The Sonoff branded
+sensor has a Si7021 sensor and an 8-bit MCU combined. The MCU translates the
+I<sup>2</sup>C commands into a 1-bit interface suitable for one-wire communication.
+
+### NOT SUPPORTED
+
+The Si7021 sensor contains an integrated resistive heating element that can be used
+to drive off condensation. The data sheet recommends enabling the heater when
+the humidity readings are >80% as above this the sensor readings can
+become unreliable. This feature is not currently supported.
+
+Bear this in mind if you are intending to use this sensor outdoors.
+
+### Sensor Type Datasheets
+
+* [DHT11](https://www.electronicoscaldas.com/datasheet/DHT11_Aosong.pdf)
+* [DHT22](https://kropochev.com/downloads/humidity/AM2301.pdf)
+* [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf)
+* [Si7021](https://www.silabs.com/documents/public/data-sheets/Si7021-A20.pdf)
 
 ## Digital Input GPIO
 
