@@ -126,12 +126,14 @@ boot, the name will be `HAA-XXXXXX`.**
 
 | Name | Value | Description |
 |:----:|:-----:|:---|
-| "q" | none | **No custom PWM (_default_)**
+| "q" | 1 to 65535 | **1000 Hz (_default_)**
 
-This option enables the setting of a custom PWM frequency. The value can be set
-from 1 to 65535. There is no default.
+This option enables the setting of a custom PWM frequency in Hz. The value can
+be set from 1 to 65535. The default is 1000 Hz.
 
-**TODO: Add some text here to explain why the user would want to set a custom PWM**
+A custom PWM frequency is predominantly used when controlling lighting. If you
+see sporadic flashes the you it may help to reduce the PWM frequency to 500
+or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast.
 
 ## Setup Mode Timer
 
