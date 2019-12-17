@@ -8,7 +8,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | Invert status LED GPIO
 | [Status LED GPIO](#Status-LED ) | "l" | none | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | Time after boot setup mode can be invoked
-| [Custom Hostname](#Custom-Hostname) | "n" | none | Set a cusotm hostname in DHCP request
+| [Custom Hostname](#Custom-Hostname) | "n" | none | Set a custom hostname in DHCP request
 | [Log output](#Log-output) | "o" | 0 | UART log output
 | [Custom PWM](#Custom-PWM-Frequency) | "q" | none | Enable custom PWM frequencies
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API

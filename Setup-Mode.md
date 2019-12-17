@@ -51,7 +51,7 @@ to change the network the device currently connects to on boot then select one
 of the available networks and enter the network password when requested.
 
 If your SSID is hidden then you can enter its details manually by clicking on the
-`Enter SSID maunally` button. You will then be prompted to enter an SSID and a
+`Enter SSID manually` button. You will then be prompted to enter an SSID and a
 password. Make sure you enter both correctly.
 
 

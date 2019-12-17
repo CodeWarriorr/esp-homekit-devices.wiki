@@ -51,8 +51,8 @@ A sensor has two actions.
 
 | Action | State | Description |
 |:------:|:------|:------------|
-| "0" | Deactivated | This action should be peformed when sensor is deactivated. This is the default action on boot.
-| "1" | Activated | This action should be peformed when sensor is activated
+| "0" | Deactivated | This action should be performed when sensor is deactivated. This is the default action on boot.
+| "1" | Activated | This action should be performed when sensor is activated
 
 The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.

@@ -1,4 +1,4 @@
-The Homekit temperature and humidity sensors have a number of common options and
+The HomeKit temperature and humidity sensors have a number of common options and
 are grouped here.
 
 | Type | Device Type |
@@ -28,7 +28,7 @@ are grouped here.
   }]
 }
 ```
-This is an example of a Sonoff TH10 unit with a temperature & humdity sensor
+This is an example of a Sonoff TH10 unit with a temperature & humidity sensor
 connected to GPIO 14 and an LED connected to GPIO 13 (`"l": 13`).
 The device also has a switch output (`"t": 1`) connected to GPIO 12 with
 actions `"0"` & `"1"`. The switch has a button connected to GPIO 0
@@ -95,6 +95,8 @@ specified then the sensor will be polled once every 30 seconds.
 
 ## Temperature Offset
 
+**NOTE: This option is NOT available for device type 23**
+
 | Name | Value | Description |
 |:-----:|:----:|:------------|
 | "z" | 0.0 | **No offset is applied (_default_)**
@@ -107,12 +109,10 @@ offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
-**NOTE: This option is NOT available for device type 23**
-
-**TODO: Ask Jose if there is an option to set the temperature to Farenheight**
-
 
 ## Humidity Offset
+
+**NOTE: This option is NOT available for device type 22**
 
 | Name | Value | Description |
 |:-----:|:----:|:------------|
@@ -125,5 +125,3 @@ option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
-
-**NOTE: This option is NOT available for device type 22**

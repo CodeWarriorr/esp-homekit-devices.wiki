@@ -43,8 +43,8 @@ developing:
 
 **[JSON Configurator Tool (Beta)](https://github.com/glumb/haa-configurator)**
 
-Not all keys are mandatories, and default values will be applied when optional
+Not all keys are mandatory, and default values will be applied when optional
 keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator)
 to check your string.
 
-**TODO: Add a seperate section on configuration tools**
+**TODO: Add a separate section on configuration tools**

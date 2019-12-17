@@ -1,4 +1,6 @@
-A HomeKit Dimmable Lightbulb with auto-dimmer managed by external switches/buttons. It can be Single Color, 2-channels selectable temperature color, RGB or RGBW.
+A HomeKit Dimmable Lightbulb with auto-dimmer managed by external
+switches/buttons. It can be Single Color, 2-channels selectable temperature
+color, RGB or RGBW.
 **Hardware must be PWM controlled. Max total channels are 8.**
 
 | Type | Device Type |
@@ -68,7 +70,7 @@ places e.g. 1.14
 | Name | Value | Description |
 |:-----:|:----:|:------------|
 | "p" | 1024 | **Step the colour transition value by 1024 (_default_)**
-| | 1 to 65535 | Step value to apply to colour transistions
+| | 1 to 65535 | Step value to apply to colour transitions
 
 The `"p"` option defines the colour step value. This is the increment that will be
 applied to a colour value each time a step is requested.

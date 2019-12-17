@@ -158,7 +158,7 @@ These outputs have a number of different configuration options defined below.
 
 | Name | Value | Description
 |:----:|:-----:|:---
-| "g" | integer | GPIO used as the digial output
+| "g" | integer | GPIO used as the digital output
 
 This option is mandatory for each action defined. The `"g"` specifies a GPIO
 to use as the digital output for the action performed e.g. `"g": 12` specifies

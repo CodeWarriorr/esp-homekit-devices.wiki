@@ -29,7 +29,7 @@ then 8 seconds.
 A digital input is configured as being connected to GPIO 0 and two button
 actions are defined; `"0" & "1"`. The first press of the button invokes action
 `"0"` and sets the pin to a logic low (`"v": 0`). The second press of the button
-invokoes action `"1"` and sets the output to a logic high (`"v": 1`).
+invokes action `"1"` and sets the output to a logic high (`"v": 1`).
 
 Set the type to 2 (`"t": 2`) if you would prefer the switch to appear in HomeKit
 as an `Outlet` e.g. when you have the device controlling a power socket or power
