@@ -55,11 +55,14 @@ A variety of one-wire sensors are available and supported by HAA.
 | Name | Type | Description |
 |:----:|:-----|:------------|
 | "n" | 1 | DHT11 |
-| | 2 | **DHT22 (_default_)** |
+| | 2 | **DHT22 Type 1 (_default_)** |
 | | 3 | None |
-| | 4 | Si7021 |
+| | 4 | Si7021 and DHT22 Type 2 |
 
-**TODO: Add more details about sensors and their differences**
+The DHT22 sensor seems to be available in two forms; a new type branded as a
+Sonoff product and older types branded as ASAIR and other names.
+The older types should be configured as DHT22 Type 1 `"n": 2` and the newer Sonoff
+branded type should be configured as a DHT22 Type 2 `"n": 4`.
 
 
 ## Digital Input GPIO
