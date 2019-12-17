@@ -116,12 +116,11 @@ list etc. then put it in this option.
 In the above example the device hostname has been set to a _friendly name_ of
 "sonoff-laptop".
 The custom hostname must be in quotes and and must not use special characters or
-blank spaces.
+blank spaces. Refer to [Hostnames](https://en.wikipedia.org/wiki/Hostname) to
+get more details on valid hostnames.
 
 **NOTE: During initial device setup i.e. after factory reset or very first
 boot, the name will be `HAA-XXXXXX`.**
-
-**TODO: Check what is meant by special characters**
 
 ## Custom PWM Frequency
 
