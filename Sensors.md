@@ -58,7 +58,7 @@ A sensor has two actions.
 The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-## HomeKit Notifications
+## Accessory Notifications
 
 The list of notifications supported by a sensor are as follows:
 
@@ -67,12 +67,12 @@ The list of notifications supported by a sensor are as follows:
 | 0 | **Sensor DEACTIVATED (_default_)**
 | 1 | Sensor ACTIVATED
 
-HomeKit Notifications work two ways; A device state change initiate a notification
-message to HomeKit, or the HomeApp can initiate a HomeKit message to
-notify the device to make a state change.
+Accessory notifications can be included as part of an action definition.
+When an action occurs any one of the above notifications can be sent to
+another accessory using the `"m"` option within the action object.
 
-When a change of state occurs with the device a notification will be sent to
-HomeKit.
+See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+section for details of how to configure these notifications.
 
 ## State Inputs
 

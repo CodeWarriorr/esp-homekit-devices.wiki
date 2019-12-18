@@ -65,7 +65,7 @@ The [digital output array](Accessory-Configuration#digital-output-array)
 This option specifies the time needed for the garage door to completely open.
 It is an integer (no decimals).
 
-## HomeKit Notifications
+## Accessory Notifications
 
 The list of notifications supported by a garage door are as follows:
 
@@ -77,12 +77,12 @@ The list of notifications supported by a garage door are as follows:
 | 3 | Obstruction removed
 | 4 | Obstruction detected
 
-HomeKit Notifications work two ways; A device state change initiate a notification
-message to HomeKit, or the HomeApp can initiate a HomeKit message to
-notify the device to make a state change.
+Accessory notifications can be included as part of an action definition.
+When an action occurs any one of the above notifications can be sent to
+another accessory using the `"m"` option within the action object.
 
-When a change of state occurs with the device a notification will be sent to
-HomeKit.
+See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+section for details of how to configure these notifications.
 
 ## Initial State
 

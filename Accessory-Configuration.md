@@ -17,7 +17,7 @@ A configuration file should have the following layout e.g.
 
 ``` text
 {
-  "c": { ... },        <-- Configurarion definition
+  "c": { ... },        <-- Configuration definition
   "a": [
     {                  <-- First accessory
       "0": { ... },    <-- Action definition
@@ -35,8 +35,8 @@ A configuration file should have the following layout e.g.
 The above outline example shows the layout for the configuration settings.
 The first accessory has been expanded to show the different objects that can be
 defined for an accessory. The documentation below details the generic information,
-but refer to each specific device type to understand the actions, digial inputs and
-notifications available for it.
+but refer to each specific device type to understand the actions, digital inputs
+and notifications available for it.
 
 # Accessory Type
 
@@ -154,7 +154,6 @@ this case the digital output array will have multiple entries in its list e.g.
 Each defined action has an array of digital outputs `"r"` e.g. relays, LEDs etc.
 These outputs have a number of different configuration options defined below.
 
-
 ### Output GPIO
 
 | Name | Value | Description
@@ -184,10 +183,10 @@ state.
 
 This option can be used to trigger an automatic return of the output to its
 previous state after a preset period of time has elapsed.
-The inching `"i"` value is a flotaing point number specifying the number of
+The inching `"i"` value is a floating point number specifying the number of
 seconds e.g. `{ "i": 1.34 }` will result in a period of 1.34 seconds elapsing
 before the output pin is returned to its previous state.
-The time can be specified in hundreths of seconds.
+The time can be specified in hundredths of seconds.
 **NOTE: Positive values only are allowed**
 
 ## Accessory Notifications
@@ -201,10 +200,12 @@ Accessory notifications are notifications to send to another accessory when
 an action is invoked and are defined by the `"m"` option e.g. Send a notification
 to the 2nd accessory defined in the accessory array `{"m": [{"g": 2, "v": 1}]}`
 
-Accessory notifications contain a list of notifications to send i.e. a list
-of notifications can be created `{"m": [{"g": 2, "v": 1}, {"g": 1, "v": 0}]}`. If
-more than one notification is contained in the list then the nofications will be
-sent in the order they appear in the list.
+Accessory notifications `"m"` contain a list of notifications to send e.g.
+`{"m": [{"g": 2, "v": 1}, {"g": 1, "v": 0}]}`.
+If more than one notification is contained in the list then the notifications will
+be sent in the order they appear in the list.
+
+See [Example 2](#Example-2) for an example.
 
 ### Target Accessory Number
 
@@ -263,7 +264,7 @@ These options are explained in more detail below.
 
 | Name | Value | Description
 |:----:|:-----:|:---
-| "g" | integer | GPIO connected to the digial input source
+| "g" | integer | GPIO connected to the digital input source
 
 This option is mandatory for each digital input definition and must contain the GPIO
 number the input is connected to.
@@ -350,6 +351,7 @@ Check the device page for details of the specific states.
   }]
 }
 ```
+
 In this fictitious example of a lock mechanism fixed state `"f0"` is defined as a
 double press on the button connected to GPIO `14`. When the button is double
 pressed action `"0"` will be triggered.
