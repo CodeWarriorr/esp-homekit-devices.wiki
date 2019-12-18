@@ -13,7 +13,7 @@ spell checking etc.
 | [Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) | View a git graph of the repository
 | [TODO Highlighter](https://marketplace.visualstudio.com/items?itemName=wayou.vscode-todo-highlight) | Useful TODO management extension
 | [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint) | Markdown file linter
-| [Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles) | Mark your markdown look like github's
+| [Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles) | Make your markdown look like github
 | [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) | A basic spell checker
 | [JSON Tools](https://marketplace.visualstudio.com/items?itemName=eriklynd.json-tools) | JSON formatter & beautifier
 | [Bracket Pair Colorizer](https://marketplace.visualstudio.com/items?itemName=eriklynd.json-tools) | Bracket colorizer

@@ -52,12 +52,14 @@ default options but are included to make the example more readable:**
 
 A variety of one-wire sensors are available and supported by HAA.
 
+<!-- markdownlint-disable MD013 -->
 | Name | Type | Device Type Support | Description |
 |:----:|:-----|:--------------------|-------------|
 | "n" | 1 | 22 | DHT11 Temperature sensor
 | | 2 | 22, 23 & 24 | **DHT22 Type 1 (_default_) Temperature & humidity sensor**
 | | 3 | 22 | [DS18B20](https://sonoff.tech/product/accessories/ds18b20) Temperature sensor
 | | 4 | 22, 23 & 24 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301) Temperature and humidity sensor
+<!-- markdownlint-enable MD013 -->
 
 Sensor types 1 & 3 can only be used with Device type 22 (`Temperature Sensor`),
 but sensor types 2 & 4 can be used with any Device type as they contain both

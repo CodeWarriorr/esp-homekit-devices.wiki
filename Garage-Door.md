@@ -13,9 +13,9 @@ obstruction is removed.
 |:----:|:------------|
 | 40 | Garage Door
 
-
 ## Example
 
+<!-- markdownlint-disable MD013 -->
 ```json
 {
   "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
@@ -31,6 +31,7 @@ obstruction is removed.
   }]
 }
 ```
+<!-- markdownlint-enable MD013 -->
 
 **TODO: Document a specific garage door example**
 

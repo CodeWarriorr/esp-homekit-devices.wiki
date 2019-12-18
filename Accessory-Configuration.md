@@ -58,16 +58,20 @@ in each device page.
 
 Action definitions consist of one or more action types:
 
+<!-- markdownlint-disable MD013 -->
 | Name | Action Type | Description |
 |:----:|:------------|:------------|
 | "a" | Copy Action | Shorthand format for copying an action
 | "r" | Digital Output Array | List of GPIO actions to perform
 | "m" | Accessory Notification Array | List of notifications to send when action occurs
+<!-- markdownlint-enable MD013 -->
 
 **NOTE: In any action you can either define a copy action `"a"` or a combination
 of other action types, but not both.**
 
-### Example 1
+<!-- markdownlint-disable MD001 -->
+### Actions Example 1
+<!-- markdownlint-enable MD001 -->
 
 ``` json
 {
@@ -91,7 +95,7 @@ For the example the device type [`"t": 1`](Accessory-Types), the value
 included for clarity, but as they are the default values they can be omitted
 from the config to save device memory.
 
-### Example 2
+### Actions Example 2
 
 ``` json
 {
@@ -116,7 +120,7 @@ sends a notification with value `1` to the 3rd accessory in the list.
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
 
-### Example 3
+### Actions Example 3
 
 ``` json
 {
@@ -205,7 +209,7 @@ Accessory notifications `"m"` contain a list of notifications to send e.g.
 If more than one notification is contained in the list then the notifications will
 be sent in the order they appear in the list.
 
-See [Example 2](#Example-2) for an example.
+See [Actions Example 2](#Actions-Example-2) for an example.
 
 ### Target Accessory Number
 
@@ -308,7 +312,7 @@ This option defines the type of press required on an input to initiate an action
 You can have the same digital input / GPIO with different press types
 attached to different accessories or functions.
 
-### Example
+### Press Type Example
 
 ``` json
 {
@@ -338,7 +342,7 @@ e.g. `"f0"`).
 Each device has its own set of actions and these are mapped to the state inputs.
 Check the device page for details of the specific states.
 
-### Example 1
+### State Inputs Example 1
 
 ``` json
 {
@@ -356,8 +360,9 @@ In this fictitious example of a lock mechanism fixed state `"f0"` is defined as 
 double press on the button connected to GPIO `14`. When the button is double
 pressed action `"0"` will be triggered.
 
-### Example 2
+### State Inputs Example 2
 
+<!-- markdownlint-disable MD013 -->
 ``` json
 {
   "c": { "l": 13 },
@@ -373,6 +378,7 @@ pressed action `"0"` will be triggered.
   }]
 }
 ```
+<!-- markdownlint-disable MD013 -->
 
 In this example of a garage door fixed state `"f3"` is defined for a garage door
 as being when the button/sensor connected to GPIO `14` is released (goes high) and

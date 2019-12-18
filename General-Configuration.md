@@ -143,7 +143,8 @@ or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast
 
 This option specifies the time in seconds that the user has to enter setup mode
 after a device boot. Any value between `0` (disable) and `65535` can be set.
-See [Setup Mode](Setup-Mode#Entering-Setup-Mode) for details on how to enter the mode.
+See [Setup Mode](Setup-Mode#Entering-Setup-Mode) for details on how to enter
+the mode.
 
 If this option is set then once the time has passed after a reset the user will
 not be able to enter setup mode without rebooting the device.

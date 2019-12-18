@@ -3,7 +3,8 @@ similar to the following:
 
 ![Basic Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Initial_Setup_Mode_Page.jpg)
 
-**NOTE: "⟲ WiFi Networks" will search for & show a list of networks discoverable by your device**
+**NOTE: "⟲ WiFi Networks" will search for & show a list of networks
+discoverable by your device**
 
 This mode is used to configure the device and you can perform the following:
 
@@ -21,8 +22,8 @@ the device will enter setup mode automatically.**_
 
 If a device is already configured for a WiFi network then once it is in setup
 mode you can access  its webGUI by connecting to the device IP address or its
-hostname `http://HAA-XXXXXX` e.g. http://HAA-123CB7 (Note: some routers may
-require you to use the .local domain http://HA-123CB7.local).
+hostname `http://HAA-XXXXXX` e.g. <http://HAA-123CB7> (Note: some routers may
+require you to use the .local domain <http://HA-123CB7.local>).
 
 If the configured WiFi network is unavailable then connect directly to a WiFi AP
 via the generated SSID e.g. HAA-XXXXXX (where XXXXXX are the last six characters

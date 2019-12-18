@@ -50,10 +50,12 @@ default options but are included to make the example more readable:**
 
 A sensor has two actions.
 
+<!-- markdownlint-disable MD013 -->
 | Action | State | Description |
 |:------:|:------|:------------|
 | "0" | Deactivated | This action should be performed when sensor is deactivated. This is the default action on boot.
 | "1" | Activated | This action should be performed when sensor is activated
+<!-- markdownlint-enable MD013 -->
 
 The [digital output array](Accessory-Configuration#digital-output-array)
 `"r": [{}]` for each should be configured to attain the desired state.
