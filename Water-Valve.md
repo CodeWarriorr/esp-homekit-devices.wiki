@@ -21,7 +21,7 @@ A HomeKit water valve.
 
 This is an example of a water valve... ???
 
-**TODO: Add a specific water valve example**
+<!-- TODO:: Add a specific water valve example -->
 
 # Sensor Type
 
@@ -88,7 +88,7 @@ but this time period can be disabled, lengthened or shortened.
 When the timer is enabled then the valve will be turned OFF after the maximum
 use time has elapsed.
 
-**TODO: Find out what happens to the timer is the device is rebooted**
+<!-- TODO:: Find out what happens to the timer is the device is rebooted -->
 
 ## State Inputs
 

@@ -33,7 +33,7 @@ obstruction is removed.
 ```
 <!-- markdownlint-enable MD013 -->
 
-**TODO: Document a specific garage door example**
+<!-- TODO:: Document a specific garage door example -->
 
 ## Actions
 

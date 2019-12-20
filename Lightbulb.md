@@ -12,7 +12,7 @@ color, RGB or RGBW.
 ```json
 ```
 
-**TODO: Add an example here when you understand this more**
+<!-- TODO:: Add an example here when you understand this more -->
 
 ## Auto Dimmer
 

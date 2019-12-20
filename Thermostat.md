@@ -9,7 +9,7 @@ A HomeKit Thermostat. It requires a compatible sensor.
 ```json
 ```
 
-**TODO: Add an example here when you understand this more**
+<!-- TODO:: Add an example here when you understand this more -->
 
 ## Sensor Type
 
@@ -70,7 +70,7 @@ another accessory using the `"m"` option within the action object.
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
-**TODO: Add examples and descriptions of what these notification are**
+<!-- TODO:: Add examples and descriptions of what these notification are -->
 
 ## Initial State
 

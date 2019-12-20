@@ -206,4 +206,4 @@ curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://dev
 You can download HomeKit specifications to know how to build its JSON from
 here: <https://developer.apple.com/homekit/specification/>
 
-**TODO: Add a new section on controlling your device via the REST API**
+<!-- TODO:: Add a new section on controlling your device via the REST API -->

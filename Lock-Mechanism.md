@@ -21,7 +21,7 @@ A HomeKit Lock Mechanism.
 
 This is an example of a lock mechanism... ???
 
-**TODO: Add a specific lock mechanism example**
+<!-- TODO:: Add a specific lock mechanism example -->
 
 ## Actions
 
