@@ -70,5 +70,5 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.

@@ -156,7 +156,7 @@ specified then the sensor will be polled once every 30 seconds.
 
 Each thermostat accessory must have a button(s), or digital input(s) defined
 to invoke the specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 ## State Inputs
@@ -181,8 +181,8 @@ type `3` is selected (`"w": 3`)**
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
