@@ -1,5 +1,6 @@
 This section is optional, and default values will be used if you don't use it.
 
+<!-- markdownlint-disable MD013 -->
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | Array of inputs that can be used to enter setup mode
@@ -12,6 +13,8 @@ This section is optional, and default values will be used if you don't use it.
 | [Log output](#Log-output) | "o" | 0 | UART log output
 | [Custom PWM](#Custom-PWM-Frequency) | "q" | none | Enable custom PWM frequencies
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
+| [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | Count of times I/O must be toggled to enter setup mode
+<!-- markdownlint-enable MD013 -->
 
 Each of the above configuration options are described below, along with their
 default values
@@ -135,11 +138,30 @@ A custom PWM frequency is predominantly used when controlling lighting. If you
 see sporadic flashes the you it may help to reduce the PWM frequency to 500
 or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast.
 
+## Setup Mode Toggle Count
+
+Setup mode toggle count was introduced in firmware version `0.8.7`
+<!-- TODO: Remove this line after July 2020 -->
+
+<!-- markdownlint-disable MD013 -->
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "z" | 8 | **Number of times I/O line needs to be toggled (_default_)**
+|  | 1 - 65535 | Integer value specifying number of togglations
+<!-- markdownlint-enable MD013 -->
+
+One way to enter setup mode is to toggle the I/O line of one of the buttons
+defined for [entering setup mode](#Buttons-to-invoke-setup-mode).
+
+This option allows the configuration of the number of times to toggle the I/O.
+A value of `0` will disable this method of entering setup mode.
+
 ## Setup Mode Timer
 
 | Name | Value | Description |
 |:----:|:-----:|:---|
 | "m" | 0 | **Disable. Always respond to setup mode requests (_default_)**
+|  | 1 - 65535 | Integer value specifying number of seconds
 
 This option specifies the time in seconds that the user has to enter setup mode
 after a device boot. Any value between `0` (disable) and `65535` can be set.

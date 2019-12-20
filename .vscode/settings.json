@@ -4,6 +4,7 @@
     "Datasheets",
     "deadband",
     "githubtest",
-    "markdownlint"
+    "markdownlint",
+    "togglations"
   ]
 }

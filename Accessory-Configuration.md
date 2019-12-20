@@ -4,7 +4,7 @@ available on your device.
 | Section | Name | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the device
-| [Digital Inputs Array](#Digital-Inputs) | "b" | The inputs available on the device
+| [Digital Inputs](#Digital-Inputs) | "b" | The inputs available on the device
 | [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
