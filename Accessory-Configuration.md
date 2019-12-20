@@ -4,7 +4,7 @@ available on your device.
 | Section | Name | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the device
-| [Digital Inputs Array](#Digital-Inputs-Array) | "b" | The inputs available on the device
+| [Digital Inputs Array](#Digital-Inputs) | "b" | The inputs available on the device
 | [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
@@ -61,13 +61,16 @@ Action definitions consist of one or more action types:
 <!-- markdownlint-disable MD013 -->
 | Name | Action Type | Description |
 |:----:|:------------|:------------|
-| "a" | Copy Action | Shorthand format for copying an action
-| "r" | Digital Output Array | List of GPIO actions to perform
-| "m" | Accessory Notification Array | List of notifications to send when action occurs
+| "a" | [Copy Action](#Copy-Actions) | Shorthand format for copying an action
+| "r" | [Digital Outputs](#Digital-Outputs) | List of GPIO actions to perform
+| "m" | [Accessory Notifications](#Accessory-Notifications) | List of notifications to send when action occurs
+| "s" | [System Actions](#System-Actions) | Perform a system action as part of an accessory action
 <!-- markdownlint-enable MD013 -->
 
-**NOTE: In any action you can either define a copy action `"a"` or a combination
-of other action types, but not both.**
+**NOTE: Within an action the copy action type  `"a"` is mutually exclusive to
+all other actions and can only be used on its own. All other action types can
+be combined.**
+
 
 <!-- markdownlint-disable MD001 -->
 ### Actions Example 1
@@ -113,7 +116,7 @@ from the config to save device memory.
 }
 ```
 
-In this we have added a couple of extra accessories and an
+In this example we have added a couple of extra accessories and an
 [accessory notification](#Accessory-Notifications) to the second action `"1"` that
 sends a notification with value `1` to the 3rd accessory in the list.
 
@@ -135,11 +138,45 @@ have not been shown**
 }
 ```
 
-In this the third action `"2"` is the same as the second action `"0"`.
+In this example the third action `"2"` is the same as the second action `"0"`.
 Using the `"a"` shortcut to copy an action reduces the size of the JSON
 configuration string.
 
-## Digital Output Array
+### Actions Example 4
+
+``` json
+{
+  "c": {},
+  "a": [{
+    "t": 21,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }], "s": [{ "a": 1}] },
+    "b": [{ "g": 0 }]
+  }]
+}
+```
+
+In this example the second action `"1"` sets GPIO 12 high and performs a system
+action `"s"` to enter the device setup mode (`"a": 1`).
+
+## Copy Actions
+
+The copy action is defined by the `"a"` object array within an action object.
+
+The copy action is mutually exclusive with all other action types i.e. if a
+copy action is present within an action definition then no other action types can
+be present.
+
+If you have two or more accessory actions that do the same thing then a copy
+action can be used as a shortcut to reduce memory for the JSON configuration data.
+The value defined in the object is a reference to another action to copy e.g.
+`"3": { "a": 0}` is a shortcut for action `"3"` to copy action `"0"`.
+
+See [Action Example 3](#Actions-Example-3) for an example.
+
+## Digital Outputs
+
+The digital output array is defined by the `"r"` object within an action object.
 
 | Option | Name | Default | Description
 |--------|:----:|---------|---
@@ -195,6 +232,9 @@ The time can be specified in hundredths of seconds.
 
 ## Accessory Notifications
 
+Accessory notifications are defined by the `"m"` object array contained within an
+action object.
+
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Accessory](#Target-Accessory-number) | "g" | none | Accessory index
@@ -230,10 +270,30 @@ The value of the `"v"` option is determined by the accessory type and is defined
 in the details of each accessory, in the "**HomeKit Notifications**" section. Check
 this section in each accessory to determine the valid values that can be used.
 
-# Digital Inputs Array
+# System Actions
 
-Digital inputs array e.g. buttons, are contained within the `"b"` object and
-are an array of objects defining the GPIOs the inputs use,
+System actions are defined by the `"s"` object array within an action object.
+
+System actions were introduced in firmware version `0.8.7`
+<!-- TODO: Remove this line after July 2020 -->
+
+| Name | Value | Description
+|:----:|:-----:|:---
+| "a" | 0 | Reboot the device
+| | 1 | Enter device setup mode
+| | 2 | Search for OTA firmware update (only if firmware installed via OTA method)
+
+See [Actions Example 4](#Actions-Example-4) for an example.
+
+The system actions array is used to define system actions to perform when an
+accessory action is invoked.
+
+# Digital Inputs
+
+Digital inputs array e.g. buttons, are defined by the `"b"` object within an
+action object.
+
+This is an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
 the state of the input e.g. normal or inverted signal.
 
@@ -333,11 +393,14 @@ type `"t": 1` is triggered (**_the default type_**)
 
 ## State Inputs
 
+State inputs are defined within the `"f[n]"` object. Where `[n]` is a number
+corresponding to an action.
+
 Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a defined action is
 triggered.
 
-Specific states are defined using the `"fx"` option (where 'x' is an action number
+Specific states are defined using the `"f[n]"` option (where '[n]' is an action number
 e.g. `"f0"`).
 Each device has its own set of actions and these are mapped to the state inputs.
 Check the device page for details of the specific states.
@@ -387,7 +450,7 @@ press.
 Either a `door is closing and receives opening order`
 action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"4"'`.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
 # Kill Switch

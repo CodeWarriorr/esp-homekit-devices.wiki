@@ -75,7 +75,7 @@ button connected to GPIO 0 (`"g": 0`) and configured with a press type of
 `Hold for 8 seconds` (`"t": 5`).
 
 To understand more about defining digital inputs refer to
-[digital input declarations](Accessory-Configuration#Digital-Inputs-Array).
+[digital input declarations](Accessory-Configuration#Digital-Inputs).
 
 ## Digital Input Filter
 

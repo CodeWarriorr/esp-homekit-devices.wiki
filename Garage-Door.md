@@ -121,6 +121,6 @@ more detail and examples.
 
 Each switch accessory must have a button(s), or digital input(s) defined to
 invoke the specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define
 this mandatory option.

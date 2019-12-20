@@ -81,7 +81,7 @@ The initial state that a switch enters on boot can be set using the `"s"` option
 
 Each switch accessory must have a button(s), or digital input(s) defined to
 invoke the specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 ## State Inputs
@@ -98,7 +98,7 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs-Array) for
+See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
 ## Inching
