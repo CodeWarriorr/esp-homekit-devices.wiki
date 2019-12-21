@@ -117,10 +117,10 @@ details on how to define this mandatory option.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
-| "f0" | Switch ON event
-| "f1" | Switch Off event
+| "f0" | Switch On
+| "f1" | Switch Off
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.

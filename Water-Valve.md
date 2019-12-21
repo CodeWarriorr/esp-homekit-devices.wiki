@@ -87,10 +87,10 @@ use time has elapsed.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
-| "f0" | Valve Off event
-| "f1" | Valve On event
+| "f0" | Valve Off
+| "f1" | Valve On
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.

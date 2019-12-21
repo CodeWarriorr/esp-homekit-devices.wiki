@@ -82,7 +82,7 @@ The initial state that a lock mechanism enters on boot can be set using the
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
 | "f0" | Unlocked
 | "f1" | Locked

@@ -87,7 +87,7 @@ section for details of how to configure these notifications.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
 | "f0" | Sensor deactivated
 | "f1" | Sensor activated

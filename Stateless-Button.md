@@ -66,11 +66,11 @@ section for details of how to configure these notifications.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
-| "f0" | Single press event
-| "f1" | Double press event
-| "f2" | Long press event
+| "f0" | Single press
+| "f1" | Double press
+| "f2" | Long press
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.

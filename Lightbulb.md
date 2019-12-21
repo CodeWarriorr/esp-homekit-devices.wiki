@@ -176,10 +176,10 @@ details on how to define this mandatory option.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
-| "f0" | Lightbulb off event
-| "f1" | Lightbulb on event
+| "f0" | Lightbulb off
+| "f1" | Lightbulb on
 | "f2" | Increase brightness by 10%
 | "f3" | Decrease brightness by 10%
 

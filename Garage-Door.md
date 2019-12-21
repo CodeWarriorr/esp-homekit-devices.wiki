@@ -141,7 +141,7 @@ Initial state is defined by the `"s"` object contained within the accessory obje
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Event |
+| Name | Required State |
 |:------:|:-----|
 | "f0" | Set garage door to open
 | "f1" | Set garage door to close
