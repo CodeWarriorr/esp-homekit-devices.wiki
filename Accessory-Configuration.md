@@ -391,7 +391,7 @@ types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
 
-## State Inputs
+# State Inputs
 
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
@@ -408,7 +408,7 @@ e.g. `"f0"`).
 Each device has its own set of actions and these are mapped to the state inputs.
 Check the device page for details of the specific states.
 
-### State Inputs
+### State Inputs Example 1
 
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state. Example 1
@@ -429,7 +429,7 @@ In this fictitious example of a lock mechanism fixed state `"f0"` is defined as 
 double press on the button connected to GPIO `14`. When the button is double
 pressed action `"0"` will be triggered.
 
-### State Inputs
+### State Inputs Example 2
 
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state. Example 2
@@ -459,7 +459,7 @@ press.
 Either a `door is closing and receives opening order`
 action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"4"'`.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
 # Kill Switch
