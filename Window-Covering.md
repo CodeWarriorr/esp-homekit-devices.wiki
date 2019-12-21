@@ -58,11 +58,11 @@ A window covering has a number of actions as documented below:
 
 | Name | Action | Description |
 |:------:|:------|:------------|
-| "0" | Close, from stop |
-| "1" | Open, from stop |
-| "2" | Stop |
-| "3" | Close, from opening |
-| "4" | Open, from closing |
+| "0" | Close, from stop | Action a close from the stopped state
+| "1" | Open, from stop | Action an open from the stopped state
+| "2" | Stop | Stop the accessory opening or closing
+| "3" | Close, from opening | Action a close from the opening state
+| "4" | Open, from closing | Action an open from the closing state
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -74,11 +74,12 @@ accessory object.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
-| "w" | 0 | **Window covering (_default_)**
-| | 1 | Window
-| | 2 | Door
+| "w" | 0 | **Window covering (_default_)** e.g. a roller blind
+| | 1 | Window e.g. a motorized window
+| | 2 | Door e.g. a motorized door
 
-This option specifies the type of covering.
+This option specifies the type of covering. Refer to the HomeKit specifications to
+see details on the differences between these device types.
 
 # Opening Time
 
