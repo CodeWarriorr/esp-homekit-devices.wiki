@@ -3,6 +3,7 @@
 #### Next versions:
 
 - IR commands
+- Power Measurements
 - HTTP GET commands
 - More HomeKit accessory types (TV...)
 - Actions based on WiFi status
