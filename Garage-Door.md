@@ -1,13 +1,14 @@
 A HomeKit Garage Door accessory. This can be used to manage your actual garage
 door driver, or be a stand-alone fully working driver.
 
-If you don't use any sensor, or use only one, Open/Close time will be used to
-determine door state. If you use both sensors (for open and close: `"f2"`
-to `"f5"`), Open/Close time will be used as security measure alerting like a
-obstruction is detected if door does not complete operation before Open/Close
+If you don't use any sensor, or use only one, [Door Working Time](#Door-Working-Time)
+will be used to determine door state.
+If you use both sensors (for open and close: `"f2"` to `"f5"`),
+[Door Working Time](#Door-Working-Time) will be used as security measure alerting
+like a obstruction is detected if door does not complete operation before working
 time expires.
 If you also define an [Obstruction Detection Time](#Obstruction-Detection-Time)
-then the sum of the Open/Close and Obstruction Detection Time is used.
+then the sum of the Working Time and Obstruction Detection Time is used.
 
 When an obstruction is detected, the door cannot be operated until the
 obstruction is removed.
@@ -26,7 +27,7 @@ The following configuration is available for garage doors:
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a garage door accessory enters on boot
-| [Door Open/Close Time](#Door-Open/Close-Time) | "d" | Time door takes to open
+| [Door Working Time](#Door-Working-Time) | "d" | Time door takes to open or close
 | [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
 <!-- markdownlint-enable MD013 -->
 
@@ -39,6 +40,7 @@ The following configuration is available for garage doors:
   "a": [{
     "t": 40,
     "d": 18,
+    "e": 5,
     "0": { "r": [{ "g": 12, "v": 1, "i": 0.5 }] },
     "1": { "a": 0 },
     "2": { "r": [{ "g": 12, "i": 1.5 }, { "g": 12, "v": 1, "i": 0.5 }, { "g": 12, "v": 1, "i": 2 }] },
@@ -73,14 +75,14 @@ A garage door has a number of actions as documented below:
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-# Door Open/Close Time
+# Door Working Time
 
-Door open/close time is defined by the `"d"` object contained within the
+The door working time is defined by the `"d"` object contained within the
 accessory object.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
-| "d" | 30 | **Doors takes 30 seconds to open (_default_)**
+| "d" | 30 | **Door takes 30 seconds to open or close (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
 
 This option specifies the time needed for the garage door to completely open or
@@ -105,8 +107,8 @@ when door open/close sensors are used.
 It is an integer (no decimals).
 
 By default this option is disabled. When enabled the timer begins once the
-door open/close time has expired. The accessory then has the defined number of
-seconds to report an obstruction is detected.
+[Door Working Time](#Door-Working-Time) has expired. The accessory then has the
+defined number of seconds to report an obstruction is detected.
 
 # Accessory Notifications
 
