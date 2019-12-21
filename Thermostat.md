@@ -41,10 +41,10 @@ This is a mandatory option that specifies the GPIO the sensor is attached to.
 | Name | Action | Description |
 |:------:|:------|:------------|
 | "0" | All OFF | Turns off all components of the thermostat
-| "1" | Thermostat ON, but heating OFF | Turn on thermostat but for cooling only
-| "2" | Thermostat ON, cooling OFF | Turn on thermostat but for heating only
-| "3" | Heating ON | Turn on heater and ignore the thermostat temperature
-| "4" | Cooling ON | Turn on cooler and ignore the thermostat temperature
+| "1" | Thermostat ON, Heating OFF | Turn on thermostat but heating is in idle-mode
+| "2" | Thermostat ON, Cooling OFF | Turn on thermostat but cooling is in idle-mode
+| "3" | Thermostat ON, Heating ON | Thermostat is active and heating
+| "4" | Thermostat ON, Cooling ON | Thermostat is active and cooling
 | "5" | Sensor Error | Action to perform when there is a sensor error
 
 Multiple actions are supported by a thermostat. The [digital output array](Accessory-Configuration#digital-output-array)
