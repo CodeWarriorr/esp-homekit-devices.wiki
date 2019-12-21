@@ -1,13 +1,16 @@
 A HomeKit Garage Door accessory. This can be used to manage your actual garage
 door driver, or be a stand-alone fully working driver.
 
-If you don't use any sensor, or use only one, working time will be used to
-determine door state. If you use both sensors (for open and close: "f2"
-to "f5"), working time will be used as security measure alerting like a
-obstruction is detected if door does not complete operation before working time.
+If you don't use any sensor, or use only one, Open/Close time will be used to
+determine door state. If you use both sensors (for open and close: `"f2"`
+to `"f5"`), Open/Close time will be used as security measure alerting like a
+obstruction is detected if door does not complete operation before Open/Close
+time expires.
+If you also define an [Obstruction Detection Time](#Obstruction-Detection-Time)
+then the sum of the Open/Close and Obstruction Detection Time is used.
 
-When an obstruction is detected, door can not be operated until obstruction is 
-removed.
+When an obstruction is detected, the door cannot be operated until the
+obstruction is removed.
 
 | Type | Device Type |
 |:----:|:------------|
@@ -67,7 +70,7 @@ A garage door has a number of actions as documented below:
 | "9" | Obstruction detected |
 | "10" | Emergency stop |
 
-The [digital output array](Accessory-Configuration#digital-output-array)
+The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
 ## Door Open/Close Time
@@ -77,12 +80,13 @@ The [digital output array](Accessory-Configuration#digital-output-array)
 | "d" | 30 | **Doors takes 30 seconds to open (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
 
-This option specifies the time needed for the garage door to completely open.
+This option specifies the time needed for the garage door to completely open or
+close.
 It is an integer (no decimals).
 
-## Obstruction Detected Time
+## Obstruction Detection Time
 
-System actions were introduced in firmware version `0.8.7`
+Obstruction detection time was introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
 
 | Name | Value | Description |
