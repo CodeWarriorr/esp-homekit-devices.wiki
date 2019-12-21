@@ -92,10 +92,6 @@ object. Where `[n]` is the number of the associated state.
 | "f0" | Valve Off event
 | "f1" | Valve On event
 
-Additionally an accessory can have button(s) or digital input(s) associated with
-a specific state. When a specific state occurs then a fixed HomeKit event is
-triggered.
-
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
@@ -107,10 +103,6 @@ The list of notifications `"m"` supported by a water valve are as follows:
 |:-----:|:------------|
 | 0 | **Valve OFF (_default_)**
 | 1 | Valve ON
-
-Accessory notifications can be included as part of an action definition.
-When an action occurs any one of the above notifications can be sent to
-another accessory using the `"m"` option within the action object.
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.

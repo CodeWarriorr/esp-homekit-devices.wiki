@@ -173,10 +173,6 @@ The list of notifications `"m"` supported by a thermostat are as follows:
 | XX.Y0 | Set heater temperature to XX.Yº
 | XX.Y1 | Set cooler temperature to XX.Yº
 
-Accessory notifications can be included as part of an action definition.
-When an action occurs any one of the above notifications can be sent to
-another accessory using the `"m"` option within the action object.
-
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 <!-- TODO:: Add examples and descriptions of what these notification are -->
@@ -218,10 +214,6 @@ object. Where `[n]` is the number of the associated state.
 | "f4" | Heater mode `ON`
 | "f5" | Cooler mode `ON`
 | "f6" | Auto mode `ON`
-
-Additionally an accessory can have button(s) or digital input(s) associated with
-a specific state. When a specific state occurs then a fixed HomeKit event is
-triggered.
 
 **NOTE: Fixed actions `"f4"`, `"f5"` & `"f6"` are only available when thermostat
 type `3` is selected (`"w": 3`)**

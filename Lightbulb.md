@@ -183,9 +183,5 @@ object. Where `[n]` is the number of the associated state.
 | "f2" | Increase brightness by 10%
 | "f3" | Decrease brightness by 10%
 
-Additionally an accessory can have button(s) or digital input(s) associated with
-a specific state. When a specific state occurs then a fixed HomeKit event is
-triggered.
-
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
