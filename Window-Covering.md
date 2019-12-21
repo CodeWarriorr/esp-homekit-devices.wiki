@@ -1,0 +1,172 @@
+A HomeKit Window Covering accessory.
+
+| Type | Device Type |
+|:----:|:------------|
+| 45 | Window Covering
+
+Window Covering was introduced in firmware version `0.9.0`
+<!-- TODO: Remove this line after July 2020 -->
+
+The following configuration is available for window coverings:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
+| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Covering Type](#Covering-Type) | "w" | Type of covering
+| [Opening Time](#Opening-Time) | "o" | Time for accessory to completely open
+| [Closing Time](#Closing-Time) | "c" | Time for accessory to completely close
+| [Correction Value](#Correction-Value) | "f" | Non-linear correction value for
+<!-- markdownlint-enable MD013 -->
+
+# Window Covering Example
+
+<!-- markdownlint-disable MD013 -->
+```json
+{
+  "c": { "l": 0, "b": [{ "g": 2, "p": 0, "t": 5 }] },
+  "a": [{
+    "t": 45,
+    "o": 18,
+    "c": 14,
+    "f": 70,
+    "0": { "r": [{ "g": 15, "v": 1 }, { "g": 4 }] },
+    "1": { "r": [{ "g": 15 }, { "g": 4, "v": 1 }] },
+    "2": { "r": [{ "g": 15 }, { "g": 4 }] },
+    "3": { "r": [{ "g": 15, "i": 1 }, { "g": 4 }] },
+    "4": { "r": [{ "g": 15 }, { "g": 4, "i": 1 }] },
+    "f0": [{ "g": 5, "p": 0 }],
+    "f1": [{ "g": 13, "p": 0 }],
+    "f2": [{ "g": 5, "t": 0 }, { "g": 13, "t": 0 }]
+  }]
+}
+```
+<!-- markdownlint-enable MD013 -->
+The above example defines a Shelly 2.5 Window Covering driver with
+external switches and a status LED `"c": { "l": 0, "b": [{ "g": 2, "p": 0,
+"t": 5 }] }`.
+The opening time is defined as 18 seconds `"o": 18`.
+The closing time is defined as 14 seconds `"c": 14`.
+A non-linear correction of 70% has also been set `"f": 70`.
+
+# Actions
+
+A window covering has a number of actions as documented below:
+
+| Name | Action | Description |
+|:------:|:------|:------------|
+| "0" | Close, from stop | Action a close from the stopped state
+| "1" | Open, from stop | Action an open from the stopped state
+| "2" | Stop | Stop the accessory opening or closing
+| "3" | Close, from opening | Action a close from the opening state
+| "4" | Open, from closing | Action an open from the closing state
+
+The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
+`"r": [{}]` for each should be configured to attain the desired state.
+
+# Covering Type
+
+The covering type is defined by the `"w"` object contained within the
+accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+| "w" | 0 | **Window covering (_default_)** e.g. a roller blind
+| | 1 | Window e.g. a motorized window
+| | 2 | Door e.g. a motorized door
+
+This option specifies the type of covering. Refer to the HomeKit specifications to
+see details on the differences between these device types.
+
+# Opening Time
+
+Opening time is defined by the `"o"` object contained within the
+accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+| "o" | 15 | **Accessory opening time (_default_)**
+|  | 1 - 65535 | Integer value specifying number of seconds
+
+This option specifies the time the accessory takes to open completely.
+It is an integer (no decimals).
+
+# Closing Time
+
+Closing time is defined by the `"c"` object contained within the
+accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+| "c" | 15 | **Accessory closing time (_default_)**
+|  | 1 - 65535 | Integer value specifying number of seconds
+
+This option specifies the time the accessory takes to close completely.
+It is an integer (no decimals).
+
+# Correction Value
+
+Correction value is defined by the `"f"` object contained within the
+accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+| "f" | 0 | **Non-linear correction value (_default)**
+|  | 0 - 100 | Percentage value
+
+Some window coverings may require a correction factor to determine their real
+position with respect to open or closing state. This may be due to the it being
+a roller shutter for instance. Where the amount the covering opens accelerates
+as it opens due to the drum of the shutter.
+
+You can modify how the position of the shutter is calculated by providing a
+non-linear correction value.
+
+When a correction value is provided the position of the accessory is calculated
+as follows:
+
+`realPosition = coverPosition / (1 + ((100 - coverPosition) * correctionValue * 0.0002))`
+
+This option specifies a percentage. It is an integer between 0 and 100.
+
+# Accessory Notifications
+
+The list of notifications `"m"` supported by a garage door are as follows:
+
+| Value | Notification |
+|:-----:|:------------|
+| 0 - 100 | Set window covering to specified open percentage
+| <0 | A negative value will stop the window covering opening or closing
+
+See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+section for details of how to configure these notifications.
+
+# State Inputs
+
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | Required State |
+|:------:|:-----|
+| "f0" | Close window covering
+| "f1" | Open window covering
+| "f2" | Stop window covering opening or closing
+| "f3" | Toggle between closing and stop
+| "f4" | Toggle between opening and stop
+
+Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
+more detail and examples.
+
+# Digital Inputs
+
+Each window covering accessory must have a button(s), or digital input(s)
+defined to invoke the specified actions.
+The `"b"` option is used to define these.
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for details on how
+to define this mandatory option.
+
+Digital inputs define how to make the window covering open or close completely
+(without an intermediate stop).

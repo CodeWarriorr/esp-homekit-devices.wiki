@@ -4,7 +4,18 @@ A HomeKit Lock Mechanism.
 |:----:|:------------|
 | 4 | Lock Mechanism
 
-## Example
+The following configuration is available for lock mechanisms:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Initial State](#Initial-State) | "s" | State a lock accessory enters on boot
+<!-- markdownlint-enable MD013 -->
+
+# Example
 
 ```json
 {
@@ -23,7 +34,7 @@ This is an example of a lock mechanism... ???
 
 <!-- TODO:: Add a specific lock mechanism example -->
 
-## Actions
+# Actions
 
 A lock mechanism has two actions.
 
@@ -32,12 +43,12 @@ A lock mechanism has two actions.
 | "0" | UNLOCK | **(_default_)**
 | "1" | LOCK |
 
-The [digital output array](Accessory-Configuration#digital-output-array)
+The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-## Accessory Notifications
+# Accessory Notifications
 
-The list of notifications supported by a lock mechanism are as follows:
+The list of notifications `"m"` supported by a lock mechanism are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
@@ -51,7 +62,9 @@ another accessory using the `"m"` option within the action object.
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-## Initial State
+# Initial State
+
+Initial state is defined by the `"s"` object contained within the accessory object.
 
 | Name | State | Description |
 |:----:|:-----:|:------------|
@@ -64,27 +77,15 @@ section for details of how to configure these notifications.
 The initial state that a lock mechanism enters on boot can be set using the
 `"s"` option.
 
-## State Inputs
+# State Inputs
 
-| Name | Event |
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | Required State |
 |:------:|:-----|
 | "f0" | Unlocked
 | "f1" | Locked
 
-Additionally an accessory can have button(s) or digital input(s) associated with
-a specific state. When a specific state occurs then a fixed HomeKit event is
-triggered.
-
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
-
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
-details on how to define this option.
-
-## Inching
-
-| Name | Value | Description
-|:----:|:-----:|:---
-| "i" | 0.02 to very large | The time in seconds to wait
-
-See [Inching](Accessory-Configuration#inching) for details of this option.

@@ -5,7 +5,17 @@ press placed on the button.
 |:----:|:------------|
 | 3 | Stateless Button
 
-## Example
+The following configuration is available for stateless buttons:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+<!-- markdownlint-enable MD013 -->
+
+# Example
 
 ```json
 {
@@ -25,7 +35,7 @@ This is an example of a stateless button (`"t": 3`) connected to GPIO 0 with 3
 events defined; single press (`"t": 1`), double press (`"t": 2`) & long press
 (`"t": 3`)
 
-## Actions
+# Actions
 
 A stateless button has three actions.
 
@@ -35,12 +45,12 @@ A stateless button has three actions.
 | "1" | Double |
 | "2" | Long |
 
-The [digital output array](Accessory-Configuration#digital-output-array)
+The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-## Accessory Notifications
+# Accessory Notifications
 
-The list of notifications supported by a stateless button are as follows:
+The list of notifications `"m"` supported by a stateless button are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
@@ -48,27 +58,19 @@ The list of notifications supported by a stateless button are as follows:
 | 1 | Double press
 | 2 | Long press
 
-Accessory notifications can be included as part of an action definition.
-When an action occurs any one of the above notifications can be sent to
-another accessory using the `"m"` option within the action object.
-
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-## State Inputs
+# State Inputs
 
-| Name | Event |
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | Required State |
 |:------:|:-----|
-| "f0" | Single press event
-| "f1" | Double press event
-| "f2" | Long press event
-
-Additionally an accessory can have button(s) or digital input(s) associated with
-a specific state. When a specific state occurs then a fixed HomeKit event is
-triggered.
+| "f0" | Single press
+| "f1" | Double press
+| "f2" | Long press
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
-
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
-details on how to define this option.

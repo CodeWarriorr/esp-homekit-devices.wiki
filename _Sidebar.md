@@ -23,6 +23,7 @@
 [Temperature & Humidity](Temperature-and-Humidity-Sensors)<br>
 [Thermostat](Thermostat)<br>
 [Water Valve](Water-Valve)<br>
+[Window Covering](Window-Covering)<br>
 
 [Examples](HAA-Templates)<br>
 [RavenCore](RavenCore)<br>
