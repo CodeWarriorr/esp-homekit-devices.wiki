@@ -13,7 +13,17 @@ defined here along with their available options.
 | 11 | Filter Change Sensor
 | 12 | Motion Sensor
 
-## Example
+The following configuration is available for sensors:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+<!-- markdownlint-enable MD013 -->
+
+# Example
 
 ```json
 {
@@ -46,7 +56,7 @@ action `"0"` will be performed because of the inching time option (`"i": 10`)
 default options but are included to make the example more readable:**
 `"t": 1` & `"v": 0`
 
-## Actions
+# Actions
 
 A sensor has two actions.
 
@@ -57,12 +67,12 @@ A sensor has two actions.
 | "1" | Activated | This action should be performed when sensor is activated
 <!-- markdownlint-enable MD013 -->
 
-The [digital output array](Accessory-Configuration#digital-output-array)
+The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-## Accessory Notifications
+# Accessory Notifications
 
-The list of notifications supported by a sensor are as follows:
+The list of notifications `"m"` supported by a sensor are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
@@ -76,7 +86,10 @@ another accessory using the `"m"` option within the action object.
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-## State Inputs
+# State Inputs
+
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
 
 | Name | Event |
 |:------:|:-----|
@@ -89,14 +102,3 @@ triggered.
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
-
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
-details on how to define this option.
-
-## Inching
-
-| Name | Value | Description
-|:----:|:-----:|:---
-| "i" | 0.02 to very large | The time in seconds to wait
-
-See [Inching](Accessory-Configuration#inching) for details of this option.

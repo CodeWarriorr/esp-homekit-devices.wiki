@@ -6,7 +6,20 @@ set of options available to them.
 | 1 | Switch
 | 2 | Outlet
 
-## Example
+The following configuration is available for switches:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
+| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time switch cen be used
+<!-- markdownlint-enable MD013 -->
+
+# Example
 
 ```json
 {
@@ -39,19 +52,35 @@ strip.
 default options but are included to make the example more readable:**
 `"t": 1` & `"v": 0`
 
-## Actions
+# Actions
 
 | Name | Action | Description |
 |:----:|:-------|:------------|
 | "0" | Off | The default action after boot unless the Initial State has been set
 | "1" | On |
 
-A switch has two actions. The [digital output array](Accessory-Configuration#digital-output-array)
+A switch has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-## Accessory Notifications
+# Maximum Use Time
 
-The list of notifications supported by a switch are as follows:
+Maximum use time is defined by the `"d"` object contained within the
+accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+| "d" | 0 | **Timer is disabled (_default_)**
+|  | 1 - 65535 | Integer value specifying number of seconds
+
+This option specifies the maximum time to use with the switch. The timer is only
+accessible with third-party HomeKit clients.
+
+**NOTE: The value is an integer so no decimals :-)**
+<!-- TODO: Check with Jose this is part of "r" or on its own -->
+
+# Accessory Notifications
+
+The list of notifications `"m"` supported by a switch are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
@@ -65,7 +94,9 @@ another accessory using the `"m"` option within the action object.
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-## Initial State
+# Initial State
+
+Initial state is defined by the `"s"` object contained within the accessory object.
 
 | Name | State | Description |
 |:----:|:-----:|:------------|
@@ -77,14 +108,18 @@ section for details of how to configure these notifications.
 
 The initial state that a switch enters on boot can be set using the `"s"` option.
 
-## Digital Inputs Array
+# Digital Inputs
 
 Each switch accessory must have a button(s), or digital input(s) defined to
 invoke the specified actions. The `"b"` option is used to define these.
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
+
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
-## State Inputs
+# State Inputs
+
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
 
 | Name | Event |
 |:------:|:-----|
@@ -97,25 +132,3 @@ triggered.
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
-
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
-details on how to define this option.
-
-## Inching
-
-| Name | Value | Description
-|:----:|:-----:|:---
-| "i" | 0.02 to very large | The time in seconds to wait
-
-See [Inching](Accessory-Configuration#inching) for details of this option.
-
-## Maximum Use Time
-
-| Name | Value | Description |
-|:----:|:-----:|:------------|
-| "d" | 0 | **Timer is disabled (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
-
-This option specifies the maximum time to use with the switch. The timer is only
-accessible with third-party HomeKit clients.
-**NOTE: The value is an integer so no decimals :-)**

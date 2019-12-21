@@ -23,14 +23,14 @@ The following configuration is available for garage doors:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the device
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Door Open/Close Time](#Door-Open/Close-Time) | "d" | Time door takes to open
-| [Obstruction Detected Time](#Obstruction-Detected-Time) | "e" | Time allowed to detect door obstruction
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a garage door accessory enters on boot
+| [Door Open/Close Time](#Door-Open/Close-Time) | "d" | Time door takes to open
+| [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
 <!-- markdownlint-enable MD013 -->
 
-## Garage Door Example
+# Garage Door Example
 
 <!-- markdownlint-disable MD013 -->
 ```json
@@ -52,7 +52,7 @@ The following configuration is available for garage doors:
 
 <!-- TODO:: Document a specific garage door example -->
 
-## Actions
+# Actions
 
 A garage door has a number of actions as documented below:
 
@@ -73,7 +73,10 @@ A garage door has a number of actions as documented below:
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-## Door Open/Close Time
+# Door Open/Close Time
+
+Door open/close time is defined by the `"d"` object contained within the
+accessory object.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
@@ -84,10 +87,13 @@ This option specifies the time needed for the garage door to completely open or
 close.
 It is an integer (no decimals).
 
-## Obstruction Detection Time
+# Obstruction Detection Time
 
 Obstruction detection time was introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
+
+Obstruction detection time is defined by the `"e"` object contained within the
+accessory object.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
@@ -102,9 +108,9 @@ By default this option is disabled. When enabled the timer begins once the
 door open/close time has expired. The accessory then has the defined number of
 seconds to report an obstruction is detected.
 
-## Accessory Notifications
+# Accessory Notifications
 
-The list of notifications supported by a garage door are as follows:
+The list of notifications `"m"` supported by a garage door are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
@@ -121,7 +127,9 @@ another accessory using the `"m"` option within the action object.
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-## Initial State
+# Initial State
+
+Initial state is defined by the `"s"` object contained within the accessory object.
 
 | Name | State | Description |
 |:----:|:-----:|:------------|
@@ -133,7 +141,10 @@ section for details of how to configure these notifications.
 The initial state that a garage door enters on boot can be set using the
 `"s"` option.
 
-## State Inputs
+# State Inputs
+
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
 
 | Name | Event |
 |:------:|:-----|
@@ -153,7 +164,7 @@ a specific state. When this state occurs a fixed HomeKit event is triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-## Digital Inputs
+# Digital Inputs
 
 Each switch accessory must have a button(s), or digital input(s) defined to
 invoke the specified actions. The `"b"` option is used to define these.

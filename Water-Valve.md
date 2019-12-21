@@ -4,7 +4,20 @@ A HomeKit water valve.
 |:----:|:------------|
 | 20 | Water Value
 
-## Example
+The following configuration is available for thermostats:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [Sensor Type](#Sensor-Type) | "w" | Type of sensor attached to accessory
+| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time valve can be on
+<!-- markdownlint-enable MD013 -->
+
+# Example
 
 ```json
 {
@@ -23,7 +36,19 @@ This is an example of a water valve... ???
 
 <!-- TODO:: Add a specific water valve example -->
 
+# Actions
+
+| Name | Action | Description |
+|:------:|:------|:------------|
+| "0" | OFF | **(_default_)**
+| "1" | ON |
+
+A water valve has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
+`"r": [{}]` for each should be configured to attain the desired state.
+
 # Sensor Type
+
+Sensor Type defined by the `"w"` object contained within the accessory object.
 
 | Type | Name | Description |
 |:----:|:-----|:------------|
@@ -32,48 +57,15 @@ This is an example of a water valve... ???
 | 2 | Shower |
 | 3 | Tap / Faucet |
 
+Set the sensor type to indicate what type of water accessory is attached e.g.
+`"w": 2` indicates a sprinkler is attached.
+
 A variety of one-wire sensors are available and supported by HAA.
 
-## Actions
+# Maximum Use Time
 
-| Name | Action | Description |
-|:------:|:------|:------------|
-| "0" | OFF | **(_default_)**
-| "1" | ON |
-
-A water valve has two actions. The [digital output array](Accessory-Configuration#digital-output-array)
-`"r": [{}]` for each should be configured to attain the desired state.
-
-## Accessory Notifications
-
-The list of notifications supported by a water valve are as follows:
-
-| Value | Notification |
-|:-----:|:------------|
-| 0 | **Valve OFF (_default_)**
-| 1 | Valve ON
-
-Accessory notifications can be included as part of an action definition.
-When an action occurs any one of the above notifications can be sent to
-another accessory using the `"m"` option within the action object.
-
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
-section for details of how to configure these notifications.
-
-## Initial State
-
-| Name | State | Description |
-|:----:|:-----:|:------------|
-| "s" | 0 | **OFF (_default_)**
-| | 1 | ON
-| | 4 | Defined by fixed state inputs
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
-
-The initial state that a water valve enters on boot can be set using the
-`"s"` option.
-
-## Maximum Use Time
+Maximum use time is defined by the `"d"` object contained within the accessory
+object.
 
 | Name | State | Description |
 |:----:|:-----:|:------------|
@@ -90,7 +82,10 @@ use time has elapsed.
 
 <!-- TODO:: Find out what happens to the timer is the device is rebooted -->
 
-## State Inputs
+# State Inputs
+
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
 
 | Name | Event |
 |:------:|:-----|
@@ -104,13 +99,33 @@ triggered.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-See [Digital Inputs Array](Accessory-Configuration#Digital-Inputs) for
-details on how to define this option.
+# Accessory Notifications
 
-## Inching
+The list of notifications `"m"` supported by a water valve are as follows:
 
-| Name | Value | Description
-|:----:|:-----:|:---
-| "i" | 0.02 to very large | The time in seconds to wait
+| Value | Notification |
+|:-----:|:------------|
+| 0 | **Valve OFF (_default_)**
+| 1 | Valve ON
 
-See [Inching](Accessory-Configuration#inching) for details of this option.
+Accessory notifications can be included as part of an action definition.
+When an action occurs any one of the above notifications can be sent to
+another accessory using the `"m"` option within the action object.
+
+See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+section for details of how to configure these notifications.
+
+# Initial State
+
+Initial state is defined by the `"s"` object contained within the accessory object.
+
+| Name | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | **OFF (_default_)**
+| | 1 | ON
+| | 4 | Defined by fixed state inputs
+| | 5 | Last state before restart
+| | 6 | Opposite to last state before restart
+
+The initial state that a water valve enters on boot can be set using the
+`"s"` option.

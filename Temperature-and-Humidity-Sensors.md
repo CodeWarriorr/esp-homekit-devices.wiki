@@ -7,7 +7,20 @@ are grouped here.
 | 23 | Humidity Sensor
 | 24 | Temperature & Humidity Sensor
 
-## Example
+The following configuration is available for garage doors:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Name | Description |
+|---------|:-----:|-------------|
+| [Actions](#Actions) | "a" | The actions performed by the device
+| [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
+| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
+| [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
+| [Humidity Offset](#Humidity-Offset) | "z" | Correction offset to apply
+| [Temperature Offset](#Temperature-Offset) | "h" | Correction offset to apply
+<!-- markdownlint-enable MD013 -->
+
+# Example
 
 ```json
 {
@@ -48,7 +61,28 @@ action `"0"` will be performed because of the inching time option (`"i": 10`)
 default options but are included to make the example more readable:**
 `"t": 1`, `"v": 0` & `"j": 30`
 
-## Sensor Type
+# Actions
+
+| Action | State | Description |
+|:------:|:------|:------------|
+| "5" | Sensor Error | Action to perform when there is a sensor error
+
+Temperature and humidity sensors only have one action.
+
+# Sensor GPIO
+
+Sensor GPIO is defined by the `"g"` object contained within the accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "g" | GPIO # | GPIO line the temperature and/or humidity sensor is connected to
+
+Home Accessory Architect only supports one-wire temperature and humidity sensors.
+This is a mandatory option that specifies the GPIO the sensor is connected to.
+
+# Sensor Type
+
+Sensor type is defined by the `"n"` object contained within the accessory object.
 
 A variety of one-wire sensors are available and supported by HAA.
 
@@ -74,7 +108,7 @@ The Sonoff Si7021 sensor chip is an I<sup>2</sup>C device. The Sonoff branded
 sensor has a Si7021 sensor and an 8-bit MCU combined. The MCU translates the
 I<sup>2</sup>C commands into a 1-bit interface suitable for one-wire communication.
 
-### NOT SUPPORTED
+## NOT SUPPORTED
 
 The Si7021 sensor contains an integrated resistive heating element that can be used
 to drive off condensation. The data sheet recommends enabling the heater when
@@ -83,31 +117,17 @@ become unreliable. This feature is not currently supported.
 
 Bear this in mind if you are intending to use this sensor outdoors.
 
-### Sensor Type Datasheets
+## Sensor Type Datasheets
 
 * [DHT11](https://www.electronicoscaldas.com/datasheet/DHT11_Aosong.pdf)
 * [DHT22](https://kropochev.com/downloads/humidity/AM2301.pdf)
 * [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf)
 * [Si7021](https://www.silabs.com/documents/public/data-sheets/Si7021-A20.pdf)
 
-## Digital Input GPIO
+# Sensor Polling Time
 
-| Name | Value | Description |
-|:----:|:-----:|:---|
-| "g" | GPIO # | GPIO line the status LED is connected to
-
-Home Accessory Architect only supports one-wire temperature and humidity sensors.
-This is a mandatory option that specifies the GPIO the sensor is attached to.
-
-## Actions
-
-| Action | State | Description |
-|:------:|:------|:------------|
-| "5" | Sensor Error | Action to perform when there is a sensor error
-
-Temperature and humidity sensors only have one action.
-
-## Sensor Polling Time
+Sensor polling time is defined by the `"j"` object contained within the
+accessory object.
 
 | Name | Value | Description |
 |:-----:|:----:|:------------|
@@ -118,7 +138,10 @@ A temperature and/or humidity sensor is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
 specified then the sensor will be polled once every 30 seconds.
 
-## Temperature Offset
+# Temperature Offset
+
+Temperature offset is defined by the `"z"` object contained within the accessory
+object.
 
 **NOTE: This option is NOT available for device type 23**
 
@@ -134,7 +157,10 @@ offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
-## Humidity Offset
+# Humidity Offset
+
+Humidity offset is defined by the `"h"` object contained within the accessory
+object.
 
 **NOTE: This option is NOT available for device type 22**
 
