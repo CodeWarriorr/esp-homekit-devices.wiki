@@ -43,12 +43,6 @@ mistake, you must erase and flash device again).
 RavenSystem/haa
 ```
 
-* OTA repository for **RavenCore** (DEPRECATED):
-
-```shell
-RavenSystem/ravencore
-```
-
 * OTA binary file:
 
 ```shell
@@ -66,7 +60,7 @@ you will be able to add your accessory to your HomeKit ecosystem using Home App.
 
 # Installation without OTA
 
-Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest) or RavenCore **main.bin** from [RavenCore Binary Releases](https://github.com/RavenSystem/ravencore/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 
 Then, continue with point 2 of [Installation with OTA](#installation-with-ota)
 replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part.
@@ -87,11 +81,11 @@ device with HomeKit.
 
 In your iOS device, open Home App and follow normal steps to add a new accessory.
 
-**HAA QR-Code:**
+**QR-Code:**
 
 ![HAA](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/haa_qrcode.png)
 
-**RaveCore Normal Code:**
+**Normal Code:**
 
 ![Pairing code image](https://i.imgur.com/C2FdT39.jpg)
 
