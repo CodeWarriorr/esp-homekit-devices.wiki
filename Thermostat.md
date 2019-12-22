@@ -190,7 +190,7 @@ Initial state is defined by the `"s"` object contained within the accessory obje
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
 
-The initial state that a switch enters on boot can be set using the `"s"` option.
+The initial state that a thermostat enters on boot can be set using the `"s"` option.
 
 # Digital Inputs
 
