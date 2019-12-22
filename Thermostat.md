@@ -159,6 +159,15 @@ The `"d"` option is used to set the temperature deadband in ºC  to adjust how
 thermostat works. The value is a floating point variable accurate to 2 decimal
 places e.g. 10.04.
 
+A thermostat deadband (or hysteresis) is designed to lag the inputs
+from the environment for the purposes of saving you energy and saving your
+air conditioner or furnace wear and tear from turning on and off frequently.
+
+Setting a deadband of 3ºC (`"d": 3.00`) results in the thermostat requiring the
+temperature to change by at least 3ºC before changing state again i.e. If the
+maximum temperature is set to 22ºC then once the room reaches this temperature
+it must fall to a temperature of 19ºC before switching the heater back on again.
+
 # Accessory Notifications
 
 The list of notifications `"m"` supported by a thermostat are as follows:
