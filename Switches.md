@@ -26,6 +26,8 @@ The following configuration is available for switches:
   "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
   "a": [{
     "t": 1,
+    "d": 3600,
+    "s": 5,
     "0": { "r": [{ "g": 12, "v": 0 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
     "b": [{ "g": 0 }]
@@ -47,6 +49,10 @@ invokes action `"1"` and sets the output to a logic high (`"v": 1`).
 Set the type to 2 (`"t": 2`) if you would prefer the switch to appear in HomeKit
 as an `Outlet` e.g. when you have the device controlling a power socket or power
 strip.
+
+The switch also has a [maximum use time](#Maximum-Use_time) of 1 hour
+(`"d": 3600`) and its [initial state](#Initial-State) when the accessory is
+powered on or rebooted will be the last state before it was rebooted (`"s":5').
 
 **NOTE: The following options are not needed in this example as they are the
 default options but are included to make the example more readable:**
@@ -72,11 +78,14 @@ accessory object.
 | "d" | 0 | **Timer is disabled (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
 
-This option specifies the maximum time to use with the switch. The timer is only
-accessible with third-party HomeKit clients.
+This option limits the maximum amount of time that the switch can be in the
+ON state. The default is no limit, but this time period can be set from 1 second
+to 65535 seconds (≈18 hours).
+
+When the timer is enabled then the switch will be turned OFF after the maximum
+use time has elapsed.
 
 **NOTE: The value is an integer so no decimals :-)**
-<!-- TODO: Check with Jose this is part of "r" or on its own -->
 
 # Accessory Notifications
 
