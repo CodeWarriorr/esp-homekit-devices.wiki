@@ -1,15 +1,13 @@
 # IMPORTANT NOTICE
-### Using this firmware is NOT recommended because it has a severe network security issue. Recommended to update to HAA firmware as soon as possible.
+### Using this firmware is NOT recommended because Maxim Kulkin's [Homekit framework](https://github.com/maximkulkin/esp-homekit) version used by RavenCore had a network security issue which allows unsecured and unauthorized connections. This means that an attacker could give orders to an accessory simply by being within the network. And accessing a WiFi network protected only by a shared secret is relatively easy using brute force attacks by GPU. Recommended to update to HAA firmware as soon as possible.
 
-RavenCore will not be updated anymore. Reasons are because code is obsolete and incompatible with new libraries version, and now I want to focus all my efforts to develop Home Accessory Architect firmware.
+RavenCore will not be updated anymore. Reasons are because code is obsolete and incompatible with new libraries version (adapted now to work with new features of Home Accessory Architect firmware), and update all code is a hard work that would take a lot of time.
 
 # Introduction
 
 RavenCore (aka RC) was an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
 
 #### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore#board-type-default-1)
-
-## [Installation](Installation)
 
 ### Resetting device to factory defaults
 Within first minute since device boots, wait about 5 seconds to allow device to boot completely, and then toggle any switch quickly (from Home App or from external switches) at least 10 times.
