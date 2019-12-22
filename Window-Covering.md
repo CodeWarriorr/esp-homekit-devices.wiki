@@ -134,7 +134,7 @@ This option specifies a percentage. It is an integer between 0 and 100.
 
 # Accessory Notifications
 
-The list of notifications `"m"` supported by a garage door are as follows:
+The list of notifications `"m"` supported by a window covering are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
