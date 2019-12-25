@@ -19,7 +19,7 @@ your device:
     Then, set your device in flash-mode again, and flash the new firmware:
 
     ```shell
-    esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fmdout -ff 40m \
+    esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
     0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
     ```
 
