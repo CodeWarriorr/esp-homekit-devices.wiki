@@ -11,7 +11,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | Time after boot setup mode can be invoked
 | [Custom Hostname](#Custom-Hostname) | "n" | none | Set a custom hostname in DHCP request
 | [Log output](#Log-output) | "o" | 0 | UART log output
-| [Custom PWM](#Custom-PWM-Frequency) | "q" | none | Enable custom PWM frequencies
+| [Custom PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | Set a custom PWM frequency
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
