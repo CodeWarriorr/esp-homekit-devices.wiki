@@ -63,8 +63,8 @@ A window covering has a number of actions as documented below:
 | "2" | Stop | Stop the accessory opening or closing
 | "3" | Close, from opening | Action a close from the opening state
 | "4" | Open, from closing | Action an open from the closing state
-| "5" | Stop, from closing | Action a stop from the closing state
-| "6" | Stop, from opening | Action a stop from the opening state
+| "5" | Stop, from closing | Stop the accessory from the closing state
+| "6" | Stop, from opening | Stop the accessory from the opening state
 | "7" | Obstruction not detected |
 | "8" | Obstruction detected |
 
