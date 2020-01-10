@@ -162,6 +162,8 @@ object. Where `[n]` is the number of the associated state.
 | "f2" | Stop window covering opening or closing
 | "f3" | Toggle between closing and stop
 | "f4" | Toggle between opening and stop
+| "f5" | Indicates that there is not obstruction
+| "f6" | Indicates that there is obstruction
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
