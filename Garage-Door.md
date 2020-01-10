@@ -96,7 +96,7 @@ accessory object.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
-|  | 1 - 65535 | Integer value specifying number of seconds
+| "c" | 1 - 65535 | Integer value specifying number of seconds
 
 This option specifies the time needed for the garage door to completely close.
 It is an integer (no decimals).
