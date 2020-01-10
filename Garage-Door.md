@@ -27,7 +27,8 @@ The following configuration is available for garage doors:
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a garage door accessory enters on boot
-| [Door Working Time](#Door-Working-Time) | "d" | Time door takes to open or close
+| [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
+| [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
 | [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
 <!-- markdownlint-enable MD013 -->
 
@@ -75,18 +76,29 @@ A garage door has a number of actions as documented below:
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-# Door Working Time
+# Door Opening Time
 
-The door working time is defined by the `"d"` object contained within the
+The door opening time is defined by the `"d"` object contained within the
 accessory object.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
-| "d" | 30 | **Door takes 30 seconds to open or close (_default_)**
+| "d" | 30 | **Door takes 30 seconds to open (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
 
-This option specifies the time needed for the garage door to completely open or
-close.
+This option specifies the time needed for the garage door to completely open.
+It is an integer (no decimals).
+
+# Door Closing Time
+
+The door closing time is defined by the `"c"` object contained within the
+accessory object.
+
+| Name | Value | Description |
+|:----:|:-----:|:------------|
+|  | 1 - 65535 | Integer value specifying number of seconds
+
+This option specifies the time needed for the garage door to completely close.
 It is an integer (no decimals).
 
 # Obstruction Detection Time
