@@ -92,7 +92,7 @@ It is an integer (no decimals).
 # Door Closing Time
 
 The door closing time is defined by the `"c"` object contained within the
-accessory object.
+accessory object. If this key is not declared, same `"d"` value will be used.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|
