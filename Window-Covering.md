@@ -63,6 +63,10 @@ A window covering has a number of actions as documented below:
 | "2" | Stop | Stop the accessory opening or closing
 | "3" | Close, from opening | Action a close from the opening state
 | "4" | Open, from closing | Action an open from the closing state
+| "5" | Stop, from closing | Action a stop from the closing state
+| "6" | Stop, from opening | Action a stop from the opening state
+| "7" | Obstruction not detected |
+| "8" | Obstruction detected |
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -138,8 +142,10 @@ The list of notifications `"m"` supported by a window covering are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
+| -2 | Obstruction removed
+| -1 | Obstruction detected
 | 0 - 100 | Set window covering to specified open percentage
-| <0 | A negative value will stop the window covering opening or closing
+| 101 | It will stop the window covering opening or closing
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
