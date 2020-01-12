@@ -69,7 +69,7 @@ A garage door has a number of actions as documented below:
 | "5" | Sensor detects closed door |
 | "6" | Sensor detects opening door |
 | "7" | Sensor detects closing door |
-| "8" | Obstruction not detected |
+| "8" | Obstruction removed |
 | "9" | Obstruction detected |
 | "10" | Emergency stop |
 
