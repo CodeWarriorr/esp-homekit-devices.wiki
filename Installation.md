@@ -25,7 +25,8 @@ your device:
 
     Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
 
-4. You must configure WiFi network and OTA repository.
+4. You must configure WiFi network and OTA repository. **At this step, Some devices need additional
+power to work, and must be connected to mains instead USB adapter.**
 To configure WiFi settings, device generates its own WiFi in AP mode. You must
 connect to it in order to setup your WiFi network. Simply take your iOS device,
 go to Setting -> WiFi, and search a SSID with **LCM-** followed of last MAC
