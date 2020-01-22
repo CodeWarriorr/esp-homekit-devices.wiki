@@ -1,5 +1,5 @@
 # IMPORTANT NOTICE
-### Using this firmware is NOT recommended because Maxim Kulkin's [Homekit framework](https://github.com/maximkulkin/esp-homekit) version used by RavenCore had a network security issue which allows unsecured and unauthorized connections. This means that an attacker could give orders to an accessory simply by being within the network. And accessing a WiFi network protected only by a shared secret is relatively easy using brute force attacks by GPU. Recommended to update to HAA firmware as soon as possible.
+### This firmware is NOT available because Maxim Kulkin's [Homekit framework](https://github.com/maximkulkin/esp-homekit) version used by RavenCore had a network security issue which allows unsecured and unauthorized connections. This means that an attacker could give orders to an accessory simply by being within the network. And accessing a WiFi network protected only by a shared secret is relatively easy using brute force attacks by GPU. If you keep using RavenCore, it is recommended to update to HAA firmware as soon as possible.
 
 RavenCore will not be updated anymore. Reasons are because code is obsolete and incompatible with new libraries version (adapted now to work with new features of Home Accessory Architect firmware), and update all code is a hard work that would take a lot of time.
 
