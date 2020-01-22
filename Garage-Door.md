@@ -95,7 +95,8 @@ Door Closing Time was introduced in firmware version `1.0.0`
 <!-- TODO: Remove this line after July 2020 -->
 
 The door closing time is defined by the `"c"` object contained within the
-accessory object. If this key is not declared, same `"d"` value will be used.
+accessory object. If this key is not declared, the door opening time value will
+be used i.e. the value from the `"d"` key.
 
 | Name | Value | Description |
 |:----:|:-----:|:------------|

@@ -58,14 +58,14 @@ A window covering has a number of actions as documented below:
 
 | Name | Action | Description |
 |:------:|:------|:------------|
-| "0" | Close, from stop | Action a close from the stopped state
-| "1" | Open, from stop | Action an open from the stopped state
-| "2" | Stop | Stop the accessory opening or closing
-| "3" | Close, from opening | Action a close from the opening state
-| "4" | Open, from closing | Action an open from the closing state
-| "5" | Stop, from closing | Stop the accessory from the closing state
-| "6" | Stop, from opening | Stop the accessory from the opening state
-| "7" | Obstruction not detected |
+| "0" | Close, from stop | Close the window covering from the stopped state
+| "1" | Open, from stop | Open the window covering from the stopped state
+| "2" | Stop | Stop the window covering opening or closing
+| "3" | Close, from opening | Action a close while window covering is opening
+| "4" | Open, from closing | Action an open while window covering is closing
+| "5" | Stop, from closing | Stop the window covering while it is closing
+| "6" | Stop, from opening | Stop the window covering while it is opening
+| "7" | Obstruction removed |
 | "8" | Obstruction detected |
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
@@ -162,8 +162,8 @@ object. Where `[n]` is the number of the associated state.
 | "f2" | Stop window covering opening or closing
 | "f3" | Toggle between closing and stop
 | "f4" | Toggle between opening and stop
-| "f5" | Indicates that there is not obstruction
-| "f6" | Indicates that there is obstruction
+| "f5" | Indicates that there is no obstruction
+| "f6" | Indicates that there is an obstruction
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
