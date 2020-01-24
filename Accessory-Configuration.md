@@ -53,7 +53,7 @@ by a integer number. There can be multiple actions defined for each accessory.
 
 Depending on selected accessory type, different actions will need to be
 configured.
-pageSee each device type for the list of actions. Refer to the **Actions** section
+See each device type for the list of actions. Refer to the **Actions** section
 in each device page.
 
 Action definitions consist of one or more action types:
@@ -107,7 +107,7 @@ from the config to save device memory.
     {
       "t": 1,
       "0": { "r": [{ "g": 12, "v": 0 }] },
-      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }] },
+      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }, { "k": 3, "v": 2 }] },
       "b": [{ "g": 0, "t": 1 }]
     },
     { "t": 1 },
@@ -116,9 +116,10 @@ from the config to save device memory.
 }
 ```
 
-In this example we have added a couple of extra accessories and an
-[accessory notification](#Accessory-Notifications) to the second action `"1"` that
-sends a notification with value `1` to the 3rd accessory in the list.
+In this example we have added a couple of extra accessories and a
+[accessory notifications](#Accessory-Notifications) to the second action `"1"` that
+sends a notification with value `1` to the 3rd accessory in the list and disables
+its secure kill switch.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
@@ -238,14 +239,17 @@ action object.
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Accessory](#Target-Accessory-number) | "g" | none | Accessory index
+| [Kill Swich](#Kill-Switch-Notification) | "k" | none | Kill switch command
 | [Value](#Target-Accessory-Value ) | "v" | 0 | Value of notification to send to accessory
 
-Accessory notifications are notifications to send to another accessory when
-an action is invoked and are defined by the `"m"` option e.g. Send a notification
-to the 2nd accessory defined in the accessory array `{"m": [{"g": 2, "v": 1}]}`
+Accessory notifications are notifications to send to another accessory or kill
+switch when an action is invoked and are defined by the `"m"` option e.g. Send
+a notification to the 2nd accessory defined in the accessory
+array `{"m": [{"g": 2, "v": 1}]}` or enable the 2nd accessory secure kill
+switch `{"m": [{"k": 2, "v": 3}]}`
 
 Accessory notifications `"m"` contain a list of notifications to send e.g.
-`{"m": [{"g": 2, "v": 1}, {"g": 1, "v": 0}]}`.
+`{"m": [{"g": 2, "v": 1}, {"k": 1, "v": 0}]}`.
 If more than one notification is contained in the list then the notifications will
 be sent in the order they appear in the list.
 
@@ -255,20 +259,37 @@ See [Actions Example 2](#Actions-Example-2) for an example.
 
 The target accessory number is the index into the list of accessories in the `"a"`
 object. The target accessory index number begins with `1` i.e. the first accessory
-in the `"a"` object.
+in the top level accessories object `"a"`.
 
 If _n_ accessories are defined in the `"a"` object, then a value of `1` for `"g"`
-specifies the first accessory and a value of _`n`_ specifies the last accessory.
-
-The accessory number is specified using the `"g"` option.
+or `"k"` specifies the first accessory and a value of _`n`_ specifies the last
+accessory.
 
 ### Target Accessory Value
 
-The target accessory value is the value to send as part of the HomeKit notification.
+The target accessory value is the value to send as part of the notification.
 
-The value of the `"v"` option is determined by the accessory type and is defined
-in the details of each accessory, in the "**HomeKit Notifications**" section. Check
-this section in each accessory to determine the valid values that can be used.
+In the case of an accessory notification the value of the `"v"` option is
+determined by the accessory type and is defined
+in the details of each accessory, in the "**HomeKit Notifications**" section.
+Check this section in each accessory to determine the valid values that can
+be used for accessories.
+
+In the case of a kill switch notification the value of the `"v"` option is
+determined by the [Kill Switch Notification](Kill-Switch-Notification) table.
+
+### Kill Switch Notification
+
+The [target accessory value](#Target-Accessory-Value) for the kill switch
+notification defines which kill switch to address
+and whether to enable or disable it.
+
+| Value | Description
+|:-----:|:---
+| 0 | **Disable Kids switch (_default_)**
+| 1 | Enable Kids switch
+| 2 | Disable Secure switch
+| 3 | Enable Secure switch
 
 # System Actions
 
