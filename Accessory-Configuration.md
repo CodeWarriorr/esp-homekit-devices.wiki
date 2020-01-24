@@ -65,12 +65,12 @@ Action definitions consist of one or more action types:
 | "r" | [Digital Outputs](#Digital-Outputs) | List of GPIO actions to perform
 | "m" | [Accessory Notifications](#Accessory-Notifications) | List of notifications to send when action occurs
 | "s" | [System Actions](#System-Actions) | Perform a system action as part of an accessory action
+| "h" | [Send HTTP Request](#Send-HTTP-Request-Actions) | Send HTTP Request when action occurs
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: Within an action the copy action type  `"a"` is mutually exclusive to
 all other actions and can only be used on its own. All other action types can
 be combined.**
-
 
 <!-- markdownlint-disable MD001 -->
 ### Actions Example 1
@@ -308,6 +308,61 @@ See [Actions Example 4](#Actions-Example-4) for an example.
 
 The system actions array is used to define system actions to perform when an
 accessory action is invoked.
+
+# Send HTTP Request Actions
+
+Send HTTP request actions are defined by the `"h"` object array within an
+action object.
+
+| Option | Name | Default | Description
+|--------|:----:|---------|---
+| Host | "h" | none | Target host
+| Port | "p" | 80 | Port
+| Method | "m" | 0 (GET) | HTTP method
+| URL | "u" | "/" | URL
+| Content | "c" | none| Content to send with PUT or POST method
+
+Send HTTP request actions can be used to initiate an HTTP request to a specified
+target host and URL when an action occurs. They might be used to communicate
+to non-HomeKit devices from a HAA device e.g. turn on a WiFI lightbulb when
+a HAA device button is pressed.
+
+The host `"h"` is a a string and can be an IP address or a fully qualified
+domain name e.g. `192.168.22.45` or `lounge-light.lan". **NOTE** If you are
+using a fully qualified domain name then make sure you have a DNS server on your
+network capable of resolving the name.
+
+The port number `"p"` is an integer and can be any valid port number.
+
+The method `"m"` is an integer and can be one of; 0 (GET), 1 (PUT), 2 (POST).
+
+The URL `"u"` is a string and can be any valid URL.
+
+The content `"c"` is a string and can be any valid content.
+
+The HTTP request is made up using the specified options to create a request and
+then sending it by the specified `<method>` e.g. `http://<host>:<port>/<url>`
+
+<!-- markdownlint-disable MD001 -->
+### Send HTTP Request Example
+<!-- markdownlint-enable MD001 -->
+You want to send a power command to a device at IP address 192.168.1.10 using
+the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
+
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 1,
+    "0": { "h": [{ "h": "192.168.1.10", "u": "cm?cmnd=Power%20OFF"}]},
+    "1": { "h": [{ "h": "192.168.1.10", "u": "cm?cmnd=Power%20ON"}]},
+    "b": [{ "g": 0, "t": 1 }]
+  }]
+}
+```
+
+In this example we are using the default method of GET `"m":0` and the default
+port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
 
 # Digital Inputs
 
