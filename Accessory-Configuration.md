@@ -20,6 +20,7 @@ A configuration file should have the following layout e.g.
   "c": { ... },        <-- Configuration definition
   "a": [
     {                  <-- First accessory
+      "t": 2,          <-- Accessory Type definition
       "0": { ... },    <-- Action definition
       "1": { ... },    <-- Action definition
       "b": [{ ... }]   <-- Digital definitions
@@ -27,15 +28,15 @@ A configuration file should have the following layout e.g.
       "f0": [{ ... }]  <-- HomeKit Notifications
     },
     { ... },           <-- Second accessory
-    { ... }            <-- Second accessory
+    { ... }            <-- Third accessory
   ]
 }
 ```
 
 The above outline example shows the layout for the configuration settings.
 The first accessory has been expanded to show the different objects that can be
-defined for an accessory. The documentation below details the generic information,
-but refer to each specific device type to understand the actions, digital inputs
+defined for an accessory. The documentation below details the generic information.
+Refer to each specific device type to understand the actions, digital inputs
 and notifications available for it.
 
 # Accessory Type
@@ -111,15 +112,15 @@ from the config to save device memory.
       "b": [{ "g": 0, "t": 1 }]
     },
     { "t": 1 },
-    { "t": 2 }
+    { "t": 2, "k": 1 }
   ]
 }
 ```
 
-In this example we have added a couple of extra accessories and a
-[accessory notifications](#Accessory-Notifications) to the second action `"1"` that
-sends a notification with value `1` to the 3rd accessory in the list and disables
-its secure kill switch.
+In this example we have added a couple of extra accessories and
+[accessory notifications](#Accessory-Notifications) to the second action `"1"`
+of the first accessory that sends a notification with value `1` to the third
+accessory in the list and also disables its secure kill switch.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
@@ -280,6 +281,9 @@ determined by the [Kill Switch Notification](Kill-Switch-Notification) table.
 
 ### Kill Switch Notification
 
+Kill Switch Notifications were introduced in firmware version `1.0.0`
+<!-- TODO: Remove this line after August 2020 -->
+
 The [target accessory value](#Target-Accessory-Value) for the kill switch
 notification defines which kill switch to address
 and whether to enable or disable it.
@@ -310,6 +314,9 @@ The system actions array is used to define system actions to perform when an
 accessory action is invoked.
 
 # Send HTTP Request Actions
+
+Send HTTP Request Actions were introduced in firmware version `1.3.0`
+<!-- TODO: Remove this line after August 2020 -->
 
 Send HTTP request actions are defined by the `"h"` object array within an
 action object.
@@ -556,6 +563,7 @@ work when the _Kill Switch_ is enabled.
 {
   "c":{ "l":13 },
   "a":[{
+    "t": 2,
     "0": { "r": [{ "g": 12 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
     "b": [{ "g": 0, "t": 1 }],
