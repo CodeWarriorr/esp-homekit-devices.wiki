@@ -42,7 +42,7 @@ you will be able to add your accessory to your HomeKit ecosystem using Home App.
 
 **_Note:_** _If installation fails, you must start all process again from step 2._
 
-![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.png)
+![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.jpeg)
 
 # Installation without OTA
 
