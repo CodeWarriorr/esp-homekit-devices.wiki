@@ -37,8 +37,9 @@ password.
 
 5. To finish initial setup, click Save button and wait about 7 minutes until
 process finish (While installation is working, device doesn't show anything,
-and buttons don't work). After that, LED turns on for a couple of seconds and
-you will be able to add your accessory to your HomeKit ecosystem using Home App.
+and buttons don't work). After that, LED turns on for a couple of seconds and, 
+if you configured a JSON string, you will be able to add your accessory to your 
+HomeKit ecosystem using Home App.
 
 **_Note:_** _If installation fails, you must start all process again from step 2._
 
