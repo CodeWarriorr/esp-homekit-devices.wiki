@@ -606,6 +606,9 @@ triggered on the first occurrence of the target host not responding to the ping.
 If the host remains unresponsive then no further triggers occur until the
 host becomes responsive and then unresponsive again.
 
+The ping interval is fixed at 5 seconds and 3 failed responses need to occur
+consecutively before a response type of `0` occurs.
+
 ## Target Host
 
 | Name | Value | Description
@@ -615,8 +618,8 @@ host becomes responsive and then unresponsive again.
 This option is mandatory and must contain the IP address or host name of the
 device to be targeted with a ping.
 
-**NOTE: When using a DNS name ensure that the DNS server allocated in the device's
-DHCP server response when the device gets its IP address can resolve the name.
+**NOTE: When using a DNS name ensure that the DNS server allocated in the
+DHCP server response to the device can resolve the name.
 There is no mDNS support.**
 
 ## Response Type
