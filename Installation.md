@@ -2,7 +2,7 @@
 
 # Installation with OTA
 
-1. Download [otaboot.bin](https://github.com/HomeACcessoryKid/life-cycle-manager/releases/download/1.0.0/otaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+1. Download [haa_boot.bin](https://github.com/RavenSystem/esp-homekit-devices/releases/download/HAABOOT_1.0.0/haa_boot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
 device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in
@@ -25,32 +25,17 @@ your device:
 
     Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
 
-4. You must configure WiFi network and OTA repository. **At this step, Some devices need additional
-power to work, and must be connected to mains instead USB adapter.**
+4. You must configure WiFi network, and you can configure your JSON string.
+**At this step, Some devices need additional power to work, and must be 
+connected to mains instead USB adapter.**
 To configure WiFi settings, device generates its own WiFi in AP mode. You must
 connect to it in order to setup your WiFi network. Simply take your iOS device,
-go to Setting -> WiFi, and search a SSID with **LCM-** followed of last MAC
+go to Setting -> WiFi, and search a SSID with **HAA-** followed of last MAC
 address, connect to it, and wait a few seconds until a web appears showing
 you all WiFi networks that the device has found. Select yours, and enter
-password. **Don't touch Join button yet!!**
+password.
 
-Now, you must configure OTA repository as well. It's very important that you
-configure it right, because you can not change it in the future (If you make a
-mistake, you must erase and flash device again).
-
-* OTA repository for **Home Accessory Architect**:
-
-```shell
-RavenSystem/haa
-```
-
-* OTA binary file:
-
-```shell
-main.bin
-```
-
-5. To finish initial setup, click Join button and wait about 7 minutes until
+5. To finish initial setup, click Save button and wait about 7 minutes until
 process finish (While installation is working, device doesn't show anything,
 and buttons don't work). After that, LED turns on for a couple of seconds and
 you will be able to add your accessory to your HomeKit ecosystem using Home App.
