@@ -359,8 +359,8 @@ e.g. `http://<host>:<port>/<url>`
 <!-- markdownlint-disable MD001 -->
 ### Send HTTP Request Example 1
 <!-- markdownlint-enable MD001 -->
-You want to send a power command to a device at IP address 192.168.1.10 using
-the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
+You want to send a power command to a device at IP address 192.168.2.15 using
+the GET method: `http://192.168.2.15/cm?cmnd=Power%20ON`
 
 ``` json
 {
@@ -380,8 +380,9 @@ port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
 <!-- markdownlint-disable MD001 -->
 ### Send HTTP Request Example 2
 <!-- markdownlint-enable MD001 -->
-You want to send a time series event to an influx database to record when an
-action occurs and what that action was e.g.
+
+In this example you want to send a time series event to an influxDB database to
+record when an action occurs and what that action was e.g.
 
 ```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'switch,device=laptop value=0'```
 
@@ -655,7 +656,6 @@ down the ping no longer gets a response and the switch can turn off the power.
 ### ICMP Ping Example 2
 <!-- markdownlint-enable MD001 -->
 
-Example of Sonoff S20 that uses ping to turn on/off
 In this example we have a Sonoff S20 that uses ping to turn on/off the lounge
 light when ever the TV is turned on and responds to a ping request.
 
