@@ -20,7 +20,7 @@ your device:
 
     ```shell
     esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
-    0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
+    0x0 rboot.bin 0x1000 blank_config.bin 0x2000 haa_boot.bin
     ```
 
     Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
