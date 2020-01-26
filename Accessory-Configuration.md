@@ -4,7 +4,8 @@ available on your device.
 | Section | Name | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the device
-| [Digital Inputs](#Digital-Inputs) | "b" | The inputs available on the device
+| [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the device
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the device
 | [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
@@ -20,22 +21,24 @@ A configuration file should have the following layout e.g.
   "c": { ... },        <-- Configuration definition
   "a": [
     {                  <-- First accessory
+      "t": 2,          <-- Accessory Type definition
       "0": { ... },    <-- Action definition
       "1": { ... },    <-- Action definition
-      "b": [{ ... }]   <-- Digital definitions
-      "k": 0           <-- Kill Switches
-      "f0": [{ ... }]  <-- HomeKit Notifications
+      "b": [{ ... }]   <-- Digital I/O input definitions
+      "l": [{ ... }]   <-- ICMP Ping input definitions
+      "k": 0           <-- Kill Switch definition
+      "f0": [{ ... }]  <-- State Input definitions
     },
     { ... },           <-- Second accessory
-    { ... }            <-- Second accessory
+    { ... }            <-- Third accessory
   ]
 }
 ```
 
 The above outline example shows the layout for the configuration settings.
 The first accessory has been expanded to show the different objects that can be
-defined for an accessory. The documentation below details the generic information,
-but refer to each specific device type to understand the actions, digital inputs
+defined for an accessory. The documentation below details the generic information.
+Refer to each specific device type to understand the actions, digital inputs
 and notifications available for it.
 
 # Accessory Type
@@ -111,15 +114,15 @@ from the config to save device memory.
       "b": [{ "g": 0, "t": 1 }]
     },
     { "t": 1 },
-    { "t": 2 }
+    { "t": 2, "k": 1 }
   ]
 }
 ```
 
-In this example we have added a couple of extra accessories and a
-[accessory notifications](#Accessory-Notifications) to the second action `"1"` that
-sends a notification with value `1` to the 3rd accessory in the list and disables
-its secure kill switch.
+In this example we have added a couple of extra accessories and
+[accessory notifications](#Accessory-Notifications) to the second action `"1"`
+of the first accessory that sends a notification with value `1` to the third
+accessory in the list and also disables its secure kill switch.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
@@ -280,6 +283,9 @@ determined by the [Kill Switch Notification](Kill-Switch-Notification) table.
 
 ### Kill Switch Notification
 
+Kill Switch Notifications were introduced in firmware version `1.0.0`
+<!-- TODO: Remove this line after August 2020 -->
+
 The [target accessory value](#Target-Accessory-Value) for the kill switch
 notification defines which kill switch to address
 and whether to enable or disable it.
@@ -311,6 +317,9 @@ accessory action is invoked.
 
 # Send HTTP Request Actions
 
+Send HTTP Request Actions were introduced in firmware version `1.3.0`
+<!-- TODO: Remove this line after August 2020 -->
+
 Send HTTP request actions are defined by the `"h"` object array within an
 action object.
 
@@ -318,21 +327,22 @@ action object.
 |--------|:----:|---------|---
 | Host | "h" | none | Target host
 | Port | "p" | 80 | Port
-| Method | "m" | 0 (GET) | HTTP method
+| Method | "m" | 0 | HTTP method _0=GET, 1=PUT, 2=POST_
 | URL | "u" | "/" | URL
 | Content | "c" | none| Content to send with PUT or POST method
 
 Send HTTP request actions can be used to initiate an HTTP request to a specified
 target host and URL when an action occurs. They might be used to communicate
 to non-HomeKit devices from a HAA device e.g. turn on a WiFI lightbulb when
-a HAA device button is pressed.
+a HAA device button is pressed, enter a record into a time series database etc.
 
-The host `"h"` is a a string and can be an IP address or a fully qualified
-domain name e.g. `192.168.22.45` or `lounge-light.lan". **NOTE** If you are
-using a fully qualified domain name then make sure you have a DNS server on your
-network capable of resolving the name.
+The host `"h"` is a string and can be an IP address or a fully qualified
+domain name e.g. `192.168.22.45` or `lounge-light.lan".
 
-The port number `"p"` is an integer and can be any valid port number.
+**NOTE:** If you are using a fully qualified domain name then make sure you have
+a DNS server on your network capable of resolving the name.
+
+The port number `"p"` is an integer and can be any valid TCP port number.
 
 The method `"m"` is an integer and can be one of; 0 (GET), 1 (PUT), 2 (POST).
 
@@ -341,21 +351,24 @@ The URL `"u"` is a string and can be any valid URL.
 The content `"c"` is a string and can be any valid content.
 
 The HTTP request is made up using the specified options to create a request and
-then sending it by the specified `<method>` e.g. `http://<host>:<port>/<url>`
+then sending it via the specified `method` to the specified `url`
+e.g. `http://<host>:<port>/<url>`
+
+**NOTE:** Any content returned by an HTTP Send Request is ignored by the device.
 
 <!-- markdownlint-disable MD001 -->
-### Send HTTP Request Example
+### Send HTTP Request Example 1
 <!-- markdownlint-enable MD001 -->
-You want to send a power command to a device at IP address 192.168.1.10 using
-the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
+You want to send a power command to a device at IP address 192.168.2.15 using
+the GET method: `http://192.168.2.15/cm?cmnd=Power%20ON`
 
 ``` json
 {
   "c": { "l": 13 },
   "a": [{
     "t": 1,
-    "0": { "h": [{ "h": "192.168.1.10", "u": "cm?cmnd=Power%20OFF"}]},
-    "1": { "h": [{ "h": "192.168.1.10", "u": "cm?cmnd=Power%20ON"}]},
+    "0": { "h": [{ "h": "192.168.2.15", "u": "cm?cmnd=Power%20OFF"}]},
+    "1": { "h": [{ "h": "192.168.2.15", "u": "cm?cmnd=Power%20ON"}]},
     "b": [{ "g": 0, "t": 1 }]
   }]
 }
@@ -363,6 +376,33 @@ the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
 
 In this example we are using the default method of GET `"m":0` and the default
 port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
+
+<!-- markdownlint-disable MD001 -->
+### Send HTTP Request Example 2
+<!-- markdownlint-enable MD001 -->
+
+In this example you want to send a time series event to an influxDB database to
+record when an action occurs and what that action was e.g.
+
+```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'switch,device=laptop value=0'```
+
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 1,
+    "0": {
+      "r": [{ "g": 12, "v": 0 }],
+      "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "switch,device=laptop value=0" }]
+    },
+    "1": {
+      "r": [{ "g": 12, "v": 1 }],
+      "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "switch,device=laptop value=1" }]
+    },
+    "b": [{ "g": 0, "t": 1 }]
+  }]
+}
+```
 
 # Digital Inputs
 
@@ -372,6 +412,15 @@ action object.
 This is an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
 the state of the input e.g. normal or inverted signal.
+
+A digital input is a GPIO pin (or pins) that cause object `"0"` then object `"1"`
+to be actioned each time the defined state in object `"b"` is met
+e.g. the first time the input state occurs object `"0"` will be actioned.
+The second time the input state occurs object `"1"` will actioned. The third
+time the input state occurs object `"0"` will be actioned etc. etc.
+
+Digital input object `"b"` is an array. Multiple GPIO inputs can be defined
+to cause objects `"0"` & `"1"` to be actioned.
 
 ``` json
 {
@@ -390,7 +439,7 @@ the state of the input e.g. normal or inverted signal.
 }
 ```
 
-In the above example the button is attached to GPIO 0 (`"g": 0`), the internal
+In the above example a button is attached to GPIO 0 (`"g": 0`), the internal
 GPIO pull-up resistor is enabled (`"p": 1`), the GPIO logic is not inverted
 (`"i": 0`) and the button is activated by a single press (`"t": 1`).
 
@@ -469,11 +518,8 @@ type `"t": 1` is triggered (**_the default type_**)
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` object contained within the action
 object. Where `[n]` is the number of the associated state.
-
-State inputs are defined within the `"f[n]"` object. Where `[n]` is a number
-corresponding to an action.
 
 Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a defined action is
@@ -484,7 +530,9 @@ e.g. `"f0"`).
 Each device has its own set of actions and these are mapped to the state inputs.
 Check the device page for details of the specific states.
 
+<!-- markdownlint-disable MD001 -->
 ### State Inputs Example 1
+<!-- markdownlint-enable MD001 -->
 
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state. Example 1
@@ -538,7 +586,97 @@ action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
+# ICMP Ping Inputs
+
+ICMP Ping inputs were introduced in firmware version `1.4.0`
+<!-- TODO: Remove this line after August 2020 -->
+
+ICMP ping inputs follow the same rules as [Digital Inputs](#Digital-Inputs)
+and [State Inputs](#State-Inputs). With an `"l"` object replacing the digital
+input object `"b"` and `"p[n]"` objects replacing `"f[n]"` objects.
+
+Specific states are defined using the `"p[n]"` option (where `[n]` is an action number
+e.g. `"p0"`).
+Each device has its own set of actions and these are mapped to the state inputs.
+Check the device page for details of the specific states.
+
+Ping inputs are triggered only on a response change. If you have set up to listen
+for a specific state `"p0": [{ "h":"iMac-de-Jose","r":0 }]` then this state is
+triggered on the first occurrence of the target host not responding to the ping.
+If the host remains unresponsive then no further triggers occur until the
+host becomes responsive and then unresponsive again.
+
+## Target Host
+
+| Name | Value | Description
+|:----:|:-----:|:---
+| "h" | string | Target host, with DNS resolution
+
+This option is mandatory and must contain the IP address or host name of the
+device to be targeted with a ping.
+
+**NOTE: When using a DNS name ensure that the DNS server allocated in the device's
+DHCP server response when the device gets its IP address can resolve the name.
+There is no mDNS support.**
+
+## Response Type
+
+| Name | Value | Description
+|:----:|:-----:|:---
+| "r" | 0 | Target host does not respond to ICMP ping
+| | 1 | **Target host responds to the ICMP ping (_default_)**
+
+This option defines the expected response in order to trigger the defined action.
+
+<!-- markdownlint-disable MD001 -->
+### ICMP Ping Example 1
+<!-- markdownlint-enable MD001 -->
+
+In this example we want a power switch to turn on whenever a laptop appears on
+the local network in order to ensure it gets charged while we are using it.
+
+The switch can be configured to ping the laptop DNS name and when a successful
+response occurs the power is turned on. Similarly, when the laptop is powered
+down the ping no longer gets a response and the switch can turn off the power.
+
+``` json
+{
+  "c":{ "l":13 },
+  "a":[{
+    "t": 1,
+    "0": { "r": [{ "g": 12 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "p0": [{ "h":"iMac-de-Jose","r":0 }],
+    "p1": [{ "h":"iMac-de-Jose" }]
+  }]
+}
+```
+
+<!-- markdownlint-disable MD001 -->
+### ICMP Ping Example 2
+<!-- markdownlint-enable MD001 -->
+
+In this example we have a Sonoff S20 that uses ping to turn on/off the lounge
+light when ever the TV is turned on and responds to a ping request.
+
+``` json
+{
+  "c":{ "l":13, "b":[{ "g":0,"t":5 }] },
+  "a":[{
+    "t": 2,
+    "0": { "r": [{ "g":12 }] },
+    "1": { "r": [{ "g":12, "v":1 } ]},
+    "b": [{ "g": 0 }],
+    "p0": [{ "h":"my-tv" }],
+    "p1": [{ "h":"my-tv", "r":0 }]
+  }]
+}
+```
+
 # Kill Switch
+
+Kill switch objects are defined by the `"k"` object contained within the action
+object.
 
 | Name | Value | Description
 |:----:|:-----:|:---
@@ -556,6 +694,7 @@ work when the _Kill Switch_ is enabled.
 {
   "c":{ "l":13 },
   "a":[{
+    "t": 2,
     "0": { "r": [{ "g": 12 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
     "b": [{ "g": 0, "t": 1 }],
