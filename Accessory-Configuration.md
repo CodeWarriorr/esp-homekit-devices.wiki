@@ -325,21 +325,22 @@ action object.
 |--------|:----:|---------|---
 | Host | "h" | none | Target host
 | Port | "p" | 80 | Port
-| Method | "m" | 0 (GET) | HTTP method
+| Method | "m" | 0 | HTTP method _0=GET, 1=PUT, 2=POST_
 | URL | "u" | "/" | URL
 | Content | "c" | none| Content to send with PUT or POST method
 
 Send HTTP request actions can be used to initiate an HTTP request to a specified
 target host and URL when an action occurs. They might be used to communicate
 to non-HomeKit devices from a HAA device e.g. turn on a WiFI lightbulb when
-a HAA device button is pressed.
+a HAA device button is pressed, enter a record into a time series database etc.
 
-The host `"h"` is a a string and can be an IP address or a fully qualified
-domain name e.g. `192.168.22.45` or `lounge-light.lan". **NOTE** If you are
-using a fully qualified domain name then make sure you have a DNS server on your
-network capable of resolving the name.
+The host `"h"` is a string and can be an IP address or a fully qualified
+domain name e.g. `192.168.22.45` or `lounge-light.lan".
 
-The port number `"p"` is an integer and can be any valid port number.
+**NOTE:** If you are using a fully qualified domain name then make sure you have
+a DNS server on your network capable of resolving the name.
+
+The port number `"p"` is an integer and can be any valid TCP port number.
 
 The method `"m"` is an integer and can be one of; 0 (GET), 1 (PUT), 2 (POST).
 
@@ -348,10 +349,11 @@ The URL `"u"` is a string and can be any valid URL.
 The content `"c"` is a string and can be any valid content.
 
 The HTTP request is made up using the specified options to create a request and
-then sending it by the specified `<method>` e.g. `http://<host>:<port>/<url>`
+then sending it via the specified `method` to the specified `url`
+e.g. `http://<host>:<port>/<url>`
 
 <!-- markdownlint-disable MD001 -->
-### Send HTTP Request Example
+### Send HTTP Request Example 1
 <!-- markdownlint-enable MD001 -->
 You want to send a power command to a device at IP address 192.168.1.10 using
 the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
@@ -361,8 +363,8 @@ the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
   "c": { "l": 13 },
   "a": [{
     "t": 1,
-    "0": { "h": [{ "h": "192.168.1.10", "u": "cm?cmnd=Power%20OFF"}]},
-    "1": { "h": [{ "h": "192.168.1.10", "u": "cm?cmnd=Power%20ON"}]},
+    "0": { "h": [{ "h": "192.168.2.15", "u": "cm?cmnd=Power%20OFF"}]},
+    "1": { "h": [{ "h": "192.168.2.15", "u": "cm?cmnd=Power%20ON"}]},
     "b": [{ "g": 0, "t": 1 }]
   }]
 }
@@ -370,6 +372,32 @@ the GET method: `http://192.168.1.10/cm?cmnd=Power%20ON`
 
 In this example we are using the default method of GET `"m":0` and the default
 port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
+
+<!-- markdownlint-disable MD001 -->
+### Send HTTP Request Example 2
+<!-- markdownlint-enable MD001 -->
+You want to send a time series event to an influx database to record when an
+action occurs and what that action was e.g.
+
+```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'switch,device=laptop value=0'```
+
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 1,
+    "0": {
+      "r": [{ "g": 12, "v": 0 }],
+      "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "switch,device=laptop value=0" }]
+    },
+    "1": {
+      "r": [{ "g": 12, "v": 1 }],
+      "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "switch,device=laptop value=1" }]
+    },
+    "b": [{ "g": 0, "t": 1 }]
+  }]
+}
+```
 
 # Digital Inputs
 
