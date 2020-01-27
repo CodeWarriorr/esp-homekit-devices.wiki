@@ -57,8 +57,8 @@ replacing **haa_boot.bin** with **main.bin**, and ignore OTA configuration part.
 Following software can be use to install HAA firmware. It is developed and
 supported by their respective authors. If you have any suggestion or issue,
 feel free to contact them in their GitHub repositories.
+- [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki/Flash-a-multipart-binary)
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases/latest)
-- [Tuya-Convert OTA Version](https://www.reddit.com/r/HomeKit/comments/dwiaws/flashing_tuya_devices_to_be_supported_natively/)
 
 # HomeKit setup
 
