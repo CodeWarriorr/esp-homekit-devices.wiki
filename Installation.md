@@ -2,7 +2,7 @@
 
 # Installation with OTA
 
-1. Download [haaboot.bin](https://github.com/RavenSystem/haa_ota/releases/download/2.0.0/haaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+1. Download [haaboot.bin](https://github.com/RavenSystem/haa_ota/releases/latest/download/haaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
 device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in
