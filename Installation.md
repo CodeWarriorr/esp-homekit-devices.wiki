@@ -2,7 +2,7 @@
 
 # Installation with OTA
 
-1. Download [haa_boot.bin](https://github.com/RavenSystem/esp-homekit-devices/releases/download/HAABOOT_1.0.0/haa_boot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+1. Download [haaboot.bin](https://github.com/RavenSystem/haa_ota/releases/download/2.0.0/haaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
 device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in
@@ -20,7 +20,7 @@ your device:
 
     ```shell
     esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
-    0x0 rboot.bin 0x1000 blank_config.bin 0x2000 haa_boot.bin
+    0x0 rboot.bin 0x1000 blank_config.bin 0x2000 haaboot.bin
     ```
 
     Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
@@ -50,7 +50,7 @@ HomeKit ecosystem using Home App.
 Download Home Accessory Architect **main.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
 
 Then, continue with point 2 of [Installation with OTA](#installation-with-ota)
-replacing **haa_boot.bin** with **main.bin**, and ignore OTA configuration part.
+replacing **haaboot.bin** with **main.bin**, and ignore OTA configuration part.
 
 # Third-Party Installation Tools
 
