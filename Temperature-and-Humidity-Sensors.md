@@ -132,7 +132,7 @@ accessory object.
 | Name | Value | Description |
 |:-----:|:----:|:------------|
 | "j" | 30 | **Sensor is polled every 30 seconds (_default_)**
-| | 3 to 65535 | Integer specifying the number of seconds between polls
+| | 4 to 65535 | Integer specifying the number of seconds between polls
 
 A temperature and/or humidity sensor is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
