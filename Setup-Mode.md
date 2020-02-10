@@ -52,6 +52,14 @@ The list can be refreshed by clicking the `⟲ WiFi Networks` button. If you wan
 to change the network the device currently connects to on boot then select one
 of the available networks and enter the network password when requested.
 
+The `WiFi connection mode` button can be toggled between `Normal` and
+`Force BSSID`. Choosing `Normal` will cause the device to connect to any network
+with the selected SSID. Choosing `Force BSSID` will force the device to
+connect to the WiFi network with the specified BSSID only i.e. if you have
+range extenders in your house all with the same SSID you can use the
+`Force BSSID` option to ensure the device only connects to a specific range
+extender.
+
 If your SSID is hidden then you can enter its details manually by clicking on the
 `Enter SSID manually` button. You will then be prompted to enter an SSID and a
 password. Make sure you enter both correctly.
