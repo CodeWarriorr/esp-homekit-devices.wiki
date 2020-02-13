@@ -94,6 +94,9 @@
 #### Shelly1 Switch with external push button.
 * {"c":{"b":[{"g":5,"p":0,"i":1,"t":5}]},"a":[{"0":{"r":[{"g":4}]},"1":{"r":[{"g":4,"v":1}]},"b":[{"g":5}]}]}
 
+#### Shelly1 Lock Mechanism with external push button.
+* {"a":[{"t":4,"i":4,"1":{"r":[{"g":4}]},"0":{"r":[{"g":4,"v":1,"i":0.4}]},"b":[{"g":5,"p":0,"i":1,"t":0}]}]}
+
 #### Shelly1PM Switch with external toggle switch.
 * {"c":{"l":0},"a":[{"0":{"r":[{"g":15}]},"1":{"r":[{"g":15,"v":1}]},"b":[{"g":4,"p":0},{"g":4,"t":0}]}]}
 
