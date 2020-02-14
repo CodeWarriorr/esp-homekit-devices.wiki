@@ -1,5 +1,10 @@
-This table contains the standard IR timing value (N) and the equivalent code used by HAA (C):
+Codes to send bit 0 and bit 1 N times when a IR Protocol is used:
+|N|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|
+|:-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|Bit0|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|
+|Bit1|A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z|
 
+Standard IR timing value (N) and the equivalent code used by HAA (C):
 |N|C|N|C|N|C|N|C|N|C|
 |-----:|:--:|-----:|:--:|-----:|:--:|-----:|:--:|-----:|:--:|
 |0|00|5|0A|10|0B|15|0C|20|0D|
