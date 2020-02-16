@@ -2,10 +2,7 @@
 
 #### Next versions:
 
-- IR commands
 - Power Measurements
-- HTTP GET commands
-- More HomeKit accessory types (TV...)
-- Actions based on WiFi status
+- More HomeKit accessory types (Light sensor, TV...)
 - Custom target colors for lightbulbs (https://github.com/RavenSystem/esp-homekit-devices/issues/640#issuecomment-562668972)
 - ...
