@@ -26,7 +26,7 @@ allowed to use or distribute this software for a commercial purpose.
 
 ###### The HomeKit Accessory Protocol Specification (Non-Commercial Version) can be downloaded from the [HomeKit Apple Developer page.](https://developer.apple.com/homekit/)
 
-###### Copyright © 2019 Apple Inc. All rights reserved.
+###### Copyright © 2019-2020 Apple Inc. All rights reserved.
 
 ## [Home Accessory Architect Firmware](Home-Accessory-Architect)
 
