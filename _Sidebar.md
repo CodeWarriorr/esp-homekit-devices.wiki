@@ -26,6 +26,8 @@
 [Water Valve](Water-Valve)<br>
 [Window Covering](Window-Covering)<br>
 
+[Devices Database](Devices-Database)<br>
+
 [Examples](HAA-Templates)<br>
 [RavenCore](RavenCore)<br>
 [TODO List](TODO-List)
