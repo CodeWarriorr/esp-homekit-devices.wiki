@@ -68,8 +68,8 @@ Initial state is defined by the `"s"` object contained within the accessory obje
 
 | Name | State | Description |
 |:----:|:-----:|:------------|
-| "s" | 0 | **OFF (_default_)**
-| | 1 | ON
+| "s" | 0 | UNLOCKED
+| | 1 | **LOCKED (_default_)**
 | | 4 | Defined by fixed state inputs
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
