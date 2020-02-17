@@ -1,4 +1,4 @@
-### [User Templates](https://github.com/RavenSystem/esp-homekit-devices/issues?utf8=✓&q=label%3A%22HAA+Template%22)
+### [Templates ready to use](Devices-Database)
 
 
 #### EXAMPLE TO LEARN: HomeKit Switch with UART output, inverted status LED, relay on GPIO 12, button connected to GPIO 0 and toggle connected to GPIO 14:
