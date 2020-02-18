@@ -28,7 +28,7 @@ allowed to use or distribute this software for a commercial purpose.
 
 ###### Copyright © 2019-2020 Apple Inc. All rights reserved.
 
-## [Home Accessory Architect Firmware](Home-Accessory-Architect)
+## [Home Accessory Architect Firmware (RavenCore v2)](Home-Accessory-Architect)
 
 [![downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](Home-Accessory-Architect)
 
