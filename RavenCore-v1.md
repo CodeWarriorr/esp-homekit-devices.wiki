@@ -1,11 +1,11 @@
 # IMPORTANT NOTICE
-### This firmware is NOT available because Maxim Kulkin's [Homekit framework](https://github.com/maximkulkin/esp-homekit) version used by RavenCore had a network security issue which allows unsecured and unauthorized connections (It was fixed in newer versions). This means that an attacker could give orders to an accessory simply by being within the network. And accessing a WiFi network protected only by a shared secret is relatively easy using brute force attacks by GPU. If you keep using RavenCore, it is recommended to update to HAA firmware as soon as possible.
+### This version is NOT available because Maxim Kulkin's [Homekit framework](https://github.com/maximkulkin/esp-homekit) version used by RavenCore v1 had a network security issue which allows unsecured and unauthorized connections (It was fixed in newer versions). This means that an attacker could give orders to an accessory simply by being within the network. And accessing a WiFi network protected only by a shared secret is relatively easy using brute force attacks by GPU. If you keep using RavenCore 1, it is recommended to update to RavenCore v2 (HAA) as soon as possible.
 
-RavenCore will not be updated anymore. Reasons are because code is obsolete and incompatible with new libraries version (adapted now to work with new features of Home Accessory Architect firmware), and update all code is a hard work that would take a lot of time.
+RavenCore v1 will not be updated anymore. Reasons are because code is obsolete and incompatible with new libraries version, adapted now to work with new features of Home Accessory Architect firmware (aka RavenCore v2), and update all code is a hard work that would take a lot of time.
 
 # Introduction
 
-RavenCore (aka RC) was an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
+RavenCore v1 (aka RC) was an unified firmware for several Sonoff devices and others, with OTA updates and some user settings.
 
 #### [Supported devices](https://github.com/RavenSystem/esp-homekit-devices/wiki/RavenCore#board-type-default-1)
 
