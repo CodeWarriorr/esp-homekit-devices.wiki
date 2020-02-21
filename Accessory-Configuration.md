@@ -51,27 +51,31 @@ to use for the `"t"` option.
 
 # Actions
 
-Actions are performed to change the state of the accessory. An action is defined
-by a integer number. There can be multiple actions defined for each accessory.
+Action objects define what the accessory should do when events occur due to
+changes in Inputs or when specific events occur.
+Actions can take the form of changes to GPIO lines, System actions (reboot),
+HTTP requests and IR transmissions.
+An action is defined by a integer number.
+Multiple actions can be defined for each accessory.
+Actions are specified by using one or more of the Action Types listed below.
 
-Depending on selected accessory type, different actions will need to be
-configured.
+Depending on the accessory type a range of different actions may be possible.
 See each device type for the list of actions. Refer to the **Actions** section
 in each device page.
 
-Action definitions consist of one or more action types:
+Available Action Types are:
 
 <!-- markdownlint-disable MD013 -->
 | Name | Action Type | Description |
 |:----:|:------------|:------------|
 | "a" | [Copy Action](#Copy-Actions) | Shorthand format for copying an action
-| "r" | [Digital Outputs](#Digital-Outputs) | List of GPIO actions to perform
-| "m" | [Accessory Notifications](#Accessory-Notifications) | List of notifications to send when action occurs
-| "s" | [System Actions](#System-Actions) | Perform a system action as part of an accessory action
-| "h" | [Send HTTP Request](#Send-HTTP-Request-Actions) | Send HTTP Request when action occurs
+| "r" | [Digital Output Action](#Digital-Outputs) | Change state of a GPIO when an event occurs
+| "m" | [Accessory Notification Action](#Accessory-Notifications) | Send notification to an accessory when an event occurs
+| "s" | [System Action](#System-Actions) | Perform a system action when an event occurs
+| "h" | [HTTP Request Action](#Send-HTTP-Request-Actions) | Send HTTP Request when an event occurs
 <!-- markdownlint-enable MD013 -->
 
-**NOTE: Within an action the copy action type  `"a"` is mutually exclusive to
+**NOTE: Within an action the copy action type `"a"` is mutually exclusive to
 all other actions and can only be used on its own. All other action types can
 be combined.**
 
