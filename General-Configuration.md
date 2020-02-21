@@ -14,6 +14,7 @@ This section is optional, and default values will be used if you don't use it.
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | Set a custom PWM frequency
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | Count of times I/O must be toggled to enter setup mode
+| [IR Configuration](#Infra-red-Configuration) | "t",<br>"x",<br>"p" | none | Infra-red configuration settings
 <!-- markdownlint-enable MD013 -->
 
 Each of the above configuration options are described below, along with their
@@ -227,5 +228,30 @@ curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://dev
 
 You can download HomeKit specifications to know how to build its JSON from
 here: <https://developer.apple.com/homekit/specification/>
+
+## Infra-red Configuration
+
+| Name | Value | Description |
+|:----:|:-----:|:---|
+| "t" | GPIO # | GPIO used by the IR Tx LED **(Mandatory)**
+| "x" | 38 | Frequency (in KHz) of IR marks
+| "p" | none | IR protocol to use
+
+When using your device to transmit infra-red commands to control other devices
+you need to, **as a minimum**, define the GPIO pin that the infra-red transmitter
+is connected to.
+
+The `"x"` option allows you to define the frequency in Kilohertz (KHz) of the
+IR marks. The default is 38KHz and is used by the majority of infra-red
+controllers on the market.
+
+The `"p"` option allows you to define the IR protocol that will be used if no
+`"p"` option is specified in the action object.
+
+Refer to the [IR Code Actions](Accessory-Configuration#Send-IR-Code-Actions) section
+in the Accessory Configuration details for information on defining IR code actions.
+
+Refer to the [Using Infra-red in HAA](TBD) for details on defining the protocol
+and protocol codes.
 
 <!-- TODO:: Add a new section on controlling your device via the REST API -->

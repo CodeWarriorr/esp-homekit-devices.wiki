@@ -73,6 +73,7 @@ Available Action Types are:
 | "m" | [Accessory Notification Action](#Accessory-Notifications) | Send notification to an accessory when an event occurs
 | "s" | [System Action](#System-Actions) | Perform a system action when an event occurs
 | "h" | [HTTP Request Action](#Send-HTTP-Request-Actions) | Send HTTP Request when an event occurs
+| "i" | [IR Action](#Send-IR-Code-Actions) | Send IR codes when an event occurs
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
@@ -408,6 +409,69 @@ record when an action occurs and what that action was e.g.
 }
 ```
 
+# Send IR Code Actions
+
+Send IR Code Actions were introduced in firmware version `1.5.0`
+<!-- TODO: Remove this line after September 2020 -->
+
+Send IR Code actions are defined by the `"i"` object array within an
+action object.
+
+| Option | Name | Default | Description
+|--------|:----:|---------|---
+| Frequency | "x" | 38 | Frequency of IR marks, in KHz
+| Protocol | "p" | none | IR Protocol to use for the action
+| Repeats | "r" | 1 | The number of times the IR code will be repeated
+| Protocol Code | "c" | none | The protocol code to transmit
+| Raw Code | "w" | none | The raw code in HAA format to transmit
+
+The Frequency is an integer, the default is 38KHz and when used in an action it
+overrides the setting defined in the
+[General Configuration](General-Configuration#Infra-red-Configuration)
+only for this action.
+
+The Protocol is a string defining the IR protocol to use.
+When used in an action it overrides the setting defined in the
+[General Configuration](General-Configuration#Infra-red-Configuration) only for
+this action.
+
+The Repeats is an integer and defines the number of times the IR code should be
+transmitted. IR codes are often sent multiple times in a row to ensure the
+receiving device is able to capture the code e.g. to turn on some Panasonic TVs,
+the same code must be sent 5 times.
+
+The Protocol Code is a string and defines the actual code to be transmitted.
+At least one definition of the Protocol (`"p"`) must exist, either in the
+[General Configuration](General-Configuration#Infra-red-Configuration) section
+on in the action (`"p"` object).
+
+The Raw Code is a string and defines the IR code to be transmitted.
+The Raw Code does not use any protocol (it is raw data) and does not require a
+`"p"` object in either the
+[General Configuration](General-Configuration#Infra-red-Configuration) section
+or within the action.
+**NOTE:** If `"w"` and `"c"` are defined then the `"w"` definition will be ignored.
+
+Refer to the [Using Infra-red in HAA](TBD) for details on defining the protocol
+and protocol codes.
+
+<!-- markdownlint-disable MD001 -->
+### IR Code Example 1
+<!-- markdownlint-enable MD001 -->
+Example of a HomeKit Switch that can turn on and off a Panasonic TV using an
+IR TX LED connected to GPIO 2
+
+``` json
+{
+  "c": { "t": 2, "p": "HtDCAQ0?AQCAAK" },
+  "a": [{
+    "0": { "i": [{ "c": "aAkAiAhAaDbAaDaA" }]},
+    "1": { "i": [{ "r": 5, "c": "aAkAiAhAaDbAaDaA" }]},
+    "t": 1
+  }]
+}
+```
+
 # Digital Inputs
 
 Digital inputs array e.g. buttons, are defined by the `"b"` object within an
@@ -433,12 +497,7 @@ to cause objects `"0"` & `"1"` to be actioned.
     "t": 1,
     "0": { "r": [{ "g": 12, "v": 0 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{
-      "g": 0,
-      "p": 1,
-      "i": 0,
-      "t": 1
-    }]
+    "b": [{ "g": 0, "p": 1, "i": 0,  "t": 1 }]
   }]
 }
 ```
