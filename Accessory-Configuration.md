@@ -518,16 +518,18 @@ type `"t": 1` is triggered (**_the default type_**)
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the action
-object. Where `[n]` is the number of the associated state.
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state and is related to the
+action `"[n]"`.
 
 Additionally an accessory can have button(s) or digital input(s) associated with
 a specific state. When a specific state occurs then a defined action is
 triggered.
 
-Specific states are defined using the `"f[n]"` option (where '[n]' is an action number
-e.g. `"f0"`).
-Each device has its own set of actions and these are mapped to the state inputs.
+Specific states are defined using the `"f[n]"` option (where `[n]` is an action number
+e.g. When state `"f0"` occurs action `"0"` is taken).
+Each device has its own set of state inputs and these are mapped to actions the
+device will perform.
 Check the device page for details of the specific states.
 
 <!-- markdownlint-disable MD001 -->
