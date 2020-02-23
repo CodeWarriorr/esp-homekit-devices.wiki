@@ -29,5 +29,6 @@
 [Devices Database](Devices-Database)<br>
 
 [Examples](HAA-Templates)<br>
+[Infra-red](HAA-Infra-Red)<br>
 [RavenCore v1](RavenCore-v1)<br>
 [TODO List](TODO-List)
