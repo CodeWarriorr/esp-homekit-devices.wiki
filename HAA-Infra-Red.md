@@ -3,16 +3,19 @@ In order to do this the HAA accessory must have an infra-red transmitter.
 
 Examples of devices that have infra-red transmitters are:
 
+<!-- TODO: Add examples of ir transmitters -->
 **Put some examples here**
 
 Alternatively look at some examples of the Web of how to add an IR transmitter
 to an accessory.
 
+<!-- TODO: Add examples of ir transmitter modifications -->
 **Put some web links here**
 
 To understand more about infra-red transmissions and how they are used to
 control devices around the home refer to the following sites for more
 information:
+
 - [Remote Central](http://www.remotecentral.com)
 - [Consumer IR](https://en.wikipedia.org/wiki/Consumer_IR)
 
@@ -41,31 +44,52 @@ signal. An [HAA IR Capture Tool](TBD) is provided for enabling the capture
 of remote control codes using an IR receiver hooked up to an HAA accessory.
 A `Protocol` format defines the infra-red sequence exactly how the manufacturer
 intended the codes to be sent.
+<!-- TODO: Add details of the IR Capture Tool -->
 
 ## RAW Mode
 
-In `RAW` mode the code is sent exactly as captured using the
+In `RAW` mode the IR codes are sent exactly as captured using the
 [HAA IR Capture Tool](TBD).
+<!-- TODO: Add details of the IR Capture Tool -->
 Transmitting the raw captured data is not recommended because you are using a
 copy of the signal and the quality of the captured signal may be degraded. Use
 it only if you are unable to decipher the protocol being used by the equipment.
 `RAW` mode also uses a lot more flash storage to hold the definition of the
-codes as you require 2 characters for each `mark` or `space` sequence.
+codes, requiring 2 characters for each `mark` or `space` sequence.
 
-<!-- TODO: Add the captured image 1 -->
-<!--
-I created a table in the Wiki to convert timings to HAA format (2 characters): https://github.com/RavenSystem/esp-homekit-devices/wiki/HAA-IR-Encoder-Table
+Below is a sample output from using the [HAA IR Capture Tool](TBD).
+The table shows the sequential codes that have been captured by the tool.
+![RAW Capture Image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/ir_capture_raw.png)
 
-Seeing that table, you can figure how HAA RAW Code is written:
-+ 3550 = Ht
--1677 = -1675 (rounded to 0 or 5) = DC
-+500 = AQ
-etc..
--->
+In order to re-transmit these codes using RAW mode the numeric values need to
+be translated into a RAW code string.
+This can be done using the [IR Encoder Table](HAA-IR-Encoder-Table).
+From the table you can convert the integer code stream into a series of HAA
+RAW codes.
+Round the integers output by the IR Capture Tool to the nearest 0 or 5 and
+then find the value in the `N` column of the [IR Encoder Table](HAA-IR-Encoder-Table).
+The corresponding value in the `C` column can then be used to create a RAW
+code sequence to be transmitted by your HAA accessory.
+
+In the above table the RAW code string can be constructed as follows:
+
+- The integer `+ 3550` is represented by the code `Ht`
+- The integer `-1677`, rounded down to `1675`, is represented by the code `DC`
+- The integer `+ 500` is represented by the code `AQ`
+- The integer `- 362`, rounded down to `- 360` is represented by the code `0=`
+etc...
+
+The RAW code string can then be constructed as
+`"w" : "HtDCAQ0=A5B>AP0=AR0=AR0=AR0=AR0=AR0=AR0=AR0?AR0A50=AR0ARCDAK0=AR0=AR0=AR0=AR0=AR0=AR0?AR0?AR0=ARB>AQ0=A50=AR0=AR0-AK0-AL0=AR0=AR0=AR0>AP0?ARCDAKB>APB>APB>AP0=AR0=ARB>AP0?ARCDAKCDAKC0APB>AP0?ARCDAK"`
+
+**Note: see how long the string becomes when using RAW codes.**
 
 ## Protocol Mode
 
 TBD
+
+![RAW Capture Image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/ir_capture_protocol.png)
+
 <!--
 Protocol is when you create an IR protocol to send IR commands. This is the way to work for all IR receivers. All IR commands of a device (TV, A/C, etc…) use the same protocol.
 
