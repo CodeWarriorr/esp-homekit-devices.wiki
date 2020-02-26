@@ -26,6 +26,7 @@
 [Water Valve](Water-Valve)<br>
 [Window Covering](Window-Covering)<br>
 
+**Other**<br>
 [Devices Database](Devices-Database)<br>
 
 [Examples](HAA-Templates)<br>

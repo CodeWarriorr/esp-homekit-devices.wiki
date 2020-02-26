@@ -1,4 +1,5 @@
-Codes to send bit 0 and bit 1 N times when a IR Protocol is used:
+Codes to send `bit 0` and `bit 1` N times when a IR Protocol is used:
+
 |N|1|2|3|4|5|6|7|8|9|10|11|12|13|
 |:-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Bit0|a|b|c|d|e|f|g|h|i|j|k|l|m|

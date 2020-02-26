@@ -3,13 +3,11 @@ In order to do this the HAA accessory must have an infra-red transmitter.
 
 Examples of devices that have infra-red transmitters are:
 
-<!-- TODO: Add examples of ir transmitters -->
-- [Univeral IR Remote example](https://github.com/crankyoldgit/IRremoteESP8266/issues/701)
+- [Universal IR Remote example](https://github.com/crankyoldgit/IRremoteESP8266/issues/701)
 
-Alternatively look at some examples of the Web of how to add an IR transmitter
+Alternatively look at some examples on the Web of how to add an IR transmitter
 to an accessory.
 
-<!-- TODO: Add examples of ir transmitter modifications -->
 - [Build your own IR transmitter](https://www.letscontrolit.com/wiki/index.php/IRTX)
 - [Tasmota IR Remote](https://github.com/arendst/Tasmota/wiki/IR-Remote)
 
@@ -17,12 +15,13 @@ To understand more about infra-red transmissions and how they are used to
 control devices around the home refer to the following sites for more
 information:
 
-- [Remote Central](http://www.remotecentral.com)
 - [Consumer IR](https://en.wikipedia.org/wiki/Consumer_IR)
+- [IR Protocol Waveforms](https://www.techdesign.be/projects/011/011_waves.htm)
+- [Remote Central](http://www.remotecentral.com)
 
 # How HAA supports infra-red control
 
-IR commands consist of groups of infra-red light pulses sent sequentially.
+All IR commands consist of groups of infra-red light pulses sent sequentially.
 These pulses are split into `marks` and `spaces`. With `marks` being the period
 where infra-red light is transmitted and `spaces` being the period where no
 infra-red light is transmitted.
@@ -31,18 +30,20 @@ light is pulsed on & off at a particular frequency.
 The most common frequency used by IR transmitters is 38KHz.
 
 Manufacturers often define an IR protocol for their equipment.
-This protocol defines the duration of `marks` & `spaces`.
+This protocol defines the duration of `marks` & `spaces` as well as the commands
+that can be sent and what those commands mean.
 Sony TV remotes use the Sony Control-S protocol for instance.
 For more details on IR data formats checkout this
 [Vishay](http://www.vishay.com/docs/80071/dataform.pdf) document or this
 [IR Remote Control Theory](https://www.sbprojects.net/knowledge/ir/index.php)
 document.
 
-HAA supports IR control by  enabling the specification of either `RAW`
+HAA supports IR control by enabling the specification of either `RAW`
 or `Protocol` formats for the data to be transmitted.
-A `RAW` format defines the code to send as an exact replica of a captured
-signal. An [HAA IR Capture Tool](TBD) is provided for enabling the capture
-of remote control codes using an IR receiver hooked up to an HAA accessory.
+A `RAW` format defines the code to send as an exact replica of a captured signal.
+An [HAA IR Capture Tool](https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAAIR_1.0.0)
+is provided for enabling the capture of remote control codes using an IR
+receiver hooked up to an HAA accessory.
 A `Protocol` format defines the infra-red sequence exactly how the manufacturer
 intended the codes to be sent.
 <!-- TODO: Add details of the IR Capture Tool -->
@@ -50,63 +51,64 @@ intended the codes to be sent.
 ## RAW Mode
 
 In `RAW` mode the IR codes are sent exactly as captured using the
-[HAA IR Capture Tool](TBD).
-<!-- TODO: Add details of the IR Capture Tool -->
+[HAA IR Capture Tool](https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAAIR_1.0.0).
 Transmitting the raw captured data is not recommended because you are using a
 copy of the signal and the quality of the captured signal may be degraded. Use
 it only if you are unable to decipher the protocol being used by the equipment.
 `RAW` mode also uses a lot more flash storage to hold the definition of the
 codes, requiring 2 characters for each `mark` or `space` sequence.
 
-Below is a sample output from using the [HAA IR Capture Tool](TBD).
+Below is a sample output from using the tool.
 The table shows the sequential codes that have been captured by the tool.
 ![RAW Capture Image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/ir_capture_raw.png)
 
-In order to re-transmit these codes using RAW mode the numeric values need to
+In order to re-transmit these codes using `RAW` mode the numeric values need to
 be translated into a `RAW` code string.
 This can be done using the [IR Encoder Table](HAA-IR-Encoder-Table).
 From the table you can convert the integer code stream into a series of HAA
 `RAW` codes.
-Round the integers output by the IR Capture Tool to the nearest 0 or 5 and
-then find the value in the `N` column of the [IR Encoder Table](HAA-IR-Encoder-Table).
+Round the integers output by the tool to the nearest 0 or 5 and
+then find this value in the `N` column of the [IR Encoder Table](HAA-IR-Encoder-Table).
 The corresponding value in the `C` column can then be used to create a `RAW`
 code sequence to be transmitted by your HAA accessory.
 
-In the above table the RAW code string can be constructed as follows:
+In the above table the `RAW` code string can be constructed as follows:
 
-- The integer `+ 3550` is represented by the code `Ht`
-- The integer `- 1677`, rounded down to `1675`, is represented by the code `DC`
-- The integer `+ 500` is represented by the code `AQ`
-- The integer `- 362`, rounded down to `- 360` is represented by the code `0=`
+- The integer `3550` is represented by the code `Ht`
+- The integer `1677`, rounded down to `1675`, is represented by the code `DC`
+- The integer `500` is represented by the code `AQ`
+- The integer `362`, rounded down to `- 360` is represented by the code `0=`
 etc...
 
 The RAW code string can then be constructed as
+<!-- spellchecker: disable -->
 `"w" : "HtDCAQ0=A5B>AP0=AR0=AR0=AR0=AR0=AR0=AR0=AR0?AR0A50=AR0ARCDAK0=AR0=AR0=AR0=AR0=AR0=AR0?AR0?AR0=ARB>AQ0=A50=AR0=AR0-AK0-AL0=AR0=AR0=AR0>AP0?ARCDAKB>APB>APB>AP0=AR0=ARB>AP0?ARCDAKCDAKC0APB>AP0?ARCDAK"`
+<!-- spellchecker: enable -->
 
 **Note: see how long the string becomes when using RAW codes!**
 
 ## Protocol Mode
 
-In `Protocol` mode the format and sequence of is defined as a fixed pattern
+In `Protocol` mode the format and sequence is defined as a fixed pattern
 consisting of a header, the data and a footer.
-All IR receivers for devices support defined protocols.
+Almost all IR receivers for devices support defined protocols.
 Unfortunately different manufacturers have different protocols.
 There is no single IR protocol that is able to control all IR enabled devices.
 
-Using the [HAA IR Capture Tool](TBD) it is possible to capture an IR sequence
-and decode that sequence into an IR protocol.
-Once the protocol has been defined then it is possible to encode IR commands in
+Using the [HAA IR Capture Tool](https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAAIR_1.0.0)
+it is possible to capture an IR sequence and decode that sequence into an IR protocol.
+Once the protocol has been defined it is then possible to encode IR commands in
 much shorter data strings than trying to re-transmit a `RAW` code sequence.
 
 In HAA the `Protocol` is defined as having four fields:
 
-- `Header`: the first mark (+), space (-) sequence
-- `Bit 0`: a mark (+), space (-) sequence defining a bit 0 value
-- `Bit 1`: a mark (+), space (-) sequence defining a bit 1 value
-- `Footer`: the last mark (+) transmitted in the sequence
+1. `Header`: the first mark (+), space (-) sequence
+2. `Bit 0`: a mark (+), space (-) sequence defining a bit 0 value
+3. `Bit 1`: a mark (+), space (-) sequence defining a bit 1 value
+4. `Footer`: the last mark (+) transmitted in the sequence
 
 To define the `Protocol` the captured `RAW` sequence must be analysed and decoded.
-The captured code sequence below is a press of the power on/off button
+The captured code sequence below consists of a press of the power on/off button
 from a Panasonic TV remote.
 
 ![RAW Capture Image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/ir_capture_protocol.png)
@@ -142,16 +144,19 @@ This is done using the format: `"p": "HHHH00001111FF"` where
 | 1111 | Bit 1 mark & space
 | FF | Footer mark
 
+<!-- spellchecker: disable -->
 Resulting in a `Protocol` definition of `"p": "HtDCAQ0?AQCAAK"`.
+<!-- spellchecker: enable -->
+
 Defining the pattern for all IR commands that can be used to control the
 Panasonic TV.
 
 ### IR Commands
 
 All IR commands will be sent using a defined IR protocol.
-Within HAA the default protocol can be set in the [General Configuration](General-Configuration#Infra-red-Configuration) section of the device setup, but
-can be overridden at any time by adding a protocol `"p"` object within an
-[IR Action](Accessory-Configuration#Send-IR-Code-Actions).
+Within HAA the default protocol can be set in the [General Configuration](General-Configuration#Infra-red-Configuration)
+section of the device setup, but can be overridden at any time by adding a
+protocol `"p"` object within an [IR Action](Accessory-Configuration#Send-IR-Code-Actions).
 
 Continuing with our captured data from above we can decode the IR command by
 analysing the sequence of <span style="color: red;">Bit 0</span> and
@@ -168,4 +173,4 @@ The resultant IR command within the [IR Action](Accessory-Configuration#Send-IR-
 becomes `"c" : "aAkAiAhAaDbAaDaA"`
 
 Using the technique above any IR device can be captured and translated into
-an HAA IR `Protocol` and set of commands.
+an HAA IR `Protocol` and set of IR commands.

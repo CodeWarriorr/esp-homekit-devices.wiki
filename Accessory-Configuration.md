@@ -108,6 +108,7 @@ from the config to save device memory.
 
 ### Actions Example 2
 
+<!-- markdownlint-disable MD013 -->
 ``` json
 {
   "c": { "l": 13 },
@@ -123,6 +124,7 @@ from the config to save device memory.
   ]
 }
 ```
+<!-- markdownlint-enable MD013 -->
 
 In this example we have added a couple of extra accessories and
 [accessory notifications](#Accessory-Notifications) to the second action `"1"`
@@ -247,7 +249,7 @@ action object.
 | Option | Name | Default | Description
 |--------|:----:|---------|---
 | [Accessory](#Target-Accessory-number) | "g" | none | Accessory index
-| [Kill Swich](#Kill-Switch-Notification) | "k" | none | Kill switch command
+| [Kill Switch](#Kill-Switch-Notification) | "k" | none | Kill switch command
 | [Value](#Target-Accessory-Value ) | "v" | 0 | Value of notification to send to accessory
 
 Accessory notifications are notifications to send to another accessory or kill
@@ -367,6 +369,7 @@ e.g. `http://<host>:<port>/<url>`
 You want to send a power command to a device at IP address 192.168.2.15 using
 the GET method: `http://192.168.2.15/cm?cmnd=Power%20ON`
 
+<!-- spellchecker: disable -->
 ``` json
 {
   "c": { "l": 13 },
@@ -378,6 +381,7 @@ the GET method: `http://192.168.2.15/cm?cmnd=Power%20ON`
   }]
 }
 ```
+<!-- spellchecker: enable -->
 
 In this example we are using the default method of GET `"m":0` and the default
 port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
@@ -389,8 +393,10 @@ port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
 In this example you want to send a time series event to an influxDB database to
 record when an action occurs and what that action was e.g.
 
+<!-- markdownlint-disable MD013 -->
 ```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'switch,device=laptop value=0'```
 
+<!-- spellchecker: disable -->
 ``` json
 {
   "c": { "l": 13 },
@@ -408,6 +414,8 @@ record when an action occurs and what that action was e.g.
   }]
 }
 ```
+<!-- spellchecker: enable -->
+<!-- markdownlint-enable MD013 -->
 
 # Send IR Code Actions
 
@@ -421,39 +429,40 @@ action object.
 |--------|:----:|---------|---
 | Frequency | "x" | 38 | Frequency of IR marks, in KHz
 | Protocol | "p" | none | IR Protocol to use for the action
-| Repeats | "r" | 1 | The number of times the IR code will be repeated
-| Protocol Code | "c" | none | The protocol code to transmit
-| Raw Code | "w" | none | The raw code in HAA format to transmit
+| Repeats | "r" | 1 | The number of times the IR command code will be repeated
+| Command | "c" | none | The IR command code to transmit
+| Raw Code | "w" | none | The raw IR code in HAA format to transmit
 
-The Frequency is an integer, the default is 38KHz and when used in an action it
+The `Frequency` is an integer, the default is 38KHz and when used in an action it
 overrides the setting defined in the
 [General Configuration](General-Configuration#Infra-red-Configuration)
-only for this action.
+for this action only.
 
-The Protocol is a string defining the IR protocol to use.
+The `Protocol` is a string defining the IR protocol to use.
 When used in an action it overrides the setting defined in the
-[General Configuration](General-Configuration#Infra-red-Configuration) only for
-this action.
+[General Configuration](General-Configuration#Infra-red-Configuration) for
+this action only.
 
-The Repeats is an integer and defines the number of times the IR code should be
-transmitted. IR codes are often sent multiple times in a row to ensure the
+The `Repeats` is an integer and defines the number of times the IR command will be
+transmitted. IR command codes are often sent multiple times in a row to ensure the
 receiving device is able to capture the code e.g. to turn on some Panasonic TVs,
 the same code must be sent 5 times.
 
-The Protocol Code is a string and defines the actual code to be transmitted.
+The `Command` is a string and defines the actual command code to be transmitted.
 At least one definition of the Protocol (`"p"`) must exist, either in the
 [General Configuration](General-Configuration#Infra-red-Configuration) section
 on in the action (`"p"` object).
 
-The Raw Code is a string and defines the IR code to be transmitted.
-The Raw Code does not use any protocol (it is raw data) and does not require a
+The `Raw Code` is a string and defines the IR code to be transmitted.
+The `Raw Code` does not use any protocol (it is raw data) and does not require a
 `"p"` object in either the
 [General Configuration](General-Configuration#Infra-red-Configuration) section
 or within the action.
-**NOTE:** If `"w"` and `"c"` are defined then the `"w"` definition will be ignored.
+**NOTE:** If `"w"` and `"c"` options are defined for the same action then the
+`"c"` option will take precedence and the `"w"` definition will be ignored.
 
-Refer to the [Using Infra-red in HAA](TBD) for details on defining the protocol
-and protocol codes.
+Refer to the [Using Infra-red in HAA](HAA-Infra-Red) for details on defining the
+protocol and protocol codes.
 
 <!-- markdownlint-disable MD001 -->
 ### IR Code Example 1
@@ -461,6 +470,7 @@ and protocol codes.
 Example of a HomeKit Switch that can turn on and off a Panasonic TV using an
 IR TX LED connected to GPIO 2
 
+<!-- spellchecker: disable -->
 ``` json
 {
   "c": { "t": 2, "p": "HtDCAQ0?AQCAAK" },
@@ -471,6 +481,7 @@ IR TX LED connected to GPIO 2
   }]
 }
 ```
+<!-- spellchecker: enable -->
 
 # Digital Inputs
 

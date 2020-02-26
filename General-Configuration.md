@@ -229,6 +229,8 @@ curl -X PUT -d '{"characteristics":[{"aid":1,"iid":9,"value":true}]}' http://dev
 You can download HomeKit specifications to know how to build its JSON from
 here: <https://developer.apple.com/homekit/specification/>
 
+<!-- TODO:: Add a new section on controlling your device via the REST API -->
+
 ## Infra-red Configuration
 
 | Name | Value | Description |
@@ -241,17 +243,17 @@ When using your device to transmit infra-red commands to control other devices
 you need to, **as a minimum**, define the GPIO pin that the infra-red transmitter
 is connected to.
 
-The `"x"` option allows you to define the frequency in Kilohertz (KHz) of the
-IR marks. The default is 38KHz and is used by the majority of infra-red
-controllers on the market.
+The `"x"` option allows you to define the frequency in Kilohertz (KHz) that the
+IR LED flashes. The default is 38KHz.
+This frequency is used by the majority of infra-red controllers on the market
+today.
 
-The `"p"` option allows you to define the IR protocol that will be used if no
-`"p"` option is specified in the action object.
+The `"p"` option allows you to define the default IR protocol.
+This protocol will be used by any IR Code Actions unless the action specifies
+an alternate protocol using the `"p"` option in the action object.
 
 Refer to the [IR Code Actions](Accessory-Configuration#Send-IR-Code-Actions) section
 in the Accessory Configuration details for information on defining IR code actions.
 
 Refer to the [Using Infra-red in HAA](TBD) for details on defining the protocol
 and protocol codes.
-
-<!-- TODO:: Add a new section on controlling your device via the REST API -->

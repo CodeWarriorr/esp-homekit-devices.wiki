@@ -1,4 +1,5 @@
-Standard IR timing value (N) and the equivalent code used by HAA (C):
+Standard IR timing value (`N`) and the equivalent code used by HAA (`C`):
+
 |N|C|N|C|N|C|N|C|N|C|
 |-----:|:--:|-----:|:--:|-----:|:--:|-----:|:--:|-----:|:--:|
 |0|00|5|0A|10|0B|15|0C|20|0D|
