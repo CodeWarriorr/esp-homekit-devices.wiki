@@ -25,9 +25,11 @@ To exit screen mode type: `Ctl-a k` and answer 'y'.
 
 You can capture logs from LCM directly from your network with this command:
 
+<!-- spellchecker: disable -->
 ```shell
 nc -kulnw0 45678
 ```
+<!-- spellchecker: enable -->
 
 ## Build Instructions
 
@@ -39,8 +41,8 @@ nc -kulnw0 45678
 
 2. Install [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk), build it
 with `make toolchain esptool libhal STANDALONE=n`, then edit your PATH and add
-the generated tool chain bin directory. The path will be something like
-/path/to/esp-open-sdk/xtensa-lx106-elf/bin.
+the generated tool chain bin directory.
+The path will be something like /path/to/esp-open-sdk/xtensa-lx106-elf/bin.
 
 3. Build:
 

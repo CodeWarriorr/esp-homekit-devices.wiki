@@ -1,11 +1,26 @@
 {
   "cSpell.words": [
     "ASAIR",
+    "BSSID",
+    "Cessory",
     "Datasheets",
+    "ESPPORT",
+    "Gosund",
     "ICMP",
+    "Kulkin",
+    "Maxcio",
+    "Tasmota",
+    "Tuya",
+    "Vishay",
     "deadband",
+    "esptool",
     "githubtest",
+    "libhal",
     "markdownlint",
-    "togglations"
+    "screenlog",
+    "submodule",
+    "togglations",
+    "toolchain",
+    "xtensa"
   ]
 }

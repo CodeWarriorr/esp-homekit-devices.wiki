@@ -28,8 +28,8 @@
 
 **Other**<br>
 [Devices Database](Devices-Database)<br>
+[Infra-red](HAA-Infra-Red)<br>
 
 [Examples](HAA-Templates)<br>
-[Infra-red](HAA-Infra-Red)<br>
 [RavenCore v1](RavenCore-v1)<br>
 [TODO List](TODO-List)

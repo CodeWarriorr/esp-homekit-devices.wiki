@@ -1,4 +1,5 @@
 # ESP HomeKit Devices
+<!-- markdownlint-disable MD026 -->
 
 Add native HomeKit support, OTA updates and some custom settings to any device
 with an ESP8266 chip. This means that bridges like HomeBridge are not necessary.
@@ -6,8 +7,8 @@ with an ESP8266 chip. This means that bridges like HomeBridge are not necessary.
 This project uses a modified version of the Apple HomeKit accessory server library
 [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from
 [@MaximKulkin](https://github.com/maximkulkin) for
-[ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos). And it uses a modified version of 
-the OTA update system
+[ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos).
+And it uses a modified version of the OTA update system
 [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager)
 from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
@@ -20,13 +21,17 @@ be rejected.
 Although already forbidden by the sources and subsequent licensing, it is not
 allowed to use or distribute this software for a commercial purpose.
 
+<!-- markdownlint-disable MD013 -->
 <img src="https://raw.githubusercontent.com/AchimPieters/ESP8266-HomeKit-Fountain-light/master/Images/apple_logo.png" width="20"/>
 
+<!-- markdownlint-disable MD001 -->
 ###### HomeKit Accessory Protocol (HAP) is Apple’s proprietary protocol that enables third-party accessories in the home (e.g., lights, thermostats and door locks) and Apple products to communicate with each other. HAP supports two transports, IP and Bluetooth LE. The information provided in the HomeKit Accessory Protocol Specification (Non-Commercial Version) describes how to implement HAP in an accessory that you create for non-commercial use and that will not be distributed or sold.
 
 ###### The HomeKit Accessory Protocol Specification (Non-Commercial Version) can be downloaded from the [HomeKit Apple Developer page.](https://developer.apple.com/homekit/)
 
 ###### Copyright © 2019-2020 Apple Inc. All rights reserved.
+<!-- markdownlint-enable MD001 -->
+<!-- markdownlint-enable MD013 -->
 
 ## [Home Accessory Architect Firmware (RavenCore v2)](Home-Accessory-Architect)
 
