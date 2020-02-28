@@ -1,6 +1,6 @@
 |Vendor|Type|Remote|Protocol|Codes|
 |:----:|:--:|:----:|:-------|:----|
-|**LG**|**TV**||`U5J(ACAIAWDHAK`|Power: `bAeBaEcAdCaD`|
+|**LG**|**TV**|**AKB73715686**|`U5J(ACAIAWDHAK`|Power: `bAeBaEcAdCaD`|
 |||||Volume up: `bAeBaEaAfAf`|
 |||||Volume down: `bAeBaGhF`|
 |||||OK: `bAeBaEbAcAaBaCaA`|
