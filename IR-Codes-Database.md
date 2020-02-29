@@ -22,3 +22,6 @@
 ||||||Right: `AbAaAaAbBaAaAaAaAaAaAaAaAaCbBaAbBa`|
 ||||||Channel +: `AbAaAaAbBaAaAaAaAaAaAaAaAaAaBbAaAaAaA`|
 ||||||Channel -: `AbAaAaCcAaAaAaAaAaAaAaAaAaCbAaAaAa`|
+||||||Menu: `AbAaAaAbBaAaAaAaAaAaAaAaAaBbBbBbAa`|
+||||||Input: `AbAaAaCcAaAaAaAaAaAaAaAaAaBaAaAbAaAa`|
+||||||Last: `AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBbBb`|
