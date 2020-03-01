@@ -25,3 +25,4 @@
 ||||||Menu: `AbAaAaAbBaAaAaAaAaAaAaAaAaBbBbBbAa`|
 ||||||Input: `AbAaAaCcAaAaAaAaAaAaAaAaAaBaAaAbAaAa`|
 ||||||Last: `AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBbBb`|
+|**Samsung**|**TV**|**AA59-00622A**|38KHz|`J*J*AaAaAaDFAa`||
