@@ -1,5 +1,5 @@
-|Vendor|Type|Remote|Freq|Protocol|Codes|     |
-|:----:|:--:|:----:|:--:|:-------|:----|:----|
+|Vendor|Type|Remote|Freq|Protocol|Key|Code|
+|:----:|:--:|:----:|:--:|:-------|:--|:---|
 |**LG**|**TV**|**AKB73715686**|38KHz|`U5J(ACAIAWDHAK`|On/Off|`bAeBaEcAdCaD`|
 ||||||Volume +|`bAeBaEaAfAf`|
 ||||||Volume -|`bAeBaGhF`|
