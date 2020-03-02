@@ -1,42 +1,42 @@
-|Vendor|Type|Remote|Freq|Protocol|Codes|
-|:----:|:--:|:----:|:--:|:-------|:----|
-|**LG**|**TV**|**AKB73715686**|38KHz|`U5J(ACAIAWDHAK`|On/Off: `bAeBaEcAdCaD`|
-||||||Volume +: `bAeBaEaAfAf`|
-||||||Volume -: `bAeBaGhF`|
-||||||Ok: `bAeBaEbAcAaBaCaA`|
-||||||Menu: `bAeBaEbEaBeA`|
-||||||Back: `bAeBaEcAaAbCaAaB`|
-||||||Exit: `bAeBaGaBaAcAbAaA`|
-||||||Up: `bAeBaEfAaFaA`|
-||||||Down: `bAeBaFeAbEaA`|
-||||||Left: `bAeBaHhE`|
-||||||Right: `bAeBaEaBeAbE`|
-||||||Settings: `bAeBaGdAcDaA`|
-|**Philips**|**TV**|**RC6 20 bit**|36KHz|`FiBK00AFAF00AF`|On/Off: `AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBaAbAa`|
-||||||Volume +: `AbAaAaAbBaAaAaAaAaAaAaAaAaAaAaCbAaAaAa`|
-||||||Volume -: `AbAaAaCcAaAaAaAaAaAaAaAaAaAaCbAaAa`|
-||||||Mute: `AbAaAaAbBaAaAaAaAaAaAaAaAaAaAaAaBaAb`|
-||||||Up: `AbAaAaAbBaAaAaAaAaAaAaAaAaBbBaAbAaAa`|
-||||||Down: `AbAaAaCcAaAaAaAaAaAaAaAaBbBaAbAa`|
-||||||Left: `AbAaAaCcAaAaAaAaAaAaAaAaBbBaAbBb`|
-||||||Right: `AbAaAaAbBaAaAaAaAaAaAaAaAaCbBaAbBa`|
-||||||Channel +: `AbAaAaAbBaAaAaAaAaAaAaAaAaAaBbAaAaAaA`|
-||||||Channel -: `AbAaAaCcAaAaAaAaAaAaAaAaAaCbAaAaAa`|
-||||||Menu: `AbAaAaAbBaAaAaAaAaAaAaAaAaBbBbBbAa`|
-||||||Source: `AbAaAaCcAaAaAaAaAaAaAaAaAaBaAaAbAaAa`|
-||||||Last: `AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBbBb`|
-|**Samsung**|**TV**|**AA59-00622A**|38KHz|`J*J*AaAaAaDFAa`|On/Off: `CeCfAfAaF`|
-||||||Volume +: `CeCeChE`|
-||||||Volume -: `CeCeBaAfAaD`|
-||||||Mute: `CeCeDhD`|
-||||||Up: `CeCjBaEbA`|
-||||||Down: `CeCeAdBbDbA`|
-||||||Left: `CeCeAaAbBbAaBbA`|
-||||||Right: `CeCfAcBaAaCbA`|
-||||||Ok: `CeChAaBaCaAbA`|
-||||||Back: `CeChBaAaCbAaA`|
-||||||Exit: `CeCeAaBaAcAbAaB`|
-||||||Channel +: `CeCfAbAcAaBaC`|
-||||||Channel -: `CeCiAcDaC`|
-||||||Menu: `CeCfAaBcAaAbC`|
-||||||Source: `CeCeAhG`|
+|Vendor|Type|Remote|Freq|Protocol|Codes|     |
+|:----:|:--:|:----:|:--:|:-------|:----|:----|
+|**LG**|**TV**|**AKB73715686**|38KHz|`U5J(ACAIAWDHAK`|On/Off|`bAeBaEcAdCaD`|
+||||||Volume +|`bAeBaEaAfAf`|
+||||||Volume -|`bAeBaGhF`|
+||||||Ok|`bAeBaEbAcAaBaCaA`|
+||||||Menu|`bAeBaEbEaBeA`|
+||||||Back|`bAeBaEcAaAbCaAaB`|
+||||||Exit|`bAeBaGaBaAcAbAaA`|
+||||||Up|`bAeBaEfAaFaA`|
+||||||Down|`bAeBaFeAbEaA`|
+||||||Left|`bAeBaHhE`|
+||||||Right|`bAeBaEaBeAbE`|
+||||||Settings|`bAeBaGdAcDaA`|
+|**Philips**|**TV**|**RC6 20 bit**|36KHz|`FiBK00AFAF00AF`|On/Off|`AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBaAbAa`|
+||||||Volume +|`AbAaAaAbBaAaAaAaAaAaAaAaAaAaAaCbAaAaAa`|
+||||||Volume -|`AbAaAaCcAaAaAaAaAaAaAaAaAaAaCbAaAa`|
+||||||Mute|`AbAaAaAbBaAaAaAaAaAaAaAaAaAaAaAaBaAb`|
+||||||Up|`AbAaAaAbBaAaAaAaAaAaAaAaAaBbBaAbAaAa`|
+||||||Down|`AbAaAaCcAaAaAaAaAaAaAaAaBbBaAbAa`|
+||||||Left|`AbAaAaCcAaAaAaAaAaAaAaAaBbBaAbBb`|
+||||||Right|`AbAaAaAbBaAaAaAaAaAaAaAaAaCbBaAbBa`|
+||||||Channel +|`AbAaAaAbBaAaAaAaAaAaAaAaAaAaBbAaAaAaA`|
+||||||Channel -|`AbAaAaCcAaAaAaAaAaAaAaAaAaCbAaAaAa`|
+||||||Menu|`AbAaAaAbBaAaAaAaAaAaAaAaAaBbBbBbAa`|
+||||||Source|`AbAaAaCcAaAaAaAaAaAaAaAaAaBaAaAbAaAa`|
+||||||Last|`AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBbBb`|
+|**Samsung**|**TV**|**AA59-00622A**|38KHz|`J*J*AaAaAaDFAa`|On/Off|`CeCfAfAaF`|
+||||||Volume +|`CeCeChE`|
+||||||Volume -|`CeCeBaAfAaD`|
+||||||Mute|`CeCeDhD`|
+||||||Up|`CeCjBaEbA`|
+||||||Down|`CeCeAdBbDbA`|
+||||||Left|`CeCeAaAbBbAaBbA`|
+||||||Right|`CeCfAcBaAaCbA`|
+||||||Ok|`CeChAaBaCaAbA`|
+||||||Back|`CeChBaAaCbAaA`|
+||||||Exit|`CeCeAaBaAcAbAaB`|
+||||||Channel +|`CeCfAbAcAaBaC`|
+||||||Channel -|`CeCiAcDaC`|
+||||||Menu|`CeCfAaBcAaAbC`|
+||||||Source|`CeCeAhG`|
