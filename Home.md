@@ -59,7 +59,7 @@ about hardware...
 
 [![Twitter](https://img.shields.io/twitter/follow/RavenSystem.svg?style=social)](https://twitter.com/RavenSystem)
 
-### Here you can ask for help and share experiences with other users who use my firmwares:
+### Here you can ask for help and share experiences with other users who use my firmwares (English, Spanish and Italian channels):
 
 [Join Official Community Chat](https://discord.gg/v8hyxj2)
 
