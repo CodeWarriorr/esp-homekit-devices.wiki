@@ -156,7 +156,7 @@ Panasonic TV.
 All IR commands will be sent using a defined IR protocol.
 Within HAA the default protocol can be set in the [General Configuration](General-Configuration#Infra-red-Configuration)
 section of the device setup, but can be overridden at any time by adding a
-protocol `"p"` object within an Accessory (in this case,, protocol will be used 
+protocol `"p"` object within an Accessory (in this case, protocol will be used 
 for all IR Actions inside accessory), or even within an [IR Action](Accessory-Configuration#Send-IR-Code-Actions).
 
 Continuing with our captured data from above we can decode the IR command by
