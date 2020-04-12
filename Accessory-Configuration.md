@@ -430,6 +430,7 @@ action object.
 | Frequency | "x" | 38 | Frequency of IR marks, in KHz
 | Protocol | "p" | none | IR Protocol to use for the action
 | Repeats | "r" | 1 | The number of times the IR command code will be repeated
+| Repeats pause | "d" | 100milliseconds | Custom delay between repeats in microseconds
 | Command | "c" | none | The IR command code to transmit
 | Raw Code | "w" | none | The raw IR code in HAA format to transmit
 
@@ -447,6 +448,10 @@ The `Repeats` is an integer and defines the number of times the IR command will 
 transmitted. IR command codes are often sent multiple times in a row to ensure the
 receiving device is able to capture the code e.g. to turn on some Panasonic TVs,
 the same code must be sent 5 times.
+
+The `Repeats pause` is an integer and defines the delay between repeats in microseconds
+when `Repeats` are greater than 1. Valid values are from 0 to 65535. If none is declared,
+default value will be 100 milliseconds.
 
 The `Command` is a string and defines the actual command code to be transmitted.
 At least one definition of the Protocol (`"p"`) must exist, either in the
