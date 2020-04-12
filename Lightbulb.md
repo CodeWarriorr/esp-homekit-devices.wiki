@@ -1,6 +1,6 @@
 A HomeKit Dimmable Lightbulb with auto-dimmer managed by external
 switches/buttons. It can be Single Color, 2-channels selectable temperature
-color, RGB or RGBW.
+color, RGB, RGBW, RGB-CW-WW and RGBW-CW-WW.
 
 The lightbulb device has an automatic dimmer function that will continuously
 apply the next [brightness step](#Automatic-Dimmer-Step), with a
@@ -9,11 +9,11 @@ apply the next [brightness step](#Automatic-Dimmer-Step), with a
 To activate it, ensure that light is on. Then, toggle twice switch or double
 press button. To stop, press it again once.
 
-**Hardware must be PWM controlled. Max total channels are 8.**
+**To use PWM, hardware must be PWM controlled. Max total PWM channels are 8.**
 
 | Type | Device Type |
 |:----:|:------------|
-| 30 | Lightbulb
+|  30  | Lightbulb
 
 The following configuration is available for lightbulbs:
 
@@ -25,9 +25,9 @@ The following configuration is available for lightbulbs:
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
-| [RGBW GPIO Channels](#RGBW-GPIO-Channels) | "r", "g", "v", "w" | GPIO pins for colour controls
-| [RGBW Factor](#RGBW-Factor) | "fr", "fg", "fv", "fw" | Factor to apply to colour value
-| [Colour Transition Step](#Colour-Transition-Step) | "p" | Colour step value
+| [RGBW GPIO Channels](#RGBW-GPIO-Channels) | "r", "g", "v", "w", "cw", "ww" | GPIO pins for colour controls
+| [RGBW Factor](#RGBW-Factor) | "fr", "fg", "fv", "fw", "fcw", "fww" | Factor to apply to colour value
+| [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
 
@@ -57,10 +57,12 @@ the GPIO channels to control it. Available channels are:
 
 | Name | Definition |
 |:----:|:----------|
-| "r" | Red channel
-| "g" | Green channel
-| "v" | Blue channel
-| "w" | White channel
+| "r"  | Red channel
+| "g"  | Green channel
+| "v"  | Blue channel
+| "w"  | Neutral white channel
+| "cw" | Cool white channel
+| "ww" | Warm white channel
 
 The rules for setting these channels are as follows:
 
@@ -70,6 +72,8 @@ The rules for setting these channels are as follows:
 | Two Colour | Declare the `"v"` for cool white and `"w"` for warm white
 | RGB | Declare `"r"`, `"g"` and `"v"` for Red, Green and Blue colours
 | RGBW | Declare `"r"`, `"g"`, `"v"` and `"w"` for Red, Green, Blue and White colors
+| RGB-CW-WW | Declare `"r"`, `"g"`, `"v"`, `"cw"` and `"ww"` for Red, Green, Blue and Cool and Warm White colors
+| RGBW-CW-WW | Declare `"r"`, `"g"`, `"v"`, `"w"`, `"cw"` and `"ww"` for Red, Green, Blue and Neutral, Cool and Warm White colors
 
 **NOTE: A two colour light is a light with 2 channels to enable a colour temperature**
 
@@ -81,10 +85,12 @@ Available factors are:
 
 | Name | Factor |
 |:----:|:-------|
-| "fr" | Red
-| "fg" | Green
-| "fv" | Blue
-| "fw" | White
+| "fr"  | Red
+| "fg"  | Green
+| "fv"  | Blue
+| "fw"  | Neutral white
+| "fcw" | Cool white
+| "fww" | Warm white
 
 The default factor applied is `1` but the factor can be any value from `0.01`
 to `∞`.
@@ -99,7 +105,7 @@ accessory object.
 
 | Name | Value | Description |
 |:-----:|:----:|:------------|
-| "p" | 1024 | **Step the colour transition value by 1024 (_default_)**
+| "st" | 1024 | **Step the colour transition value by 1024 (_default_)**
 | | 1 to 65535 | Step value to apply to colour transitions
 
 The `"p"` option defines the colour step value. This is the increment that will be
