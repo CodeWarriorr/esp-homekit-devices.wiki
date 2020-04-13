@@ -28,14 +28,11 @@ The following configuration is available for sensors:
 ```json
 {
   "c": { "l": 13},
-  "a": [{
-    "t": 1,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0 }]
-  }, {
+  "a": [
     "t": 12,
     "i": 10,
+    "0": { "r": [{ "g": 16, "v": 0 }] },
+    "1": { "r": [{ "g": 16, "v": 1 }] },
     "f1": [{ "g": 14 }]
   }]
 }
@@ -44,11 +41,8 @@ The following configuration is available for sensors:
 This is an example of a Sonoff Basic unit with a motion sensor (`"t": 12`)
 connected to GPIO 14 (`"f1": [{ "g": 14 }]`) and an LED connected to GPIO 13
 (`"l": 13`).
-The device also has a switch output (`"t": 1`) connected to GPIO 12 with
-actions `"0"` & `"1"`. The switch has a button connected to GPIO 0
-(`"b": [{ "g": 0 }]`).
 
-A second accessory, the motion sensor accessory (`"t": 12`) causes
+The motion sensor accessory (`"t": 12`) causes
 action `"1"` to be performed when activated (`"f1"`). 10 seconds later
 action `"0"` will be performed because of the inching time option (`"i": 10`)
 
