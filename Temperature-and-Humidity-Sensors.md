@@ -16,8 +16,8 @@ The following configuration is available for garage doors:
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
-| [Humidity Offset](#Humidity-Offset) | "z" | Correction offset to apply
-| [Temperature Offset](#Temperature-Offset) | "h" | Correction offset to apply
+| [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
+| [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 <!-- markdownlint-enable MD013 -->
 
 # Example
