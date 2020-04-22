@@ -224,7 +224,7 @@ object. Where `[n]` is the number of the associated state.
 | "f6" | Cooler mode `ON`
 | "f7" | Auto mode `ON`
 
-**NOTE: Fixed actions `"f4"`, `"f5"` & `"f6"` are only available when thermostat
+**NOTE: Fixed actions `"f5"`, `"f6"` & `"f7"` are only available when thermostat
 type `3` is selected (`"w": 3`)**
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
