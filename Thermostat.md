@@ -218,11 +218,11 @@ object. Where `[n]` is the number of the associated state.
 |:------:|:-----|
 | "f0" | Thermostat `OFF`
 | "f1" | Thermostat `ON`
-| "f2" | Change target temperature by +0.5ºC
-| "f3" | Change target temperature by -0.5ºC
-| "f4" | Heater mode `ON`
-| "f5" | Cooler mode `ON`
-| "f6" | Auto mode `ON`
+| "f3" | Change target temperature by +0.5ºC
+| "f4" | Change target temperature by -0.5ºC
+| "f5" | Heater mode `ON`
+| "f6" | Cooler mode `ON`
+| "f7" | Auto mode `ON`
 
 **NOTE: Fixed actions `"f4"`, `"f5"` & `"f6"` are only available when thermostat
 type `3` is selected (`"w": 3`)**
