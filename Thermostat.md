@@ -176,8 +176,8 @@ The list of notifications `"m"` supported by a thermostat are as follows:
 |:-----:|:------------|
 | 0.01 | **Thermostat OFF (_default_)**
 | 0.02 | Thermostat ON
-| 0.03 | Heater mode
-| 0.04 | Cooler mode
+| 0.03 | Cooler mode
+| 0.04 | Heater mode
 | 0.05 | Auto mode
 | XX.Y0 | Set heater temperature to XX.Yº
 | XX.Y1 | Set cooler temperature to XX.Yº
