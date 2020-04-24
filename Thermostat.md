@@ -12,7 +12,6 @@ The following configuration is available for thermostats:
 | [Actions](#Actions) | "a" | The actions performed by the device
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "z" | Type of sensor attached to accessory
