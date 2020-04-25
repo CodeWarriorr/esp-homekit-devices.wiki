@@ -3,6 +3,7 @@ A HomeKit Thermostat. It requires a compatible sensor.
 | Type | Device Type |
 |:----:|:------------|
 | 21 | Thermostat
+| 25 | Thermostat with humidity sensor
 
 The following configuration is available for thermostats:
 
@@ -40,6 +41,8 @@ The following configuration is available for thermostats:
 | "3" | Thermostat ON, Heating ON | Thermostat is active and heating
 | "4" | Thermostat ON, Cooling ON | Thermostat is active and cooling
 | "5" | Sensor Error | Action to perform when there is a sensor error
+| "6" | `"f3"` triggered | Addition actions
+| "7" | `"f4"` triggered | Addition actions
 
 Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
