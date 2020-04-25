@@ -55,6 +55,21 @@ Last lash must **not** be pressent.
 - Port: Port used by server. Default: 443.
 - Secure connection: If checked, server must use HTTPS with SSL or TLS protocol. Default: yes.
 
+Don't worry about using a non-SSL web server, because all necessary files are signed and
+verified by hardcoded public key of firmware.
+
+In your server, you must load following files from:
+https://github.com/RavenSystem/haa/releases
+
+- haaboot.bin
+- haaboot.bin.sec
+- haamain.bin
+- haamain.bin.sec
+- haaversion
+- otamain.bin
+- otamain.bin.sec
+- otaversion
+
 # Installation without OTA
 
 Download Home Accessory Architect **haamain.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
