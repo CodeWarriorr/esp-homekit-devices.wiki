@@ -18,6 +18,7 @@ The following configuration is available for thermostats:
 | [Sensor Type](#Sensor-Type) | "z" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" |How often the temperature sense is read
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
+| [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
 | [Thermostat Type](#Thermostat-Type) | "w" | Type of thermostat connected to accessory
 | [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
@@ -103,6 +104,25 @@ object.
 
 The accuracy of the temperature sensor varies and may sometimes read
 consistently higher or lower than the actual temperature. The temperature offset
+option enables calibration of the sensor by specifying a positive or negative
+offset to apply to the reading.
+
+The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
+
+# Humidity Offset
+
+Humidity offset is defined by the `"h"` object contained within the accessory
+object.
+
+**NOTE: This option is available only for device type 25**
+
+| Name | Value | Description |
+|:-----:|:----:|:------------|
+| "h" | 0.0 | **No offset is applied (_default_)**
+| | -∞ < 0.0 > +∞ | Offset is added to humidity value read
+
+The accuracy of the available one-wire sensors varies and may sometimes read
+consistently higher or lower than the actual humidity. The humidity offset
 option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
