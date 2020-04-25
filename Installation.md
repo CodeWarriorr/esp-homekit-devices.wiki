@@ -44,6 +44,17 @@ HomeKit ecosystem using Home App.
 
 ![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.jpeg)
 
+# Using a custom server for OTA updates
+
+By default, HAA OTA uses GitHub servers to update firmware. If you want, you can 
+run your own HTTP web server to store and apply HAA updates Over-The-Air.
+
+To do it, you must access to web UI Setup and set following info:
+- Custom server for updates: Hostname or IP address of your server, followed of path. Ex: mynas/haa_updates
+Last lash must **not** be pressent.
+- Port: Port used by server. Default: 443.
+- Secure connection: If checked, server must use HTTPS with SSL or TLS protocol. Default: yes.
+
 # Installation without OTA
 
 Download Home Accessory Architect **haamain.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
