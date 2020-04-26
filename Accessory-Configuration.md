@@ -520,16 +520,57 @@ IR TX LED connected to GPIO 2
 
 # Wildcard Actions
 
-Wildcard actions are defined by the `"y0"` key within an accessory object.
+Wildcard actions are defined by the `"y[n]"` key within an accessory object.
 
 Wildcard actions were introduced in firmware version `1.7.0`
 <!-- TODO: Remove this line after August 2020 -->
 
-| Key | Value | Description
-|:----:|:-----:|:---
-| "v" | 0 | Minimum target value
-| "0" | Array | Array of actions to perform
+| Option | Key | Default | Description
+|:----:|:-----:|:-------:|:---
+| Target Value | "v" | none | Minimum target value to trigger action
+| Repeat | "r" | 0 | Repeat each time value is assessed.
+| Action | "0" | array | Array of actions to perform
 
+Wildcard actions are used to trigger events when a minimum value criteria has
+been met e.g. when a window cover is opened 68%, when the brightness of
+a lightbulb is set to 20%, when the fan speed reaches 40rpm etc.
+
+Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
+but in the case of a Temperature & Humidity Sensor (`"t":24` & `"t":25`)
+`"y0"` refers to the temperature sensor and `"y1"` refers the humidity sensor.
+
+The `Target Value` is an integer and is a mandatory key for the wildcard action.
+It defines the minimum target value required in order to trigger the defined action.
+
+If multiple minimum target values are defined then the action associated with
+the highest minimum value that satisfies the condition will be performed e.g.
+in the example below two minimum values are defined; 35ºC & 20ºC. At 36ºC, only
+the action defined by the 35ºC object will be performed.
+
+The `Repeat` is an integer and used to cause the associated action to be
+performed each time the target value is assessed e.g. In a temperature sensor,
+if `"r":1` then the action will be performed each time the temperature is read
+and the target value is met.
+
+The default (`"r":0`) triggers the action only the first time the target value
+is met.
+
+The `Action` is an array and contains the list of actions to perform when the
+target value is met.
+Any, or multiple accessory actions can be contained within the array.
+
+<!-- markdownlint-disable MD001 -->
+### Wildcard Action Example 1
+<!-- markdownlint-enable MD001 -->
+In this temperature sensor example wildcard actions have been defined to
+perform actions when the temperature sensor reaches a temperature of 35ºC or
+20ºC. Switching GPIO 12 on or off.
+
+Each time the temperature sensor returns a reading above 35ºC the action will
+be repeated.
+
+**NOTE:** In the case where the temperature sensor jumps from 18ºC to 35ºC
+between readings then only the 35ºC action will be performed.
 <!-- spellchecker: disable -->
 ``` json
 {
@@ -541,6 +582,7 @@ Wildcard actions were introduced in firmware version `1.7.0`
     "j": 30,
     "y0": [{
       "v": 35,
+      "r": 1,
       "0": { "r": [{ "g": 12, "v": 1 }] }
     }, {
       "v": 20,
@@ -550,17 +592,6 @@ Wildcard actions were introduced in firmware version `1.7.0`
 }
 ```
 <!-- spellchecker: enable -->
-
-In this temperature sensor example wildcard actions have been defined to
-perform actions when the temperature sensor reaches a temperature of 35ºC or
-20ºC. Switching GPIO 12 on or off.
-
-Other examples of wildcard actions would be to perform an action when a window
-cover is opened 68%, or when the brightness of a lightbulb is set to 20% etc.
-
-<!-- TODO: Ask Jose whether this is correct as the action is performed when
-a minimum target value is met. Does this mean that both actions will be
-performed when 35ºC and above occurs? -->
 
 # Digital Inputs
 
