@@ -78,6 +78,7 @@ Available Action Types are:
 | "s" | [System Action](#System-Actions) | Perform a system action when an event occurs
 | "h" | [HTTP Request Action](#Send-HTTP-Request-Actions) | Send HTTP Request when an event occurs
 | "i" | [IR Action](#Send-IR-Code-Actions) | Send IR codes when an event occurs
+| "p[n]" | [ICMP Ping Action](#ICMP-Ping-Inputs) | Perform an action on ping result
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
