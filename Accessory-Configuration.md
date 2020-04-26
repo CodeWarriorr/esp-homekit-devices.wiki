@@ -172,11 +172,11 @@ action `"s"` to enter the device setup mode (`"a": 1`).
 
 ## Copy Actions
 
-The copy action is defined by the `"a"` object array within an action object.
+The copy action is defined by the `"a"` object array within an accessory object.
 
 The copy action is mutually exclusive with all other action types i.e. if a
-copy action is present within an action definition then no other action types can
-be present.
+copy action is present within an accessory definition then no other action types
+can be present.
 
 If you have two or more accessory actions that do the same thing then a copy
 action can be used as a shortcut to reduce memory for the JSON configuration data.
@@ -187,7 +187,7 @@ See [Action Example 3](#Actions-Example-3) for an example.
 
 ## Digital Outputs
 
-The digital output array is defined by the `"r"` object within an action object.
+The digital output array is defined by the `"r"` object within an accessory object.
 
 | Option | Name | Default | Description
 |--------|:----:|---------|---
@@ -244,7 +244,7 @@ The time can be specified in hundredths of seconds.
 ## Accessory Notifications
 
 Accessory notifications are defined by the `"m"` object array contained within an
-action object.
+accessory object.
 
 | Option | Name | Default | Description
 |--------|:----:|---------|---
@@ -306,7 +306,7 @@ and whether to enable or disable it.
 
 # System Actions
 
-System actions are defined by the `"s"` object array within an action object.
+System actions are defined by the `"s"` object array within an accessory object.
 
 System actions were introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
@@ -328,7 +328,7 @@ Send HTTP Request Actions were introduced in firmware version `1.3.0`
 <!-- TODO: Remove this line after August 2020 -->
 
 Send HTTP request actions are defined by the `"h"` object array within an
-action object.
+accessory object.
 
 | Option | Name | Default | Description
 |--------|:----:|---------|---
@@ -423,7 +423,7 @@ Send IR Code Actions were introduced in firmware version `1.5.0`
 <!-- TODO: Remove this line after September 2020 -->
 
 Send IR Code actions are defined by the `"i"` object array within an
-action object.
+accessory object.
 
 | Option | Name | Default | Description
 |--------|:----:|---------|---
@@ -491,7 +491,7 @@ IR TX LED connected to GPIO 2
 # Digital Inputs
 
 Digital inputs array e.g. buttons, are defined by the `"b"` object within an
-action object.
+accessory object.
 
 This is an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
@@ -759,8 +759,8 @@ light when ever the TV is turned on and responds to a ping request.
 
 # Kill Switch
 
-Kill switch objects are defined by the `"k"` object contained within the action
-object.
+Kill switch objects are defined by the `"k"` object contained within the
+accessory object.
 
 | Name | Value | Description
 |:----:|:-----:|:---
