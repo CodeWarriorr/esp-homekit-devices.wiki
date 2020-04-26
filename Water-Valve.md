@@ -11,6 +11,7 @@ The following configuration is available for thermostats:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the device
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Ping State Inputs](#State-inputs) | "q[n]" | Ping input to set a state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Sensor Type](#Sensor-Type) | "w" | Type of sensor attached to accessory
@@ -93,6 +94,19 @@ object. Where `[n]` is the number of the associated state.
 | "f1" | Valve On
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
+more detail and examples.
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs are defined by an `"q[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | State |
+|:------:|:-----|
+| "q0" | Set state to On
+| "q1" | Set state to Off
+
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail and examples.
 
 # Accessory Notifications

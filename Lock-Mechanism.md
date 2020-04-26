@@ -11,6 +11,7 @@ The following configuration is available for lock mechanisms:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the device
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Ping State Inputs](#State-inputs) | "q[n]" | Ping input to set a state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a lock accessory enters on boot
 <!-- markdownlint-enable MD013 -->
@@ -62,6 +63,32 @@ another accessory using the `"m"` option within the action object.
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
+# State Inputs
+
+State inputs are defined by an `"f[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | Required State |
+|:------:|:-----|
+| "f0" | Unlocked
+| "f1" | Locked
+
+Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
+more detail and examples.
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs are defined by an `"q[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | State |
+|:------:|:-----|
+| "q0" | Set state to On
+| "q1" | Set state to Off
+
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail and examples.
+
 # Initial State
 
 Initial state is defined by the `"s"` object contained within the accessory object.
@@ -76,16 +103,3 @@ Initial state is defined by the `"s"` object contained within the accessory obje
 
 The initial state that a lock mechanism enters on boot can be set using the
 `"s"` option.
-
-# State Inputs
-
-State inputs are defined by an `"f[n]"` object contained within the accessory
-object. Where `[n]` is the number of the associated state.
-
-| Name | Required State |
-|:------:|:-----|
-| "f0" | Unlocked
-| "f1" | Locked
-
-Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
-more detail and examples.

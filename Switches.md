@@ -14,6 +14,7 @@ The following configuration is available for switches:
 | [Actions](#Actions) | "a" | The actions performed by the device
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [Ping State Inputs](#State-inputs) | "q[n]" | Ping input to set a state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time switch cen be used
@@ -99,20 +100,6 @@ The list of notifications `"m"` supported by a switch are as follows:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# Initial State
-
-Initial state is defined by the `"s"` object contained within the accessory object.
-
-| Name | State | Description |
-|:----:|:-----:|:------------|
-| "s" | 0 | **OFF (_default_)**
-| | 1 | ON
-| | 4 | Defined by fixed state inputs
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
-
-The initial state that a switch enters on boot can be set using the `"s"` option.
-
 # Digital Inputs
 
 Each switch accessory must have a button(s), or digital input(s) defined to
@@ -126,10 +113,37 @@ details on how to define this mandatory option.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Name | Action |
 |:------:|:-----|
 | "f0" | Switch On
 | "f1" | Switch Off
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs are defined by an `"q[n]"` object contained within the accessory
+object. Where `[n]` is the number of the associated state.
+
+| Name | State |
+|:------:|:-----|
+| "q0" | Set state to On
+| "q1" | Set state to Off
+
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail and examples.
+
+# Initial State
+
+Initial state is defined by the `"s"` object contained within the accessory object.
+
+| Name | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | **OFF (_default_)**
+| | 1 | ON
+| | 4 | Defined by fixed state inputs
+| | 5 | Last state before restart
+| | 6 | Opposite to last state before restart
+
+The initial state that a switch enters on boot can be set using the `"s"` option.

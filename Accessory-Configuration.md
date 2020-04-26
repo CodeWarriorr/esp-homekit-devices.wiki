@@ -672,12 +672,26 @@ details on how to define this option.
 ICMP Ping inputs were introduced in firmware version `1.4.0`
 <!-- TODO: Remove this line after August 2020 -->
 
-ICMP ping inputs follow the same rules as [Digital Inputs](#Digital-Inputs)
-and [State Inputs](#State-Inputs). With an `"l"` object replacing the digital
-input object `"b"` and `"p[n]"` objects replacing `"f[n]"` objects.
+| Name | Value | Description
+|:----:|:-----:|:---
+| "l" | object | Ping Digital Input
+| "p[n]" | object | Ping State Input with action
+| "q[n]" | object | Ping State Input without action
 
-Specific states are defined using the `"p[n]"` option (where `[n]` is an action number
-e.g. `"p0"`).
+ICMP ping inputs can be _action_ or _state_ oriented, depending on
+whether you are trying to update the state of your accessory or perform an
+action, based on the ping response.
+
+The `"l"` and `"p[n]"` objects are action objects and follow the same rules
+as [Digital Inputs](#Digital-Inputs) and [State Inputs](#State-Inputs).
+With an `"l"` object replacing the digital input object `"b"` and `"p[n]"`
+objects replacing `"f[n]"` objects.
+
+The `"q[n]"` object is a state object and is used to update the accessory state
+based on the result of the ping, but not perform the action.
+
+Specific states are defined using the `"p[n]"` & `"q[n]"` options (where `[n]`
+is an action number e.g. `"p0"`, `"q0"`).
 Each device has its own set of actions and these are mapped to the state inputs.
 Check the device page for details of the specific states.
 
@@ -753,6 +767,25 @@ light when ever the TV is turned on and responds to a ping request.
     "b": [{ "g": 0 }],
     "p0": [{ "h":"my-tv" }],
     "p1": [{ "h":"my-tv", "r":0 }]
+  }]
+}
+```
+
+<!-- markdownlint-disable MD001 -->
+### ICMP Ping Example 3
+<!-- markdownlint-enable MD001 -->
+
+In this example we use ping actions to reflect the current on/off state of
+the TV e.g. If the TV responds to a ping the Homekit accessory shows as _on_ in
+the Homekit application.
+
+``` json
+{
+  "c":{ "l":13, "b":[{ "g":0,"t":5 }] },
+  "a":[{
+    "t": 2,
+    "q0": [{ "h":"my-tv" }],
+    "q1": [{ "h":"my-tv", "r":0 }]
   }]
 }
 ```
