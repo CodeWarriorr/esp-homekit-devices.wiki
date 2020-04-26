@@ -84,6 +84,7 @@ Available Action Types are:
 | [Input Status](#Input-Statuses) | "g[n]" | Input states that set a fixed status
 | [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
+| [Wildcard Actions](#Wildcard-Actions) | "y0" | Perform an action when an accessory reaches a target value
 <!-- markdownlint-enable MD013 -->
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
@@ -516,6 +517,50 @@ IR TX LED connected to GPIO 2
 }
 ```
 <!-- spellchecker: enable -->
+
+# Wildcard Actions
+
+Wildcard actions are defined by the `"y0"` key within an accessory object.
+
+Wildcard actions were introduced in firmware version `1.7.0`
+<!-- TODO: Remove this line after August 2020 -->
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "v" | 0 | Minimum target value
+| "0" | Array | Array of actions to perform
+
+<!-- spellchecker: disable -->
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 22,
+    "g": 14,
+    "n": 4,
+    "j": 30,
+    "y0": [{
+      "v": 35,
+      "0": { "r": [{ "g": 12, "v": 1 }] }
+    }, {
+      "v": 20,
+      "0": { "r": [{ "g": 12, "v": 0 }] }
+    }]
+  }]
+}
+```
+<!-- spellchecker: enable -->
+
+In this temperature sensor example wildcard actions have been defined to
+perform actions when the temperature sensor reaches a temperature of 35ºC or
+20ºC. Switching GPIO 12 on or off.
+
+Other examples of wildcard actions would be to perform an action when a window
+cover is opened 68%, or when the brightness of a lightbulb is set to 20% etc.
+
+<!-- TODO: Ask Jose whether this is correct as the action is performed when
+a minimum target value is met. Does this mean that both actions will be
+performed when 35ºC and above occurs? -->
 
 # Digital Inputs
 
