@@ -52,12 +52,12 @@ to use for the `"t"` option.
 # Actions
 
 Action objects define what the accessory should do when events occur due to
-changes in Inputs or when specific events occur.
-Actions can take the form of changes to GPIO lines, System actions (reboot),
+changes in inputs or when specific events occur.
+Actions can take the form of changes to GPIO lines, system actions (reboot),
 HTTP requests and IR transmissions.
-An action is defined by a integer number.
+An action is defined by an integer number.
 Multiple actions can be defined for each accessory.
-Actions are specified by using one or more of the Action Types listed below.
+Actions are specified by using one or more of the action types listed below.
 
 Depending on the accessory type a range of different actions may be possible.
 See each device type for the list of actions. Refer to the **Actions** section
@@ -96,7 +96,7 @@ be combined.**
 }
 ```
 
-In this example we have defined an accessory of type "Switch" with two actions;
+In this example we have defined an accessory of type `Switch` with two actions;
 action `"0"` sets GPIO 12 to a value of 0 and action `"1"` sets GPIO 12
 to a value of 1. These actions are performed when the button `"b"` attached to
 GPIO 0 is pressed with a single press.
@@ -290,7 +290,7 @@ determined by the [Kill Switch Notification](Kill-Switch-Notification) table.
 
 ### Kill Switch Notification
 
-Kill Switch Notifications were introduced in firmware version `1.0.0`
+[Kill Switch](#Kill-Switch) Notifications were introduced in firmware version `1.0.0`
 <!-- TODO: Remove this line after August 2020 -->
 
 The [target accessory value](#Target-Accessory-Value) for the kill switch
