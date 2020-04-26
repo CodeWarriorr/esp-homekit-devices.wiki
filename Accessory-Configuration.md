@@ -1,11 +1,15 @@
 This section is mandatory. It contains an array of HomeKit accessories that are
 available on your device.
 
-| Section | Name | Description |
+Each accessory has a number of keys defined to describe it and how it should
+behave. The list of keys that can be used in any accessory
+are contained below. Also check each specific accessory for details of other
+keys available for that specific accessory type.
+
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
-| [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the device
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the device
+| [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the accessory
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
 | [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
@@ -13,7 +17,7 @@ available on your device.
 Each element of the array is made of an accessory type
 definition, a set of actions to perform when digital inputs change state and the
 digital inputs that cause the actions to occur.
-Multiple accessories can be defined for the same device.
+Multiple accessories can be defined for the same physical device.
 A configuration file should have the following layout e.g.
 
 ``` text
@@ -51,7 +55,7 @@ to use for the `"t"` option.
 
 # Actions
 
-Action objects define what the accessory should do when events occur due to
+Action keys define what the accessory should do when events occur due to
 changes in inputs or when specific events occur.
 Actions can take the form of changes to GPIO lines, system actions (reboot),
 HTTP requests and IR transmissions.
@@ -66,7 +70,7 @@ in each device page.
 Available Action Types are:
 
 <!-- markdownlint-disable MD013 -->
-| Name | Action Type | Description |
+| Key | Action Type | Description |
 |:----:|:------------|:------------|
 | "a" | [Copy Action](#Copy-Actions) | Shorthand format for copying an action
 | "r" | [Digital Output Action](#Digital-Outputs) | Change state of a GPIO when an event occurs
@@ -189,7 +193,7 @@ See [Action Example 3](#Actions-Example-3) for an example.
 
 The digital output array is defined by the `"r"` object within an accessory object.
 
-| Option | Name | Default | Description
+| Name | Key | Default | Description
 |--------|:----:|---------|---
 | [Output GPIO](#output-gpio) | "g" | none | GPIO changed on result of an action
 | [Inching](#Inching) | "i" | none | Time period before returning pin to previous state
@@ -208,7 +212,7 @@ These outputs have a number of different configuration options defined below.
 
 ### Output GPIO
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "g" | integer | GPIO used as the digital output
 
@@ -218,7 +222,7 @@ GPIO 12 to be used as the digital output.
 
 ### Value
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "v" | 0 | **Drive output low (_default_)**
 | | 1 | Drive output high
@@ -229,7 +233,7 @@ state.
 
 ### Inching
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "i" | 0.02 to very large | The time in seconds to wait
 
@@ -246,7 +250,7 @@ The time can be specified in hundredths of seconds.
 Accessory notifications are defined by the `"m"` object array contained within an
 accessory object.
 
-| Option | Name | Default | Description
+| Option | Key | Default | Description
 |--------|:----:|---------|---
 | [Accessory](#Target-Accessory-number) | "g" | none | Accessory index
 | [Kill Switch](#Kill-Switch-Notification) | "k" | none | Kill switch command
@@ -311,7 +315,7 @@ System actions are defined by the `"s"` object array within an accessory object.
 System actions were introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "a" | 0 | Reboot the device
 | | 1 | Enter device setup mode
@@ -330,7 +334,7 @@ Send HTTP Request Actions were introduced in firmware version `1.3.0`
 Send HTTP request actions are defined by the `"h"` object array within an
 accessory object.
 
-| Option | Name | Default | Description
+| Option | Key | Default | Description
 |--------|:----:|---------|---
 | Host | "h" | none | Target host
 | Port | "p" | 80 | Port
@@ -425,7 +429,7 @@ Send IR Code Actions were introduced in firmware version `1.5.0`
 Send IR Code actions are defined by the `"i"` object array within an
 accessory object.
 
-| Option | Name | Default | Description
+| Option | Key | Default | Description
 |--------|:----:|---------|---
 | Frequency | "x" | 38 | Frequency of IR marks, in KHz
 | Protocol | "p" | none | IR Protocol to use for the action
@@ -530,7 +534,7 @@ These options are explained in more detail below.
 
 ## Digital Input GPIO
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "g" | integer | GPIO connected to the digital input source
 
@@ -539,7 +543,7 @@ number the input is connected to.
 
 ## Internal Pull-Up Resistor
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "p" | 0 | No pull-up resistor required
 | | 1 | **Enable pull-up resistor on GPIO input (_default_)**
@@ -550,7 +554,7 @@ disable the pull-up.
 
 ## Inverted Digital Input
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "i" | 0 | **Normal input (_default_)**
 | | 1 | Inverted input
@@ -562,7 +566,7 @@ The `"i"` option can be used to invert / leave the input signal.
 
 ## Press Type
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "t" | 0 | Single press, opposite to 1
 | | 1 | **Single press (_default_)**
@@ -672,7 +676,7 @@ details on how to define this option.
 ICMP Ping inputs were introduced in firmware version `1.4.0`
 <!-- TODO: Remove this line after August 2020 -->
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "l" | object | Ping Digital Input
 | "p[n]" | object | Ping State Input with action
@@ -706,7 +710,7 @@ consecutively before a response type of `0` occurs.
 
 ## Target Host
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "h" | string | Target host, with DNS resolution
 
@@ -719,7 +723,7 @@ There is no mDNS support.**
 
 ## Response Type
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "r" | 0 | Target host does not respond to ICMP ping
 | | 1 | **Target host responds to the ICMP ping (_default_)**
@@ -795,7 +799,7 @@ the Homekit application.
 Kill switch objects are defined by the `"k"` object contained within the
 accessory object.
 
-| Name | Value | Description
+| Key | Value | Description
 |:----:|:-----:|:---
 | "k" | 0 | **No kill switch for this device / accessory (_default_)**
 | | 1 | Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
