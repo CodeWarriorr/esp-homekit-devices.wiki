@@ -238,12 +238,16 @@ here: <https://developer.apple.com/homekit/specification/>
 | Name | Value | Description |
 |:----:|:-----:|:---|
 | "t" | GPIO # | GPIO used by the IR Tx LED **(Mandatory)**
+| "j" | 0 | Use to invert IR Tx LED state **(_default: 0_)**
 | "x" | 38 | Frequency (in KHz) of IR marks
 | "p" | none | IR protocol to use
 
 When using your device to transmit infra-red commands to control other devices
-you need to, **as a minimum**, define the GPIO pin that the infra-red transmitter
-is connected to.
+you need to, **as a minimum**, set the `"t"` option to define the GPIO
+pin that the infra-red transmitter is connected to.
+
+The `"j"` option is used to invert the state of the IR Tx LED GPIO pin.
+A value of `1` inverts the GPIO and `0` (_default_) is non-inverting.
 
 The `"x"` option allows you to define the frequency in Kilohertz (KHz) that the
 IR LED flashes. The default is 38KHz.
