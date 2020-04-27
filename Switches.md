@@ -9,9 +9,9 @@ set of options available to them.
 The following configuration is available for switches:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Ping State Inputs](#State-inputs) | "q[n]" | Ping input to set a state
@@ -61,7 +61,7 @@ default options but are included to make the example more readable:**
 
 # Actions
 
-| Name | Action | Description |
+| Key | Action | Description |
 |:----:|:-------|:------------|
 | "0" | Off | The default action after boot unless the Initial State has been set
 | "1" | On |
@@ -74,7 +74,7 @@ A switch has two actions. The [Digital Outputs](Accessory-Configuration#Digital-
 Maximum use time is defined by the `"d"` object contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "d" | 0 | **Timer is disabled (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
@@ -110,10 +110,10 @@ details on how to define this mandatory option.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Action |
+| Key | Action |
 |:------:|:-----|
 | "f0" | Switch On
 | "f1" | Switch Off
@@ -123,10 +123,10 @@ more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs are defined by an `"q[n]"` object contained within the accessory
+ICMP Ping inputs are defined by an `"q[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | State |
+| Key | State |
 |:------:|:-----|
 | "q0" | Set state to On
 | "q1" | Set state to Off
@@ -136,9 +136,9 @@ more detail and examples.
 
 # Initial State
 
-Initial state is defined by the `"s"` object contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the accessory object.
 
-| Name | State | Description |
+| Key | State | Description |
 |:----:|:-----:|:------------|
 | "s" | 0 | **OFF (_default_)**
 | | 1 | ON

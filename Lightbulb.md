@@ -2,7 +2,7 @@ A HomeKit Dimmable Lightbulb with auto-dimmer managed by external
 switches/buttons. It can be Single Color, 2-channels selectable temperature
 color, RGB, RGBW, RGB-CW-WW and RGBW-CW-WW.
 
-The lightbulb device has an automatic dimmer function that will continuously
+The lightbulb accessory has an automatic dimmer function that will continuously
 apply the next [brightness step](#Automatic-Dimmer-Step), with a
 [delay](#Automatic-Dimmer-Step-Delay) between each step.
 
@@ -18,9 +18,9 @@ press button. To stop, press it again once.
 The following configuration is available for lightbulbs:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -55,7 +55,7 @@ A lightbulb has two actions. The [Digital Outputs](Accessory-Configuration#Digit
 Depending on the lightbulb type connected to the device you will need to define
 the GPIO channels to control it. Available channels are:
 
-| Name | Definition |
+| Key | Definition |
 |:----:|:----------|
 | "r"  | Red channel
 | "g"  | Green channel
@@ -83,7 +83,7 @@ Define the factor to be applied to the color target value.
 
 Available factors are:
 
-| Name | Factor |
+| Key | Factor |
 |:----:|:-------|
 | "fr"  | Red
 | "fg"  | Green
@@ -103,7 +103,7 @@ places e.g. 1.14
 Colour transition step is defined by the `"p"` object contained within the
 accessory object.
 
-| Name | Value | Description |
+| NKeyame | Value | Description |
 |:-----:|:----:|:------------|
 | "st" | 1024 | **Step the colour transition value by 1024 (_default_)**
 | | 1 to 65535 | Step value to apply to colour transitions
@@ -116,7 +116,7 @@ applied to a colour value each time a step is requested.
 Automatic dimmer step delay is defined by the `"d"` object contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "d" | 1.00 | **Delay between dimmer steps is 1 second (_default_)**
 | | 0.01 to 65.50 | Delay to apply between each step when dimming
@@ -131,7 +131,7 @@ The option uses is a floating point value, accurate to 2 decimal places e.g. 1.1
 Automatic dimmer step is defined by the `"e"` object contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "e" | 10 | **Automatically step the dimmer brightness by 10% (_default_)**
 | | 1 to 50 | Brightness percentage step to apply when dimming
@@ -162,7 +162,7 @@ Initial state is defined by the `"s"` object contained within the accessory obje
 The initial state that a switch enters on boot can be set using the `"s"` option.
 See the table below for a list of possible initial states.
 
-| Name | State | Description |
+| Key | State | Description |
 |:----:|:-----:|:------------|
 | "s" | 0 | **OFF (_default_)**
 | | 1 | ON
@@ -182,7 +182,7 @@ details on how to define this mandatory option.
 State inputs are defined by an `"f[n]"` object contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Key | Required State |
 |:------:|:-----|
 | "f0" | Lightbulb off
 | "f1" | Lightbulb on

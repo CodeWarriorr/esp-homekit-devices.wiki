@@ -10,9 +10,9 @@ Window Covering was introduced in firmware version `0.9.0`
 The following configuration is available for window coverings:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -56,7 +56,7 @@ A non-linear correction of 70% has also been set `"f": 70`.
 
 A window covering has a number of actions as documented below:
 
-| Name | Action | Description |
+| Key | Action | Description |
 |:------:|:------|:------------|
 | "0" | Close, from stop | Close the window covering from the stopped state
 | "1" | Open, from stop | Open the window covering from the stopped state
@@ -73,10 +73,10 @@ The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 
 # Covering Type
 
-The covering type is defined by the `"w"` object contained within the
+The covering type is defined by the `"w"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "w" | 0 | **Window covering (_default_)** e.g. a roller blind
 | | 1 | Window e.g. a motorized window
@@ -87,10 +87,10 @@ see details on the differences between these device types.
 
 # Opening Time
 
-Opening time is defined by the `"o"` object contained within the
+Opening time is defined by the `"o"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "o" | 15 | **Accessory opening time (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
@@ -100,10 +100,10 @@ It is an integer (no decimals).
 
 # Closing Time
 
-Closing time is defined by the `"c"` object contained within the
+Closing time is defined by the `"c"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "c" | 15 | **Accessory closing time (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
@@ -113,10 +113,10 @@ It is an integer (no decimals).
 
 # Correction Value
 
-Correction value is defined by the `"f"` object contained within the
+Correction value is defined by the `"f"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "f" | 0 | **Non-linear correction value (_default)**
 |  | 0 - 100 | Percentage value
@@ -152,10 +152,10 @@ section for details of how to configure these notifications.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Key | Required State |
 |:------:|:-----|
 | "f0" | Close window covering
 | "f1" | Open window covering
@@ -172,7 +172,7 @@ more detail and examples.
 
 Each window covering accessory must have a button(s), or digital input(s)
 defined to invoke the specified actions.
-The `"b"` option is used to define these.
+The `"b"` key is used to define these.
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for details on how
 to define this mandatory option.
 

@@ -20,9 +20,9 @@ obstruction is removed.
 The following configuration is available for garage doors:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -59,7 +59,7 @@ The following configuration is available for garage doors:
 
 A garage door has a number of actions as documented below:
 
-| Name | Action | Description |
+| Key | Action | Description |
 |:------:|:------|:------------|
 | "0" | Door is opened and receives closing order |
 | "1" | Door is closed and receives opening order |
@@ -78,10 +78,10 @@ The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 
 # Door Opening Time
 
-The door opening time is defined by the `"d"` object contained within the
+The door opening time is defined by the `"d"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "d" | 30 | **Door takes 30 seconds to open (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
@@ -94,11 +94,11 @@ It is an integer (no decimals).
 Door Closing Time was introduced in firmware version `1.0.0`
 <!-- TODO: Remove this line after July 2020 -->
 
-The door closing time is defined by the `"c"` object contained within the
+The door closing time is defined by the `"c"` key contained within the
 accessory object. If this key is not declared, the door opening time value will
 be used i.e. the value from the `"d"` key.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "c" | 1 - 65535 | Integer value specifying number of seconds
 
@@ -110,10 +110,10 @@ It is an integer (no decimals).
 Obstruction detection time was introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
 
-Obstruction detection time is defined by the `"e"` object contained within the
+Obstruction detection time is defined by the `"e"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:------------|
 | "e" | 0 | **Door obstruction detection disabled (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
@@ -143,9 +143,9 @@ section for details of how to configure these notifications.
 
 # Initial State
 
-Initial state is defined by the `"s"` object contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the accessory object.
 
-| Name | State | Description |
+| Key | State | Description |
 |:----:|:-----:|:------------|
 | "s" | 0 | Open
 | | 1 | **Closed (_default_)**
@@ -154,10 +154,10 @@ Initial state is defined by the `"s"` object contained within the accessory obje
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Key | Required State |
 |:------:|:-----|
 | "f0" | Set garage door to open
 | "f1" | Set garage door to close
@@ -175,7 +175,7 @@ more detail and examples.
 # Digital Inputs
 
 Each switch accessory must have a button(s), or digital input(s) defined to
-invoke the specified actions. The `"b"` option is used to define these.
+invoke the specified actions. The `"b"` key is used to define these.
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define
 this mandatory option.

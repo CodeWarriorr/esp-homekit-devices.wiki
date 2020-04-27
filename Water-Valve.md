@@ -9,7 +9,7 @@ The following configuration is available for thermostats:
 <!-- markdownlint-disable MD013 -->
 | Section | Name | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Ping State Inputs](#State-inputs) | "q[n]" | Ping input to set a state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -39,7 +39,7 @@ This is an example of a water valve... ???
 
 # Actions
 
-| Name | Action | Description |
+| Key | Action | Description |
 |:------:|:------|:------------|
 | "0" | OFF | **(_default_)**
 | "1" | ON |
@@ -49,7 +49,7 @@ A water valve has two actions. The [Digital Outputs](Accessory-Configuration#Dig
 
 # Sensor Type
 
-Sensor Type defined by the `"w"` object contained within the accessory object.
+Sensor Type defined by the `"w"` key contained within the accessory object.
 
 | Type | Name | Description |
 |:----:|:-----|:------------|
@@ -65,10 +65,10 @@ A variety of one-wire sensors are available and supported by HAA.
 
 # Maximum Use Time
 
-Maximum use time is defined by the `"d"` object contained within the accessory
+Maximum use time is defined by the `"d"` key contained within the accessory
 object.
 
-| Name | State | Description |
+| Key | State | Description |
 |:----:|:-----:|:------------|
 | "d" | 0 | Timer disabled
 | | 3600 | **Timer set to 1 hour (_default_)**
@@ -85,10 +85,10 @@ use time has elapsed.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Key | Required State |
 |:------:|:-----|
 | "f0" | Valve Off
 | "f1" | Valve On
@@ -98,10 +98,10 @@ more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs are defined by an `"q[n]"` object contained within the accessory
+ICMP Ping inputs are defined by an `"q[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | State |
+| Key | State |
 |:------:|:-----|
 | "q0" | Set state to On
 | "q1" | Set state to Off
@@ -123,9 +123,9 @@ section for details of how to configure these notifications.
 
 # Initial State
 
-Initial state is defined by the `"s"` object contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the accessory object.
 
-| Name | State | Description |
+| Key | State | Description |
 |:----:|:-----:|:------------|
 | "s" | 0 | **OFF (_default_)**
 | | 1 | ON

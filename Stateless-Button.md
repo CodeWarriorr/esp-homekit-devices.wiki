@@ -8,9 +8,9 @@ press placed on the button.
 The following configuration is available for stateless buttons:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 <!-- markdownlint-enable MD013 -->
@@ -63,10 +63,10 @@ section for details of how to configure these notifications.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Key | Required State |
 |:------:|:-----|
 | "f0" | Single press
 | "f1" | Double press

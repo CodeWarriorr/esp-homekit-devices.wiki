@@ -1,7 +1,7 @@
 This section is optional, and default values will be used if you don't use it.
 
 <!-- markdownlint-disable MD013 -->
-| Option | Name | Default | Description
+| Option | Key | Default | Description
 |--------|:----:|---------|---
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | Array of inputs that can be used to enter setup mode
 | [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | Digital input debounce filter
@@ -22,7 +22,7 @@ default values
 
 ## Log Output
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "o" | 0 | **Disable UART log output (_default_)**
 | | 1 | Enable UART log output
@@ -33,7 +33,7 @@ as the default unless you are debugging a device.
 
 ## Status LED
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "l" | none | **No status LED  (_default_)**
 | | GPIO # | GPIO line the status LED is connected to
@@ -43,7 +43,7 @@ devices the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
 
 ## Invert Status LED Signal
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "i" | 0 | Do not invert
 | | 1 | **Invert (_default_)**
@@ -56,7 +56,7 @@ device memory.
 
 ## Buttons to Invoke Setup Mode
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "b" | none | **No button array (_default_)**
 
@@ -74,7 +74,7 @@ to be entered e.g.
 }
 ```
 
-In this example the digital input `"b"` object contains a single definition of a
+In this example the digital input `"b"` key contains a single definition of a
 button connected to GPIO 0 (`"g": 0`) and configured with a press type of
 `Hold for 8 seconds` (`"t": 5`).
 
@@ -85,7 +85,7 @@ To understand more about defining digital inputs refer to
 
 ## Digital Input Filter
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "f" | 10 | **Soft debounce (_default_)**
 
@@ -98,7 +98,7 @@ configuration.**
 
 ## Custom Hostname
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "n" | string | Custom hostname to use for the device
 
@@ -130,7 +130,7 @@ boot, the name will be `HAA-XXXXXX`.**
 
 ## Custom PWM Frequency
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "q" | 1 to 65535 | **1000 Hz (_default_)**
 
@@ -147,7 +147,7 @@ Setup mode toggle count was introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
 
 <!-- markdownlint-disable MD013 -->
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "z" | 8 | **Number of times I/O line needs to be toggled (_default_)**
 |  | 1 - 65535 | Integer value specifying number of togglations
@@ -161,7 +161,7 @@ A value of `0` will disable this method of entering setup mode.
 
 ## Setup Mode Timer
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "m" | 0 | **Disable. Always respond to setup mode requests (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
@@ -190,7 +190,7 @@ with a long press button of 8 seconds (`"t": 5`)...
 
 ## Enable HomeKit Server
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "h" | 0 | Disable
 | | 1 | **Enable HomeKit Server (_default_)**
@@ -202,7 +202,7 @@ HomeApp.
 
 ## Enable HomeKit Rest API
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "u" | 0 | **Disable Rest API (_default_)**
 | | 1 | Enable Rest API
@@ -235,7 +235,7 @@ here: <https://developer.apple.com/homekit/specification/>
 
 ## Infra-red Configuration
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "t" | GPIO # | GPIO used by the IR Tx LED **(Mandatory)**
 | "j" | 0 | Use to invert IR Tx LED state **(_default: 0_)**

@@ -10,9 +10,9 @@ are grouped here.
 The following configuration is available for garage doors:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
@@ -53,10 +53,6 @@ polling time has been set to 30 seconds (`"j": 30`) and to improve the accuracy
 of the reading an offset of -0.8ºC is applied (`"z": -0.8`). No offset is being
 applied to the humidity sensor.
 
-causes
-action `"1"` to be performed when activated (`"f1"`). 10 seconds later
-action `"0"` will be performed because of the inching time option (`"i": 10`)
-
 **NOTE: The following options are not needed in this example as they are the
 default options but are included to make the example more readable:**
 `"t": 1`, `"v": 0` & `"j": 30`
@@ -71,9 +67,9 @@ Temperature and humidity sensors only have one action.
 
 # Sensor GPIO
 
-Sensor GPIO is defined by the `"g"` object contained within the accessory object.
+Sensor GPIO is defined by the `"g"` key contained within the accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "g" | GPIO # | GPIO line the temperature and/or humidity sensor is connected to
 
@@ -82,12 +78,12 @@ This is a mandatory option that specifies the GPIO the sensor is connected to.
 
 # Sensor Type
 
-Sensor type is defined by the `"n"` object contained within the accessory object.
+Sensor type is defined by the `"n"` key contained within the accessory object.
 
 A variety of one-wire sensors are available and supported by HAA.
 
 <!-- markdownlint-disable MD013 -->
-| Name | Type | Device Type Support | Description |
+| Key | Type | Device Type Support | Description |
 |:----:|:-----|:--------------------|-------------|
 | "n" | 1 | 22, 23 & 24 | DHT11 Temperature and humidity sensor
 | | 2 | 22, 23 & 24 | **DHT22 Type 1 (_default_) Temperature & humidity sensor**
@@ -126,10 +122,10 @@ Bear this in mind if you are intending to use this sensor outdoors.
 
 # Sensor Polling Time
 
-Sensor polling time is defined by the `"j"` object contained within the
+Sensor polling time is defined by the `"j"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "j" | 30 | **Sensor is polled every 30 seconds (_default_)**
 | | 4 to 65535 | Integer specifying the number of seconds between polls
@@ -140,12 +136,12 @@ specified then the sensor will be polled once every 30 seconds.
 
 # Temperature Offset
 
-Temperature offset is defined by the `"z"` object contained within the accessory
+Temperature offset is defined by the `"z"` key contained within the accessory
 object.
 
 **NOTE: This option is NOT available for device type 23**
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "z" | 0.0 | **No offset is applied (_default_)**
 | | -∞ < 0.0 > +∞ | Offset is added to temperature value read
@@ -159,12 +155,12 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Humidity Offset
 
-Humidity offset is defined by the `"h"` object contained within the accessory
+Humidity offset is defined by the `"h"` key contained within the accessory
 object.
 
 **NOTE: This option is NOT available for device type 22**
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "h" | 0.0 | **No offset is applied (_default_)**
 | | -∞ < 0.0 > +∞ | Offset is added to humidity value read

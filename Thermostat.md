@@ -8,9 +8,9 @@ A HomeKit Thermostat. It requires a compatible sensor.
 The following configuration is available for thermostats:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the device
+| [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
@@ -34,7 +34,7 @@ The following configuration is available for thermostats:
 
 # Actions
 
-| Name | Action | Description |
+| Key | Action | Description |
 |:------:|:------|:------------|
 | "0" | All OFF | Turns off all components of the thermostat
 | "1" | Thermostat ON, Heating OFF | Turn on thermostat but heating is in idle-mode
@@ -50,9 +50,9 @@ Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-
 
 # Sensor GPIO
 
-Sensor GPIO is defined by the `"g"` object contained within the accessory object.
+Sensor GPIO is defined by the `"g"` key contained within the accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:----:|:-----:|:---|
 | "g" | GPIO # | GPIO line the temperature sensor is connected to
 
@@ -62,12 +62,12 @@ e.g. `"g": 14`
 
 # Sensor Type
 
-Sensor type is defined by the `"n"` object contained within the accessory object.
+Sensor type is defined by the `"n"` key contained within the accessory object.
 
 A variety of one-wire sensors are available and supported by HAA.
 
 <!-- markdownlint-disable MD013 -->
-| Name | Type | Description |
+| Key | Type | Description |
 |:----:|:-----|:------------|
 | "n" | 1 | DHT11
 | | 2 | **DHT22 (_default_)**
@@ -80,10 +80,10 @@ details of the sensors that are supported.
 
 # Sensor Polling Time
 
-Sensor polling time is defined by the `"j"` object contained within the
+Sensor polling time is defined by the `"j"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "j" | 30 | **Sensor is polled every 30 seconds (_default_)**
 | | 4 to 65535 | Integer specifying the number of seconds between polls
@@ -94,10 +94,10 @@ specified then the sensor will be polled once every 30 seconds.
 
 # Temperature Offset
 
-Temperature offset is defined by the `"z"` object contained within the accessory
+Temperature offset is defined by the `"z"` key contained within the accessory
 object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "z" | 0.0 | **No offset is applied (_default_)**
 | | -∞ < 0.0 > +∞ | Offset is added to temperature value read
@@ -111,12 +111,12 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Humidity Offset
 
-Humidity offset is defined by the `"h"` object contained within the accessory
+Humidity offset is defined by the `"h"` key contained within the accessory
 object.
 
 **NOTE: This option is available only for device type 25**
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "h" | 0.0 | **No offset is applied (_default_)**
 | | -∞ < 0.0 > +∞ | Offset is added to humidity value read
@@ -130,9 +130,9 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Thermostat Type
 
-Thermostat type is defined by the `"w"` object contained within the accessory object.
+Thermostat type is defined by the `"w"` key contained within the accessory object.
 
-| Name | Type | Description |
+| Key | Type | Description |
 |:-----:|:----:|:------------|
 | "w" | 1 | **Heater (_default_)**
 | | 2 | Cooler
@@ -143,10 +143,10 @@ device.
 
 # Minimum Temperature
 
-Minimum temperature is defined by the `"m"` object contained within the
+Minimum temperature is defined by the `"m"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "m" | 10.00 | **Set minimum temperature to 10ºC (_default_)**
 | | -∞ < 0.00 > +∞ | Minimum temperature allowed
@@ -156,10 +156,10 @@ value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 
 # Maximum Temperature
 
-Maximum temperature is defined by the `"x"` object contained within the
+Maximum temperature is defined by the `"x"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "x" | 38.00 | **Set maximum temperature to 38ºC (_default_)**
 | | -∞ < 0.00 > +∞ | Maximum temperature allowed
@@ -169,10 +169,10 @@ value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 
 # Deadband Temperature
 
-Deadband temperature is defined by the `"d"` object contained within the
+Deadband temperature is defined by the `"d"` key contained within the
 accessory object.
 
-| Name | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "d" | 0.00 | **Set temperature deadband to 0ºC (_default_)**
 | | -∞ < 0.00 > +∞ | Temperature deadband allowed
@@ -210,9 +210,9 @@ section for details of how to configure these notifications.
 
 # Initial State
 
-Initial state is defined by the `"s"` object contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the accessory object.
 
-| Name | State | Description |
+| Key | State | Description |
 |:----:|:-----:|:------------|
 | "s" | 0 | **OFF (_default_)**
 | | 1 | Heating
@@ -226,14 +226,14 @@ The initial state that a thermostat enters on boot can be set using the `"s"` op
 # Digital Inputs
 
 Each thermostat accessory must have a button(s), or digital input(s) defined
-to invoke the specified actions. The `"b"` option is used to define these.
+to invoke the specified actions. The `"b"` key is used to define these.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
 | Name | Required State |

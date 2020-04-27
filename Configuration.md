@@ -4,7 +4,7 @@ displays...
 
 The JSON data has two sections:
 
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
 | [Config](General-Configuration) | "c" | Section containing all the objects & name / value pairs for configuration of the device |
 | [Accessories](Accessory-Configuration) | "a" | Section containing all the accessory objects controlled by the device |
