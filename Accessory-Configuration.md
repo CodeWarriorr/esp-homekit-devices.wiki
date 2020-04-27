@@ -10,7 +10,6 @@ keys available for that specific accessory type.
 |---------|:-----:|-------------|
 | [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the accessory
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
-| [State Inputs](#State-Inputs) | "fx" | Inputs that trigger a fixed event
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
 
@@ -31,7 +30,10 @@ A configuration file should have the following layout e.g.
       "b": [{ ... }]   <-- Digital I/O input definitions
       "l": [{ ... }]   <-- ICMP Ping input definitions
       "k": 0           <-- Kill Switch definition
-      "f0": [{ ... }]  <-- State Input definitions
+      "f0": [{ ... }]  <-- State Action definitions
+      "g0": [{ ... }]  <-- State Set definitions
+      "q0": [{ ... }]  <-- ICMP Ping state definitions
+      "p0": [{ ... }]  <-- ICMP Ping action definitions
     },
     { ... },           <-- Second accessory
     { ... }            <-- Third accessory
@@ -58,8 +60,7 @@ to use for the `"t"` option.
 Action keys define what the accessory should do when events occur due to
 changes in inputs or when specific events occur.
 Actions can take the form of changes to GPIO lines, system actions (reboot),
-HTTP requests and IR transmissions.
-An action is defined by an integer number.
+HTTP requests, ICMP Ping requests and IR transmissions etc.
 Multiple actions can be defined for each accessory.
 Actions are specified by using one or more of the action types listed below.
 
@@ -70,16 +71,22 @@ in each device page.
 Available Action Types are:
 
 <!-- markdownlint-disable MD013 -->
-| Key | Action Type | Description |
-|:----:|:------------|:------------|
-| "a" | [Copy Action](#Copy-Actions) | Shorthand format for copying an action
-| "r" | [Digital Output Action](#Digital-Outputs) | Change state of a GPIO when an event occurs
-| "m" | [Accessory Notification Action](#Accessory-Notifications) | Send notification to an accessory when an event occurs
-| "s" | [System Action](#System-Actions) | Perform a system action when an event occurs
-| "h" | [HTTP Request Action](#Send-HTTP-Request-Actions) | Send HTTP Request when an event occurs
-| "i" | [IR Action](#Send-IR-Code-Actions) | Send IR codes when an event occurs
-| "p[n]" | [ICMP Ping Action](#ICMP-Ping-Inputs) | Perform an action on ping result
+| Action Type | Key | Description |
+|:----|:-----------:|:------------|
+| [Accessory Action](#Accessory-Actions) | "[n]" | Actions specific to an accessory type
+| [Copy Action](#Copy-Actions) | "a" |  Shorthand format for copying an action
+| [Digital Output Action](#Digital-Outputs) | "r" | Change state of a GPIO when an event occurs
+| [Accessory Notification Action](#Accessory-Notifications) | "m" | Send notification to an accessory when an event occurs
+| [System Action](#System-Actions) | "s" | Perform a system action when an event occurs
+| [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request when an event occurs
+| [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes when an event occurs
+| [Input Action](#Input-Actions) | "fx" | Input states that trigger a fixed action
+| [Input Status](#Input-Statuses) | "gx" | Input states that set a fixed status
+| [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
+| [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
 <!-- markdownlint-enable MD013 -->
+<!-- Input Actions used to be called State Inputs -->
+<!-- Input Statuses were originally called Fixed Inputs -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
 all other actions and can only be used on its own. All other action types can
@@ -171,13 +178,30 @@ configuration string.
   }]
 }
 ```
-
 In this example the second action `"1"` sets GPIO 12 high and performs a system
 action `"s"` to enter the device setup mode (`"a": 1`).
 
+## Accessory Actions
+
+Every accessory type has a defined set of accessory actions `"[n]"`.
+An accessory action is represented by an integer e.g. `"0"`, `"1"` etc.
+
+An accessory action is specific to the accessory e.g. turn the switch or outlet
+on (`"1"`) or off (`"0"`), turn on a lightbulb (`"1"`),
+turn on the heating (`"3"`) in a thermostat device.
+
+Almost all accessories have a minimum of two accessory actions; `"0"` & `"1"`.
+Exceptions are accessory types such as a temperature sensor or a humidity sensor.
+
+Accessory actions have other actions embedded within them to effect the action
+state they represent e.g. a switch On accessory action `"1"` may set a GPIO
+to cause the _on_ condition to occur e.g. `"1": { "r": [{ "g": 12, "v": 0 }] }`
+
+See above examples of accessory actions.
+
 ## Copy Actions
 
-The copy action is defined by the `"a"` object array within an accessory object.
+The copy action is defined by the `"a"` key array within an accessory object.
 
 The copy action is mutually exclusive with all other action types i.e. if a
 copy action is present within an accessory definition then no other action types
@@ -185,14 +209,14 @@ can be present.
 
 If you have two or more accessory actions that do the same thing then a copy
 action can be used as a shortcut to reduce memory for the JSON configuration data.
-The value defined in the object is a reference to another action to copy e.g.
+The value defined in the key is a reference to another action to copy e.g.
 `"3": { "a": 0}` is a shortcut for action `"3"` to copy action `"0"`.
 
 See [Action Example 3](#Actions-Example-3) for an example.
 
 ## Digital Outputs
 
-The digital output array is defined by the `"r"` object within an accessory object.
+The digital output array is defined by the `"r"` key within an accessory object.
 
 | Name | Key | Default | Description
 |--------|:----:|---------|---
@@ -248,7 +272,7 @@ The time can be specified in hundredths of seconds.
 
 ## Accessory Notifications
 
-Accessory notifications are defined by the `"m"` object array contained within an
+Accessory notifications are defined by the `"m"` key array contained within an
 accessory object.
 
 | Option | Key | Default | Description
@@ -274,7 +298,7 @@ See [Actions Example 2](#Actions-Example-2) for an example.
 
 The target accessory number is the index into the list of accessories in the `"a"`
 object. The target accessory index number begins with `1` i.e. the first accessory
-in the top level accessories object `"a"`.
+in the top level accessories key `"a"`.
 
 If _n_ accessories are defined in the `"a"` object, then a value of `1` for `"g"`
 or `"k"` specifies the first accessory and a value of _`n`_ specifies the last
@@ -311,7 +335,7 @@ and whether to enable or disable it.
 
 # System Actions
 
-System actions are defined by the `"s"` object array within an accessory object.
+System actions are defined by the `"s"` key array within an accessory object.
 
 System actions were introduced in firmware version `0.8.7`
 <!-- TODO: Remove this line after July 2020 -->
@@ -332,7 +356,7 @@ accessory action is invoked.
 Send HTTP Request Actions were introduced in firmware version `1.3.0`
 <!-- TODO: Remove this line after August 2020 -->
 
-Send HTTP request actions are defined by the `"h"` object array within an
+Send HTTP request actions are defined by the `"h"` key array within an
 accessory object.
 
 | Option | Key | Default | Description
@@ -427,7 +451,7 @@ record when an action occurs and what that action was e.g.
 Send IR Code Actions were introduced in firmware version `1.5.0`
 <!-- TODO: Remove this line after September 2020 -->
 
-Send IR Code actions are defined by the `"i"` object array within an
+Send IR Code actions are defined by the `"i"` key array within an
 accessory object.
 
 | Option | Key | Default | Description
@@ -465,7 +489,7 @@ on in the action (`"p"` object).
 
 The `Raw Code` is a string and defines the IR code to be transmitted.
 The `Raw Code` does not use any protocol (it is raw data) and does not require a
-`"p"` object in either the
+`"p"` key in either the
 [General Configuration](General-Configuration#Infra-red-Configuration) section
 or within the action.
 **NOTE:** If `"w"` and `"c"` options are defined for the same action then the
@@ -495,21 +519,22 @@ IR TX LED connected to GPIO 2
 
 # Digital Inputs
 
-Digital inputs array e.g. buttons, are defined by the `"b"` object within an
+Digital inputs array e.g. buttons, are defined by the `"b"` key within an
 accessory object.
 
 This is an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
 the state of the input e.g. normal or inverted signal.
 
-A digital input is a GPIO pin (or pins) that cause object `"0"` then object `"1"`
-to be actioned each time the defined state in object `"b"` is met
-e.g. the first time the input state occurs object `"0"` will be actioned.
-The second time the input state occurs object `"1"` will actioned. The third
-time the input state occurs object `"0"` will be actioned etc. etc.
+A digital input is a GPIO pin (or pins) that causes accessory action `"0"` then
+accessory action `"1"` to be triggered
+each time the defined state in key `"b"` is met
+e.g. the first time the input state occurs accessory action `"0"` will be triggered.
+The second time the input state occurs accessory action `"1"` will triggered.
+The third time the input state occurs accessory action `"0"` will be triggered etc.
 
-Digital input object `"b"` is an array. Multiple GPIO inputs can be defined
-to cause objects `"0"` & `"1"` to be actioned.
+Digital input key `"b"` is an array object. Multiple GPIO inputs can be defined
+to cause accessory actions `"0"` & `"1"` to be triggered.
 
 ``` json
 {
@@ -600,29 +625,25 @@ types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
 
-# State Inputs
+# Input Actions
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
-object. Where `[n]` is the number of the associated state and is related to the
-action `"[n]"`.
+Input Actions are defined by an `"f[n]"` key contained within the accessory
+object. Where `[n]` is the number of the associated Accessory Action that will
+be triggered.
+e.g. When state `"f0"` occurs Accessory Action `"0"` is taken.
 
 Additionally an accessory can have button(s) or digital input(s) associated with
-a specific state. When a specific state occurs then a defined action is
+an Input Action. When a specific state occurs then the specified Accessory Action is
 triggered.
 
-Specific states are defined using the `"f[n]"` option (where `[n]` is an action number
-e.g. When state `"f0"` occurs action `"0"` is taken).
-Each device has its own set of state inputs and these are mapped to actions the
-device will perform.
+Each accessory can have its own set of Input Actions and these are usually
+mapped to the Accessory Actions the accessory can perform.
+
 Check the device page for details of the specific states.
 
 <!-- markdownlint-disable MD001 -->
-### State Inputs Example 1
+### Input Action Example 1
 <!-- markdownlint-enable MD001 -->
-
-State inputs are defined by an `"f[n]"` object contained within the accessory
-object. Where `[n]` is the number of the associated state. Example 1
-
 ``` json
 {
   "c": { "l": 13 },
@@ -635,14 +656,11 @@ object. Where `[n]` is the number of the associated state. Example 1
 }
 ```
 
-In this fictitious example of a lock mechanism fixed state `"f0"` is defined as a
+In this fictitious example of a lock mechanism input action `"f0"` is defined as a
 double press on the button connected to GPIO `14`. When the button is double
-pressed action `"0"` will be triggered.
+pressed accessory action `"0"` will be triggered.
 
-### State Inputs Example 2
-
-State inputs are defined by an `"f[n]"` object contained within the accessory
-object. Where `[n]` is the number of the associated state. Example 2
+### Input Action Example 2
 
 <!-- markdownlint-disable MD013 -->
 ``` json
@@ -662,15 +680,51 @@ object. Where `[n]` is the number of the associated state. Example 2
 ```
 <!-- markdownlint-disable MD013 -->
 
-In this example of a garage door fixed state `"f3"` is defined for a garage door
+In this example of a garage door input action `"f3"` is defined for a garage door
 as being when the button/sensor connected to GPIO `14` is released (goes high) and
 `"f4"` is defined as being when the button/sensor is pressed (goes low)
 press.
-Either a `door is closing and receives opening order`
-action is triggered (`"3"`) or  a `garage door is closed` action is triggered `"4"'`.
+Either a `door is closing and receives opening order` accessory
+action is triggered (`"3"`) or  a `garage door is closed` accessory
+action is triggered `"4"'`.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
+
+# Input Statuses
+
+Input Statuses are defined by an `"g[n]"` key contained within the accessory
+object. Where `[n]` is the number of the associated Accessory Action that will
+have its status set.
+e.g. When state `"g0"` occurs Accessory Action `"0"` status is set.
+
+Additionally an accessory can have button(s) or digital input(s) associated with
+a Input Status. When a specific state occurs then the Accessory Action status
+is set.
+
+Each accessory can have its own set of Input Statuses and these are usually
+mapped to the Accessory Actions the accessory can perform.
+
+Check the device page for details of the specific states.
+
+<!-- markdownlint-disable MD001 -->
+### Input Status Example 1
+<!-- markdownlint-enable MD001 -->
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 4,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "g0": [{ "g": 14, "t": 2 }]
+  }]
+}
+```
+
+In this fictitious example of a lock mechanism fixed state `"g0"` is defined as a
+double press on the button connected to GPIO `14`. When the button is double
+pressed accessory action `"0"` status will be set.
 
 # ICMP Ping Inputs
 
@@ -689,10 +743,10 @@ action, based on the ping response.
 
 The `"l"` and `"p[n]"` objects are action objects and follow the same rules
 as [Digital Inputs](#Digital-Inputs) and [State Inputs](#State-Inputs).
-With an `"l"` object replacing the digital input object `"b"` and `"p[n]"`
+With an `"l"` key replacing the digital input key `"b"` and `"p[n]"`
 objects replacing `"f[n]"` objects.
 
-The `"q[n]"` object is a state object and is used to update the accessory state
+The `"q[n]"` key is a state key and is used to update the accessory state
 based on the result of the ping, but not perform the action.
 
 Specific states are defined using the `"p[n]"` & `"q[n]"` options (where `[n]`
@@ -797,7 +851,7 @@ the Homekit application.
 
 # Kill Switch
 
-Kill switch objects are defined by the `"k"` object contained within the
+Kill switch objects are defined by the `"k"` key contained within the
 accessory object.
 
 | Key | Value | Description
