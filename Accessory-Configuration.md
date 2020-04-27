@@ -80,8 +80,8 @@ Available Action Types are:
 | [System Action](#System-Actions) | "s" | Perform a system action when an event occurs
 | [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request when an event occurs
 | [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes when an event occurs
-| [Input Action](#Input-Actions) | "fx" | Input states that trigger a fixed action
-| [Input Status](#Input-Statuses) | "gx" | Input states that set a fixed status
+| [Input Action](#Input-Actions) | "f[n]" | Input states that trigger a fixed action
+| [Input Status](#Input-Statuses) | "g[n]" | Input states that set a fixed status
 | [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
 <!-- markdownlint-enable MD013 -->
@@ -692,6 +692,9 @@ See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
 # Input Statuses
+
+Input Statuses were introduced in firmware version `1.8.0`
+<!-- TODO: Remove this line after September 2020 -->
 
 Input Statuses are defined by an `"g[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated Accessory Action that will
