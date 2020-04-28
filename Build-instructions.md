@@ -21,9 +21,9 @@ screen -L /dev/<your_device> 115200
 
 To exit screen mode type: `Ctl-a k` and answer 'y'.
 
-### LCM (OTA) Logs
+### HAA OTA Logs
 
-You can capture logs from LCM directly from your network with this command:
+You can capture logs from HAA OTA directly from your network with this command:
 
 <!-- spellchecker: disable -->
 ```shell
