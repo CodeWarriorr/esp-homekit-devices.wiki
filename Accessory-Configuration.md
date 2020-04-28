@@ -84,7 +84,7 @@ Available Action Types are:
 | [Input Status](#Input-Statuses) | "g[n]" | Input states that set a fixed status
 | [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
-| [Wildcard Actions](#Wildcard-Actions) | "y0" | Perform an action when an accessory reaches a target value
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 <!-- markdownlint-enable MD013 -->
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
@@ -533,13 +533,13 @@ Wildcard actions were introduced in firmware version `1.7.0`
 
 Wildcard actions are used to trigger events when a minimum value criteria has
 been met e.g. when a window cover is opened 68%, when the brightness of
-a lightbulb is set to 20%, when the fan speed reaches 40rpm etc.
+a lightbulb is set to 20%, when the fan speed reaches 40% or step 3 etc.
 
 Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
-but in the case of a Temperature & Humidity Sensor (`"t":24` & `"t":25`)
-`"y0"` refers to the temperature sensor and `"y1"` refers the humidity sensor.
+but in the case of a device that has a humidity sensor accessory
+(e.g. `"t":24` & `"t":25`) then `"y1"` refers to the humidity sensor.
 
-The `Target Value` is an integer and is a mandatory key for the wildcard action.
+The `Target Value` is an float and is a mandatory key for the wildcard action.
 It defines the minimum target value required in order to trigger the defined action.
 
 If multiple minimum target values are defined then the action associated with
