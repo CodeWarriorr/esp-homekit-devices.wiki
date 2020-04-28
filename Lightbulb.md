@@ -100,7 +100,7 @@ places e.g. 1.14
 
 # Colour Transition Step
 
-Colour transition step is defined by the `"p"` object contained within the
+Colour transition step is defined by the `"p"` key contained within the
 accessory object.
 
 | NKeyame | Value | Description |
@@ -113,7 +113,7 @@ applied to a colour value each time a step is requested.
 
 # Automatic Dimmer Step Delay
 
-Automatic dimmer step delay is defined by the `"d"` object contained within the
+Automatic dimmer step delay is defined by the `"d"` key contained within the
 accessory object.
 
 | Key | Value | Description |
@@ -128,7 +128,7 @@ The option uses is a floating point value, accurate to 2 decimal places e.g. 1.1
 
 # Automatic Dimmer Step
 
-Automatic dimmer step is defined by the `"e"` object contained within the
+Automatic dimmer step is defined by the `"e"` key contained within the
 accessory object.
 
 | Key | Value | Description |
@@ -157,7 +157,7 @@ section for details of how to configure these notifications.
 
 # Initial State
 
-Initial state is defined by the `"s"` object contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the accessory object.
 
 The initial state that a switch enters on boot can be set using the `"s"` option.
 See the table below for a list of possible initial states.
@@ -179,7 +179,7 @@ details on how to define this mandatory option.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
 | Key | Required State |

@@ -65,7 +65,7 @@ section for details of how to configure these notifications.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
 | Key | Required State |
@@ -78,7 +78,7 @@ more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs are defined by an `"q[n]"` object contained within the accessory
+ICMP Ping inputs are defined by an `"q[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
 | Key | State |
@@ -91,7 +91,7 @@ more detail and examples.
 
 # Initial State
 
-Initial state is defined by the `"s"` object contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the accessory object.
 
 | Key | State | Description |
 |:----:|:-----:|:------------|

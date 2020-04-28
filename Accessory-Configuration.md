@@ -80,7 +80,7 @@ Available Action Types are:
 | [System Action](#System-Actions) | "s" | Perform a system action when an event occurs
 | [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request when an event occurs
 | [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes when an event occurs
-| [Input Action](#Input-Actions) | "f[n]" | Input states that trigger a fixed action
+| [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Input Status](#Input-Statuses) | "g[n]" | Input states that set a fixed status
 | [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
@@ -218,7 +218,7 @@ See [Action Example 3](#Actions-Example-3) for an example.
 
 The digital output array is defined by the `"r"` key within an accessory object.
 
-| Name | Key | Default | Description
+| Key | Key | Default | Description
 |--------|:----:|---------|---
 | [Output GPIO](#output-gpio) | "g" | none | GPIO changed on result of an action
 | [Inching](#Inching) | "i" | none | Time period before returning pin to previous state
@@ -625,9 +625,9 @@ types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
 
-# Input Actions
+# State Inputs
 
-Input Actions are defined by an `"f[n]"` key contained within the accessory
+State Inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated Accessory Action that will
 be triggered.
 e.g. When state `"f0"` occurs Accessory Action `"0"` is taken.

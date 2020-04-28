@@ -78,7 +78,7 @@ section for details of how to configure these notifications.
 
 # State Inputs
 
-State inputs are defined by an `"f[n]"` object contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
 | Key | Required State |

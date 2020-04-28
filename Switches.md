@@ -71,7 +71,7 @@ A switch has two actions. The [Digital Outputs](Accessory-Configuration#Digital-
 
 # Maximum Use Time
 
-Maximum use time is defined by the `"d"` object contained within the
+Maximum use time is defined by the `"d"` key contained within the
 accessory object.
 
 | Key | Value | Description |

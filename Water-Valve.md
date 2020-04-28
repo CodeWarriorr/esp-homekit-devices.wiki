@@ -7,7 +7,7 @@ A HomeKit water valve.
 The following configuration is available for thermostats:
 
 <!-- markdownlint-disable MD013 -->
-| Section | Name | Description |
+| Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
@@ -51,7 +51,7 @@ A water valve has two actions. The [Digital Outputs](Accessory-Configuration#Dig
 
 Sensor Type defined by the `"w"` key contained within the accessory object.
 
-| Type | Name | Description |
+| Type | Key | Description |
 |:----:|:-----|:------------|
 | 0 | Water Valve | **(_default_)**
 | 1 | Sprinkler |

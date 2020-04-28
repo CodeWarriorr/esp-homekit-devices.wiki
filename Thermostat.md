@@ -236,7 +236,7 @@ details on how to define this mandatory option.
 State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated state.
 
-| Name | Required State |
+| Key | Required State |
 |:------:|:-----|
 | "f0" | Thermostat `OFF`
 | "f1" | Thermostat `ON`
