@@ -633,11 +633,13 @@ be triggered.
 e.g. When state `"f0"` occurs Accessory Action `"0"` is taken.
 
 Additionally an accessory can have button(s) or digital input(s) associated with
-an Input Action. When a specific state occurs then the specified Accessory Action is
-triggered.
+an state input. When a specific state occurs then the specified Accessory Action
+is triggered.
 
-Each accessory can have its own set of Input Actions and these are usually
-mapped to the Accessory Actions the accessory can perform.
+Each accessory can have its own set of state inputs and these are usually
+mapped to the Accessory Actions the accessory can perform, but can also be
+mapped to internal functions the accessory performs e.g. `"f3"` in a
+thermostat is used to change the target temperature.
 
 Check the device page for details of the specific states.
 
@@ -680,7 +682,7 @@ pressed accessory action `"0"` will be triggered.
 ```
 <!-- markdownlint-disable MD013 -->
 
-In this example of a garage door input action `"f3"` is defined for a garage door
+In this example of a garage door state input `"f3"` is defined for a garage door
 as being when the button/sensor connected to GPIO `14` is released (goes high) and
 `"f4"` is defined as being when the button/sensor is pressed (goes low)
 press.
