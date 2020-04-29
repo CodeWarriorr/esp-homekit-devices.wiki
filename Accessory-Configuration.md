@@ -55,6 +55,274 @@ type of device that the hardware supports e.g. switch, sensor, thermostat etc.
 Refer to the list of [accessory types](Accessory-Types) to determine the value
 to use for the `"t"` option.
 
+# Digital Inputs
+
+Digital inputs array e.g. buttons, are defined by the `"b"` key within an
+accessory object.
+
+This is an array of objects defining the GPIOs the inputs use,
+configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
+the state of the input e.g. normal or inverted signal.
+
+A digital input is a GPIO pin (or pins) that causes accessory action `"0"` then
+accessory action `"1"` to be triggered
+each time the defined state in key `"b"` is met
+e.g. the first time the input state occurs accessory action `"0"` will be triggered.
+The second time the input state occurs accessory action `"1"` will triggered.
+The third time the input state occurs accessory action `"0"` will be triggered etc.
+
+Digital input key `"b"` is an array object. Multiple GPIO inputs can be defined
+to cause accessory actions `"0"` & `"1"` to be triggered.
+
+``` json
+{
+  "c": {},
+  "a": [{
+    "t": 1,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "b": [{ "g": 0, "p": 1, "i": 0,  "t": 1 }]
+  }]
+}
+```
+
+In the above example a button is attached to GPIO 0 (`"g": 0`), the internal
+GPIO pull-up resistor is enabled (`"p": 1`), the GPIO logic is not inverted
+(`"i": 0`) and the button is activated by a single press (`"t": 1`).
+
+**NOTE: The example above has entries for the default values. It is recommended
+these are omitted in an actual configuration as it will result in a smaller in
+size and use less memory.**
+
+These options are explained in more detail below.
+
+## Digital Input GPIO
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "g" | integer | GPIO connected to the digital input source
+
+This option is mandatory for each digital input definition and must contain the GPIO
+number the input is connected to.
+
+## Internal Pull-Up Resistor
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "p" | 0 | No pull-up resistor required
+| | 1 | **Enable pull-up resistor on GPIO input (_default_)**
+
+Depending on the hardware attached to a GPIO there may be a need for
+enabling an internal pull-up resistor. The `"p"` option can be used to enable /
+disable the pull-up.
+
+## Inverted Digital Input
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "i" | 0 | **Normal input (_default_)**
+| | 1 | Inverted input
+
+With some peripherals and hardware the actual GPIO signal may need to be inverted
+to ensure the correct action is performed when the GPIO changes state. This is
+normal for digital inputs that are active _low_.
+The `"i"` option can be used to invert / leave the input signal.
+
+## Press Type
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "t" | 0 | Single press, opposite to 1
+| | 1 | **Single press (_default_)**
+| | 2 | Double press
+| | 3 | Long press
+| | 4 | Very long press
+| | 5 | Hold press during 8 seconds
+
+This option defines the type of press required on an input to initiate an action.
+
+You can have the same digital input / GPIO with different press types
+attached to different accessories or functions.
+
+### Press Type Example
+
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 1,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "b": [ { "g": 14, "p": 1, "t": 1 }, { "g": 14, "t": 0 }]
+  }]
+}
+```
+
+In this example we have created a toggle switch by declaring two digital input
+types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
+When you press the button _down_ type `"t": 0` is triggered and on button _up_
+type `"t": 1` is triggered (**_the default type_**)
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs were introduced in firmware version `1.4.0`
+<!-- TODO: Remove this line after August 2020 -->
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "l" | object | Ping Digital Input
+| "p[n]" | object | Ping State Input with action
+| "q[n]" | object | Ping State Input without action
+
+ICMP ping inputs can be _action_ or _state_ oriented, depending on
+whether you are trying to update the state of your accessory or perform an
+action, based on the ping response.
+
+The `"l"` and `"p[n]"` objects are action objects and follow the same rules
+as [Digital Inputs](#Digital-Inputs) and [State Inputs](#State-Inputs).
+With an `"l"` key replacing the digital input key `"b"` and `"p[n]"`
+objects replacing `"f[n]"` objects.
+
+The `"q[n]"` key is a state key and is used to update the accessory state
+based on the result of the ping, but not perform the action.
+
+Specific states are defined using the `"p[n]"` & `"q[n]"` options (where `[n]`
+is an action number e.g. `"p0"`, `"q0"`).
+Each device has its own set of actions and these are mapped to the state inputs.
+Check the device page for details of the specific states.
+
+Ping inputs are triggered only on a response change. If you have set up to listen
+for a specific state `"p0": [{ "h":"iMac-de-Jose","r":0 }]` then this state is
+triggered on the first occurrence of the target host not responding to the ping.
+If the host remains unresponsive then no further triggers occur until the
+host becomes responsive and then unresponsive again.
+
+The ping interval is fixed at 5 seconds and 3 failed responses need to occur
+consecutively before a response type of `0` occurs.
+
+## Target Host
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "h" | string | Target host, with DNS resolution
+
+This option is mandatory and must contain the IP address or host name of the
+device to be targeted with a ping.
+
+**NOTE: When using a DNS name ensure that the DNS server allocated in the
+DHCP server response to the device can resolve the name.
+There is no mDNS support.**
+
+## Response Type
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "r" | 0 | Target host does not respond to ICMP ping
+| | 1 | **Target host responds to the ICMP ping (_default_)**
+
+This option defines the expected response in order to trigger the defined action.
+
+<!-- markdownlint-disable MD001 -->
+### ICMP Ping Example 1
+<!-- markdownlint-enable MD001 -->
+
+In this example we want a power switch to turn on whenever a laptop appears on
+the local network in order to ensure it gets charged while we are using it.
+
+The switch can be configured to ping the laptop DNS name and when a successful
+response occurs the power is turned on. Similarly, when the laptop is powered
+down the ping no longer gets a response and the switch can turn off the power.
+
+``` json
+{
+  "c":{ "l":13 },
+  "a":[{
+    "t": 1,
+    "0": { "r": [{ "g": 12 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "p0": [{ "h":"iMac-de-Jose","r":0 }],
+    "p1": [{ "h":"iMac-de-Jose" }]
+  }]
+}
+```
+
+<!-- markdownlint-disable MD001 -->
+### ICMP Ping Example 2
+<!-- markdownlint-enable MD001 -->
+
+In this example we have a Sonoff S20 that uses ping to turn on/off the lounge
+light when ever the TV is turned on and responds to a ping request.
+
+``` json
+{
+  "c":{ "l":13, "b":[{ "g":0,"t":5 }] },
+  "a":[{
+    "t": 2,
+    "0": { "r": [{ "g":12 }] },
+    "1": { "r": [{ "g":12, "v":1 } ]},
+    "b": [{ "g": 0 }],
+    "p0": [{ "h":"my-tv" }],
+    "p1": [{ "h":"my-tv", "r":0 }]
+  }]
+}
+```
+
+<!-- markdownlint-disable MD001 -->
+### ICMP Ping Example 3
+<!-- markdownlint-enable MD001 -->
+
+In this example we use ping actions to reflect the current on/off state of
+the TV e.g. If the TV responds to a ping the Homekit accessory shows as _on_ in
+the Homekit application.
+
+``` json
+{
+  "c":{ "l":13, "b":[{ "g":0,"t":5 }] },
+  "a":[{
+    "t": 2,
+    "q0": [{ "h":"my-tv" }],
+    "q1": [{ "h":"my-tv", "r":0 }]
+  }]
+}
+```
+
+# Kill Switch
+
+Kill switch objects are defined by the `"k"` key contained within the
+accessory object.
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "k" | 0 | **No kill switch for this device / accessory (_default_)**
+| | 1 | Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
+| | 2 | Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
+| | 3 | Secure Switch and Kids Switch.
+
+Creates simple HomeKit switch to enable or disable the attached accessory
+or a part of its functions e.g. `"k": 1` will create an additional switch
+within the HomeApp for this accessory. All actions of this accessory will then
+work when the _Kill Switch_ is enabled.
+
+``` json
+{
+  "c":{ "l":13 },
+  "a":[{
+    "t": 2,
+    "0": { "r": [{ "g": 12 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "b": [{ "g": 0, "t": 1 }],
+    "k": 1
+  }]
+}
+```
+
+In this example a secure kill switch has been added to the first accessory. When
+viewed in the HomeApp an extra switch will show up that can be used to disable
+operation of the accessory defined in this device.
+
+**NOTE: Adding a kill switch will change the number of accessories associated
+with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**
+
 # Actions
 
 Action keys define what the accessory should do when events occur due to
@@ -593,114 +861,6 @@ between readings then only the 35ºC action will be performed.
 ```
 <!-- spellchecker: enable -->
 
-# Digital Inputs
-
-Digital inputs array e.g. buttons, are defined by the `"b"` key within an
-accessory object.
-
-This is an array of objects defining the GPIOs the inputs use,
-configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
-the state of the input e.g. normal or inverted signal.
-
-A digital input is a GPIO pin (or pins) that causes accessory action `"0"` then
-accessory action `"1"` to be triggered
-each time the defined state in key `"b"` is met
-e.g. the first time the input state occurs accessory action `"0"` will be triggered.
-The second time the input state occurs accessory action `"1"` will triggered.
-The third time the input state occurs accessory action `"0"` will be triggered etc.
-
-Digital input key `"b"` is an array object. Multiple GPIO inputs can be defined
-to cause accessory actions `"0"` & `"1"` to be triggered.
-
-``` json
-{
-  "c": {},
-  "a": [{
-    "t": 1,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0, "p": 1, "i": 0,  "t": 1 }]
-  }]
-}
-```
-
-In the above example a button is attached to GPIO 0 (`"g": 0`), the internal
-GPIO pull-up resistor is enabled (`"p": 1`), the GPIO logic is not inverted
-(`"i": 0`) and the button is activated by a single press (`"t": 1`).
-
-**NOTE: The example above has entries for the default values. It is recommended
-these are omitted in an actual configuration as it will result in a smaller in
-size and use less memory.**
-
-These options are explained in more detail below.
-
-## Digital Input GPIO
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "g" | integer | GPIO connected to the digital input source
-
-This option is mandatory for each digital input definition and must contain the GPIO
-number the input is connected to.
-
-## Internal Pull-Up Resistor
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "p" | 0 | No pull-up resistor required
-| | 1 | **Enable pull-up resistor on GPIO input (_default_)**
-
-Depending on the hardware attached to a GPIO there may be a need for
-enabling an internal pull-up resistor. The `"p"` option can be used to enable /
-disable the pull-up.
-
-## Inverted Digital Input
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "i" | 0 | **Normal input (_default_)**
-| | 1 | Inverted input
-
-With some peripherals and hardware the actual GPIO signal may need to be inverted
-to ensure the correct action is performed when the GPIO changes state. This is
-normal for digital inputs that are active _low_.
-The `"i"` option can be used to invert / leave the input signal.
-
-## Press Type
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "t" | 0 | Single press, opposite to 1
-| | 1 | **Single press (_default_)**
-| | 2 | Double press
-| | 3 | Long press
-| | 4 | Very long press
-| | 5 | Hold press during 8 seconds
-
-This option defines the type of press required on an input to initiate an action.
-
-You can have the same digital input / GPIO with different press types
-attached to different accessories or functions.
-
-### Press Type Example
-
-``` json
-{
-  "c": { "l": 13 },
-  "a": [{
-    "t": 1,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [ { "g": 14, "p": 1, "t": 1 }, { "g": 14, "t": 0 }]
-  }]
-}
-```
-
-In this example we have created a toggle switch by declaring two digital input
-types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
-When you press the button _down_ type `"t": 0` is triggered and on button _up_
-type `"t": 1` is triggered (**_the default type_**)
-
 ## State Inputs
 
 State Inputs manage the state of an accessory. They monitor GPIO inputs and
@@ -825,166 +985,6 @@ When GPIO 14 goes high the mechanism is unlocked and the accessory status is
 set to unlocked: `"g0"`.
 WHen GPIO 14 goes low the mechanism is locked and the accessory status is set
 to locked: `"g1"`.
-
-## ICMP Ping Inputs
-
-ICMP Ping inputs were introduced in firmware version `1.4.0`
-<!-- TODO: Remove this line after August 2020 -->
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "l" | object | Ping Digital Input
-| "p[n]" | object | Ping State Input with action
-| "q[n]" | object | Ping State Input without action
-
-ICMP ping inputs can be _action_ or _state_ oriented, depending on
-whether you are trying to update the state of your accessory or perform an
-action, based on the ping response.
-
-The `"l"` and `"p[n]"` objects are action objects and follow the same rules
-as [Digital Inputs](#Digital-Inputs) and [State Inputs](#State-Inputs).
-With an `"l"` key replacing the digital input key `"b"` and `"p[n]"`
-objects replacing `"f[n]"` objects.
-
-The `"q[n]"` key is a state key and is used to update the accessory state
-based on the result of the ping, but not perform the action.
-
-Specific states are defined using the `"p[n]"` & `"q[n]"` options (where `[n]`
-is an action number e.g. `"p0"`, `"q0"`).
-Each device has its own set of actions and these are mapped to the state inputs.
-Check the device page for details of the specific states.
-
-Ping inputs are triggered only on a response change. If you have set up to listen
-for a specific state `"p0": [{ "h":"iMac-de-Jose","r":0 }]` then this state is
-triggered on the first occurrence of the target host not responding to the ping.
-If the host remains unresponsive then no further triggers occur until the
-host becomes responsive and then unresponsive again.
-
-The ping interval is fixed at 5 seconds and 3 failed responses need to occur
-consecutively before a response type of `0` occurs.
-
-## Target Host
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "h" | string | Target host, with DNS resolution
-
-This option is mandatory and must contain the IP address or host name of the
-device to be targeted with a ping.
-
-**NOTE: When using a DNS name ensure that the DNS server allocated in the
-DHCP server response to the device can resolve the name.
-There is no mDNS support.**
-
-## Response Type
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "r" | 0 | Target host does not respond to ICMP ping
-| | 1 | **Target host responds to the ICMP ping (_default_)**
-
-This option defines the expected response in order to trigger the defined action.
-
-<!-- markdownlint-disable MD001 -->
-### ICMP Ping Example 1
-<!-- markdownlint-enable MD001 -->
-
-In this example we want a power switch to turn on whenever a laptop appears on
-the local network in order to ensure it gets charged while we are using it.
-
-The switch can be configured to ping the laptop DNS name and when a successful
-response occurs the power is turned on. Similarly, when the laptop is powered
-down the ping no longer gets a response and the switch can turn off the power.
-
-``` json
-{
-  "c":{ "l":13 },
-  "a":[{
-    "t": 1,
-    "0": { "r": [{ "g": 12 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "p0": [{ "h":"iMac-de-Jose","r":0 }],
-    "p1": [{ "h":"iMac-de-Jose" }]
-  }]
-}
-```
-
-<!-- markdownlint-disable MD001 -->
-### ICMP Ping Example 2
-<!-- markdownlint-enable MD001 -->
-
-In this example we have a Sonoff S20 that uses ping to turn on/off the lounge
-light when ever the TV is turned on and responds to a ping request.
-
-``` json
-{
-  "c":{ "l":13, "b":[{ "g":0,"t":5 }] },
-  "a":[{
-    "t": 2,
-    "0": { "r": [{ "g":12 }] },
-    "1": { "r": [{ "g":12, "v":1 } ]},
-    "b": [{ "g": 0 }],
-    "p0": [{ "h":"my-tv" }],
-    "p1": [{ "h":"my-tv", "r":0 }]
-  }]
-}
-```
-
-<!-- markdownlint-disable MD001 -->
-### ICMP Ping Example 3
-<!-- markdownlint-enable MD001 -->
-
-In this example we use ping actions to reflect the current on/off state of
-the TV e.g. If the TV responds to a ping the Homekit accessory shows as _on_ in
-the Homekit application.
-
-``` json
-{
-  "c":{ "l":13, "b":[{ "g":0,"t":5 }] },
-  "a":[{
-    "t": 2,
-    "q0": [{ "h":"my-tv" }],
-    "q1": [{ "h":"my-tv", "r":0 }]
-  }]
-}
-```
-
-# Kill Switch
-
-Kill switch objects are defined by the `"k"` key contained within the
-accessory object.
-
-| Key | Value | Description
-|:----:|:-----:|:---
-| "k" | 0 | **No kill switch for this device / accessory (_default_)**
-| | 1 | Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
-| | 2 | Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
-| | 3 | Secure Switch and Kids Switch.
-
-Creates simple HomeKit switch to enable or disable the attached accessory
-or a part of its functions e.g. `"k": 1` will create an additional switch
-within the HomeApp for this accessory. All actions of this accessory will then
-work when the _Kill Switch_ is enabled.
-
-``` json
-{
-  "c":{ "l":13 },
-  "a":[{
-    "t": 2,
-    "0": { "r": [{ "g": 12 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0, "t": 1 }],
-    "k": 1
-  }]
-}
-```
-
-In this example a secure kill switch has been added to the first accessory. When
-viewed in the HomeApp an extra switch will show up that can be used to disable
-operation of the accessory defined in this device.
-
-**NOTE: Adding a kill switch will change the number of accessories associated
-with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**
 
 # Next
 
