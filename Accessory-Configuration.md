@@ -334,7 +334,7 @@ and whether to enable or disable it.
 | 2 | Disable Secure switch
 | 3 | Enable Secure switch
 
-# System Actions
+## System Actions
 
 System actions are defined by the `"s"` key array within an accessory object.
 
@@ -352,7 +352,7 @@ See [Actions Example 4](#Actions-Example-4) for an example.
 The system actions array is used to define system actions to perform when an
 accessory action is invoked.
 
-# Send HTTP Request Actions
+## Send HTTP Request Actions
 
 Send HTTP Request Actions were introduced in firmware version `1.3.0`
 <!-- TODO: Remove this line after August 2020 -->
@@ -447,7 +447,7 @@ record when an action occurs and what that action was e.g.
 <!-- spellchecker: enable -->
 <!-- markdownlint-enable MD013 -->
 
-# Send IR Code Actions
+## Send IR Code Actions
 
 Send IR Code Actions were introduced in firmware version `1.5.0`
 <!-- TODO: Remove this line after September 2020 -->
@@ -518,7 +518,7 @@ IR TX LED connected to GPIO 2
 ```
 <!-- spellchecker: enable -->
 
-# Wildcard Actions
+## Wildcard Actions
 
 Wildcard actions are defined by the `"y[n]"` key within an accessory object.
 
@@ -701,7 +701,7 @@ types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
 
-# State Inputs
+## State Inputs
 
 State Inputs manage the state of an accessory. They monitor GPIO inputs and
 set the state of the accessory when conditions are met
@@ -775,7 +775,7 @@ action is triggered `"4"'`.
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
-# Status Inputs
+## Status Inputs
 
 Status Inputs were introduced in firmware version `1.8.0`
 <!-- TODO: Remove this line after September 2020 -->
@@ -826,7 +826,7 @@ set to unlocked: `"g0"`.
 WHen GPIO 14 goes low the mechanism is locked and the accessory status is set
 to locked: `"g1"`.
 
-# ICMP Ping Inputs
+## ICMP Ping Inputs
 
 ICMP Ping inputs were introduced in firmware version `1.4.0`
 <!-- TODO: Remove this line after August 2020 -->
