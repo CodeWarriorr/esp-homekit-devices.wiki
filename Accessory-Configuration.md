@@ -30,8 +30,8 @@ A configuration file should have the following layout e.g.
       "b": [{ ... }]   <-- Digital I/O input definitions
       "l": [{ ... }]   <-- ICMP Ping input definitions
       "k": 0           <-- Kill Switch definition
-      "f0": [{ ... }]  <-- State Action definitions
-      "g0": [{ ... }]  <-- State Set definitions
+      "f0": [{ ... }]  <-- State Inputs definitions
+      "g0": [{ ... }]  <-- Status Inputs definitions
       "q0": [{ ... }]  <-- ICMP Ping state definitions
       "p0": [{ ... }]  <-- ICMP Ping action definitions
     },
@@ -81,7 +81,7 @@ Available Action Types are:
 | [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request when an event occurs
 | [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes when an event occurs
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
-| [Input Status](#Input-Statuses) | "g[n]" | Input states that set a fixed status
+| [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
 | [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
@@ -703,24 +703,28 @@ type `"t": 1` is triggered (**_the default type_**)
 
 # State Inputs
 
-State Inputs are defined by an `"f[n]"` key contained within the accessory
+State Inputs manage the state of an accessory. They monitor GPIO inputs and
+set the state of the accessory when conditions are met
+e.g. In a lock mechanism two separate GPIO inputs could be linked to buttons.
+One button will unlock the mechanism and one will lock it.
+Using state inputs linked to each of the buttons the mechanism can be locked
+or unlocked from each button (see [below](#State-Input-Example-1) for an
+example.
+
+State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated Accessory Action that will
 be triggered.
 e.g. When state `"f0"` occurs Accessory Action `"0"` is taken.
 
-Additionally an accessory can have button(s) or digital input(s) associated with
-an state input. When a specific state occurs then the specified Accessory Action
-is triggered.
-
 Each accessory can have its own set of state inputs and these are usually
 mapped to the Accessory Actions the accessory can perform, but can also be
-mapped to internal functions the accessory performs e.g. `"f3"` in a
+mapped to internal states the accessory monitors e.g. `"f3"` in a
 thermostat is used to change the target temperature.
 
 Check the device page for details of the specific states.
 
 <!-- markdownlint-disable MD001 -->
-### Input Action Example 1
+### State Input Example 1
 <!-- markdownlint-enable MD001 -->
 ``` json
 {
@@ -729,16 +733,18 @@ Check the device page for details of the specific states.
     "t": 4,
     "0": { "r": [{ "g": 12, "v": 0 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
-    "f0": [{ "g": 14, "t": 2 }]
+    "f0": [{ "g": 14, "t": 1 }],
+    "f1": [{ "g": 0, "t": 1 }]
   }]
 }
 ```
 
-In this fictitious example of a lock mechanism input action `"f0"` is defined as a
-double press on the button connected to GPIO `14`. When the button is double
-pressed accessory action `"0"` will be triggered.
+In this example of a lock mechanism input action `"f0"` is defined as a
+single press on the button connected to GPIO `14`. When the button is
+pressed accessory action `"0"` will be triggered and the mechanism is unlocked.
+When the button connected to GPIO 0 is pressed the mechanism will lock.
 
-### Input Action Example 2
+### State Input Example 2
 
 <!-- markdownlint-disable MD013 -->
 ``` json
@@ -763,33 +769,41 @@ as being when the button/sensor connected to GPIO `14` is released (goes high) a
 `"f4"` is defined as being when the button/sensor is pressed (goes low)
 press.
 Either a `door is closing and receives opening order` accessory
-action is triggered (`"3"`) or  a `garage door is closed` accessory
+action is triggered (`"3"`) or a `garage door is closed` accessory
 action is triggered `"4"'`.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this option.
 
-# Input Statuses
+# Status Inputs
 
-Input Statuses were introduced in firmware version `1.8.0`
+Status Inputs were introduced in firmware version `1.8.0`
 <!-- TODO: Remove this line after September 2020 -->
 
-Input Statuses are defined by an `"g[n]"` key contained within the accessory
+Status Inputs are very similar to State Inputs, but differ in that they only
+set the internal state of an accessory. They do not trigger any actions.
+e.g. Staying with the lock mechanism example. A Status Input can be used to
+set the state of the accessory when a key is used in the mechanism
+and it is manually locked or unlocked. See [below](#Status-Inputs-Example-1)
+for an example of how this might be done.
+
+Status Inputs are defined by an `"g[n]"` key contained within the accessory
 object. Where `[n]` is the number of the associated Accessory Action that will
 have its status set.
 e.g. When state `"g0"` occurs Accessory Action `"0"` status is set.
 
 Additionally an accessory can have button(s) or digital input(s) associated with
-a Input Status. When a specific state occurs then the Accessory Action status
+a Status Input. When a specific state occurs then the Accessory Action status
 is set.
 
-Each accessory can have its own set of Input Statuses and these are usually
-mapped to the Accessory Actions the accessory can perform.
+Each accessory can have its own set of Status Inputs and these are usually
+mapped to the Accessory Actions the accessory can perform, but can also
+be mapped to internal states the accessory monitors.
 
 Check the device page for details of the specific states.
 
 <!-- markdownlint-disable MD001 -->
-### Input Status Example 1
+### Status Inputs Example 1
 <!-- markdownlint-enable MD001 -->
 ``` json
 {
@@ -798,14 +812,19 @@ Check the device page for details of the specific states.
     "t": 4,
     "0": { "r": [{ "g": 12, "v": 0 }] },
     "1": { "r": [{ "g": 12, "v": 1 }] },
-    "g0": [{ "g": 14, "t": 2 }]
+    "g0": [{ "g": 14, "t": 1 }],
+    "g1": [{ "g": 14, "t": 0 }]
   }]
 }
 ```
 
-In this fictitious example of a lock mechanism fixed state `"g0"` is defined as a
-double press on the button connected to GPIO `14`. When the button is double
-pressed accessory action `"0"` status will be set.
+In a modification to the State Inputs lock mechanism example. This accessory
+has no buttons associated with it, but does have an input to indicate
+the mechanism is locked or unlocked by a physical key turning the mechanism.
+When GPIO 14 goes high the mechanism is unlocked and the accessory status is
+set to unlocked: `"g0"`.
+WHen GPIO 14 goes low the mechanism is locked and the accessory status is set
+to locked: `"g1"`.
 
 # ICMP Ping Inputs
 
