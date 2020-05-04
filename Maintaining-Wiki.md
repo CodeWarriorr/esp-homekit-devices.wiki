@@ -54,7 +54,7 @@ I use the following git command to push my `develop` branch to the `master`
 branch of my own fork.
 
 ```shell
-git push githubtest develop:master
+git push --force githubtest develop:master
 ```
 
 I am then able to review the results on Github at
@@ -62,10 +62,16 @@ I am then able to review the results on Github at
 
 ### Pushing Latest Changes
 
-Once reviewed, the latest changes can be pushed to the master branch of
+Once reviewed, the latest changes in develop can be merged into master and then
+pushed to the master branch of
 `https://github.com/RavenSystem/esp-homekit-devices.wiki.git` using the
-following command:
+following commands:
 
 ```shell
+git checkout master
+git pull
+git merge develop
 git push
 ```
+The `git pull` in the above is to ensure we pull any changes made by other
+members working on the Wiki repo.
