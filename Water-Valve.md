@@ -83,6 +83,19 @@ use time has elapsed.
 
 <!-- TODO:: Find out what happens to the timer is the device is rebooted -->
 
+# Accessory Notifications
+
+The list of Accessory Notifications `"m"` values supported by a water valve are:
+
+| Key | Value | Notification |
+| :--:|:-----:|:------------|
+| "v" | 0 | **Valve OFF (_default_)**
+| | 1 | Valve ON
+| | -1 | Reset maximum use time `"d"`
+
+See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+section for details of how to configure these notifications.
+
 # State Inputs
 
 State inputs are defined by an `"f[n]"` key contained within the accessory
@@ -108,18 +121,6 @@ object. Where `[n]` is the number of the associated state.
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail and examples.
-
-# Accessory Notifications
-
-The list of notifications `"m"` supported by a water valve are as follows:
-
-| Value | Notification |
-|:-----:|:------------|
-| 0 | **Valve OFF (_default_)**
-| 1 | Valve ON
-
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
-section for details of how to configure these notifications.
 
 # Initial State
 

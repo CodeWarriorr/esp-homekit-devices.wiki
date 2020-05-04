@@ -90,12 +90,13 @@ use time has elapsed.
 
 # Accessory Notifications
 
-The list of notifications `"m"` supported by a switch are as follows:
+The list of Accessory Notifications `"m"` values supported by a switch are:
 
-| Value | Notification |
-|:-----:|:------------|
-| 0 | **Switch OFF (_default_)**
-| 1 | Switch ON
+| Key | Value | Notification |
+| :--:|:-----:|:------------|
+| "v" | 0 | **Switch OFF (_default_)**
+| | 1 | Switch ON
+| | -1 | Reset maximum use time `"d"`
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
