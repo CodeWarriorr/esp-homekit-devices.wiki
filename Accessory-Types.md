@@ -23,6 +23,7 @@ one of the predefined types and then refer to the type specific information.
 | | 30 | [Lightbulb](Lightbulb)
 | | 40 | [Garage Door](Garage-Door)
 | | 45 | [Window Covering](Window-Covering)
+| | 60 | [TV](TV)
 
 Click on the accessory type to get detailed information on the options supported
 by the accessory and examples of how to configure it.
