@@ -872,14 +872,12 @@ or unlocked from each button (see [below](#State-Input-Example-1) for an
 example.
 
 State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated Accessory Action that will
-be triggered.
-e.g. When state `"f0"` occurs Accessory Action `"0"` is taken.
+object. Where `[n]` is the unique identifier for the state input.
 
-Each accessory can have its own set of state inputs and these are usually
-mapped to the Accessory Actions the accessory can perform, but can also be
-mapped to internal states the accessory monitors e.g. `"f3"` in a
-thermostat is used to change the target temperature.
+Each accessory can have its own set of state inputs and in most cases these are
+mapped to some of the Accessory Actions the accessory can perform.
+They can also be mapped to internal states the accessory monitors
+e.g. `"f3"` in a thermostat is used to change the target temperature.
 
 Check the device page for details of the specific states.
 
@@ -948,17 +946,15 @@ and it is manually locked or unlocked. See [below](#Status-Inputs-Example-1)
 for an example of how this might be done.
 
 Status Inputs are defined by an `"g[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated Accessory Action that will
-have its status set.
-e.g. When state `"g0"` occurs Accessory Action `"0"` status is set.
+object. Where `[n]` is the unique identifier for the Status Input.
+
+Each accessory can have its own set of Status Inputs and in most cases these are
+mapped to some of the Accessory Actions the accessory can perform, but can also
+be mapped to internal states the accessory monitors.
 
 Additionally an accessory can have button(s) or digital input(s) associated with
 a Status Input. When a specific state occurs then the Accessory Action status
 is set.
-
-Each accessory can have its own set of Status Inputs and these are usually
-mapped to the Accessory Actions the accessory can perform, but can also
-be mapped to internal states the accessory monitors.
 
 Check the device page for details of the specific states.
 
