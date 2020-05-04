@@ -141,21 +141,17 @@ The list of notifications `"m"` supported by a garage door are as follows:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# Initial State
+# Digital Inputs
 
-Initial state is defined by the `"s"` key contained within the accessory object.
+Digital Inputs `"b"` are supported by this accessory.
 
-| Key | State | Description |
-|:----:|:-----:|:------------|
-| "s" | 0 | Open
-| | 1 | **Closed (_default_)**
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
+details on how to define this mandatory option.
 
-# State Inputs
+# State & Status Inputs
 
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
@@ -172,10 +168,19 @@ object. Where `[n]` is the number of the associated state.
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
-# Digital Inputs
+# ICMP Ping Inputs
 
-Each switch accessory must have a button(s), or digital input(s) defined to
-invoke the specified actions. The `"b"` key is used to define these.
-See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
-details on how to define
-this mandatory option.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.
+
+# Initial State
+
+Initial state is defined by the `"s"` key contained within the accessory object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | Open
+| | 1 | **Closed (_default_)**
+| | 5 | Last state before restart
+| | 6 | Opposite to last state before restart

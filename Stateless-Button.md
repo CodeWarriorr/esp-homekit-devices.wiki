@@ -61,10 +61,10 @@ The list of notifications `"m"` supported by a stateless button are as follows:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# State Inputs
+# State & Status Inputs
 
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+The supported list is:
 
 | Key | Required State |
 |:------:|:-----|

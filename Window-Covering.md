@@ -150,10 +150,17 @@ The list of notifications `"m"` supported by a window covering are as follows:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# State Inputs
+# Digital Inputs
 
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
+Digital Inputs `"b"` are supported by this accessory.
+
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
+details on how to define this mandatory option.
+
+# State & Status Inputs
+
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
@@ -167,14 +174,3 @@ object. Where `[n]` is the number of the associated state.
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
-
-# Digital Inputs
-
-Each window covering accessory must have a button(s), or digital input(s)
-defined to invoke the specified actions.
-The `"b"` key is used to define these.
-See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for details on how
-to define this mandatory option.
-
-Digital inputs define how to make the window covering open or close completely
-(without an intermediate stop).

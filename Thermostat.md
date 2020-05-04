@@ -208,33 +208,17 @@ See the general [Accessory Notifications](Accessory-Configuration#Accessory-Noti
 section for details of how to configure these notifications.
 <!-- TODO:: Add examples and descriptions of what these notification are -->
 
-# Initial State
-
-Initial state is defined by the `"s"` key contained within the accessory object.
-
-| Key | State | Description |
-|:----:|:-----:|:------------|
-| "s" | 0 | **OFF (_default_)**
-| | 1 | Heating
-| | 2 | Cooling
-| | 4 | Defined by fixed state inputs
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
-
-The initial state that a thermostat enters on boot can be set using the `"s"` option.
-
 # Digital Inputs
 
-Each thermostat accessory must have a button(s), or digital input(s) defined
-to invoke the specified actions. The `"b"` key is used to define these.
+Digital Inputs `"b"` are supported by this accessory.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
-# State Inputs
+# State & Status Inputs
 
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
@@ -251,3 +235,24 @@ type `3` is selected (`"w": 3`)**
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.
+
+# Initial State
+
+Initial state is defined by the `"s"` key contained within the accessory object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | **OFF (_default_)**
+| | 1 | Heating
+| | 2 | Cooling
+| | 4 | Defined by fixed state inputs
+| | 5 | Last state before restart
+| | 6 | Opposite to last state before restart
+
+The initial state that a thermostat enters on boot can be set using the `"s"` option.

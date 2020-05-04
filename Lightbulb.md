@@ -155,6 +155,34 @@ another accessory using the `"m"` option within the action object.
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
+# Digital Inputs
+
+Digital Inputs `"b"` are supported by this accessory.
+
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
+details on how to define this mandatory option.
+
+# State & Status Inputs
+
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Required State |
+|:------:|:-----|
+| "f0" | Lightbulb off
+| "f1" | Lightbulb on
+| "f2" | Increase brightness by 10%
+| "f3" | Decrease brightness by 10%
+
+Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
+more detail and examples.
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.
+
 # Initial State
 
 Initial state is defined by the `"s"` key contained within the accessory object.
@@ -169,25 +197,3 @@ See the table below for a list of possible initial states.
 | | 4 | Defined by fixed state inputs
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
-
-# Digital Inputs
-
-Each switch accessory must have a button(s), or digital input(s) defined to
-invoke the specified actions. The `"b"` option is used to define these.
-See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
-details on how to define this mandatory option.
-
-# State Inputs
-
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
-
-| Key | Required State |
-|:------:|:-----|
-| "f0" | Lightbulb off
-| "f1" | Lightbulb on
-| "f2" | Increase brightness by 10%
-| "f3" | Decrease brightness by 10%
-
-Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
-more detail and examples.

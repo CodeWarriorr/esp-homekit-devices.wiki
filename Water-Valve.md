@@ -96,31 +96,24 @@ The list of Accessory Notifications `"m"` values supported by a water valve are:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# State Inputs
+# State & Status Inputs
 
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
-| "f0" | Valve Off
-| "f1" | Valve On
+| "f0" | Perform action "0" (_Valve Off_)
+| "f1" | Perform action "1" (_Valve On_)
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs are defined by an `"q[n]"` key contained within the accessory
-object. Where `[n]` is the number of the associated state.
-
-| Key | State |
-|:------:|:-----|
-| "q0" | Set state to On
-| "q1" | Set state to Off
-
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
-more detail and examples.
+more detail.
 
 # Initial State
 
