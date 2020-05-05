@@ -12,7 +12,7 @@ The following configuration is available for thermostats:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "z" | Type of sensor attached to accessory
@@ -215,7 +215,7 @@ Digital Inputs `"b"` are supported by this accessory.
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
-# State & Status Inputs
+# State and Status Inputs
 
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
 The supported list is:

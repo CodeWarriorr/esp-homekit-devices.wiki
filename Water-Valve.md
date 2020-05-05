@@ -10,8 +10,8 @@ The following configuration is available for thermostats:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
-| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
-| [Ping State Inputs](#State-inputs) | "q[n]" | Ping input to set a state
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Sensor Type](#Sensor-Type) | "w" | Type of sensor attached to accessory
@@ -96,7 +96,7 @@ The list of Accessory Notifications `"m"` values supported by a water valve are:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# State & Status Inputs
+# State and Status Inputs
 
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
 The supported list is:

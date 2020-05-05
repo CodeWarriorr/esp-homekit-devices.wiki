@@ -24,7 +24,7 @@ The following configuration is available for garage doors:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a garage door accessory enters on boot
 | [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
@@ -148,7 +148,7 @@ Digital Inputs `"b"` are supported by this accessory.
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
-# State & Status Inputs
+# State and Status Inputs
 
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
 The supported list is:

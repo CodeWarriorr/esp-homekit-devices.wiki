@@ -11,7 +11,7 @@ The following configuration is available for stateless buttons:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
-| [State Inputs](#State-inputs) | "f[n]" | Inputs that trigger a fixed event
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 <!-- markdownlint-enable MD013 -->
 
@@ -61,7 +61,7 @@ The list of notifications `"m"` supported by a stateless button are as follows:
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
 
-# State & Status Inputs
+# State and Status Inputs
 
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
 The supported list is:
