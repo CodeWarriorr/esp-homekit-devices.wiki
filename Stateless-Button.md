@@ -1,5 +1,5 @@
-Stateless buttons can be used to trigger events in HomeKit based on the type of
-press placed on the button.
+Stateless buttons can be used to trigger state changes in HomeKit based on
+the type of press placed on the button.
 
 | Type | Device Type |
 |:----:|:------------|
@@ -32,7 +32,7 @@ The following configuration is available for stateless buttons:
 ```
 
 This is an example of a stateless button (`"t": 3`) connected to GPIO 0 with 3
-events defined; single press (`"t": 1`), double press (`"t": 2`) & long press
+state inputs defined; single press (`"t": 1`), double press (`"t": 2`) & long press
 (`"t": 3`)
 
 # Actions
