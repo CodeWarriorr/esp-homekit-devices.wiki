@@ -12,6 +12,13 @@ keys available for that specific accessory type.
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
+| [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
+| [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
+| [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
+| [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Change the status on ping result
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
+<!-- Input Actions used to be called State Inputs -->
+<!-- Input Statuses were originally called Fixed Inputs -->
 
 Each element of the array is made of an accessory type
 definition, a set of actions to perform when digital inputs change state and the
@@ -32,8 +39,9 @@ A configuration file should have the following layout e.g.
       "k": 0           <-- Kill Switch definition
       "f0": [{ ... }]  <-- State Inputs definitions
       "g0": [{ ... }]  <-- Status Inputs definitions
-      "q0": [{ ... }]  <-- ICMP Ping state definitions
-      "p0": [{ ... }]  <-- ICMP Ping action definitions
+      "q0": [{ ... }]  <-- ICMP Ping status definitions
+      "p0": [{ ... }]  <-- ICMP Ping state definitions
+      "y0": [{ ... }]  <-- Wildcard action definitions
     },
     { ... },           <-- Second accessory
     { ... }            <-- Third accessory
@@ -171,8 +179,8 @@ ICMP Ping inputs were introduced in firmware version `1.4.0`
 | Key | Value | Description
 |:----:|:-----:|:---
 | "l" | object | Ping Digital Input
-| "p[n]" | object | Ping State Input with action
-| "q[n]" | object | Ping State Input without action
+| "p[n]" | object | Ping State Input
+| "q[n]" | object | Ping Status Input
 
 ICMP ping inputs can be _action_ or _state_ oriented, depending on
 whether you are trying to update the state of your accessory or perform an
@@ -183,7 +191,7 @@ as [Digital Inputs](#Digital-Inputs) and [State Inputs](#State-Inputs).
 With an `"l"` key replacing the digital input key `"b"` and `"p[n]"`
 objects replacing `"f[n]"` objects.
 
-The `"q[n]"` key is a state key and is used to update the accessory state
+The `"q[n]"` key is a status key and is used to update the accessory status
 based on the result of the ping, but not perform the action.
 
 Specific states are defined using the `"p[n]"` & `"q[n]"` options (where `[n]`
@@ -323,10 +331,206 @@ operation of the accessory defined in this device.
 **NOTE: Adding a kill switch will change the number of accessories associated
 with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**
 
+## Wildcard Actions
+
+Wildcard actions are defined by the `"y[n]"` key within an accessory object.
+
+Wildcard actions were introduced in firmware version `1.7.0`
+<!-- TODO: Remove this line after August 2020 -->
+
+| Option | Key | Default | Description
+|:----:|:-----:|:-------:|:---
+| Target Value | "v" | none | Minimum target value to trigger action
+| Repeat | "r" | 0 | Repeat each time value is assessed.
+| Action | "0" | array | Array of actions to perform
+
+Wildcard actions are used to trigger state changes when a minimum value criteria has
+been met e.g. when a window cover is opened 68%, when the brightness of
+a lightbulb is set to 20%, when the fan speed reaches 40% or step 3 etc.
+
+Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
+but in the case of a device that has a humidity sensor accessory
+(e.g. `"t":24` & `"t":25`) then `"y1"` refers to the humidity sensor.
+
+The `Target Value` is an float and is a mandatory key for the wildcard action.
+It defines the minimum target value required in order to trigger the defined action.
+
+If multiple minimum target values are defined then the action associated with
+the highest minimum value that satisfies the condition will be performed e.g.
+in the example below two minimum values are defined; 35ºC & 20ºC. At 36ºC, only
+the action defined by the 35ºC object will be performed.
+
+The `Repeat` is an integer and used to cause the associated action to be
+performed each time the target value is assessed e.g. In a temperature sensor,
+if `"r":1` then the action will be performed each time the temperature is read
+and the target value is met.
+
+The default (`"r":0`) triggers the action only the first time the target value
+is met.
+
+The `Action` is an array and contains the list of actions to perform when the
+target value is met.
+Any, or multiple accessory actions can be contained within the array.
+
+<!-- markdownlint-disable MD001 -->
+### Wildcard Action Example 1
+<!-- markdownlint-enable MD001 -->
+In this temperature sensor example wildcard actions have been defined to
+perform actions when the temperature sensor reaches a temperature of 35ºC or
+20ºC. Switching GPIO 12 on or off.
+
+Each time the temperature sensor returns a reading above 35ºC the action will
+be repeated.
+
+**NOTE:** In the case where the temperature sensor jumps from 18ºC to 35ºC
+between readings then only the 35ºC action will be performed.
+<!-- spellchecker: disable -->
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 22,
+    "g": 14,
+    "n": 4,
+    "j": 30,
+    "y0": [{
+      "v": 35,
+      "r": 1,
+      "0": { "r": [{ "g": 12, "v": 1 }] }
+    }, {
+      "v": 20,
+      "0": { "r": [{ "g": 12, "v": 0 }] }
+    }]
+  }]
+}
+```
+<!-- spellchecker: enable -->
+
+## State Inputs
+
+State Inputs manage the state of an accessory. They monitor GPIO inputs and
+set the state of the accessory when conditions are met
+e.g. In a lock mechanism two separate GPIO inputs could be linked to buttons.
+One button will unlock the mechanism and one will lock it.
+Using state inputs linked to each of the buttons the mechanism can be locked
+or unlocked from each button (see [below](#State-Input-Example-1) for an
+example.
+
+State inputs are defined by an `"f[n]"` key contained within the accessory
+object. Where `[n]` is the unique identifier for the state input.
+
+Each accessory can have its own set of state inputs and in most cases these are
+mapped to some of the Accessory Actions the accessory can perform.
+They can also be mapped to internal states the accessory monitors
+e.g. `"f3"` in a thermostat is used to change the target temperature.
+
+Check the device page for details of the specific states.
+
+<!-- markdownlint-disable MD001 -->
+### State Input Example 1
+<!-- markdownlint-enable MD001 -->
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 4,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "f0": [{ "g": 14, "t": 1 }],
+    "f1": [{ "g": 0, "t": 1 }]
+  }]
+}
+```
+
+In this example of a lock mechanism input action `"f0"` is defined as a
+single press on the button connected to GPIO `14`. When the button is
+pressed accessory action `"0"` will be triggered and the mechanism is unlocked.
+When the button connected to GPIO 0 is pressed the mechanism will lock.
+
+### State Input Example 2
+
+<!-- markdownlint-disable MD013 -->
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 40,
+    "d":18,
+    "0": { "r": [{ "g": 12, "v": 1, "i": 0.5}]},
+    "1": { "a": 0},
+    "2": { "r": [{ "g": 12, "i": 1.5},{ "g": 12, "v": 1, "i": 0.5},{ "g": 12, "v": 1, "i": 2 }]},
+    "3": { "a": 2 },
+    "f3": [{ "g": 14, "t": 1 }],
+    "f4": [{ "g": 14, "t": 0 }]
+  }]
+}
+```
+<!-- markdownlint-disable MD013 -->
+
+In this example of a garage door state input `"f3"` is defined for a garage door
+as being when the button/sensor connected to GPIO `14` is released (goes high) and
+`"f4"` is defined as being when the button/sensor is pressed (goes low)
+press.
+Either a `door is closing and receives opening order` accessory
+action is triggered (`"3"`) or a `garage door is closed` accessory
+action is triggered `"4"'`.
+
+See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
+details on how to define this option.
+
+## Status Inputs
+
+Status Inputs were introduced in firmware version `1.8.0`
+<!-- TODO: Remove this line after September 2020 -->
+
+Status Inputs are very similar to State Inputs, but differ in that they only
+set the internal state of an accessory. They do not trigger any actions.
+e.g. Staying with the lock mechanism example. A Status Input can be used to
+set the state of the accessory when a key is used in the mechanism
+and it is manually locked or unlocked. See [below](#Status-Inputs-Example-1)
+for an example of how this might be done.
+
+Status Inputs are defined by an `"g[n]"` key contained within the accessory
+object. Where `[n]` is the unique identifier for the Status Input.
+
+Each accessory can have its own set of Status Inputs and in most cases these are
+mapped to some of the Accessory Actions the accessory can perform, but can also
+be mapped to internal states the accessory monitors.
+
+Additionally an accessory can have button(s) or digital input(s) associated with
+a Status Input. When a specific state occurs then the Accessory Action status
+is set.
+
+Check the device page for details of the specific states.
+
+<!-- markdownlint-disable MD001 -->
+### Status Inputs Example 1
+<!-- markdownlint-enable MD001 -->
+``` json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 4,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "g0": [{ "g": 14, "t": 1 }],
+    "g1": [{ "g": 14, "t": 0 }]
+  }]
+}
+```
+
+In a modification to the State Inputs lock mechanism example. This accessory
+has no buttons associated with it, but does have an input to indicate
+the mechanism is locked or unlocked by a physical key turning the mechanism.
+When GPIO 14 goes high the mechanism is unlocked and the accessory status is
+set to unlocked: `"g0"`.
+WHen GPIO 14 goes low the mechanism is locked and the accessory status is set
+to locked: `"g1"`.
+
 # Actions
 
-Action keys define what the accessory should do when events occur due to
-changes in inputs or when specific events occur.
+Action keys define what the accessory should do when state changes occur due to
+changes in inputs, or when specific triggers occur.
 Actions can take the form of changes to GPIO lines, system actions (reboot),
 HTTP requests, ICMP Ping requests and IR transmissions etc.
 Multiple actions can be defined for each accessory.
@@ -343,19 +547,12 @@ Available Action Types are:
 |:----|:-----------:|:------------|
 | [Accessory Action](#Accessory-Actions) | "[n]" | Actions specific to an accessory type
 | [Copy Action](#Copy-Actions) | "a" |  Shorthand format for copying an action
-| [Digital Output Action](#Digital-Outputs) | "r" | Change state of a GPIO when an event occurs
-| [Accessory Notification Action](#Accessory-Notifications) | "m" | Send notification to an accessory when an event occurs
-| [System Action](#System-Actions) | "s" | Perform a system action when an event occurs
-| [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request when an event occurs
-| [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes when an event occurs
-| [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
-| [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
-| [ICMP Ping Action](#ICMP-Ping-Inputs) | "p[n]" | Perform an action on ping result
-| [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Set a status on ping result
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
+| [Digital Output Action](#Digital-Outputs) | "r" | Change state of a GPIO
+| [Accessory Notification Action](#Accessory-Notifications) | "m" | Send notification to an accessory
+| [System Action](#System-Actions) | "s" | Perform a system action
+| [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request
+| [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes
 <!-- markdownlint-enable MD013 -->
-<!-- Input Actions used to be called State Inputs -->
-<!-- Input Statuses were originally called Fixed Inputs -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
 all other actions and can only be used on its own. All other action types can
@@ -785,202 +982,6 @@ IR TX LED connected to GPIO 2
 }
 ```
 <!-- spellchecker: enable -->
-
-## Wildcard Actions
-
-Wildcard actions are defined by the `"y[n]"` key within an accessory object.
-
-Wildcard actions were introduced in firmware version `1.7.0`
-<!-- TODO: Remove this line after August 2020 -->
-
-| Option | Key | Default | Description
-|:----:|:-----:|:-------:|:---
-| Target Value | "v" | none | Minimum target value to trigger action
-| Repeat | "r" | 0 | Repeat each time value is assessed.
-| Action | "0" | array | Array of actions to perform
-
-Wildcard actions are used to trigger events when a minimum value criteria has
-been met e.g. when a window cover is opened 68%, when the brightness of
-a lightbulb is set to 20%, when the fan speed reaches 40% or step 3 etc.
-
-Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
-but in the case of a device that has a humidity sensor accessory
-(e.g. `"t":24` & `"t":25`) then `"y1"` refers to the humidity sensor.
-
-The `Target Value` is an float and is a mandatory key for the wildcard action.
-It defines the minimum target value required in order to trigger the defined action.
-
-If multiple minimum target values are defined then the action associated with
-the highest minimum value that satisfies the condition will be performed e.g.
-in the example below two minimum values are defined; 35ºC & 20ºC. At 36ºC, only
-the action defined by the 35ºC object will be performed.
-
-The `Repeat` is an integer and used to cause the associated action to be
-performed each time the target value is assessed e.g. In a temperature sensor,
-if `"r":1` then the action will be performed each time the temperature is read
-and the target value is met.
-
-The default (`"r":0`) triggers the action only the first time the target value
-is met.
-
-The `Action` is an array and contains the list of actions to perform when the
-target value is met.
-Any, or multiple accessory actions can be contained within the array.
-
-<!-- markdownlint-disable MD001 -->
-### Wildcard Action Example 1
-<!-- markdownlint-enable MD001 -->
-In this temperature sensor example wildcard actions have been defined to
-perform actions when the temperature sensor reaches a temperature of 35ºC or
-20ºC. Switching GPIO 12 on or off.
-
-Each time the temperature sensor returns a reading above 35ºC the action will
-be repeated.
-
-**NOTE:** In the case where the temperature sensor jumps from 18ºC to 35ºC
-between readings then only the 35ºC action will be performed.
-<!-- spellchecker: disable -->
-``` json
-{
-  "c": { "l": 13 },
-  "a": [{
-    "t": 22,
-    "g": 14,
-    "n": 4,
-    "j": 30,
-    "y0": [{
-      "v": 35,
-      "r": 1,
-      "0": { "r": [{ "g": 12, "v": 1 }] }
-    }, {
-      "v": 20,
-      "0": { "r": [{ "g": 12, "v": 0 }] }
-    }]
-  }]
-}
-```
-<!-- spellchecker: enable -->
-
-## State Inputs
-
-State Inputs manage the state of an accessory. They monitor GPIO inputs and
-set the state of the accessory when conditions are met
-e.g. In a lock mechanism two separate GPIO inputs could be linked to buttons.
-One button will unlock the mechanism and one will lock it.
-Using state inputs linked to each of the buttons the mechanism can be locked
-or unlocked from each button (see [below](#State-Input-Example-1) for an
-example.
-
-State inputs are defined by an `"f[n]"` key contained within the accessory
-object. Where `[n]` is the unique identifier for the state input.
-
-Each accessory can have its own set of state inputs and in most cases these are
-mapped to some of the Accessory Actions the accessory can perform.
-They can also be mapped to internal states the accessory monitors
-e.g. `"f3"` in a thermostat is used to change the target temperature.
-
-Check the device page for details of the specific states.
-
-<!-- markdownlint-disable MD001 -->
-### State Input Example 1
-<!-- markdownlint-enable MD001 -->
-``` json
-{
-  "c": { "l": 13 },
-  "a": [{
-    "t": 4,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "f0": [{ "g": 14, "t": 1 }],
-    "f1": [{ "g": 0, "t": 1 }]
-  }]
-}
-```
-
-In this example of a lock mechanism input action `"f0"` is defined as a
-single press on the button connected to GPIO `14`. When the button is
-pressed accessory action `"0"` will be triggered and the mechanism is unlocked.
-When the button connected to GPIO 0 is pressed the mechanism will lock.
-
-### State Input Example 2
-
-<!-- markdownlint-disable MD013 -->
-``` json
-{
-  "c": { "l": 13 },
-  "a": [{
-    "t": 40,
-    "d":18,
-    "0": { "r": [{ "g": 12, "v": 1, "i": 0.5}]},
-    "1": { "a": 0},
-    "2": { "r": [{ "g": 12, "i": 1.5},{ "g": 12, "v": 1, "i": 0.5},{ "g": 12, "v": 1, "i": 2 }]},
-    "3": { "a": 2 },
-    "f3": [{ "g": 14, "t": 1 }],
-    "f4": [{ "g": 14, "t": 0 }]
-  }]
-}
-```
-<!-- markdownlint-disable MD013 -->
-
-In this example of a garage door state input `"f3"` is defined for a garage door
-as being when the button/sensor connected to GPIO `14` is released (goes high) and
-`"f4"` is defined as being when the button/sensor is pressed (goes low)
-press.
-Either a `door is closing and receives opening order` accessory
-action is triggered (`"3"`) or a `garage door is closed` accessory
-action is triggered `"4"'`.
-
-See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
-details on how to define this option.
-
-## Status Inputs
-
-Status Inputs were introduced in firmware version `1.8.0`
-<!-- TODO: Remove this line after September 2020 -->
-
-Status Inputs are very similar to State Inputs, but differ in that they only
-set the internal state of an accessory. They do not trigger any actions.
-e.g. Staying with the lock mechanism example. A Status Input can be used to
-set the state of the accessory when a key is used in the mechanism
-and it is manually locked or unlocked. See [below](#Status-Inputs-Example-1)
-for an example of how this might be done.
-
-Status Inputs are defined by an `"g[n]"` key contained within the accessory
-object. Where `[n]` is the unique identifier for the Status Input.
-
-Each accessory can have its own set of Status Inputs and in most cases these are
-mapped to some of the Accessory Actions the accessory can perform, but can also
-be mapped to internal states the accessory monitors.
-
-Additionally an accessory can have button(s) or digital input(s) associated with
-a Status Input. When a specific state occurs then the Accessory Action status
-is set.
-
-Check the device page for details of the specific states.
-
-<!-- markdownlint-disable MD001 -->
-### Status Inputs Example 1
-<!-- markdownlint-enable MD001 -->
-``` json
-{
-  "c": { "l": 13 },
-  "a": [{
-    "t": 4,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "g0": [{ "g": 14, "t": 1 }],
-    "g1": [{ "g": 14, "t": 0 }]
-  }]
-}
-```
-
-In a modification to the State Inputs lock mechanism example. This accessory
-has no buttons associated with it, but does have an input to indicate
-the mechanism is locked or unlocked by a physical key turning the mechanism.
-When GPIO 14 goes high the mechanism is unlocked and the accessory status is
-set to unlocked: `"g0"`.
-WHen GPIO 14 goes low the mechanism is locked and the accessory status is set
-to locked: `"g1"`.
 
 # Next
 
