@@ -15,6 +15,7 @@ The following configuration is available for TVs:
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" | Ping input to set a state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [TV Inputs](#TV-Inputs) | "i" | Array of supported TV Inputs e.g. HDMI, DVB etc.
 <!-- markdownlint-enable MD013 -->
 
 # Example
