@@ -23,6 +23,7 @@
 [Switches](Switches)<br>
 [Temperature & Humidity](Temperature-and-Humidity-Sensors)<br>
 [Thermostat](Thermostat)<br>
+[TV Service](TV-Service)<br>
 [Water Valve](Water-Valve)<br>
 [Window Covering](Window-Covering)<br>
 
