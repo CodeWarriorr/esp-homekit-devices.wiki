@@ -40,4 +40,4 @@
 ||||||Channel -|`CeCiAcDaC`|
 ||||||Menu|`CeCfAaBcAaAbC`|
 ||||||Source|`CeCeAhG`|
-|** Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE`|||
+|**Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE`|||
