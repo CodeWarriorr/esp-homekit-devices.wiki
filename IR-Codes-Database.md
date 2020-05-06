@@ -40,4 +40,8 @@
 ||||||Channel -|`CeCiAcDaC`|
 ||||||Menu|`CeCfAaBcAaAbC`|
 ||||||Source|`CeCeAhG`|
-|**Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE`|||
+|**Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE`|Off|`BcAbBaAbBaBbAbAdArAdCdBdAuHaDcDbDaU`|
+||||||Heater On|`BcAbBaAbBaBbAbAdApAbAdBdBdAuFaBaDbDbDaU`|
+||||||Heater Idle|`BcAbBaAbBaBbAbAdApAbAbAgBdAuFaBaBaGbDaU`|
+||||||Cooler On|`BcAbBaAbBaBbAbAdApAaAcBfBdAuFaAaCbFbDaU`|
+||||||Cooler Idle|`BcAbBaAbBaBbAbAdApAaAdCdBdAuFaAaDcDbDaU`|
