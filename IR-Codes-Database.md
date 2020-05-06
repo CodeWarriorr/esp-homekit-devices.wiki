@@ -40,7 +40,7 @@
 ||||||Channel -|`CeCiAcDaC`|
 ||||||Menu|`CeCfAaBcAaAbC`|
 ||||||Source|`CeCeAhG`|
-|**Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE`|Off|`BcAbBaAbBaBbAbAdArAdCdBdAuHaDcDbDaU`|
+|**Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE` https://github.com/r45635/HVAC-IR-Control/blob/master/HVAC_BroadLink/SendHVACCmdToRM2.py|Off|`BcAbBaAbBaBbAbAdArAdCdBdAuHaDcDbDaU`|
 ||||||Heater On|`BcAbBaAbBaBbAbAdApAbAdBdBdAuFaBaDbDbDaU`|
 ||||||Heater Idle|`BcAbBaAbBaBbAbAdApAbAbAgBdAuFaBaBaGbDaU`|
 ||||||Cooler On|`BcAbBaAbBaBbAbAdApAaAcBfBdAuFaAaCbFbDaU`|
