@@ -2,7 +2,7 @@
 |:-----|:----|:--------|:--------------|:---|
 |iTead|Sonoff Basic/SV/Mini/TH/POW|Switch||`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0}]}]}`|
 |iTead|Sonoff Basic R1|Switch with external toggle|14: External toggle|`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}`|
-|iTead|Sonoff Basic R1/SV/TH10/TH16|Heater|14: DHT22 sensor|`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"t":21,"s":5,"g":14,"0":{"r":[{"g":12}]},"1":{"a":0},"3":{"r":[{"g":12,"v":1}]},"5":{"a":0}}]}`|
+|iTead|Sonoff Basic R1/SV/TH10/TH16|Heater and Humidity sensor|14: DHT22 sensor|`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"t":25,"s":5,"g":14,"0":{"r":[{"g":12}]},"1":{"a":0},"3":{"r":[{"g":12,"v":1}]},"5":{"a":0}}]}`|
 |iTead|Sonoff Basic R1/SV/TH10/TH16|Switch and Temperature sensor|14: DS18B20 sensor|`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"t":22,"g":14,"n":3},{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0}]}]}`|
 |iTead|Sonoff S20/S26|Outlet|14: External toggle|`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"t":2,"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0}]}]}`|
 |iTead|Sonoff Mini|Switch with external toggle||`{"c":{"l":13,"b":[{"g":0,"t":5}]},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":4},{"g":4,"t":0}]}]}`|
