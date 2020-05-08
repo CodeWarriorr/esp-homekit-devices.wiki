@@ -79,18 +79,18 @@ accessory object.
 | "d" | 0 | **Timer is disabled (_default_)**
 |  | 1 - 65535 | Integer value specifying number of seconds
 
-This option limits the maximum amount of time that the switch can be in the
+This option limits the maximum amount of time that the accessory can be in the
 ON state. The default is no limit, but this time period can be set from 1 second
 to 65535 seconds (≈18 hours).
 
-When the timer is enabled then the switch will be turned OFF after the maximum
+When the timer is enabled then the accessory will be turned OFF after the maximum
 use time has elapsed.
 
 **NOTE: The value is an integer so no decimals :-)**
 
 # Accessory Notifications
 
-The list of Accessory Notifications `"m"` values supported by a switch are:
+The list of Accessory Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
