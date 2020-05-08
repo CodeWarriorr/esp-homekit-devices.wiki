@@ -230,7 +230,7 @@ The supported list is:
 | "f6" | Heater mode `ON`
 | "f7" | Auto mode `ON`
 
-**NOTE: Fixed actions `"f5"`, `"f6"` & `"f7"` are only available when thermostat
+**NOTE: Fixed states `"f5"`, `"f6"` & `"f7"` are only available when thermostat
 type `3` is selected (`"w": 3`)**
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
