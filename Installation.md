@@ -136,7 +136,7 @@ To exit screen mode type: `Ctl-a k` and answer 'y'.
 
 ## HAA OTA Logs
 
-When device is installing or updating, you can capture logs from HAA OTA directly from your network with this command:
+When device is installing or updating, you can capture logs from HAA OTA directly from your network with this command under macOS or GNU/Linux:
 
 <!-- spellchecker: disable -->
 ```shell
