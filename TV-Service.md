@@ -11,64 +11,111 @@ The following configuration is available for TVs:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" or "g[n]"| Inputs that trigger a fixed event
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" | Ping input to set a state
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
-| [TV Inputs](#TV-Inputs) | "i" | Array of supported TV Inputs e.g. HDMI, DVB etc.
+| [TV Input Sources](#TV-Input-Sources) | "i" | Array of supported TV Inputs e.g. HDMI, DVB etc.
 <!-- markdownlint-enable MD013 -->
 
 # Example
 
+<!-- TODO: Find out what the "xa" key does -->
 ```json
 {
-  "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
-  "a": [{
-    "t": 1,
-    "s": 5,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0 }]
+  "c":{ "t":14, "p":"J*J*AaAaAaDFAa" },
+  "a":[{
+    "t":60,
+    "xa":0,
+    "i":[
+      { "n":"MENU", "0":{ "i": [{ "r":2, "c":"CeCfAaBcAaAbC" }] } },
+      { "n":"SOURCE", "0":{ "i":[{ "r":2, "c":"CeCeAhG" }] } },
+      { "n":"MUTE", "0":{ "i":[{ "r":2,"c":"CeCeDhD" }] } }
+    ],
+    "0":{ "i":[{ "r":4,"c":"CeCfAfAaF" }] },
+    "1":{ "i":[{"r":4,"c":"CeCfAfAaF" }] },
+    "6":{ "i":[{ "r":2,"c":"CeCjBaEbA" }] },
+    "7":{ "i":[{ "r":2,"c":"CeCeAdBbDbA" }] },
+    "8":{ "i":[{ "r":2,"c":"CeCeAaAbBbAaBbA" }] },
+    "9":{ "i":[{ "r":2,"c":"CeCfAcBaAaCbA" }] },
+    "10":{ "i":[{ "r":2,"c":"CeChAaBaCaAbA" }] },
+    "11":{ "i":[{ "r":2,"c":"CeChBaAaCbAaA" }] },
+    "13":{ "i":[{ "r":2,"c":"CeCeBaAaBcAaAbA" }] },
+    "17":{"i":[{"r":2,"c":"CeCeEhC"}]},
+    "22":{"i":[{"r":2,"c":"CeCeChE"}]},
+    "23":{"i":[{"r":2,"c":"CeCeBaAfAaD"}]},
+    "q0":[{"h":"192.168.1.100","r":0}],
+    "q1":[{"h":"192.168.1.100","r":1}]
+  },
+  {
+    "i":0.5,
+    "1":{ "s":[{ "a":1 }]}
   }]
 }
 ```
 
-This is an example of a Sonoff Basic unit configured as a switch (`"t": 1`),
-using GPIO 12 as the digital output to control the power relay in the device.
-The LED is defined as being connected to GPIO 13. A button is also defined
-for entering [Setup Mode](Setup-Mode) when the button on GPIO 0 is pressed for longer
-then 8 seconds.
+The above example is a real world example provided by @TriderG75.
+The example is for a Samsung TV using a universal IR device (such as a
+Smart Device IR Blaster).
 
-A digital input is configured as being connected to GPIO 0 and two button
-actions are defined; `"0" & "1"`. The first press of the button invokes action
-`"0"` and sets the pin to a logic low (`"v": 0`). The second press of the button
-invokes action `"1"` and sets the output to a logic high (`"v": 1`).
+The example has IR commands for each of the TV Service Actions `"0"` thru `"23"`
+and defines three TV Input Sources; `MENU`, `SOURCE` & `MUTE`.
 
-Set the type to 2 (`"t": 2`) if you would prefer the switch to appear in HomeKit
-as an `Outlet` e.g. when you have the device controlling a power socket or power
-strip.
+Refer the the [IR Action](#Accessory-ConfigurationSend-IR-Code-Actions)
+documentation to see how to set up IR commands to control the TV via the
+universal IR device.
 
-The switch also has a [maximum use time](#Maximum-Use_time) of 1 hour
-(`"d": 3600`) and its [initial state](#Initial-State) when the accessory is
-powered on or rebooted will be the last state before it was rebooted (`"s":5').
+Additionally in this example the accessory has two [ICMP Ping Status](#ICMP-Ping-Inputs)
+inputs defined. The On/Off state of this Samsung Smart TV can determined by
+pinging the IP address of the TV. If the ping is successful then the TV is on.
+The Ping Status inputs set the status the TV Power depending on the response
+from the ping.
 
-**NOTE: The following options are not needed in this example as they are the
-default options but are included to make the example more readable:**
-`"t": 1` & `"v": 0`
+This example also shows how a dummy switch can be created to allow the device
+to enter setup mode by pressing a switch within the HomeKit application:
+`{ "i":0.5, "1":{ "s":[{ "a":1 }]} }`
+
+# TV Input Sources
+
+A TV service can provide multiple TV Input Sources `"i"`. These are the inputs
+the TV has  e.g. HDMI1, HDMI2, USB etc.
+
+The accessory can be configured to have as many TV Input Sources as required to
+control the TV. TV Input Sources show up within the HomeKit TV App as a scrollable
+list of inputs that can be selected.
+
+See above [example](#Example) for ways that the TV Input Sources can be configured.
+Each source `"i"` definition requires a name (`"n"`) and an action (`"0"`).
+The name `"n"` is a text string. The action `"0"` can be any action you want to
+take in order to meet the requirement of the named source, but would normally
+be an IR defined string (`"c"`) e.g. `{"n":"HDMI1","c":"CeCjBaEbA"}`
 
 # Actions
 
+A TV Service has many actions. See the list below for all the possible actions
+the HAA TV Service provides.
+
 | Key | Action | Description |
 |:----:|:-------|:------------|
-| "0" | Off | The default action after boot unless the Initial State has been set
-| "1" | On |
-
-A switch has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
-`"r": [{}]` for each should be configured to attain the desired state.
+| "0" | Power off | **Power off the TV (_default_)**
+| "1" | Power on | Power on the TV
+| "6" | Arrow up |
+| "7" | Arrow down |
+| "8" | Arrow left |
+| "9" | Arrow right |
+| "10" | Select / OK |
+| "11" | Back |
+| "13" | Play / Pause |
+| "17" | Info |
+| "20" | No mute |
+| "21" | Mute |
+| "22" | Volume up |
+| "23" | Volume down |
+| "30" | Show TV Settings |
 
 # Accessory Notifications
 
-The list of Accessory Notifications `"m"` values supported by a switch are:
+The list of Accessory Notifications `"m"` values supported by a TV Service are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
@@ -104,6 +151,16 @@ more detail and examples.
 # ICMP Ping Inputs
 
 ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "p0" | Perform action "0" (_Off_)
+| "p1" | Perform action "1" (_On_)
+||
+| "q0" | Set accessory state to _Off_
+| "q1" | Set accessory state to _On_
+
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
