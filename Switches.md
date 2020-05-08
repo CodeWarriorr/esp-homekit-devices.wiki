@@ -127,6 +127,16 @@ more detail and examples.
 # ICMP Ping Inputs
 
 ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "p0" | Perform action "0" (_Off_)
+| "p1" | Perform action "1" (_On_)
+||
+| "q0" | Set accessory state to _Off_
+| "q1" | Set accessory state to _On_
+
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 

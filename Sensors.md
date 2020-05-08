@@ -81,10 +81,29 @@ section for details of how to configure these notifications.
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
 The supported list is:
 
-| Key | Required State |
+| Key | Action |
 |:------:|:-----|
-| "f0" | Sensor deactivated
-| "f1" | Sensor activated
+| "f0" | Perform action "0" (_Deactivate_)
+| "f1" | Perform action "1" (_Activate_)
+||
+| "g0" | Set accessory state to _Deactivated_
+| "g1" | Set accessory state to _Activated_
 
-Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
+Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
+
+# ICMP Ping Inputs
+
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "p0" | Perform action "0" (_Deactivate_)
+| "p1" | Perform action "1" (_Activate_)
+||
+| "q0" | Set accessory state to _Deactivated_
+| "q1" | Set accessory state to _Activated_
+
+Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.

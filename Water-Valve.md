@@ -101,17 +101,30 @@ section for details of how to configure these notifications.
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
 The supported list is:
 
-| Key | Required State |
+| Key | Action |
 |:------:|:-----|
-| "f0" | Perform action "0" (_Valve Off_)
-| "f1" | Perform action "1" (_Valve On_)
+| "f0" | Perform action "0" (_Off_)
+| "f1" | Perform action "1" (_On_)
+||
+| "g0" | Set accessory state to _Off_
+| "g1" | Set accessory state to _On_
 
-Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
+Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
 ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "p0" | Perform action "0" (_Off_)
+| "p1" | Perform action "1" (_On_)
+||
+| "q0" | Set accessory state to _Off_
+| "q1" | Set accessory state to _On_
+
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
