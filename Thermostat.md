@@ -15,7 +15,7 @@ The following configuration is available for thermostats:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
-| [Sensor Type](#Sensor-Type) | "z" | Type of sensor attached to accessory
+| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" |How often the temperature sense is read
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 | [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
