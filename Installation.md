@@ -111,7 +111,7 @@ Pairing setup takes about 30 seconds.
 **_Note:_** _If pairing fails, you can un-power your device, re-power it, and
 start HomeKit setup again (WiFi settings keep configured)._
 
-## Capture Logs
+# Capture Logs
 
 If you don't want to compile firmware by yourself, and you only want to see UART
 output to get logs, you can use `screen` command under macOS and GNU/Linux after
@@ -134,9 +134,9 @@ screen -L /dev/<your_device> 115200
 
 To exit screen mode type: `Ctl-a k` and answer 'y'.
 
-### HAA OTA Logs
+## HAA OTA Logs
 
-You can capture logs from HAA OTA directly from your network with this command:
+When device is installing or updating, you can capture logs from HAA OTA directly from your network with this command:
 
 <!-- spellchecker: disable -->
 ```shell
