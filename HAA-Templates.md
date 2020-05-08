@@ -1,4 +1,4 @@
-### [Templates ready to use](Devices-Database)
+### [JSON Devices Database](Devices-Database)
 
 
 #### EXAMPLE TO LEARN: HomeKit Switch with UART output, inverted status LED, relay on GPIO 12, button connected to GPIO 0 and toggle connected to GPIO 14:
