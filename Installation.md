@@ -113,9 +113,8 @@ start HomeKit setup again (WiFi settings keep configured)._
 
 # Capture Logs
 
-If you don't want to compile firmware by yourself, and you only want to see UART
-output to get logs, you can use `screen` command under macOS and GNU/Linux after
-connecting your device to computer (non 230VAC):
+If you want to see UART output to get logs, you can use `screen` command under macOS 
+and GNU/Linux after connecting your device to computer (non 230VAC):
 
 If you only want to watch the output of the debug logs then use the following
 command:
@@ -136,7 +135,7 @@ To exit screen mode type: `Ctl-a k` and answer 'y'.
 
 ## HAA OTA Logs
 
-When device is installing or updating, you can capture logs from HAA OTA directly from your network with this command under macOS or GNU/Linux:
+When device is installing or updating, you can capture logs from HAA OTA directly from your network with this command under macOS and GNU/Linux:
 
 <!-- spellchecker: disable -->
 ```shell
