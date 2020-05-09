@@ -145,7 +145,7 @@ or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast
 ## Setup Mode Toggle Count
 
 Setup mode toggle count was introduced in firmware version `0.8.7`
-<!-- TODO: Remove this line after July 2020 -->
+<!-- FIXME: Remove this line after July 2020 -->
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
@@ -280,7 +280,7 @@ When UART0 is used, logs will be redirect to UART1 unless that is use also.
 
 ### Example
 
-```json
+``` json
 {
   "c":{
     "l":13,

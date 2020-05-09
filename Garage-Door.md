@@ -103,7 +103,7 @@ It is an integer (no decimals).
 # Door Closing Time
 
 Door Closing Time was introduced in firmware version `1.0.0`
-<!-- TODO: Remove this line after July 2020 -->
+<!-- FIXME: Remove this line after July 2020 -->
 
 The door closing time is defined by the `"c"` key contained within the
 accessory object. If this key is not declared, the door opening time value will
@@ -119,7 +119,7 @@ It is an integer (no decimals).
 # Obstruction Detection Time
 
 Obstruction detection time was introduced in firmware version `0.8.7`
-<!-- TODO: Remove this line after July 2020 -->
+<!-- FIXME: Remove this line after July 2020 -->
 
 Obstruction detection time is defined by the `"e"` key contained within the
 accessory object.

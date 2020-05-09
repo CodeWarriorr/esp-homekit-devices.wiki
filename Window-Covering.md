@@ -5,7 +5,7 @@ A HomeKit Window Covering accessory.
 | 45 | Window Covering
 
 Window Covering was introduced in firmware version `0.9.0`
-<!-- TODO: Remove this line after July 2020 -->
+<!-- FIXME: Remove this line after July 2020 -->
 
 The following configuration is available for window coverings:
 
