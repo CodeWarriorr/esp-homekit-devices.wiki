@@ -20,20 +20,21 @@ The following configuration is available for lock mechanisms:
 
 ```json
 {
-  "c": {
-    "b": [{ "g": 0, "t": 5 }]
-  },
-  "a": [{
-    "t": 4,
-    "f0": [{ "g": 0, "t": 1 }],
-    "f1": [{ "g": 0, "t": 2 }],
+  "a":[{
+    "t":4,
+    "i":3,
+    "0":{"r":[{"g":4,"v":1,"i":0.5}]},
+    "1":{"r":[{"g":4}]},
+    "b":[{"g":5,"p":0,"i":1,"t":0}]
   }]
 }
 ```
 
-This is an example of a lock mechanism... ???
-
-<!-- TODO:: Add a specific lock mechanism example -->
+This is an example of a lock mechanism with an external push button (`"t":4`).
+The lock mechanism is controlled using GPIO 4.
+The external push button is connected to GPIO 5. With no pull-up (`"p":0),
+inverted input (`"i":1`) and single press that is opposite to the default (`"t":0`).
+<!-- Find out and define what "i":3 is -->
 
 # Actions
 
