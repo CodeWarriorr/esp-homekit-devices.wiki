@@ -23,8 +23,8 @@ keys available for that specific accessory type.
 <!-- Input Statuses were originally called Fixed Inputs -->
 
 Each element of the array is made of an accessory type
-definition, a set of actions to perform when digital inputs change state and the
-digital inputs that cause the actions to occur.
+definition, a set of [actions](#Actions) to perform when digital inputs change
+state and the digital inputs that cause the actions to occur.
 Multiple accessories can be defined for the same physical device.
 A configuration file should have the following layout e.g.
 
@@ -974,9 +974,13 @@ overrides the setting defined in the
 for this action only.
 
 The `Protocol` is a string defining the IR protocol to use.
+When used in an accessory it overrides the
+[General Configuration](General-Configuration#Infra-red-Configuration)
+setting for actions within the accessory.
 When used in an action it overrides the setting defined in the
-[General Configuration](General-Configuration#Infra-red-Configuration) for
-this action only.
+[General Configuration](General-Configuration#Infra-red-Configuration)
+setting for the action only.
+
 
 The `Repeats` is an integer and defines the number of times the IR command will be
 transmitted. IR command codes are often sent multiple times in a row to ensure the
