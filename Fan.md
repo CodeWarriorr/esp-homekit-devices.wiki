@@ -13,9 +13,10 @@ The following configuration is available for fans:
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
-| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time switch cen be used
+| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time accessory can be on
 | [Speed Step](#Speed-Step) | "e" | Change in speed for each speed increment action
 <!-- markdownlint-enable MD013 -->
 
@@ -23,46 +24,38 @@ The following configuration is available for fans:
 
 ```json
 {
-  "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
-  "a": [{
-    "t": 1,
-    "d": 3600,
-    "s": 5,
-    "0": { "r": [{ "g": 12, "v": 0 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0 }]
-  }]
+  "c":{"l":13,"b":[{"g":0,"t":5}]},
+  "a":[{
+    "t":65,
+    "e":3,
+    "0":{"r":[{"g":15},{"g":12},{"g":14}]},
+    "y0":[
+      {"v":1, "0":{"r":[{"g":15,"v":1,"i":0.5},{"g":12},{"g":14,"i":0.6}]} },
+      {"v":2, "0":{"r":[{"g":15,"v":1,"i":0.5},{"g":12,"i":0.6},{"g":14,"i":0.6}]} },
+      {"v":3, "0":{"r":[{"g":15,"v":1},{"g":4},{"g":14}]} }
+    ]
+    },{
+      "t":0,
+      "1":{"r":[{"g":9}]},
+      "0":{"r":[{"g":9,"v":1}]},
+      "b":[{"g":0}]
+    }
+  ]
 }
 ```
 
-This is an example of a Sonoff Basic unit configured as a switch (`"t": 1`),
-using GPIO 12 as the digital output to control the power relay in the device.
-The LED is defined as being connected to GPIO 13. A button is also defined
-for entering [Setup Mode](Setup-Mode) when the button on GPIO 0 is pressed for longer
-then 8 seconds.
-
-A digital input is configured as being connected to GPIO 0 and two button
-actions are defined; `"0" & "1"`. The first press of the button invokes action
-`"0"` and sets the pin to a logic low (`"v": 0`). The second press of the button
-invokes action `"1"` and sets the output to a logic high (`"v": 1`).
-
-Set the type to 2 (`"t": 2`) if you would prefer the switch to appear in HomeKit
-as an `Outlet` e.g. when you have the device controlling a power socket or power
-strip.
-
-The switch also has a [maximum use time](#Maximum-Use_time) of 1 hour
-(`"d": 3600`) and its [initial state](#Initial-State) when the accessory is
-powered on or rebooted will be the last state before it was rebooted (`"s":5').
-
-**NOTE: The following options are not needed in this example as they are the
-default options but are included to make the example more readable:**
-`"t": 1` & `"v": 0`
+This is an example of a Sonoff iFan03 (`"t":65`).
+The fan speed is controlled using GPIOs 15, 12 & 14.
+The button is connected to GPIO 0 and the on/off relay is connected to GPIO 9.
+A wildcard action (`"y0"`) is defined to control the speed of the fan.
+Each step change in the value monitored by the wildcard action changes the
+fan control GPIO lines to adjust its speed.
 
 # Actions
 
 | Key | Action | Description |
 |:----:|:-------|:------------|
-| "0" | Off | The default action after boot unless the Initial State has been set
+| "0" | Off | The default action after boot unless the [Initial State](#Initial-State) has been set
 | "1" | On |
 
 A fan has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
@@ -89,16 +82,17 @@ use time has elapsed.
 
 # Speed Step
 
+The Speed Step option sets the change in speed of the accessory when a request
+is made via another input to increase or decrease the accessory speed. The
+default setting for the Speed Step is **100**
+
 Speed Step is defined by the `"e"` key contained within the
 accessory object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "e" | 100 | **(_default_)**
-|  | 1 - 65535 | Integer value specifying number of ???
-
-<!-- TODO: Fill in the details of the speed step -->
-
+|  | 1 - 65535 | Integer value specifying percentage or step change on each speed change request
 
 # Accessory Notifications
 
@@ -150,6 +144,21 @@ The supported list is:
 | "q1" | Set accessory state to _On_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "y0" | Trigger action when accessory reaches a specific fan speed
+
+The fan speed can be either a specific value to indicate a setting e.g. 1, 2, 3
+or an RPM value e.g. 10, 40, 55 etc.
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
 # Initial State

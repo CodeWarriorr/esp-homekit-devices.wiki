@@ -16,8 +16,8 @@ The following configuration is available for switches:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
-| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time switch cen be used
+| [Initial State](#Initial-State) | "s" | State an accessory enters on boot
+| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time accessory can be on
 <!-- markdownlint-enable MD013 -->
 
 # Example
