@@ -282,8 +282,8 @@ light when ever the TV is turned on and responds to a ping request.
 <!-- markdownlint-enable MD001 -->
 
 In this example we use ping actions to reflect the current on/off state of
-the TV e.g. If the TV responds to a ping the Homekit accessory shows as _on_ in
-the Homekit application.
+the TV e.g. If the TV responds to a ping the HomeKit accessory shows as _on_ in
+the HomeKit application.
 
 ``` json
 {
