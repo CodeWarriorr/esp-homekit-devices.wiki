@@ -67,8 +67,8 @@ The initial state has been set to "last state before restart" (`"s":5`).
 | "3" | Thermostat ON, Heating ON | Thermostat is active and heating
 | "4" | Thermostat ON, Cooling ON | Thermostat is active and cooling
 | "5" | Sensor Error | Action to perform when there is a sensor error
-| "6" | `"f3"` triggered | Addition actions
-| "7" | `"f4"` triggered | Addition actions
+| "6" | `"f3"` triggered | Change target temperature by +0.5ºC
+| "7" | `"f4"` triggered | Change target temperature by -0.5ºC
 
 Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
