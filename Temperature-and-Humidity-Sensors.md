@@ -13,6 +13,7 @@ The following configuration is available for garage doors:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
@@ -172,6 +173,19 @@ option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "y0" | Trigger action when accessory reaches a specific temperature
+| "y1" | Trigger action when accessory reaches a specific humidity
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
+more detail.
 
 # Initial State
 
