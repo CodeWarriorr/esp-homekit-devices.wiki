@@ -24,21 +24,35 @@ The following configuration is available for lightbulbs:
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
 | [RGBW GPIO Channels](#RGBW-GPIO-Channels) | "r", "g", "v", "w", "cw", "ww" | GPIO pins for colour controls
 | [RGBW Factor](#RGBW-Factor) | "fr", "fg", "fv", "fw", "fcw", "fww" | Factor to apply to colour value
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
-
 <!-- markdownlint-enable MD013 -->
 
 # Example
 
 ```json
+{
+  "c":{"q":850,"b":[{"g":0,"t":5}]},
+  "a":[{
+    "t":30,
+    "r":15,
+    "g":13,
+    "v":12,
+    "b":[{"g":0}]
+  }]
+}
 ```
 
-<!-- TODO:: Add an example here when you understand this more -->
+This is an example of an RGB Lightbulb (`"t":30`).
+The PWM frequency has been set to 850Hz (`"q":850`) in the general configuration.
+The GPIO lines for the red, green & blue lights are 15, 13 & 12 respectively
+(`"r":15, "g":13, "v":12)`
+The on/off button is connected to GPIO 0 (`"b":[{"g":0}]`)
 
 # Actions
 
@@ -66,6 +80,7 @@ the GPIO channels to control it. Available channels are:
 
 The rules for setting these channels are as follows:
 
+<!-- markdownlint-disable MD013 -->
 | Colours | Rule |
 |---------|------|
 | Single | Declare only the `"w"` option
@@ -74,6 +89,7 @@ The rules for setting these channels are as follows:
 | RGBW | Declare `"r"`, `"g"`, `"v"` and `"w"` for Red, Green, Blue and White colors
 | RGB-CW-WW | Declare `"r"`, `"g"`, `"v"`, `"cw"` and `"ww"` for Red, Green, Blue and Cool and Warm White colors
 | RGBW-CW-WW | Declare `"r"`, `"g"`, `"v"`, `"w"`, `"cw"` and `"ww"` for Red, Green, Blue and Neutral, Cool and Warm White colors
+<!-- markdownlint-enable MD013 -->
 
 **NOTE: A two colour light is a light with 2 channels to enable a colour temperature**
 
@@ -181,6 +197,22 @@ more detail and examples.
 
 ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "y0" | Trigger action when lightbulb reaches a specific brightness
+
+The brightness is expressed as a percentage e.g. if you want to trigger a
+wildcard action when a lightbulb reaches 20% brightness then use
+`{"y0": [{"v":1, "0":{...}}]}`
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
 # Initial State
