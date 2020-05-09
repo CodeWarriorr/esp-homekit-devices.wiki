@@ -37,23 +37,34 @@ The following configuration is available for garage doors:
 <!-- markdownlint-disable MD013 -->
 ```json
 {
-  "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
-  "a": [{
-    "t": 40,
-    "d": 18,
-    "e": 5,
-    "0": { "r": [{ "g": 12, "v": 1, "i": 0.5 }] },
-    "1": { "a": 0 },
-    "2": { "r": [{ "g": 12, "i": 1.5 }, { "g": 12, "v": 1, "i": 0.5 }, { "g": 12, "v": 1, "i": 2 }] },
-    "3": { "a": 2 },
-    "f3": [{ "g": 14, "t": 0 }],
-    "f4": [{ "g": 14 }]
+  "c":{"l":13,"b":[{"g":0,"t":5}]},
+  "a":[{
+    "t":40,
+    "d":18,
+    "0":{"r":[{"g":12,"v":1,"i":0.5}]},
+    "1":{"a":0},
+    "2":{"r":[{"g":12,"i":1.5},{"g":12,"v":1,"i":0.5},{"g":12,"v":1,"i":2}]},
+    "3":{"a":2},
+    "f3":[{"g":14,"t":0}],
+    "f4":[{"g":14}]
   }]
 }
 ```
 <!-- markdownlint-enable MD013 -->
 
-<!-- TODO:: Document a specific garage door example -->
+This is an example of a device used to control a garage door (`"t":40`).
+The door takes 18 seconds to open (`"d":18`).
+
+The four key actions are defined; Door is opened and receives closing order (`"0"`),
+Door is closed and receives opening order (`"2"`), Door is opening and receives
+closing order (`"2"`) & Door is closing and receives opening order (`"3"`).
+
+The door control is done using GPIO 12 and actions `"1"` & `"3"` are duplicates
+of actions `"0"` & `"2"` respectively (see
+[Copy Action](Accessory-Configuration#Copy-Actions)).
+
+When the door is fully closed `"f3"` is triggered and then the door is fully
+open `"f4"` is triggered. GPIO 14 is used to indicate this state.
 
 # Actions
 
