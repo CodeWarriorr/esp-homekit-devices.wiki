@@ -177,7 +177,7 @@ type `"t": 1` is triggered (**_the default type_**)
 # ICMP Ping Inputs
 
 ICMP Ping inputs were introduced in firmware version `1.4.0`
-<!-- TODO: Remove this line after August 2020 -->
+<!-- FIXME: Remove this line after August 2020 -->
 
 | Key | Value | Description
 |:----:|:-----:|:---
@@ -373,7 +373,7 @@ with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-Hom
 Wildcard actions are defined by the `"y[n]"` key within an accessory object.
 
 Wildcard actions were introduced in firmware version `1.7.0`
-<!-- TODO: Remove this line after August 2020 -->
+<!-- FIXME: Remove this line after August 2020 -->
 
 | Option | Key | Default | Description
 |:----:|:-----:|:-------:|:---
@@ -519,7 +519,7 @@ details on how to define this option.
 ## Status Inputs
 
 Status Inputs were introduced in firmware version `1.8.0`
-<!-- TODO: Remove this line after September 2020 -->
+<!-- FIXME: Remove this line after September 2020 -->
 
 Status Inputs are very similar to State Inputs, but differ in that they only
 set the internal state of an accessory. They do not trigger any actions.
@@ -590,6 +590,7 @@ Available Action Types are:
 | [System Action](#System-Actions) | "s" | Perform a system action
 | [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request
 | [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes
+| [UART Actions](#UART-Actions) | "u" | Send commands via serial port
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
@@ -825,7 +826,7 @@ determined by the [Kill Switch Notification](Kill-Switch-Notification) table.
 ### Kill Switch Notification
 
 [Kill Switch](#Kill-Switch) Notifications were introduced in firmware version `1.0.0`
-<!-- TODO: Remove this line after August 2020 -->
+<!-- FIXME: Remove this line after August 2020 -->
 
 The [target accessory value](#Target-Accessory-Value) for the kill switch
 notification defines which kill switch to address
@@ -843,7 +844,7 @@ and whether to enable or disable it.
 System actions are defined by the `"s"` key array within an accessory object.
 
 System actions were introduced in firmware version `0.8.7`
-<!-- TODO: Remove this line after July 2020 -->
+<!-- FIXME: Remove this line after July 2020 -->
 
 | Key | Value | Description
 |:----:|:-----:|:---
@@ -859,7 +860,7 @@ accessory action is invoked.
 ## Send HTTP Request Actions
 
 Send HTTP Request Actions were introduced in firmware version `1.3.0`
-<!-- TODO: Remove this line after August 2020 -->
+<!-- FIXME: Remove this line after August 2020 -->
 
 Send HTTP request actions are defined by the `"h"` key array within an
 accessory object.
@@ -954,7 +955,7 @@ record when an action occurs and what that action was e.g.
 ## Send IR Code Actions
 
 Send IR Code Actions were introduced in firmware version `1.5.0`
-<!-- TODO: Remove this line after September 2020 -->
+<!-- FIXME: Remove this line after September 2020 -->
 
 Send IR Code actions are defined by the `"i"` key array within an
 accessory object.
@@ -1025,6 +1026,70 @@ IR TX LED connected to GPIO 2
 }
 ```
 <!-- spellchecker: enable -->
+
+## UART Actions
+
+UART Actions were introduced in firmware version `2.1.1`
+<!-- FIXME: Remove this line after September 2020 -->
+
+UART Actions are defined by the `"u"` key array within an
+accessory object.
+
+| Option | Key | Default | Description
+|--------|:----:|---------|---
+| UART Number | "n" | 0 | The UART to use
+| Command | "v" | none | The command code to transmit
+| Inter-command Delay | "d" | 0 | Delay in milliseconds between each command
+
+The `UART Number` is an integer, defining the UART port to use.
+See [UART Configuration](General-Configuration#UART-Configuration) for details
+of port and settings.
+
+The `Command` is a string, in HEX format, without spaces, defining the
+command to send to the attached accessory.
+
+The `Inter-command Delay` is the time in milliseconds to delay before transmitting
+subsequent commands to the same UART when multiple commands are contained in the
+same array.
+
+### Example
+
+``` json
+{
+  "c":{"l":13,"b":[{"g":0,"t":5}],"r":[{"n":0, "s":9600, "p":0, "b":0}]},
+  "a": [{
+    "t": 1,
+    "0": { "u":[{"n":0, "v": "48656c6c6f20576f726c64" }]},
+    "1": { "u":[
+      {"n":0, "d":100, "v": "537769746368204f6666" },
+      {"n":0, "v": "4e6f77" }
+    ]}
+  }]
+}
+```
+
+This is a general example of using a UART attached accessory.
+The external accessory is connected to the switch on UART0 (`"n":0`) and
+used 9600 baud, no parity bits and 0 stop bits (`"s":9600,"p":0,"b":0`).
+To turn off the device the string _"48656c6c6f20576f726c64"_ must be sent to it.
+To turn on the device the string _"537769746368204f6666"_, followed by
+_"4e6f77"_ 100ms later.
+
+<!-->
+Actions: New action type supported: UART commands.
+UART Action format: "u":[{"n":<0,1>,"v":"command_to_send","d":<delay_in:_ms>}]
+"u": Array of UART commands.
+"n": UART to be used (0 or 1). Default 0.
+"v": Command to send, in HEX format without spaces. Eg: "v":"01b364007aff04"
+"d": Delay in milliseconds after next UART command. Only has effects when some UART commands are declared into array. Default 0.
+
+When UART0 is used, logs will be redirect to UART1 if it is not used.
+
+HTTP Actions: Now it is called HTTP/TCP actions. Added two new modes:
+"m":3 TCP RAW mode. Send content as it, without any HTTP header. Useful to comunicate with websockets or any other protocol outside HTTP.
+"m":4 Like mode 3, but content must be in HEX format without spaces. Eg: "c":"01b364007aff04".
+Using new modes 3 and 4, "u:" URL key does not make sense.
+-->
 
 # Next
 
