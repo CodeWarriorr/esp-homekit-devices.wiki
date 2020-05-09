@@ -14,6 +14,7 @@ The following configuration is available for thermostats:
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" |How often the temperature sense is read
@@ -28,9 +29,33 @@ The following configuration is available for thermostats:
 # Example
 
 ```json
+{
+  "c":{"t":3},
+  "a":[{
+    "t":25,
+    "w":3,
+    "p":"HPDRAGAAAGCKAE",
+    "s":5,
+    "g":14,
+    "0":{"i":[{"c":"BcAbBaAbBaBbAbAdArAdCdBdAuHaDcDbDaU"}]},
+    "1":{"i":[{"c":"BcAbBaAbBaBbAbAdApAbAbAgBdAuFaBaBaGbDaU"}]},
+    "2":{"i":[{"c":"BcAbBaAbBaBbAbAdApAaAdCdBdAuFaAaDcDbDaU"}]},
+    "3":{"i":[{"c":"BcAbBaAbBaBbAbAdApAbAdBdBdAuFaBaDbDbDaU"}]},
+    "4":{"i":[{"c":"BcAbBaAbBaBbAbAdApAaAcBfBdAuFaAaCbFbDaU"}]},
+    "5":{"a":0}
+  }]
+}
 ```
 
-<!-- TODO:: Add an example here when you understand this more -->
+This is an example of a Mitsubishi HVAC Ir Remote Thermostat and
+Humidity sensor (`"t":25`).
+The type (`"w":3`) is a heater & cooler thermostat.
+The thermostat is controlled via a infra-red and the protocol is defined by
+`"p":"HPDRAGAAAGCKAE"`.
+A sensor is connected to GPIO 14 (`"g":14`) and is is the default type 2 (`"n":2`
+not required as the default).
+Control of the sensor is via actions 0 to 5 and their respective IR strings.
+The initial state has been set to "last state before restart" (`"s":5`).
 
 # Actions
 
@@ -240,6 +265,19 @@ more detail and examples.
 
 ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
+more detail.
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "y0" | Trigger action when accessory reaches a specific temperature
+| "y1" | Trigger action when accessory reaches a specific humidity
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
 # Initial State
