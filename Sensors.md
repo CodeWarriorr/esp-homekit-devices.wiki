@@ -21,6 +21,7 @@ The following configuration is available for sensors:
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -107,3 +108,8 @@ The supported list is:
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
+
+# Initial State
+
+The Initial State key is not supported by this accessory.
+Refer to [Initial State](Accessory-Configuration#Initial-State) for more details.

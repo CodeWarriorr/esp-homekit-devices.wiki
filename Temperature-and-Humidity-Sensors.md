@@ -18,6 +18,7 @@ The following configuration is available for garage doors:
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
 | [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
+| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -171,3 +172,7 @@ option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
+
+# Initial State
+
+The Initial State key is not supported by this accessory.

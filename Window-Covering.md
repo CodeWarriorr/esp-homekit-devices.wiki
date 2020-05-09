@@ -16,6 +16,7 @@ The following configuration is available for window coverings:
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Covering Type](#Covering-Type) | "w" | Type of covering
 | [Opening Time](#Opening-Time) | "o" | Time for accessory to completely open
 | [Closing Time](#Closing-Time) | "c" | Time for accessory to completely close
@@ -174,3 +175,9 @@ The supported list is:
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
+
+# Initial State
+
+The Initial State key is supported by this accessory.
+Refer to [Initial State](Accessory-Configuration#Initial-State) for details
+of the available values.

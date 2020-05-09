@@ -176,7 +176,8 @@ more detail.
 
 # Initial State
 
-Initial state is defined by the `"s"` key contained within the accessory object.
+The Initial State key is supported by this accessory.
+Refer to [Initial State](Accessory-Configuration#Initial-State) for more details.
 
 | Key | State | Description |
 |:----:|:-----:|:------------|

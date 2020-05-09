@@ -185,15 +185,6 @@ more detail.
 
 # Initial State
 
-Initial state is defined by the `"s"` key contained within the accessory object.
-
-The initial state that a switch enters on boot can be set using the `"s"` option.
-See the table below for a list of possible initial states.
-
-| Key | State | Description |
-|:----:|:-----:|:------------|
-| "s" | 0 | **OFF (_default_)**
-| | 1 | ON
-| | 4 | Defined by fixed state inputs
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
+The Initial State key is supported by this accessory.
+Refer to [Initial State](Accessory-Configuration#Initial-State) for details
+of the available values.

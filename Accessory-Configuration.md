@@ -8,10 +8,11 @@ keys available for that specific accessory type.
 
 | Section | Key | Description |
 |---------|:-----:|-------------|
+| [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the accessory
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
+| [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
-| [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
 | [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
@@ -36,6 +37,7 @@ A configuration file should have the following layout e.g.
       "1": { ... },    <-- Action definition
       "b": [{ ... }]   <-- Digital I/O input definitions
       "l": [{ ... }]   <-- ICMP Ping input definitions
+      "s": 5           <-- Initial State definition
       "k": 0           <-- Kill Switch definition
       "f0": [{ ... }]  <-- State Inputs definitions
       "g0": [{ ... }]  <-- Status Inputs definitions
@@ -294,10 +296,25 @@ the Homekit application.
 }
 ```
 
+# Initial State
+
+Initial state is defined by the `"s"` key contained within the accessory object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | **OFF (_default_)**
+| | 1 | ON
+| | 4 | Defined by fixed state inputs
+| | 5 | Last state before restart
+| | 6 | Opposite to last state before restart
+
+The initial state that an accessory enters on boot can be set using the `"s"` option.
+
+Check each accessory for details on whether Initial State is supported.
+
 # Kill Switch
 
-Kill switch objects are defined by the `"k"` key contained within the
-accessory object.
+Kill Switch is defined by the `"k"` key contained within the accessory object.
 
 | Key | Value | Description
 |:----:|:-----:|:---
