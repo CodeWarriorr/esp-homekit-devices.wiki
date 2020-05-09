@@ -21,7 +21,7 @@ The following configuration is available for fans:
 <!-- markdownlint-enable MD013 -->
 
 # Example
-
+<!-- markdownlint-disable MD013 -->
 ```json
 {
   "c":{"l":13,"b":[{"g":0,"t":5}]},
@@ -43,6 +43,7 @@ The following configuration is available for fans:
   ]
 }
 ```
+<!-- markdownlint-enable MD013 -->
 
 This is an example of a Sonoff iFan03 (`"t":65`).
 The fan speed is controlled using GPIOs 15, 12 & 14.
@@ -53,10 +54,12 @@ fan control GPIO lines to adjust its speed.
 
 # Actions
 
+<!-- markdownlint-disable MD013 -->
 | Key | Action | Description |
 |:----:|:-------|:------------|
 | "0" | Off | The default action after boot unless the [Initial State](#Initial-State) has been set
 | "1" | On |
+<!-- markdownlint-enable MD013 -->
 
 A fan has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -89,10 +92,12 @@ default setting for the Speed Step is **100**
 Speed Step is defined by the `"e"` key contained within the
 accessory object.
 
+<!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "e" | 100 | **(_default_)**
 |  | 1 - 65535 | Integer value specifying percentage or step change on each speed change request
+<!-- markdownlint-enable MD013 -->
 
 # Accessory Notifications
 

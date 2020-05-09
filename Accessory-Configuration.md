@@ -316,12 +316,14 @@ Check each accessory for details on whether Initial State is supported.
 
 Kill Switch is defined by the `"k"` key contained within the accessory object.
 
+<!-- markdownlint-disable MD013 -->
 | Key | Value | Description
 |:----:|:-----:|:---
 | "k" | 0 | **No kill switch for this device / accessory (_default_)**
 | | 1 | Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
 | | 2 | Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
 | | 3 | Secure Switch and Kids Switch.
+<!-- markdownlint-enable MD013 -->
 
 Creates simple HomeKit switch to enable or disable the attached accessory
 or a part of its functions e.g. `"k": 1` will create an additional switch
@@ -361,9 +363,10 @@ Wildcard actions were introduced in firmware version `1.7.0`
 | Repeat | "r" | 0 | Repeat each time value is assessed.
 | Action | "0" | array | Array of actions to perform
 
-Wildcard actions are used to trigger state changes when a minimum value criteria has
-been met e.g. when a window cover is opened 68%, when the brightness of
-a lightbulb is set to 20%, when the fan speed reaches 40% or step 3 etc.
+Wildcard actions are used to trigger state changes when a minimum value
+criteria has been met e.g. when a window cover is opened 68%, when the
+brightness of a lightbulb is set to 20%, when the fan speed reaches 40% or
+step 3 etc.
 
 Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
 but in the case of a device that has a humidity sensor accessory
@@ -661,6 +664,7 @@ configuration string.
   }]
 }
 ```
+
 In this example the second action `"1"` sets GPIO 12 high and performs a system
 action `"s"` to enter the device setup mode (`"a": 1`).
 
