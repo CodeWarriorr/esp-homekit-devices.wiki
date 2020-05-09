@@ -20,7 +20,6 @@ The following configuration is available for TVs:
 
 # Example
 
-<!-- TODO: Find out what the "xa" key does -->
 ```json
 {
   "c":{ "t":14, "p":"J*J*AaAaAaDFAa" },
@@ -57,6 +56,8 @@ The following configuration is available for TVs:
 The above example is a real world example provided by @TriderG75.
 The example is for a Samsung TV using a universal IR device (such as a
 Smart Device IR Blaster).
+
+Execution of all actions is disabled while the device boots (`"xa:0"`).
 
 The example has IR commands for each of the TV Service Actions `"0"` thru `"23"`
 and defines three TV Input Sources; `MENU`, `SOURCE` & `MUTE`.
