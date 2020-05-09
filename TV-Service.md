@@ -15,6 +15,7 @@ The following configuration is available for TVs:
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 | [TV Input Sources](#TV-Input-Sources) | "i" | Array of supported TV Inputs e.g. HDMI, DVB etc.
 <!-- markdownlint-enable MD013 -->
 
@@ -57,12 +58,13 @@ The above example is a real world example provided by @TriderG75.
 The example is for a Samsung TV using a universal IR device (such as a
 Smart Device IR Blaster).
 
-Execution of all actions is disabled while the device boots (`"xa:0"`).
+Execution of all actions is disabled while the device boots (`"xa:0"`) to ensure
+neither the power on or power off action will be triggered on boot.
 
 The example has IR commands for each of the TV Service Actions `"0"` thru `"23"`
 and defines three TV Input Sources; `MENU`, `SOURCE` & `MUTE`.
 
-Refer the the [IR Action](#Accessory-ConfigurationSend-IR-Code-Actions)
+Refer the the [IR Action](Accessory-Configuration#Send-IR-Code-Actions)
 documentation to see how to set up IR commands to control the TV via the
 universal IR device.
 

@@ -12,6 +12,7 @@ keys available for that specific accessory type.
 | [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the accessory
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
 | [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
+| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
@@ -311,6 +312,23 @@ Initial state is defined by the `"s"` key contained within the accessory object.
 The initial state that an accessory enters on boot can be set using the `"s"` option.
 
 Check each accessory for details on whether Initial State is supported.
+
+# Execution of Actions on Boot
+
+The Execution of Actions on Boot is defined by the `"xa"` key within the
+accessory object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| "xa" | 0 | Disabled
+| | 1 | **Enabled (_default_)**
+
+By default actions are enabled on boot, but some circumstances require no
+actions to be performed during the boot of an accessory. When this is the case
+the actions can be disabled by setting the `"xa"` key to 0.
+
+See the [TV Service](TV-Service) device for an example on why disabling actions is
+necessary.
 
 # Kill Switch
 
