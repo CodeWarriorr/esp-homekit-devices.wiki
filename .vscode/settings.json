@@ -12,6 +12,8 @@
     "Tasmota",
     "Tuya",
     "Vishay",
+    "baudrate",
+    "baudrates",
     "deadband",
     "esptool",
     "githubtest",
@@ -25,6 +27,7 @@
     "submodule",
     "togglations",
     "toolchain",
+    "uarts",
     "xtensa"
   ]
 }
