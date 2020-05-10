@@ -303,7 +303,7 @@ and protocol codes.
 Your device can use up to two UART ports to control accessories.
 To use UART ports you must configure them within the General Configuration and
 then use [UART Actions](Accessory-Configuration#UART-Actions) to send commands,
-get status from your attached accessory.
+but can not get status from your attached accessory.
 
 When UART0 is used, logs will be redirect to UART1 unless that is use also.
 
