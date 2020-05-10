@@ -91,7 +91,7 @@ See above [example](#Example) for ways that the TV Input Sources can be configur
 Each source `"i"` definition requires a name (`"n"`) and an action (`"0"`).
 The name `"n"` is a text string. The action `"0"` can be any action you want to
 take in order to meet the requirement of the named source, but would normally
-be an IR defined string (`"c"`) e.g. `{"n":"HDMI1","c":"CeCjBaEbA"}`
+be an IR defined string (`"c"`) e.g. `{"n":"HDMI1","0":{"i":[{"c":"CeCjBaEbA"}]}}`
 
 # Actions
 
