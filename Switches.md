@@ -82,8 +82,7 @@ accessory object.
 |  | 1 to ∞ | Integer value specifying number of seconds
 
 This option limits the maximum amount of time that the accessory can be in the
-ON state. The default is no limit, but this time period can be set from 1 second
-to 65535 seconds (≈18 hours).
+ON state. The default is no limit.
 
 When the timer is enabled then the accessory will be turned OFF after the maximum
 use time has elapsed.
