@@ -117,16 +117,16 @@ places e.g. 1.14
 
 # Colour Transition Step
 
-Colour transition step is defined by the `"p"` key contained within the
+Colour transition step is defined by the `"st"` key contained within the
 accessory object.
 
-| NKeyame | Value | Description |
+| Key | Value | Description |
 |:-----:|:----:|:------------|
 | "st" | 1024 | **Step the colour transition value by 1024 (_default_)**
 | | 1 to 65535 | Step value to apply to colour transitions
 
-The `"p"` option defines the colour step value. This is the increment that will be
-applied to a colour value each time a step is requested.
+The `"st"` option defines the colour step value. This is the increment that will
+be applied to a colour value each time a step is requested.
 
 # Automatic Dimmer Step Delay
 
