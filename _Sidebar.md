@@ -15,9 +15,10 @@
 [Accessory](Accessory-Configuration)
 
 **Device [Types](Accessory-Types)**<br>
+[Fan](Fan)<br>
 [Garage Door](Garage-Door)<br>
-[Lock Mechanism](Lock-Mechanism)<br>
 [Lightbulb](Lightbulb)<br>
+[Lock Mechanism](Lock-Mechanism)<br>
 [Sensors](Sensors)<br>
 [Stateless Button](Stateless-Button)<br>
 [Switches](Switches)<br>
