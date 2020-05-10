@@ -31,7 +31,7 @@ The following configuration is available for sensors:
 ```json
 {
   "c": { "l": 13},
-  "a": [
+  "a": [{
     "t": 12,
     "i": 10,
     "0": { "r": [{ "g": 16, "v": 0 }] },
