@@ -15,6 +15,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | Count of times I/O must be toggled to enter setup mode
 | [IR Configuration](#Infra-red-Configuration) | "t",<br>"x",<br>"p" | none | Infra-red configuration settings
+| [UART Configuration](#UART-Configuration) | "r" | none | UART configuration settings
 <!-- markdownlint-enable MD013 -->
 
 Each of the above configuration options are described below, along with their
@@ -144,7 +145,7 @@ or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast
 ## Setup Mode Toggle Count
 
 Setup mode toggle count was introduced in firmware version `0.8.7`
-<!-- TODO: Remove this line after July 2020 -->
+<!-- FIXME: Remove this line after July 2020 -->
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
@@ -235,12 +236,12 @@ here: <https://developer.apple.com/homekit/specification/>
 
 ## Infra-red Configuration
 
-| Key | Value | Description |
-|:----:|:-----:|:---|
-| "t" | GPIO # | GPIO used by the IR Tx LED **(Mandatory)**
-| "j" | 0 | Use to invert IR Tx LED state **(_default: 0_)**
-| "x" | 38 | Frequency (in KHz) of IR marks
-| "p" | none | IR protocol to use
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "t" | none | integer | GPIO used by the IR Tx LED **(Mandatory)**
+| "j" | 0 | integer | Use to invert IR Tx LED state **(_default: 0_)**
+| "x" | 38 | integer | Frequency (in KHz) of IR marks
+| "p" | none | integer | IR protocol to use
 
 When using your device to transmit infra-red commands to control other devices
 you need to, **as a minimum**, set the `"t"` option to define the GPIO
@@ -263,3 +264,87 @@ in the Accessory Configuration details for information on defining IR code actio
 
 Refer to the [Using Infra-red in HAA](TBD) for details on defining the protocol
 and protocol codes.
+
+## UART Configuration
+
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "r" | none | array | Array of UARTs for use with [UART Actions](Accessory-Configuration#UART-Actions)
+
+Your device can use up to two UART ports to control accessories.
+To use UART ports you must configure them within the General Configuration and
+then use [UART Actions](Accessory-Configuration#UART-Actions) to send commands,
+get status from your attached accessory.
+
+When UART0 is used, logs will be redirect to UART1 unless that is use also.
+
+### Example
+
+``` json
+{
+  "c":{
+    "l":13,
+    "b":[{"g":0,"t":5}],
+    "r":[
+      {"n":0, "s":9600, "p":0, "b":0}
+    ]
+  }
+}
+```
+
+In this example UART0 has been set up to communicate at 9600 baud, no parity
+and 0 stop bits.
+The UART will use GPIO lines 1 & 3 for communication.
+<!-- TODO: Document which line is receive and which is transmit -->
+
+### UART number
+
+The `"n"` key is used to define up to two UARTs can be configured and used to
+control accessories.
+UART0 supports both receive and transmit, UART1 supports only transmit.
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "n" | 0 | UART0, using GPIO 1 (_transmit_) & 3 (_receive_)
+| | 1 | UART1, using GPIO 2 (_transmit_)
+| | 2 | UART0, using GPIO 13 (_transmit_) & 15 (_receive_)
+
+### Speed (Baudrate)
+
+The `"s"` key is used to set the baudrate of the UART.
+The following baudrates are supported:
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "s" | 115200 | **_default_**
+| | 57600 |
+| | 38400 |
+| | 19200 |
+| | 14400 |
+| | 9600 |
+| | 4800 |
+| | 2400 |
+| | 1200 |
+
+### Parity
+
+The `"p"` key is used to set the parity of the UART.
+The following options are supported:
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "p" | 0 | **None (_default_)**
+| | 1 | Even
+| | 2 | Odd
+
+### Stop Bits
+
+The `"b"` key is used to set the stop bits of the UART.
+The following options are supported:
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "b" | 0 | **0 bits (_default_)**
+| | 1 | 1 bit
+| | 2 | 1.5 bits
+| | 3 | 2 bits
