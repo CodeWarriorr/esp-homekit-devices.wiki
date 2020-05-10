@@ -16,7 +16,6 @@ The following configuration is available for fans:
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
-| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time accessory can be on
 | [Speed Step](#Speed-Step) | "e" | Change in speed for each speed increment action
 <!-- markdownlint-enable MD013 -->
 
@@ -63,25 +62,6 @@ fan control GPIO lines to adjust its speed.
 
 A fan has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
-
-# Maximum Use Time
-
-Maximum use time is defined by the `"d"` key contained within the
-accessory object.
-
-| Key | Value | Description |
-|:----:|:-----:|:------------|
-| "d" | 0 | **Timer is disabled (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
-
-This option limits the maximum amount of time that the accessory can be in the
-ON state. The default is no limit, but this time period can be set from 1 second
-to 65535 seconds (≈18 hours).
-
-When the timer is enabled then the accessory will be turned OFF after the maximum
-use time has elapsed.
-
-**NOTE: The value is an integer so no decimals :-)**
 
 # Speed Step
 
