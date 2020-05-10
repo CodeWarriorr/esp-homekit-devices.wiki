@@ -236,12 +236,12 @@ here: <https://developer.apple.com/homekit/specification/>
 
 ## Infra-red Configuration
 
-| Key | Value | Description |
-|:----:|:-----:|:---|
-| "t" | GPIO # | GPIO used by the IR Tx LED **(Mandatory)**
-| "j" | 0 | Use to invert IR Tx LED state **(_default: 0_)**
-| "x" | 38 | Frequency (in KHz) of IR marks
-| "p" | none | IR protocol to use
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "t" | none | integer | GPIO used by the IR Tx LED **(Mandatory)**
+| "j" | 0 | integer | Use to invert IR Tx LED state **(_default: 0_)**
+| "x" | 38 | integer | Frequency (in KHz) of IR marks
+| "p" | none | integer | IR protocol to use
 
 When using your device to transmit infra-red commands to control other devices
 you need to, **as a minimum**, set the `"t"` option to define the GPIO
@@ -267,9 +267,9 @@ and protocol codes.
 
 ## UART Configuration
 
-| Key | Value | Description |
-|:----:|:-----:|:---|
-| "r" | Array | Array of UARTs for use with [UART Actions](Accessory-Configuration#UART-Actions)
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "r" | none | array | Array of UARTs for use with [UART Actions](Accessory-Configuration#UART-Actions)
 
 Your device can use up to two UART ports to control accessories.
 To use UART ports you must configure them within the General Configuration and
@@ -278,7 +278,7 @@ get status from your attached accessory.
 
 When UART0 is used, logs will be redirect to UART1 unless that is use also.
 
-### Example
+### Example
 
 ``` json
 {
@@ -297,7 +297,7 @@ and 0 stop bits.
 The UART will use GPIO lines 1 & 3 for communication.
 <!-- TODO: Document which line is receive and which is transmit -->
 
-### UART Number
+### UART number
 
 The `"n"` key is used to define up to two UARTs can be configured and used to
 control accessories.
@@ -326,7 +326,7 @@ The following baudrates are supported:
 | | 2400 |
 | | 1200 |
 
-### Parity
+### Parity
 
 The `"p"` key is used to set the parity of the UART.
 The following options are supported:
