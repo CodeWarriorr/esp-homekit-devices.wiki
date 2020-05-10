@@ -18,6 +18,7 @@ The following configuration is available for switches:
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State an accessory enters on boot
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time accessory can be on
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
