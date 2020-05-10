@@ -23,6 +23,7 @@ The following configuration is available for lightbulbs:
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
@@ -210,7 +211,7 @@ The supported list is:
 
 The brightness is expressed as a percentage e.g. if you want to trigger a
 wildcard action when a lightbulb reaches 20% brightness then use
-`{"y0": [{"v":1, "0":{...}}]}`
+`{"y0": [{"v":20, "0":{...}}]}`
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
