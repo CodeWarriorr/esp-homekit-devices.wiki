@@ -10,6 +10,7 @@ keys available for that specific accessory type.
 |---------|:-----:|-------------|
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the accessory
+| [Inching Time](#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
 | [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
 | [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
@@ -296,6 +297,27 @@ the HomeKit application.
   }]
 }
 ```
+
+# Inching Time
+
+The Inching Time is an accessory option that defines a time period for an
+accessory to return to the previous state e.g. If the inching time is set to
+10 seconds a switch would turn off 10 seconds after turning on.
+
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "i" | 0 | float | Time period before returning accessory to previous state
+
+<!--
+Inching time is triggered when the action "1" of the accessory is triggered.
+After the inching time has elapsed action "0" will be triggered.
+-->
+Inching time is a float, so fractions of seconds can be specified e.g. `"i":3.5`
+
+A typical example of using inching time would be to reset a lock after it has
+been unlocked.
+
+**NOTE: Inching Time is not supported by all accessories, so check before using it.**
 
 # Initial State
 
