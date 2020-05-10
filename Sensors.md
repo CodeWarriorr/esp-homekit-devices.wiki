@@ -18,7 +18,7 @@ The following configuration is available for sensors:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory

@@ -11,7 +11,7 @@ The following configuration is available for switches:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state

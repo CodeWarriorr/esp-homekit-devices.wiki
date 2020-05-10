@@ -10,7 +10,7 @@ The following configuration is available for thermostats:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot

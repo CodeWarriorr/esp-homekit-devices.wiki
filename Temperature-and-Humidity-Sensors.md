@@ -12,7 +12,7 @@ The following configuration is available for garage doors:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "a" | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
