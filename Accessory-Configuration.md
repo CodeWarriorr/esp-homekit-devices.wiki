@@ -308,10 +308,10 @@ accessory to return to the previous state e.g. If the inching time is set to
 |:----:|:------:|------| -----------
 | "i" | 0 | float | Time period before returning accessory to previous state
 
-<!--
-Inching time is triggered when the action "1" of the accessory is triggered.
+Inching time is started when action "1" of the accessory is triggered.
 After the inching time has elapsed action "0" will be triggered.
--->
+**NOTE: the lock mechanism is the opposite of this.**
+
 Inching time is a float, so fractions of seconds can be specified e.g. `"i":3.5`
 
 A typical example of using inching time would be to reset a lock after it has
