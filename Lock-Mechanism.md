@@ -10,6 +10,7 @@ The following configuration is available for lock mechanisms:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -32,10 +33,11 @@ The following configuration is available for lock mechanisms:
 ```
 
 This is an example of a lock mechanism with an external push button (`"t":4`).
+The Inching Time of the accessory has bee set to 3 seconds (`"i":3`), causing the
+accessory to automatically re-lock, 3 seconds after being unlocked.
 The lock mechanism is controlled using GPIO 4.
 The external push button is connected to GPIO 5. With no pull-up (`"p":0),
 inverted input (`"i":1`) and single press that is opposite to the default (`"t":0`).
-<!-- Find out and define what "i":3 is -->
 
 # Actions
 
