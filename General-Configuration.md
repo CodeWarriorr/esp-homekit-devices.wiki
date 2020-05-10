@@ -15,6 +15,7 @@ This section is optional, and default values will be used if you don't use it.
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
+| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 2500 | integer | mDNS Time To Live value
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
@@ -235,7 +236,23 @@ here: <https://developer.apple.com/homekit/specification/>
 
 <!-- TODO:: Add a new section on controlling your device via the REST API -->
 
+## HomeKit mDNS TTL
+
+This option was implemented in firmware version `2.2.0`
+<!-- FIXME: Remove this line after September 2020 -->
+
+| Key | Default | Type | Description |
+|:---:|:-------:|:----:| ----------- |
+| "ttl" | 2500 | integer | HomeKit mDNS Time To Live (TTL) value
+
+Configurable option to set the TTL value of the mDNS entry held for the device.
+Setting this to a very low value such as `"ttl":5` could be used as a workaround
+for networks without mDNS support.
+
 ## Ping Action Period
+
+This option was implemented in firmware version `2.2.0`
+<!-- FIXME: Remove this line after September 2020 -->
 
 | Key | Default | Type | Description |
 |:---:|:-------:|:----:| ----------- |
@@ -309,7 +326,10 @@ and 0 stop bits.
 The UART will use GPIO lines 1 & 3 for communication.
 <!-- TODO: Document which line is receive and which is transmit -->
 
-### UART number
+### UART Number
+
+This option was implemented in firmware version `2.1.0`
+<!-- FIXME: Remove this line after September 2020 -->
 
 The `"n"` key is used to define up to two UARTs can be configured and used to
 control accessories.

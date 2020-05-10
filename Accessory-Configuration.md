@@ -315,6 +315,9 @@ Check each accessory for details on whether Initial State is supported.
 
 # Execution of Actions on Boot
 
+This option was implemented in firmware version `1.10.0`
+<!-- FIXME: Remove this line after September 2020 -->
+
 The Execution of Actions on Boot is defined by the `"xa"` key within the
 accessory object.
 
