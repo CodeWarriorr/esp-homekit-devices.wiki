@@ -22,6 +22,7 @@ The following configuration is available for sensors:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
