@@ -1,5 +1,8 @@
 A fan accessory
 
+This accessory was implemented in firmware version `1.7.0`
+<!-- FIXME: Remove this line after September 2020 -->
+
 | Type | Device Type |
 |:----:|:------------|
 | 65 | Fan
@@ -11,6 +14,7 @@ The following configuration is available for fans:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
