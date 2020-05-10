@@ -1,21 +1,22 @@
 This section is optional, and default values will be used if you don't use it.
 
 <!-- markdownlint-disable MD013 -->
-| Option | Key | Default | Description
-|--------|:----:|---------|---
-| [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | Array of inputs that can be used to enter setup mode
-| [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | Digital input debounce filter
-| [HomeKit Server](#Enable-HomeKit-Server) | "h" | 0 | Enable / Disable HomeKit Server
-| [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | Invert status LED GPIO
-| [Status LED GPIO](#Status-LED ) | "l" | none | GPIO pin for status LED
-| [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | Time after boot setup mode can be invoked
-| [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | Set a custom hostname in DHCP request
-| [Log output](#Log-output) | "o" | 0 | UART log output
-| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | Set a custom PWM frequency
-| [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | Enable / Disable 3rd party Rest API
-| [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | Count of times I/O must be toggled to enter setup mode
-| [IR Configuration](#Infra-red-Configuration) | "t",<br>"x",<br>"p" | none | Infra-red configuration settings
-| [UART Configuration](#UART-Configuration) | "r" | none | UART configuration settings
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -----------
+| [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | array | Inputs that can be used to enter setup mode
+| [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | integer | Digital input debounce filter
+| [HomeKit Server](#Enable-HomeKit-Server) | "h" | 0 | integer | Enable / Disable HomeKit Server
+| [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
+| [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
+| [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
+| [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
+| [Log output](#Log-output) | "o" | 0 | integer | UART log output
+| [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
+| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | integer | Set a custom PWM frequency
+| [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
+| [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
+| [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable 3rd party Rest API
+| [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
 
 Each of the above configuration options are described below, along with their
@@ -233,6 +234,17 @@ You can download HomeKit specifications to know how to build its JSON from
 here: <https://developer.apple.com/homekit/specification/>
 
 <!-- TODO:: Add a new section on controlling your device via the REST API -->
+
+## Ping Action Period
+
+| Key | Default | Type | Description |
+|:---:|:-------:|:----:| ----------- |
+| "pt" | 5 | float | Period between pings
+
+This option enables you to configure the period between pings being transmitted
+by an accessory that determine actions to take or statuses to set.
+
+The value is a float and so fractions of a second can be specified e.g. `"pt": 0.5`
 
 ## Infra-red Configuration
 
