@@ -305,9 +305,9 @@ UART0 supports both receive and transmit, UART1 supports only transmit.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "n" | 0 | UART0, using GPIO 1 & 3
-| | 1 | UART1, using GPIO 2 for transmit
-| | 2 | UART0, using GPIO 13 & 15
+| "n" | 0 | UART0, using GPIO 1 (_transmit_) & 3 (_receive_)
+| | 1 | UART1, using GPIO 2 (_transmit_)
+| | 2 | UART0, using GPIO 13 (_transmit_) & 15 (_receive_)
 
 ### Speed (Baudrate)
 

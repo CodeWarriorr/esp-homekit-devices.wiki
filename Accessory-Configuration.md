@@ -109,9 +109,9 @@ These options are explained in more detail below.
 
 ## Digital Input GPIO
 
-| Key | Value | Description
-|:----:|:-----:|:---
-| "g" | integer | GPIO connected to the digital input source
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "g" | none | integer | GPIO connected to the digital input source
 
 This option is mandatory for each digital input definition and must contain the GPIO
 number the input is connected to.
@@ -179,11 +179,11 @@ type `"t": 1` is triggered (**_the default type_**)
 ICMP Ping inputs were introduced in firmware version `1.4.0`
 <!-- FIXME: Remove this line after August 2020 -->
 
-| Key | Value | Description
-|:----:|:-----:|:---
-| "l" | object | Ping Digital Input
-| "p[n]" | object | Ping State Input
-| "q[n]" | object | Ping Status Input
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "l" | none | object | Ping Digital Input
+| "p[n]" | none | object | Ping State Input
+| "q[n]" | none | object | Ping Status Input
 
 ICMP ping inputs can be _action_ or _state_ oriented, depending on
 whether you are trying to update the state of your accessory or perform an
@@ -375,11 +375,11 @@ Wildcard actions are defined by the `"y[n]"` key within an accessory object.
 Wildcard actions were introduced in firmware version `1.7.0`
 <!-- FIXME: Remove this line after August 2020 -->
 
-| Option | Key | Default | Description
-|:----:|:-----:|:-------:|:---
-| Target Value | "v" | none | Minimum target value to trigger action
-| Repeat | "r" | 0 | Repeat each time value is assessed.
-| Action | "0" | array | Array of actions to perform
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -----------
+| Target Value | "v" | none | float | Minimum target value to trigger action
+| Repeat | "r" | 0 | integer | Repeat each time value is assessed.
+| Action | "0" | none | array | Array of actions to perform
 
 Wildcard actions are used to trigger state changes when a minimum value
 criteria has been met e.g. when a window cover is opened 68%, when the
@@ -390,7 +390,7 @@ Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
 but in the case of a device that has a humidity sensor accessory
 (e.g. `"t":24` & `"t":25`) then `"y1"` refers to the humidity sensor.
 
-The `Target Value` is an float and is a mandatory key for the wildcard action.
+The Target Value `"v"` is a mandatory key for the wildcard action.
 It defines the minimum target value required in order to trigger the defined action.
 
 If multiple minimum target values are defined then the action associated with
@@ -398,7 +398,7 @@ the highest minimum value that satisfies the condition will be performed e.g.
 in the example below two minimum values are defined; 35ºC & 20ºC. At 36ºC, only
 the action defined by the 35ºC object will be performed.
 
-The `Repeat` is an integer and used to cause the associated action to be
+The Repeat `"r"` is used to cause the associated action to be
 performed each time the target value is assessed e.g. In a temperature sensor,
 if `"r":1` then the action will be performed each time the temperature is read
 and the target value is met.
@@ -406,7 +406,7 @@ and the target value is met.
 The default (`"r":0`) triggers the action only the first time the target value
 is met.
 
-The `Action` is an array and contains the list of actions to perform when the
+The Action `"0"` is an array and contains the list of actions to perform when the
 target value is met.
 Any, or multiple accessory actions can be contained within the array.
 
@@ -724,11 +724,11 @@ See [Action Example 3](#Actions-Example-3) for an example.
 
 The digital output array is defined by the `"r"` key within an accessory object.
 
-| Key | Key | Default | Description
-|--------|:----:|---------|---
-| [Output GPIO](#output-gpio) | "g" | none | GPIO changed on result of an action
-| [Inching](#Inching) | "i" | none | Time period before returning pin to previous state
-| [Value](#Value ) | "v" | 0 | Digital level to apply to the output GPIO
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -----------
+| [Output GPIO](#output-gpio) | "g" | none | integer | GPIO changed on result of an action
+| [Inching](#Inching) | "i" | none | float | Time period before returning pin to previous state
+| [Value](#Value ) | "v" | 0 | integer | Digital level to apply to the output GPIO
 
 The digital output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
@@ -781,11 +781,11 @@ The time can be specified in hundredths of seconds.
 Accessory notifications are defined by the `"m"` key array contained within an
 accessory object.
 
-| Option | Key | Default | Description
-|--------|:----:|---------|---
-| [Accessory](#Target-Accessory-number) | "g" | none | Accessory index
-| [Kill Switch](#Kill-Switch-Notification) | "k" | none | Kill switch command
-| [Value](#Target-Accessory-Value ) | "v" | 0 | Value of notification to send to accessory
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -----------
+| [Accessory](#Target-Accessory-number) | "g" | none | integer | Accessory index
+| [Kill Switch](#Kill-Switch-Notification) | "k" | none | integer| Kill switch command
+| [Value](#Target-Accessory-Value ) | "v" | 0 | integer| Value of notification to send to accessory
 
 Accessory notifications are notifications to send to another accessory or kill
 switch when an action is invoked and are defined by the `"m"` option e.g. Send
@@ -859,47 +859,63 @@ accessory action is invoked.
 
 ## Send HTTP Request Actions
 
-Send HTTP Request Actions were introduced in firmware version `1.3.0`
+Send HTTP/TCP Request Actions were first introduced in firmware version `1.3.0`
 <!-- FIXME: Remove this line after August 2020 -->
 
-Send HTTP request actions are defined by the `"h"` key array within an
+Send HTTP/TCP request actions are defined by the `"h"` key array within an
 accessory object.
 
-| Option | Key | Default | Description
-|--------|:----:|---------|---
-| Host | "h" | none | Target host
-| Port | "p" | 80 | Port
-| Method | "m" | 0 | HTTP method _0=GET, 1=PUT, 2=POST_
-| URL | "u" | "/" | URL
-| Content | "c" | none| Content to send with PUT or POST method
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -------
+| Host | "h" | none | string | Target host
+| Port | "p" | 80 | integer | Port
+| Method | "m" | 0 | integer | HTTP method _0=GET, 1=PUT, 2=POST_
+| URL | "u" | "/" | string | URL
+| Content | "c" | none | string | Content to send with PUT or POST method
 
-Send HTTP request actions can be used to initiate an HTTP request to a specified
-target host and URL when an action occurs. They might be used to communicate
-to non-HomeKit devices from a HAA device e.g. turn on a WiFI lightbulb when
-a HAA device button is pressed, enter a record into a time series database etc.
+Send HTTP/TCP request actions can be used to initiate an HTTP/TCP request to a
+specified target host and URL when an action occurs.
+They might be used to communicate to non-HomeKit devices from a HAA device
+e.g. turn on a WiFI lightbulb when a HAA device button is pressed, enter a
+record into a time series database etc.
 
-The host `"h"` is a string and can be an IP address or a fully qualified
-domain name e.g. `192.168.22.45` or `lounge-light.lan".
+The Host `"h"` is any valid IP address or a fully qualified
+domain name e.g. `"192.168.22.45"` or `"lounge-light.lan"`.
 
 **NOTE:** If you are using a fully qualified domain name then make sure you have
 a DNS server on your network capable of resolving the name.
 
-The port number `"p"` is an integer and can be any valid TCP port number.
+The Port `"p"` is any valid TCP port number.
 
-The method `"m"` is an integer and can be one of; 0 (GET), 1 (PUT), 2 (POST).
+The Method `"m"` is the communication method to use and can be one of:
 
-The URL `"u"` is a string and can be any valid URL.
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "m" | 0 | HTTP GET
+| | 1 | HTTP PUT
+| | 2 | HTTP POST
+| | 3 | TCP RAW
+| | 4 | TCP RAW (HEX format)
+
+When using the `HTTP` methods; 0, 1 or 2. The HTTP request is made up using the
+specified options to create a request and then sending it via the specified
+`Method` to the specified `URL` e.g. `http://<host>:<port>/<url>`
+
+When using `TCP RAW` the `Content` is sent as-is, without any HTTP header.
+This method is useful when communicating to websockets or any other protocol
+outside of HTTP.
+WHen using `TCP RAW` method `4` the `Content` must be in HEX format e.g.
+`{ "c":"01b364007aff04"}`.
+When using either of the TCP methods the `URL` is ignored.
+
+The URL `"u"` is any valid URL e.g. `{"u": "cm?cmnd=Power%20OFF"}`
 
 The content `"c"` is a string and can be any valid content.
 
-The HTTP request is made up using the specified options to create a request and
-then sending it via the specified `method` to the specified `url`
-e.g. `http://<host>:<port>/<url>`
-
-**NOTE:** Any content returned by an HTTP Send Request is ignored by the device.
+**NOTE:** Any content returned by an HTTP/TCP Send Request is ignored by the device.
 
 <!-- markdownlint-disable MD001 -->
-### Send HTTP Request Example 1
+### Send HTTP/TCP Request Example 1
 <!-- markdownlint-enable MD001 -->
 You want to send a power command to a device at IP address 192.168.2.15 using
 the GET method: `http://192.168.2.15/cm?cmnd=Power%20ON`
@@ -922,7 +938,7 @@ In this example we are using the default method of GET `"m":0` and the default
 port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
 
 <!-- markdownlint-disable MD001 -->
-### Send HTTP Request Example 2
+### Send HTTP/TCP Request Example 2
 <!-- markdownlint-enable MD001 -->
 
 In this example you want to send a time series event to an influxDB database to
@@ -960,21 +976,20 @@ Send IR Code Actions were introduced in firmware version `1.5.0`
 Send IR Code actions are defined by the `"i"` key array within an
 accessory object.
 
-| Option | Key | Default | Description
-|--------|:----:|---------|---
-| Frequency | "x" | 38 | Frequency of IR marks, in KHz
-| Protocol | "p" | none | IR Protocol to use for the action
-| Repeats | "r" | 1 | The number of times the IR command code will be repeated
-| Repeats pause | "d" | 100milliseconds | Custom delay between repeats in microseconds
-| Command | "c" | none | The IR command code to transmit
-| Raw Code | "w" | none | The raw IR code in HAA format to transmit
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -----------
+| Frequency | "x" | 38 | integer | Frequency of IR marks, in KHz
+| Protocol | "p" | none | string | IR Protocol to use for the action
+| Repeats | "r" | 1 | integer | The number of times the IR command code will be repeated
+| Inter-Repeat-Delay | "d" | 100 | integer | Custom delay between repeats in milliseconds
+| Command | "c" | none | string | The IR command code to transmit
+| Raw Code | "w" | none | string | The raw IR code in HAA format to transmit
 
-The `Frequency` is an integer, the default is 38KHz and when used in an action it
-overrides the setting defined in the
+The Frequency `"x"` used in an action to override the global setting defined in the
 [General Configuration](General-Configuration#Infra-red-Configuration)
 for this action only.
 
-The `Protocol` is a string defining the IR protocol to use.
+The Protocol `"p"` defines the IR protocol to use.
 When used in an accessory it overrides the
 [General Configuration](General-Configuration#Infra-red-Configuration)
 setting for actions within the accessory.
@@ -982,26 +997,25 @@ When used in an action it overrides the setting defined in the
 [General Configuration](General-Configuration#Infra-red-Configuration)
 setting for the action only.
 
-
-The `Repeats` is an integer and defines the number of times the IR command will be
+The Repeats `"r"` defines the number of times the IR command will be
 transmitted. IR command codes are often sent multiple times in a row to ensure the
 receiving device is able to capture the code e.g. to turn on some Panasonic TVs,
 the same code must be sent 5 times.
 
-The `Repeats pause` is an integer and defines the delay between repeats in microseconds
-when `Repeats` are greater than 1. Valid values are from 0 to 65535. If none is declared,
-default value will be 100 milliseconds.
+The Inter-Repeat-Delay `"d"` defines the delay between repeats in milliseconds
+when `Repeats` are greater than 1. Valid values are from 0 to 65535. If none is
+declared, default value will be 100 milliseconds.
 
-The `Command` is a string and defines the actual command code to be transmitted.
+The Command `"c"` defines the actual command code to be transmitted.
 At least one definition of the Protocol (`"p"`) must exist, either in the
-[General Configuration](General-Configuration#Infra-red-Configuration) section
-on in the action (`"p"` object).
+[General Configuration](General-Configuration#Infra-red-Configuration) section,
+in the accessory (`"a"`) object or in the action (`"p"`) object.
 
-The `Raw Code` is a string and defines the IR code to be transmitted.
+The Raw Code `"w"` defines the IR code to be transmitted.
 The `Raw Code` does not use any protocol (it is raw data) and does not require a
 `"p"` key in either the
-[General Configuration](General-Configuration#Infra-red-Configuration) section
-or within the action.
+[General Configuration](General-Configuration#Infra-red-Configuration) section,
+accessory object or within the action object.
 **NOTE:** If `"w"` and `"c"` options are defined for the same action then the
 `"c"` option will take precedence and the `"w"` definition will be ignored.
 
@@ -1027,7 +1041,7 @@ IR TX LED connected to GPIO 2
 ```
 <!-- spellchecker: enable -->
 
-## UART Actions
+## UART Actions
 
 UART Actions were introduced in firmware version `2.1.1`
 <!-- FIXME: Remove this line after September 2020 -->
@@ -1035,24 +1049,32 @@ UART Actions were introduced in firmware version `2.1.1`
 UART Actions are defined by the `"u"` key array within an
 accessory object.
 
-| Option | Key | Default | Description
-|--------|:----:|---------|---
-| UART Number | "n" | 0 | The UART to use
-| Command | "v" | none | The command code to transmit
-| Inter-command Delay | "d" | 0 | Delay in milliseconds between each command
+| Option | Key | Default | Type | Description
+|--------|:----:|:------:|------| -----------
+| UART Number | "n" | 0 | integer |  The UART to use
+| Command | "v" | none | string | The command code to transmit
+| Inter-command Delay | "d" | 0 | integer | Delay in milliseconds between each command
 
-The `UART Number` is an integer, defining the UART port to use.
+The `UART Number` defines the UART port to use.
 See [UART Configuration](General-Configuration#UART-Configuration) for details
 of port and settings.
 
-The `Command` is a string, in HEX format, without spaces, defining the
-command to send to the attached accessory.
+The `Command` string in HEX format, without spaces, defining the
+command to send to the attached accessory e.g. `"41424344"`
 
-The `Inter-command Delay` is the time in milliseconds to delay before transmitting
-subsequent commands to the same UART when multiple commands are contained in the
-same array.
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "v" | string | Data to be transmitted as HEX code string
 
-### Example
+The `Inter-command Delay` is the time in milliseconds to delay
+before transmitting subsequent commands to the same UART when multiple commands
+are contained in the same `"u"` array.
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "d" | 0 - 65535 | Delay between each transmitted command
+
+### Example
 
 ``` json
 {
@@ -1074,22 +1096,6 @@ used 9600 baud, no parity bits and 0 stop bits (`"s":9600,"p":0,"b":0`).
 To turn off the device the string _"48656c6c6f20576f726c64"_ must be sent to it.
 To turn on the device the string _"537769746368204f6666"_, followed by
 _"4e6f77"_ 100ms later.
-
-<!-->
-Actions: New action type supported: UART commands.
-UART Action format: "u":[{"n":<0,1>,"v":"command_to_send","d":<delay_in:_ms>}]
-"u": Array of UART commands.
-"n": UART to be used (0 or 1). Default 0.
-"v": Command to send, in HEX format without spaces. Eg: "v":"01b364007aff04"
-"d": Delay in milliseconds after next UART command. Only has effects when some UART commands are declared into array. Default 0.
-
-When UART0 is used, logs will be redirect to UART1 if it is not used.
-
-HTTP Actions: Now it is called HTTP/TCP actions. Added two new modes:
-"m":3 TCP RAW mode. Send content as it, without any HTTP header. Useful to comunicate with websockets or any other protocol outside HTTP.
-"m":4 Like mode 3, but content must be in HEX format without spaces. Eg: "c":"01b364007aff04".
-Using new modes 3 and 4, "u:" URL key does not make sense.
--->
 
 # Next
 

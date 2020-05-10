@@ -28,6 +28,10 @@
     "togglations",
     "toolchain",
     "uarts",
+    "websockets",
     "xtensa"
+  ],
+  "cSpell.ignoreWords": [
+    "cmnd"
   ]
 }
