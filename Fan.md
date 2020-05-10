@@ -17,6 +17,7 @@ The following configuration is available for fans:
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Speed Step](#Speed-Step) | "e" | Change in speed for each speed increment action
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
