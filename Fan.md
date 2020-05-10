@@ -70,9 +70,9 @@ A fan has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Out
 
 # Speed Step
 
-The Speed Step option sets the change in speed of the accessory when a request
-is made via another input to increase or decrease the accessory speed. The
-default setting for the Speed Step is **100**
+The Speed Step option is used to define the number of speed steps the fan has.
+When a request is made to increment or decrement the fan speed then the next
+or previous step in speed will be selected.
 
 Speed Step is defined by the `"e"` key contained within the
 accessory object.
@@ -83,6 +83,10 @@ accessory object.
 | "e" | 100 | **(_default_)**
 |  | 1 - 65535 | Integer value specifying percentage or step change on each speed change request
 <!-- markdownlint-enable MD013 -->
+
+Setting the Speed Step to a value of 3 gives the fan three speeds, plus stop.
+When viewing the fan speed from within the Home App the fan accessory will show
+speeds of 0%, 33%, 66% & 100% depending on which speed step has been selected.
 
 # Accessory Notifications
 
@@ -145,8 +149,9 @@ The supported list is:
 |:------:|:-----|
 | "y0" | Trigger action when accessory reaches a specific fan speed
 
-The fan speed can be either a specific value to indicate a setting e.g. 1, 2, 3
-or an RPM value e.g. 10, 40, 55 etc.
+Wildcard actions cam be mapped to each of the [Speed Steps](#Speed-Step).
+For example, if 3 Speed Steps have been defined (`"e":3`) then wildcard actions
+can be set for 0, 1, 2 & 3.
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
