@@ -16,6 +16,7 @@ The following configuration is available for thermostats:
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Sensor Type](#Sensor-Type) | "w" | Type of sensor attached to accessory
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time valve can be on
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
