@@ -15,6 +15,7 @@ The following configuration is available for window coverings:
 | [Actions](#Actions) | "a" | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Covering Type](#Covering-Type) | "w" | Type of covering
@@ -175,6 +176,21 @@ The supported list is:
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this accessory.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "y0" | Trigger action when accessory reaches a specific position
+
+The position of the window covering is expressed as a percentage
+e.g. `{"y0":[{"v": 20, "0"{...}}]}`
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
+more detail.
 
 # Initial State
 
