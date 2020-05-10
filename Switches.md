@@ -79,7 +79,7 @@ accessory object.
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "d" | 0 | **Timer is disabled (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
+|  | 1 to ∞ | Integer value specifying number of seconds
 
 This option limits the maximum amount of time that the accessory can be in the
 ON state. The default is no limit, but this time period can be set from 1 second
