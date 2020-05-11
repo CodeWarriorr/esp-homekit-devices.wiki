@@ -97,7 +97,10 @@ A variety of one-wire sensors are available and supported by HAA.
 | "n" | 1 | DHT11
 | | 2 | **DHT22 (_default_)**
 | | 3 | [DS18B20](https://sonoff.tech/product/accessories/ds18b20)
-| | 4 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301) |
+| | 4 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301)
+| | 5 | 22 | ADC NTC Thermistor
+| | 6 | 22 | ADC Custom thermistor
+| | 7 | 22 | ADC Inverted custom thermistor
 <!-- markdownlint-enable MD013 -->
 
 Refer to [Sensor Type](Temperature-and-Humidity-Sensors#Sensor-Type) for
@@ -111,7 +114,7 @@ accessory object.
 | Key | Value | Description |
 |:-----:|:----:|:------------|
 | "j" | 30 | **Sensor is polled every 30 seconds (_default_)**
-| | 4 to 65535 | Integer specifying the number of seconds between polls
+| | 0.1 to 65535 | Float specifying the number of seconds between polls
 
 The thermostat temperature is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
