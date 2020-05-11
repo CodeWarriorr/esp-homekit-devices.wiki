@@ -92,6 +92,9 @@ A variety of one-wire sensors are available and supported by HAA.
 | | 2 | 22, 23 & 24 | **DHT22 Type 1 (_default_) Temperature & humidity sensor**
 | | 3 | 22 | [DS18B20](https://sonoff.tech/product/accessories/ds18b20) Temperature sensor
 | | 4 | 22, 23 & 24 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301) Temperature and humidity sensor
+| | 5 | 22 | ADC NTC Thermistor
+| | 6 | 22 | ADC Custom thermistor
+| | 7 | 22 | ADC Inverted custom thermistor
 <!-- markdownlint-enable MD013 -->
 
 Sensor types 1 & 3 can only be used with Device type 22 (`Temperature Sensor`),
