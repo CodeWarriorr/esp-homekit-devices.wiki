@@ -23,7 +23,7 @@ The following configuration is available for TVs:
 
 ```json
 {
-  "c":{ "t":14, "p":"J*J*AaAaAaDFAa" },
+  "c":{ "t":14, "p":"J(J(AcAcAcDFAc" },
   "a":[{
     "t":60,
     "xa":0,
