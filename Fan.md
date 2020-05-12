@@ -39,7 +39,7 @@ The following configuration is available for fans:
       {"v":3, "0":{"r":[{"g":15,"v":1},{"g":4},{"g":14}]} }
     ]
     },{
-      "t":0,
+      "t":1,
       "1":{"r":[{"g":9}]},
       "0":{"r":[{"g":9,"v":1}]},
       "b":[{"g":0}]
