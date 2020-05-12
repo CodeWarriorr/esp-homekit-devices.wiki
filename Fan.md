@@ -81,7 +81,7 @@ accessory object.
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "e" | 100 | **(_default_)**
-|  | 1 - 65535 | Integer value specifying percentage or step change on each speed change request
+|  | 1 - 100 | Integer value specifying percentage or step change on each speed change request
 <!-- markdownlint-enable MD013 -->
 
 Setting the Speed Step to a value of 3 gives the fan three speeds, plus stop.
