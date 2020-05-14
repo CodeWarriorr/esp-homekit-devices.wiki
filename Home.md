@@ -2,7 +2,7 @@
 <!-- markdownlint-disable MD026 -->
 
 Add native HomeKit support, OTA updates and some custom settings to any device
-with an ESP8266 chip. This means that bridges like HomeBridge are not necessary.
+with an ESP8266 or ESP8285 microcontroller. This means that bridges like HomeBridge are not necessary.
 
 This project uses a modified version of the Apple HomeKit accessory server library
 [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from
