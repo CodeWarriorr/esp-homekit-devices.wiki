@@ -1006,7 +1006,7 @@ accessory object.
 | Frequency | "x" | 38 | integer | Frequency of IR marks, in KHz
 | Protocol | "p" | none | string | IR Protocol to use for the action
 | Repeats | "r" | 1 | integer | The number of times the IR command code will be repeated
-| Inter-Repeat-Delay | "d" | 100 | integer | Custom delay between repeats in milliseconds
+| Inter-Repeat-Delay | "d" | 100 milliseconds | integer | Custom delay between repeats in microseconds
 | Command | "c" | none | string | The IR command code to transmit
 | Raw Code | "w" | none | string | The raw IR code in HAA format to transmit
 
