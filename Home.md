@@ -46,6 +46,8 @@ Documentation is written and is maintained by [@WizBangCrash](https://github.com
 
 ## Helping and Supporting
 
+This firmware will always be open source and free to use, but if you want to support future development you can do so by donating.
+
 [![Donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://paypal.me/ravensystem)
 
 All kind of help is welcome. Feedbacks of new devices, testing, documentation
