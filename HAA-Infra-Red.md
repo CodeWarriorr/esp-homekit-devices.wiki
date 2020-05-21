@@ -9,7 +9,7 @@ Alternatively look at some examples on the Web of how to add an IR transmitter
 to an accessory.
 
 - [Build your own IR transmitter](https://www.letscontrolit.com/wiki/index.php/IRTX)
-- [Tasmota IR Remote](https://github.com/arendst/Tasmota/wiki/IR-Remote)
+- [Tasmota IR Remote](https://tasmota.github.io/docs/IR-Remote/)
 
 To understand more about infra-red transmissions and how they are used to
 control devices around the home refer to the following sites for more
