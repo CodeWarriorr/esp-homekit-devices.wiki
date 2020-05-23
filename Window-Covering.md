@@ -17,7 +17,6 @@ The following configuration is available for window coverings:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 | [Covering Type](#Covering-Type) | "w" | Type of covering
 | [Opening Time](#Opening-Time) | "o" | Time for accessory to completely open
 | [Closing Time](#Closing-Time) | "c" | Time for accessory to completely close
@@ -192,8 +191,3 @@ e.g. `{"y0":[{"v": 20, "0"{...}}]}`
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
-# Initial State
-
-The Initial State key is supported by this accessory.
-Refer to [Initial State](Accessory-Configuration#Initial-State) for details
-of the available values.
