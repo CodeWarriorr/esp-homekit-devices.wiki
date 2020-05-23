@@ -18,21 +18,6 @@ This mode is used to configure the device and you can perform the following:
 _**NOTE: If an invalid JSON string or no JSON string is detected during boot,
 the device will enter setup mode automatically.**_
 
-# Device Connection
-
-If a device is already configured for a WiFi network then once it is in setup
-mode you can access  its webGUI by connecting to the device IP address or its
-hostname `http://HAA-XXXXXX` e.g. <http://HAA-123CB7> (Note: some routers may
-require you to use the .local domain <http://HA-123CB7.local>).
-
-If the configured WiFi network is unavailable then connect directly to a WiFi AP
-via the generated SSID e.g. HAA-XXXXXX (where XXXXXX are the last six characters
-f its Ethernet MAC address).
-
-The [OTA Update](#Request-OTA-Update) & [Auto OTA Updates](#Automatic-OTA-Updates)
-options are only valid if you installed the initial firmware using the
-[OTA method](Installation#Installation-with-OTA).
-
 # Entering Setup Mode
 
 To enter setup mode, you must quickly toggle any action switch/button 8 times
@@ -42,8 +27,26 @@ boot to perform it.
 
 Additionally, you can declare a [physical method to enter setup mode](General-Configuration#Buttons-to-Invoke-Setup-Mode).
 
+If the device's configured WiFi network is unavailable when entering setup mode
+it will switch to AP mode and you will need to connect directly to it via the
+generated SSID e.g. `HAA-XXXXXX` (where XXXXXX are the last six characters of
+its Ethernet MAC address).
+
 **Emergency Setup Mode:** If a device has its power cut or freezes within 3
 seconds of boot, next time it boots it will go directly to setup mode.
+
+# Device Connection
+
+If a device has been through initial configuration and is already configured for
+a WiFi network then once it has entered setup mode it can be accessed using a
+web browser by connecting to its IP address or HAA auto-configured hostname
+e.g. `http://192.168.1.45` or `http://HAA-123BC7` (Note: some routers may
+require you to use the .local domain <http://HAA-123CB7.local> or if you have
+set your local domain then use this instead).
+
+The [OTA Update](#Request-OTA-Update) & [Auto OTA Updates](#Automatic-OTA-Updates)
+options are only valid if you installed the initial firmware using the
+[OTA method](Installation#Installation-with-OTA).
 
 # Change WiFi Network
 
