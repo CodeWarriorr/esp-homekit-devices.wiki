@@ -43,6 +43,7 @@
 |**Mitsubishi**|**HVAC**|**All**|38KHz|`HPDRAGAAAGCKAE` https://github.com/r45635/HVAC-IR-Control/blob/master/HVAC_BroadLink/SendHVACCmdToRM2.py|Off|`BcAbBaAbBaBbAbAdArAdCdBdAuHaDcDbDaU`|
 ||||||Heater On Fan 2 (28°C)|`BcAbBaAbBaBbAbAdApAbAdBbAaBdAuFaBaDbBaAbDaU`|
 ||||||Heater On Fan 1 (28°C)|`BcAbBaAbBaBbAbAdApAbAdBdBdAuFaBaDbDbDaU`|
-||||||Heater Idle (17°C)|`BcAbBaAbBaBbAbAdApAbAbAgBdAuFaBaBaGbDaU`|
-||||||Cooler On (19°C)|`BcAbBaAbBaBbAbAdApAaAcBfBdAuFaAaCbFbDaU`|
-||||||Cooler Idle (30°C)|`BcAbBaAbBaBbAbAdApAaAdCdBdAuFaAaDcDbDaU`|
+||||||Heater Idle Fan 1 (17°C)|`BcAbBaAbBaBbAbAdApAbAbAgBdAuFaBaBaGbDaU`|
+||||||Cooler On Fan 2 (19°C)|`BcAbBaAbBaBbAbAdApAaAcBdAaBdAuFaAaCbDaAbDaU`|
+||||||Cooler On Fan 1 (19°C)|`BcAbBaAbBaBbAbAdApAaAcBfBdAuFaAaCbFbDaU`|
+||||||Cooler Idle Fan 1(30°C)|`BcAbBaAbBaBbAbAdApAaAdCdBdAuFaAaDcDbDaU`|
