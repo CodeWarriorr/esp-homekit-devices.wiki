@@ -24,7 +24,7 @@ The following configuration is available for thermostats:
 | [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
-| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "f" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
+| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
 <!-- markdownlint-enable MD013 -->
 
 # Example
