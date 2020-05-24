@@ -24,6 +24,7 @@ The following configuration is available for thermostats:
 | [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
+| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "f" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -47,7 +48,7 @@ The following configuration is available for thermostats:
 }
 ```
 
-This is an example of a Mitsubishi HVAC Ir Remote Thermostat and
+This is an example of a Mitsubishi HVAC IrDA Remote Thermostat and
 Humidity sensor (`"t":25`).
 The type (`"w":3`) is a heater & cooler thermostat.
 The thermostat is controlled via a infra-red and the protocol is defined by
@@ -67,8 +68,10 @@ The initial state has been set to "last state before restart" (`"s":5`).
 | "3" | Thermostat ON, Heating ON | Thermostat is active and heating
 | "4" | Thermostat ON, Cooling ON | Thermostat is active and cooling
 | "5" | Sensor Error | Action to perform when there is a sensor error
-| "6" | `"f3"` triggered | Change target temperature by +0.5ºC
-| "7" | `"f4"` triggered | Change target temperature by -0.5ºC
+| "6" | `"f3"` triggered | Change target temperature by +0.5°C
+| "7" | `"f4"` triggered | Change target temperature by -0.5°C
+| "8" | Thermostat ON, Heating Force OFF | Turn on thermostat but heating is in force idle-mode
+| "9" | Thermostat ON, Cooling Force OFF | Turn on thermostat but cooling is in force idle-mode
 
 Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -176,10 +179,10 @@ accessory object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "m" | 10.00 | **Set minimum temperature to 10ºC (_default_)**
+| "m" | 10.00 | **Set minimum temperature to 10°C (_default_)**
 | | -∞ < 0.00 > +∞ | Minimum temperature allowed
 
-This option is used to set the minimum temperature in ºC you can set. The
+This option is used to set the minimum temperature in °C you can set. The
 value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 
 # Maximum Temperature
@@ -189,10 +192,10 @@ accessory object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "x" | 38.00 | **Set maximum temperature to 38ºC (_default_)**
+| "x" | 38.00 | **Set maximum temperature to 38°C (_default_)**
 | | -∞ < 0.00 > +∞ | Maximum temperature allowed
 
-This option is used to set the maximum temperature in ºC you can set. The
+This option is used to set the maximum temperature in °C you can set. The
 value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 
 # Deadband Temperature
@@ -202,10 +205,10 @@ accessory object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "d" | 0.00 | **Set temperature deadband to 0ºC (_default_)**
-| | -∞ < 0.00 > +∞ | Temperature deadband allowed
+| "d" | 0.00 | **Set temperature deadband to 0°C (_default_)**
+| | 0.00 > +∞ | Temperature deadband allowed
 
-The `"d"` option is used to set the temperature deadband in ºC  to adjust how
+The `"d"` option is used to set the temperature deadband in °C to adjust how
 thermostat works. The value is a floating point variable accurate to 2 decimal
 places e.g. 10.04.
 
@@ -213,10 +216,10 @@ A thermostat deadband (or hysteresis) is designed to lag the inputs
 from the environment for the purposes of saving you energy and saving your
 air conditioner or furnace wear and tear from turning on and off frequently.
 
-Setting a deadband of 3ºC (`"d": 3.00`) results in the thermostat requiring the
-temperature to change by at least 3ºC before changing state again i.e. If the
-maximum temperature is set to 22ºC then once the room reaches this temperature
-it must fall to a temperature of 19ºC before switching the heater back on again.
+Setting a deadband of 3°C (`"d": 3.0`) results in the thermostat requiring the
+temperature to change by at least 3°C before changing state again i.e. If the
+maximum temperature is set to 22°C then once the room reaches this temperature
+it must fall to a temperature of 19°C before switching the heater back on again.
 
 # Accessory Notifications
 
@@ -252,8 +255,8 @@ The supported list is:
 |:------:|:-----|
 | "f0" | Thermostat `OFF`
 | "f1" | Thermostat `ON`
-| "f3" | Change target temperature by +0.5ºC
-| "f4" | Change target temperature by -0.5ºC
+| "f3" | Change target temperature by +0.5°C
+| "f4" | Change target temperature by -0.5°C
 | "f5" | Cooler mode `ON`
 | "f6" | Heater mode `ON`
 | "f7" | Auto mode `ON`
