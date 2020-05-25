@@ -14,13 +14,13 @@ The path will be something like /path/to/esp-open-sdk/xtensa-lx106-elf/bin.
 3. Build:
 
     ```shell
-    make -C devices/RavenCore all
+    make -C devices/HAA all
     ```
 
     or
 
     ```shell
-    make -C devices/HAA all
+    make -C devices/RavenCore all
     ```
 
 4. Set ESPPORT environment variable pointing to USB device your ESP8266 is
@@ -33,13 +33,13 @@ attached to (assuming your device is at /dev/ttyUSB0):
 5. Upload firmware to ESP and then run it:
 
     ```shell
-    make -C devices/RavenCore test
+    make -C devices/HAA test
     ```
 
     or
 
     ```shell
-    make -C devices/HAA test
+    make -C devices/RavenCore test
     ```
 
 Others:
@@ -47,23 +47,23 @@ Others:
 * Flash firmware:
 
     ```shell
-    make -C devices/RavenCore flash
+    make -C devices/HAA flash
     ```
 
 * Show UART output of connected device (Same as capture log):
 
     ```shell
-    make -C devices/RavenCore monitor
+    make -C devices/HAA monitor
     ```
 
 * Clean and build from scratch:
 
     ```shell
-    make -C devices/RavenCore rebuild
+    make -C devices/HAA rebuild
     ```
 
 * Erase flash:
 
     ```shell
-    make -C devices/RavenCore erase_flash
+    make -C devices/HAA erase_flash
     ```
