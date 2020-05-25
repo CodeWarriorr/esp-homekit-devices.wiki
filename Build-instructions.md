@@ -17,12 +17,6 @@ The path will be something like /path/to/esp-open-sdk/xtensa-lx106-elf/bin.
     make -C devices/HAA all
     ```
 
-    or
-
-    ```shell
-    make -C devices/RavenCore all
-    ```
-
 4. Set ESPPORT environment variable pointing to USB device your ESP8266 is
 attached to (assuming your device is at /dev/ttyUSB0):
 
@@ -34,12 +28,6 @@ attached to (assuming your device is at /dev/ttyUSB0):
 
     ```shell
     make -C devices/HAA test
-    ```
-
-    or
-
-    ```shell
-    make -C devices/RavenCore test
     ```
 
 Others:
