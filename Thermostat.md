@@ -63,18 +63,18 @@ The initial state has been set to "last state before restart" (`"s":5`).
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | All OFF | Turns off all components of the thermostat
-| "1" | Thermostat ON, Heating OFF | Turn on thermostat but heating is in idle-mode
-| "2" | Thermostat ON, Cooling OFF | Turn on thermostat but cooling is in idle-mode
-| "3" | Thermostat ON, Heating ON | Thermostat is active and heating
-| "4" | Thermostat ON, Cooling ON | Thermostat is active and cooling
-| "5" | Sensor Error | Action to perform when there is a sensor error
-| "6" | `"f3"` triggered | Change target temperature by +0.5°C
-| "7" | `"f4"` triggered | Change target temperature by -0.5°C
-| "8" | Thermostat ON, Heating Force OFF | Turn on thermostat but heating is in force idle-mode
-| "9" | Thermostat ON, Cooling Force OFF | Turn on thermostat but cooling is in force idle-mode
-| "8" | Thermostat ON, Heating Soft ON | Thermostat is active and heating in soft mode
-| "9" | Thermostat ON, Cooling Soft ON | Thermostat is active and cooling in soft mode
+| "0"  | All OFF | Turns off all components of the thermostat
+| "1"  | Thermostat ON, Heating OFF | Turn on thermostat but heating is in idle-mode
+| "2"  | Thermostat ON, Cooling OFF | Turn on thermostat but cooling is in idle-mode
+| "3"  | Thermostat ON, Heating ON | Thermostat is active and heating
+| "4"  | Thermostat ON, Cooling ON | Thermostat is active and cooling
+| "5"  | Sensor Error | Action to perform when there is a sensor error
+| "6"  | `"f3"` triggered | Change target temperature by +0.5°C
+| "7"  | `"f4"` triggered | Change target temperature by -0.5°C
+| "8"  | Thermostat ON, Heating Force OFF | Turn on thermostat but heating is in force idle-mode
+| "9"  | Thermostat ON, Cooling Force OFF | Turn on thermostat but cooling is in force idle-mode
+| "10" | Thermostat ON, Heating Soft ON | Thermostat is active and heating in soft mode
+| "11" | Thermostat ON, Cooling Soft ON | Thermostat is active and cooling in soft mode
 
 Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
