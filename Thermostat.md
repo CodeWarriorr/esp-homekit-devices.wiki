@@ -25,6 +25,7 @@ The following configuration is available for thermostats:
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
 | [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
+| [Deadband Temperature Soft On](#Deadband-Temperature-Force-Idle) | "ds" | Deadband/Hysteresis of thermostat to exec Soft On Actions
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -72,6 +73,8 @@ The initial state has been set to "last state before restart" (`"s":5`).
 | "7" | `"f4"` triggered | Change target temperature by -0.5°C
 | "8" | Thermostat ON, Heating Force OFF | Turn on thermostat but heating is in force idle-mode
 | "9" | Thermostat ON, Cooling Force OFF | Turn on thermostat but cooling is in force idle-mode
+| "8" | Thermostat ON, Heating Soft ON | Thermostat is active and heating in soft mode
+| "9" | Thermostat ON, Cooling Soft ON | Thermostat is active and cooling in soft mode
 
 Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
