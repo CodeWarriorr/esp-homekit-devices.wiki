@@ -88,43 +88,72 @@ A variety of one-wire sensors are available and supported by HAA.
 <!-- markdownlint-disable MD013 -->
 | Key | Type | Device Type Support | Description |
 |:----:|:-----|:--------------------|-------------|
-| "n" | 1 | 22, 23 & 24 | DHT11 Temperature and humidity sensor
-| | 2 | 22, 23 & 24 | **DHT22 Type 1 (_default_) Temperature & humidity sensor**
-| | 3 | 22 | [DS18B20](https://sonoff.tech/product/accessories/ds18b20) Temperature sensor
-| | 4 | 22, 23 & 24 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301) Temperature and humidity sensor
-| | 5 | 22 | ADC NTC Thermistor
-| | 6 | 22 | ADC Custom thermistor
-| | 7 | 22 | ADC Inverted custom thermistor
+| "n" | 1 | 22, 23 & 24 | [DHT11](#DHT11-Sensor) Temperature and humidity sensor
+| | 2 | 22, 23 & 24 | **[DHT22](DHT22_sensor) Type 1 (_default_) Temperature & humidity sensor**
+| | 3 | 22 | [DS18B20](#DS18B20-Sensor) Temperature sensor
+| | 4 | 22, 23 & 24 | [Si7021](#Si7021-Sensor) Temperature and humidity sensor
+| | 5 | 22 | ADC NTC [Thermistor](#Thermistor-Sensor)
+| | 6 | 22 | ADC Custom [Thermistor](#Thermistor-Sensor)
+| | 7 | 22 | ADC PTC Custom [Thermistor](#Thermistor-Sensor)
 <!-- markdownlint-enable MD013 -->
 
-Sensor types 1 & 3 can only be used with Device type 22 (`Temperature Sensor`),
-but sensor types 2 & 4 can be used with any Device type as they contain both
+Sensor type 3 can only be used with device type 22 (`Temperature Sensor`),
+but sensor types 1, 2 & 4 can be used with any device type as they contain both
 a temperature sensor and a humidity sensor.
+
+## DHT11 Sensor
+
+Datasheet: [DHT11](https://www.electronicoscaldas.com/datasheet/DHT11_Aosong.pdf)
+
+The DHT11 sensor is a good value temperature & humidity sensor giving a ±2ºC
+temperature accuracy and a ±5%RH humidity accuracy. It is one of the most common
+sensors used in Smart Devices.
+
+## DHT22 Sensor
+
+Datasheet: [DHT22](https://kropochev.com/downloads/humidity/AM2301.pdf)
 
 The DHT22 sensor seems to be available in two forms; a new type branded as a
 Sonoff product and older types branded as ASAIR and other names.
-The older types should be configured as DHT22 Type 1 `"n": 2` and the newer Sonoff
-branded type should be configured as a DHT22 Type 2 `"n": 4`.
+The older types should be configured as DHT22 Type 1 `"n": 2` and the newer
+[Sonoff](https://sonoff.tech/product/accessories/am2301)
+branded type should be configured as a Si7021 `"n": 4`.
 
-The Sonoff Si7021 sensor chip is an I<sup>2</sup>C device. The Sonoff branded
-sensor has a Si7021 sensor and an 8-bit MCU combined. The MCU translates the
-I<sup>2</sup>C commands into a 1-bit interface suitable for one-wire communication.
+## DS18B20 Sensor
 
-## NOT SUPPORTED
+Datasheet: [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf)
 
-The Si7021 sensor contains an integrated resistive heating element that can be used
-to drive off condensation. The data sheet recommends enabling the heater when
-the humidity readings are >80% as above this the sensor readings can
+The DS18B20 sensor is capable of measuring temperatures from -55ºC to +125ºC
+(-67ºF to +257ºF) and has an accuracy of ±0.5ºC. It is available for [Sonoff](https://sonoff.tech/product/accessories/ds18b20)
+TH10/TH16 devices.
+
+## Si7021 Sensor
+
+Datasheet: [Si7021](https://www.silabs.com/documents/public/data-sheets/Si7021-A20.pdf)
+
+The Si7021 sensor chip is an I<sup>2</sup>C device.
+The [Sonoff](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) branded sensor has
+a Si7021 sensor and an 8-bit MCU combined.
+The MCU translates the I<sup>2</sup>C commands into a 1-bit interface suitable
+for one-wire communication.
+
+**NOTE:** The Si7021 sensor contains an integrated resistive heating element that
+can be used to drive off condensation. The data sheet recommends enabling the
+heater when the humidity readings are >80% as above this the sensor readings can
 become unreliable. This feature is not currently supported.
 
 Bear this in mind if you are intending to use this sensor outdoors.
 
-## Sensor Type Datasheets
+## Thermistor Sensor
 
-* [DHT11](https://www.electronicoscaldas.com/datasheet/DHT11_Aosong.pdf)
-* [DHT22](https://kropochev.com/downloads/humidity/AM2301.pdf)
-* [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf)
-* [Si7021](https://www.silabs.com/documents/public/data-sheets/Si7021-A20.pdf)
+Thermistors (thermal resistors) are temperature dependent variable resistors.
+There are two types of thermistors, Positive Temperature Coefficient (PTC)
+`"n":7` and Negative Temperature Coefficient (NTC) `"n":5`.
+When the temperature increases, PTC thermistor resistance will increase and
+NTC thermistor resistance will decrease.
+They exhibit the opposite response when the temperature decreases.
+
+<!-- TODO: Get details from Jose on what thermistors are supported -->
 
 # Sensor Polling Time
 

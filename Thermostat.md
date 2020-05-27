@@ -97,18 +97,6 @@ Sensor type is defined by the `"n"` key contained within the accessory object.
 
 A variety of one-wire sensors are available and supported by HAA.
 
-<!-- markdownlint-disable MD013 -->
-| Key | Type | Description |
-|:----:|:-----|:------------|
-| "n" | 1 | DHT11
-| | 2 | **DHT22 (_default_)**
-| | 3 | [DS18B20](https://sonoff.tech/product/accessories/ds18b20)
-| | 4 | [Si7021](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) and [DHT22 Type 2](https://sonoff.tech/product/accessories/am2301)
-| | 5 | ADC NTC Thermistor
-| | 6 | ADC Custom thermistor
-| | 7 | ADC Inverted custom thermistor
-<!-- markdownlint-enable MD013 -->
-
 Refer to [Sensor Type](Temperature-and-Humidity-Sensors#Sensor-Type) for
 details of the sensors that are supported.
 
