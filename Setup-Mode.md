@@ -8,12 +8,13 @@ discoverable by your device**
 
 This mode is used to configure the device and you can perform the following:
 
-- [Change WiFi settings](#change-WiFi-network)
-- [Input / Edit JSON configuration string](#Inputting-Configuration)
 - [Reset HomeKit ID](#Reset-HomeKit-ID)
 - [Remove WiFi Settings](#Remove-WiFi-Settings)
-- [Request an OTA update](#Request-OTA-Update)
-- [Configure automatic OTA updates](#Automatic-OTA-Updates)
+- [Update all now](#Update-all-now)
+- [Auto OTA Updates](#Auto-OTA-Updates)
+- [Change WiFi Network](#Change-WiFi-Network)
+- [Input / Edit JSON configuration string](#Inputting-Configuration)
+- [Custom server for updates](#Custom-server-for-updates)
 
 _**NOTE: If an invalid JSON string or no JSON string is detected during boot,
 the device will enter setup mode automatically.**_
@@ -44,7 +45,7 @@ e.g. `http://192.168.1.45` or `http://HAA-123BC7` (Note: some routers may
 require you to use the .local domain <http://HAA-123CB7.local> or if you have
 set your local domain then use this instead).
 
-The [OTA Update](#Request-OTA-Update) & [Auto OTA Updates](#Automatic-OTA-Updates)
+The [Update all now](#Update-all-now) & [Auto OTA Updates](#Auto-OTA-Updates)
 options are only valid if you installed the initial firmware using the
 [OTA method](Installation#Installation-with-OTA).
 
@@ -112,14 +113,14 @@ The device will remove any previously stored SSID and password then reboot.
 As no WiFi settings will be available on reboot the device will immediately
 enter `Setup Mode`.
 
-# Request OTA Update
+# Update all now
 
 A manual request for an OTA update can be performed by enabling the `OTA Update`
 option and then clicking `Save`.
 The device will then check the configured OTA repository for an updated firmware,
 download it if available and then restart.
 
-# Automatic OTA Updates
+# Auto OTA Updates
 
 Enabling the `Auto OTA Updates` option causes the firmware to search for an OTA
 update from the configured OTA repository every time the setup mode is selected and
@@ -127,6 +128,30 @@ the setup webpage has not been loaded in a browser within 90 seconds.
 
 **NOTE: The search is only performed if the original firmware was installed
 using the OTA procedure.**
+
+# Custom server for updates
+
+By default a device flashed with the OTA version of HAA will retrieve its
+firmware updates from the [RavenSystem/haa](https://github.com/RavenSystem/haa)
+GitHub account.
+
+Since HAA OTA v3.0.0 the option has been available for the device to retrieve
+its firmware files from a web server of your choice (local or remote) instead of
+using the GitHub server.
+
+In order to use your own web server the `Custom server for updates` and `Port`
+fields need to be filled in with details of the URL to retrieve the files from.
+You also have the option of selecting a secure connection.
+
+When using either the [Update all now](#Update-all-now) & [Auto OTA Updates](#Auto-OTA-Updates)
+the device will attempt to retrieve its firmware updates from the custom server
+if specified or GitHub if these fields are left blank.
+
+Firmware can also be downgraded by placing an older copy of the files on your
+web server.
+
+**NOTE:** Since HHABoot v3.0.0 the firmware files must be signed and verified with
+a hardcoded public key.
 
 # Saving Changes
 
