@@ -77,6 +77,9 @@ Sensor GPIO is defined by the `"g"` key contained within the accessory object.
 Home Accessory Architect only supports one-wire temperature and humidity sensors.
 This is a mandatory option that specifies the GPIO the sensor is connected to.
 
+**NOTE:** When specifying a thermistor sensor type the value of `"g"` will be
+ignored.
+
 # Sensor Type
 
 Sensor type is defined by the `"n"` key contained within the accessory object.
@@ -91,8 +94,9 @@ A variety of one-wire sensors are available and supported by HAA.
 | | 3 | 22 | [DS18B20](#DS18B20-Sensor) Temperature sensor
 | | 4 | 22, 23 & 24 | [Si7021](#Si7021-Sensor) Temperature and humidity sensor
 | | 5 | 22 | ADC NTC [Thermistor](#Thermistor-Sensor)
-| | 6 | 22 | ADC Custom [Thermistor](#Thermistor-Sensor)
-| | 7 | 22 | ADC PTC Custom [Thermistor](#Thermistor-Sensor)
+| | 6 | 22 | ADC PTC [Thermistor](#Thermistor-Sensor)
+| | 7 | 22 | Raw ADC NTC [Thermistor](#Thermistor-Sensor)
+| | 8 | 22 | Raw ADC PTC [Thermistor](#Thermistor-Sensor)
 <!-- markdownlint-enable MD013 -->
 
 Sensor type 3 can only be used with device type 22 (`Temperature Sensor`),
@@ -145,13 +149,18 @@ Bear this in mind if you are intending to use this sensor outdoors.
 ## Thermistor Sensor
 
 Thermistors (thermal resistors) are temperature dependent variable resistors.
-There are two types of thermistors, Positive Temperature Coefficient (PTC)
-`"n":7` and Negative Temperature Coefficient (NTC) `"n":5`.
+There are two types of thermistors, Negative Temperature Coefficient (NTC)
+`"n":5` and Positive Temperature Coefficient (PTC) `"n":6`.
 When the temperature increases, PTC thermistor resistance will increase and
 NTC thermistor resistance will decrease.
 They exhibit the opposite response when the temperature decreases.
 
-<!-- TODO: Get details from Jose on what thermistors are supported -->
+HAA assumes the thermistor is connected to the ADC pin on the ESP8266 MCU.
+
+Sensor types 5 & 6 assume that the device is using a standard 10K Ohm thermistor
+and the temperature is calculated in ºC from the ADC value.
+Sensor types 7 & 8 return the raw ADC value (see note on [humidity offset](#Humidity-Offset))
+for a way to reduce the raw ADC value so that it can be viewed within HomeKit.
 
 # Sensor Polling Time
 
@@ -191,8 +200,6 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 Humidity offset is defined by the `"h"` key contained within the accessory
 object.
 
-**NOTE: This option is NOT available for device type 22**
-
 | Key | Value | Description |
 |:-----:|:----:|:------------|
 | "h" | 0.0 | **No offset is applied (_default_)**
@@ -204,6 +211,27 @@ option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
+
+**NOTE:** The humidity offset can be used with a temperature sensor (`"t":22`)
+in conjunction with thermistor types `"n":5`,`"n":6`,`"n":7` & `"n":8`.
+The temperature value will then be multiplied by the humidity offset value
+e.g.
+
+```json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 22,
+    "n": 8,
+    "h": 0.1,
+    "j": 10
+  }]
+}
+```
+
+In this example the raw ADC value returned from the PTC thermistor is multiplied
+by 0.1 before being returned to HomeKit. This can be used to overcome the maximum
+value a HomeKit temperature sensor can report i.e. 200ºC.
 
 # Wildcard Actions
 
