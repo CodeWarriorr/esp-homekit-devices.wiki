@@ -13,14 +13,12 @@ The following configuration is available for garage doors:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
 | [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -219,7 +217,3 @@ The supported list is:
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
-
-# Initial State
-
-The Initial State key is not supported by this accessory.
