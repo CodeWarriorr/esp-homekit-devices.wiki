@@ -13,7 +13,6 @@ The following configuration is available for stateless buttons:
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -75,7 +74,3 @@ The supported list is:
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
-
-# Initial State
-
-The Initial State key is not supported by this accessory.
