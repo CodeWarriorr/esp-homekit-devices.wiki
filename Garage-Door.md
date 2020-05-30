@@ -1,12 +1,12 @@
-A HomeKit Garage Door accessory. This can be used to manage your actual garage
+A HomeKit Garage Door accessory. This can be used to manage your garage
 door driver, or be a stand-alone fully working driver.
 
-If you don't use any sensor, or use only one, [Door Working Time](#Door-Working-Time)
+If you don't use a sensor, or use only one, [Door Working Time](#Door-Working-Time)
 will be used to determine door state.
 If you use both sensors (for open and close: `"f2"` to `"f5"`),
-[Door Working Time](#Door-Working-Time) will be used as security measure alerting
-like a obstruction is detected if door does not complete operation before working
-time expires.
+[Door Working Time](#Door-Working-Time) will be used as a security measure alerting
+when an obstruction is detected if the door does not complete operation before
+the working time expires.
 If you also define an [Obstruction Detection Time](#Obstruction-Detection-Time)
 then the sum of the Working Time and Obstruction Detection Time is used.
 
@@ -56,8 +56,8 @@ This is an example of a device used to control a garage door (`"t":40`).
 The door takes 18 seconds to open (`"d":18`).
 
 The four key actions are defined; Door is opened and receives closing order (`"0"`),
-Door is closed and receives opening order (`"2"`), Door is opening and receives
-closing order (`"2"`) & Door is closing and receives opening order (`"3"`).
+door is closed and receives opening order (`"2"`), door is opening and receives
+closing order (`"2"`) & door is closing and receives opening order (`"3"`).
 
 The door control is done using GPIO 12 and actions `"1"` & `"3"` are duplicates
 of actions `"0"` & `"2"` respectively (see
@@ -72,17 +72,17 @@ A garage door has a number of actions as documented below:
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | Door is opened and receives closing order |
-| "1" | Door is closed and receives opening order |
-| "2" | Door is opening and receives closing order |
-| "3" | Door is closing and receives opening order |
-| "4" | Sensor detects opened door |
-| "5" | Sensor detects closed door |
-| "6" | Sensor detects opening door |
-| "7" | Sensor detects closing door |
-| "8" | Obstruction removed |
-| "9" | Obstruction detected |
-| "10" | Emergency stop |
+| "0" | Close an open door | Handle request to open a closed door
+| "1" | Open a closed door | Handle request to close an open door
+| "2" | Close an opening door | Handle changing direction of opening action
+| "3" | Open a closing door | Handle changing direction of closing action
+| "4" | Opened door detected | Handle door has opened
+| "5" | Closed door detected | Handle door has closed
+| "6" | Opening door detected | Handle door opening
+| "7" | Closing door detected | Handle door closing
+| "8" | Obstruction removed | Handle the removal of an obstruction
+| "9" | Obstruction detected | Handle the detection of an obstruction
+| "10" | Emergency stop | Handle an emergency stop
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
