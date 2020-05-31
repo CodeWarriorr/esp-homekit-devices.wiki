@@ -25,7 +25,7 @@ The following configuration is available for thermostats:
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
 | [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
-| [Deadband Temperature Soft On](#Deadband-Temperature-Force-Idle) | "ds" | Deadband/Hysteresis of thermostat to exec Soft On Actions
+| [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of thermostat to exec Soft On Actions
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -203,14 +203,47 @@ The `"d"` option is used to set the temperature deadband in °C to adjust how
 thermostat works. The value is a floating point variable accurate to 2 decimal
 places e.g. 10.04.
 
+![Thermostat Deadband](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Thermostat_Deadband.svg)
+
 A thermostat deadband (or hysteresis) is designed to lag the inputs
 from the environment for the purposes of saving you energy and saving your
 air conditioner or furnace wear and tear from turning on and off frequently.
 
-Setting a deadband of 3°C (`"d": 3.0`) results in the thermostat requiring the
-temperature to change by at least 3°C before changing state again i.e. If the
-maximum temperature is set to 22°C then once the room reaches this temperature
-it must fall to a temperature of 19°C before switching the heater back on again.
+The deadband represents a temperature range around the automatic mode set point
+that is your “comfort zone”.
+For example, with a 4°C wide deadband (`"d": 4.0`) and a setpoint of 20°C,
+the deadband will be 18 - 22°C. This keeps the system from bouncing quickly
+between heating and cooling when in automatic mode.
+
+When temperatures fall within the deadband, neither heating nor cooling can occur.
+A larger deadband will have your system run more economically, while a smaller
+deadband will have your system hold the temperature closer to the setpoint and
+increase comfort. The deadband does not affect your thermostat’s operation when
+in HEAT or COOL modes.
+
+Example: If you have an 8ºC deadband and you set your desired temperature to 22ºC
+in AUTO mode, your heating set point will be 18º and your cooling set point will
+be 26ºC.
+
+# Deadband Temperature Force Idle
+
+Deadband temperature force idle is defined by the `"df"` key contained within the
+accessory object.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "df" | 0.00 | **Set temperature deadband to 0°C (_default_)**
+| | 0.00 > +∞ | Temperature deadband allowed
+
+# Deadband Temperature Soft On
+
+Deadband temperature soft on is defined by the `"ds"` key contained within the
+accessory object.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "ds" | 0.00 | **Set temperature deadband to 0°C (_default_)**
+| | 0.00 > +∞ | Temperature deadband allowed
 
 # Accessory Notifications
 
@@ -228,7 +261,6 @@ The list of notifications `"m"` supported by a thermostat are as follows:
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
 section for details of how to configure these notifications.
-<!-- TODO:: Add examples and descriptions of what these notification are -->
 
 # Digital Inputs
 
