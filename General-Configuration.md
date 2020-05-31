@@ -28,11 +28,30 @@ default values
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "o" | 0 | **Disable UART log output (_default_)**
-| | 1 | Enable UART log output
+| | 1 | Enable UART0 log output
+| | 2 | Enable UART1 log output
+| | 3 | Enable Network log output. View with `nc -kulnw0 45678`
+| | 4 | Enable UART0 & Network log output
+| | 5 | Enable UART1 & Network log output
 
-Enable / Disable UART log output for debug. Enabling log output is only useful
-if you have connected your PC serial port to the device UART. Leave this option
-as the default unless you are debugging a device.
+The new _Advanced Logger Library_ was implemented in HAA v2.4.0.
+This library provides additional options for outputting log information and
+supports the new UART configurations  added in v2.1.0. You can now choose to
+disable logs, output them to serial ports, the network, or both.
+
+If you are not intending to view or capture logs then it is recommended to
+leave the option as the default (`"o":0`) i.e. disable log output.
+
+Enabling log output is only useful if you need to see what the firmware is doing.
+
+When enabling serial port logging ensure that you have a terminal attached to
+the UART output. In order to view the output.
+
+If network logging is enabled then the log output can be captured and viewed
+using the following command on a macOS PC `nc -kulnw0 45678`.
+
+**NOTE:** If you are using firmware versions earlier than 2.4.0 only options
+`"o":0` & `"o":1` are available.
 
 ## Status LED
 
