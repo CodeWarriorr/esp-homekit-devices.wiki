@@ -25,6 +25,7 @@
     "libhal",
     "markdownlint",
     "screenlog",
+    "setpoint",
     "submodule",
     "togglations",
     "toolchain",
