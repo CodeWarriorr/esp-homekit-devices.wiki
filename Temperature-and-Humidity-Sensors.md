@@ -7,7 +7,7 @@ are grouped here.
 | 23 | Humidity Sensor
 | 24 | Temperature & Humidity Sensor
 
-The following configuration is available for garage doors:
+The following configuration is available for temperature and humidity sensors:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
@@ -21,8 +21,9 @@ The following configuration is available for garage doors:
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 <!-- markdownlint-enable MD013 -->
 
-# Example
+# Example 1
 
+<!-- spellchecker: disable -->
 ```json
 {
   "c": { "l": 13 },
@@ -41,6 +42,7 @@ The following configuration is available for garage doors:
   }]
 }
 ```
+<!-- spellchecker: enable -->
 
 This is an example of a Sonoff TH10 unit with a temperature & humidity sensor
 connected to GPIO 14 and an LED connected to GPIO 13 (`"l": 13`).
@@ -57,6 +59,32 @@ applied to the humidity sensor.
 **NOTE: The following options are not needed in this example as they are the
 default options but are included to make the example more readable:**
 `"t": 1`, `"v": 0` & `"j": 30`
+
+# Example 2
+
+<!-- spellchecker: disable -->
+<!-- markdownlint-disable MD013 -->
+```json
+{
+  "c": { "l": 13 },
+  "a": [{
+    "t": 22,
+    "n": 5,
+    "j": 10,
+    "y0": [{
+      "v": 30,
+      "r": 0,
+      "0": { "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "sensor,device=office value=30" }] }
+    }]
+  }]
+}
+```
+<!-- markdownlint-enable MD013 -->
+<!-- spellchecker: enable -->
+
+This is an example of a NTC Thermistor temperature sensor `"n":5`, that is polled
+every 10 seconds `"j":10` and sends an HTTP request to an Influxdb database when
+the sensor reading is >30ºC.
 
 # Actions
 
@@ -216,6 +244,8 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 in conjunction with thermistor types `"n":5`,`"n":6`,`"n":7` & `"n":8`.
 The temperature value will then be multiplied by the humidity offset value
 e.g.
+
+## Humidity Offset as ADC multiplier example
 
 ```json
 {
