@@ -14,6 +14,7 @@ keys available for that specific accessory type.
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
 | [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
 | [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [Delay after creation](#Delay-after-creation) | "cd" | Set delay after accessory creation
 | [Kill Switch](#Kill-Switch) | "k" | Kill switch options
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
@@ -354,6 +355,32 @@ the actions can be disabled by setting the `"xa"` key to 0.
 
 See the [TV Service](TV-Service) device for an example on why disabling actions is
 necessary.
+
+# Delay after creation
+
+This option was implemented in firmware version `2.4.5`
+<!-- FIXME: Remove this line after September 2020 -->
+
+The Delay after creation option is defined by the `"cd"` key within the
+accessory object.
+
+| Key | Default | Type | Description |
+|:----:|:------:|:-----|-------------|
+| "cd" | disabled| Float | Time in milliseconds to delay after creation
+
+By default an accessory is created within HAA and then the next accessory is
+immediately created.
+There are times when a delay is required after an accessory has been created in
+order to exec and free memory before the next accessory is created.
+
+When this is required the `"cd"` option can be used. Set it to a positive value
+in milliseconds and a delay of that time will occur once the accessory has been
+created.
+
+The option only needs to be added to an accessory if a delay is required. If it
+is not present then no delay will be executed.
+
+<!-- TODO: Add an example of where this is necessary -->
 
 # Kill Switch
 
