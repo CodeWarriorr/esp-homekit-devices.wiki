@@ -685,7 +685,7 @@ from the config to save device memory.
     {
       "t": 1,
       "0": { "r": [{ "g": 12, "v": 0 }] },
-      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }, { "k": 3, "v": 2 }] },
+      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }, { "k": 3, "v": 3 }] },
       "b": [{ "g": 0, "t": 1 }]
     },
     { "t": 1 },
@@ -697,8 +697,9 @@ from the config to save device memory.
 
 In this example we have added a couple of extra accessories and
 [accessory notifications](#Accessory-Notifications) to the second action `"1"`
-of the first accessory that sends a notification with value `1` to the third
-accessory in the list and also disables its secure kill switch.
+of the first accessory. A notification is sent with value `1` to the third
+accessory, causing the switch to turn on and the third accessory (outlet) has
+its secure kill switch enabled.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
@@ -836,17 +837,22 @@ accessory object.
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
 | [Accessory](#Target-Accessory-number) | "g" | none | integer | Accessory index
-| [Kill Switch](#Kill-Switch-Notification) | "k" | none | integer| Kill switch command
 | [Value](#Target-Accessory-Value ) | "v" | 0 | integer| Value of notification to send to accessory
+| [Kill Switch](#Kill-Switch-Notification) | "k" | none | integer| Kill switch command
 
-Accessory notifications are notifications to send to another accessory or kill
-switch when an action is invoked and are defined by the `"m"` option e.g. Send
-a notification to the 2nd accessory defined in the accessory
-array `{"m": [{"g": 2, "v": 1}]}` or enable the 2nd accessory secure kill
-switch `{"m": [{"k": 2, "v": 3}]}`
+Accessory notifications are notifications sent to another accessory within the
+device.
+Check each device type's **Accessory Notifications** section to see what
+notifications can be sent to it and the values that can be sent
+e.g. assuming a device has two accessories;
+a switch (`"t":1`) & a lock mechanism (`"t":4`) respectively.
+The following can be added to the switch accessory to request the lock accessory
+to unlock when the switch is pressed: `{"m": [{"g": 2, "v": 0}]}`
 
-Accessory notifications `"m"` contain a list of notifications to send e.g.
-`{"m": [{"g": 2, "v": 1}, {"k": 1, "v": 0}]}`.
+The accessory notification object is a list object and can contain multiple
+accessory notifications e.g.
+`{"m": [{"g": 2, "v": 1}, {"k": 1, "v": 3}]}`.
+
 If more than one notification is contained in the list then the notifications will
 be sent in the order they appear in the list.
 
