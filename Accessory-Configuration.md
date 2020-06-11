@@ -366,7 +366,7 @@ accessory object.
 
 | Key | Default | Type | Description |
 |:----:|:------:|:-----|-------------|
-| "cd" | disabled| Float | Time in milliseconds to delay after creation
+| "cd" | disabled| float | Time in milliseconds to delay after creation
 
 By default an accessory is created within HAA and then the next accessory is
 immediately created.
@@ -868,7 +868,7 @@ The target accessory value is the value to send as part of the notification.
 
 In the case of an accessory notification the value of the `"v"` option is
 determined by the accessory type and is defined
-in the details of each accessory, in the "**HomeKit Notifications**" section.
+in the details of each accessory, in the "**Accessory Notifications**" section.
 Check this section in each accessory to determine the valid values that can
 be used for accessories.
 

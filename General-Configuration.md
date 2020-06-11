@@ -218,7 +218,7 @@ with a long press button of 8 seconds (`"t": 5`)...
 | | 1 | **Enable HomeKit Server (_default_)**
 
 The `"h"` option allows you to completely disable the HomeKit server component
-of the device. Doing this will stop all HomeKit notifications and state changes
+of the device. Doing this will stop all Accessory Notifications and state changes
 being processed. You device will also no longer be seen and accessible from the
 HomeApp.
 
