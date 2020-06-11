@@ -27,7 +27,7 @@ default values
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "o" | 0 | **Disable UART log output (_default_)**
+| "o" | 0 | **Disable log output (_default_)**
 | | 1 | Enable UART0 log output
 | | 2 | Enable UART1 log output
 | | 3 | Enable Network log output. View with `nc -kulnw0 45678`
