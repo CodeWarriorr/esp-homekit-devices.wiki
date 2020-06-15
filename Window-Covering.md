@@ -14,13 +14,15 @@ The following configuration is available for window coverings:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
+| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Covering Type](#Covering-Type) | "w" | Type of covering
 | [Opening Time](#Opening-Time) | "o" | Time for accessory to completely open
 | [Closing Time](#Closing-Time) | "c" | Time for accessory to completely close
 | [Correction Value](#Correction-Value) | "f" | Non-linear correction value for
+| [Margin](#Margin) | "m" | Percentage margin to sync cover when fully open / close
 <!-- markdownlint-enable MD013 -->
 
 # Window Covering Example
@@ -137,6 +139,21 @@ as follows:
 
 This option specifies a percentage. It is an integer between 0 and 100.
 
+# Margin
+
+Margin is defined by the `"m"` key contained within the
+accessory object.
+
+| Key | Value | Description |
+|:----:|:-----:|:------------|
+| "m" | 15 | **Percentage margin (_default_)**
+|  | 1 - 100 | Integer value specifying percentage
+
+This option specifies the margin used to determine whether a cover is fully open
+or fully closed e.g. setting the margin to 10 results in the accessory stopping
+when it is closed 90% or more or when it is open 10% or less.
+It is an integer (no decimals) specifying the percentage.
+
 # Accessory Notifications
 
 The list of notifications `"m"` supported by a window covering are as follows:
@@ -176,6 +193,13 @@ The supported list is:
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
 
+# Execution of Actions on Boot
+
+Actions on Boot `"xa"` are supported by this accessory.
+
+See [Execution of Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot)
+for details on how to define this mandatory option.
+
 # Wildcard Actions
 
 Wildcard Actions `"y[n]"` are supported by this accessory.
@@ -190,4 +214,3 @@ e.g. `{"y0":[{"v": 20, "0"{...}}]}`
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
-
