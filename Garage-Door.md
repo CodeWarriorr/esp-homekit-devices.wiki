@@ -56,7 +56,7 @@ This is an example of a device used to control a garage door (`"t":40`).
 The door takes 18 seconds to open (`"d":18`).
 
 The four key actions are defined; Door is opened and receives closing order (`"0"`),
-door is closed and receives opening order (`"2"`), door is opening and receives
+door is closed and receives opening order (`"1"`), door is opening and receives
 closing order (`"2"`) & door is closing and receives opening order (`"3"`).
 
 The door control is done using GPIO 12 and actions `"1"` & `"3"` are duplicates
