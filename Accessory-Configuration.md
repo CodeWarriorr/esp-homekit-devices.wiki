@@ -41,7 +41,6 @@ A configuration file should have the following layout e.g.
       "b": [{ ... }]   <-- Digital I/O input definitions
       "l": [{ ... }]   <-- ICMP Ping input definitions
       "s": 5           <-- Initial State definition
-      "k": 0           <-- Kill Switch definition
       "f0": [{ ... }]  <-- State Inputs definitions
       "g0": [{ ... }]  <-- Status Inputs definitions
       "q0": [{ ... }]  <-- ICMP Ping status definitions
@@ -383,6 +382,7 @@ is not present then no delay will be executed.
 <!-- TODO: Add an example of where this is necessary -->
 
 # Kill Switch
+**REMOVED. See:** https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0
 
 Kill Switch is defined by the `"k"` key contained within the accessory object.
 
