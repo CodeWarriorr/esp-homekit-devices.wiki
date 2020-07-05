@@ -1039,7 +1039,7 @@ accessory object.
 | Frequency | "x" | 38 | integer | Frequency of IR marks, in KHz
 | Protocol | "p" | none | string | IR Protocol to use for the action
 | Repeats | "r" | 1 | integer | The number of times the IR command code will be repeated
-| Inter-Repeat-Delay | "d" | 100 milliseconds | integer | Custom delay between repeats in microseconds
+| Inter-Repeat-Delay | "d" | 100 | integer | Custom delay between repeats in milliseconds
 | Command | "c" | none | string | The IR command code to transmit
 | Raw Code | "w" | none | string | The raw IR code in HAA format to transmit
 
@@ -1061,7 +1061,7 @@ receiving device is able to capture the code e.g. to turn on some Panasonic TVs,
 the same code must be sent 5 times.
 
 The Inter-Repeat-Delay `"d"` defines the delay between repeats in milliseconds
-when `Repeats` are greater than 1. Valid values are from 0 to 65535. If none is
+when `Repeats` are greater than 1. Valid values are from 1 to 65535. If none is
 declared, default value will be 100 milliseconds.
 
 The Command `"c"` defines the actual command code to be transmitted.
