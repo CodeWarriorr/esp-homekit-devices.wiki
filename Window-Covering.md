@@ -135,7 +135,7 @@ non-linear correction value.
 When a correction value is provided the position of the accessory is calculated
 as follows:
 
-`realPosition = coverPosition / (1 + ((100 - coverPosition) * correctionValue * 0.0002))`
+`HomeKit Position = motorPosition / (1 + ((100 - motorPosition) * correctionValue * 0.0002))`
 
 This option specifies a percentage. It is an integer between 0 and 100.
 
