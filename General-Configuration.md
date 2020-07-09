@@ -326,10 +326,16 @@ The `"p"` option allows you to define the default IR protocol.
 This protocol will be used by any IR Code Actions unless the action specifies
 an alternate protocol using the `"p"` option in the action object.
 
+| Protocol | Setting |
+|----------|---------|
+| 2 bits | `"p":"HHHH00001111FF"` |
+| 4 bits | `"p":"HHHH0000111122223333FF"` |
+| 6 bits | `"p":"HHHH000011112222333344445555FF"` |
+
 Refer to the [IR Code Actions](Accessory-Configuration#Send-IR-Code-Actions) section
 in the Accessory Configuration details for information on defining IR code actions.
 
-Refer to the [Using Infra-red in HAA](TBD) for details on defining the protocol
+Refer to the [Using Infra-red in HAA](HAA-Infra-Red) for details on defining the protocol
 and protocol codes.
 
 ## UART Configuration
