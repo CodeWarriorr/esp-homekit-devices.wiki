@@ -25,7 +25,7 @@
 ||||||Menu|`AbAaAaAbBaAaAaAaAaAaAaAaAaBbBbBbAa`|
 ||||||Source|`AbAaAaCcAaAaAaAaAaAaAaAaAaBaAaAbAaAa`|
 ||||||Last|`AbAaAaCcAaAaAaAaAaAaAaAaAaAaAaBbBb`|
-|**Samsung**|**TV**|**AA59-00622A**|38KHz|`"J(J(AcAcAcDFAc"` [Source](http://elektrolab.wz.cz/katalog/samsung_protocol.pdf)|On/Off|`CeCfAfAaF`|
+|**Samsung**|**TV**|**AA59-00622A**|38KHz|`J(J(AcAcAcDFAc` [Source](http://elektrolab.wz.cz/katalog/samsung_protocol.pdf)|On/Off|`CeCfAfAaF`|
 ||||||Volume +|`CeCeChE`|
 ||||||Volume -|`CeCeBaAfAaD`|
 ||||||Mute|`CeCeDhD`|
