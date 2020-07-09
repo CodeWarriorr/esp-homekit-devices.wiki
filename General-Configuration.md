@@ -12,6 +12,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
 | [Log output](#Log-output) | "o" | 0 | integer | UART log output
 | [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
+| [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
@@ -281,6 +282,24 @@ This option enables you to configure the period between pings being transmitted
 by an accessory that determine actions to take or statuses to set.
 
 The value is a float and so fractions of a second can be specified e.g. `"pt": 0.5`
+
+## Ping Gateway Watchdog
+
+_This option was implemented in firmware version `2.5.0`_
+<!-- FIXME: Remove this line after September 2020 -->
+
+| Key | Default | Type | Description |
+|:---:|:-------:|:----:| ----------- |
+| "w" | disabled | integer | Number of consecutive ping failures before reconnection
+
+When this option is added to the general configuration the device will monitor
+the network by performing an ICMP ping to the gateway every second.
+If the configurable number of consecutive ping failures occur then the device
+will start the connection process again.
+This feature is disabled by default.
+
+**NOTE:** If a value of 0 is used (`"w":0`) then the device will attempt to
+reconnect after the first ping failure.
 
 ## Infra-red Configuration
 
