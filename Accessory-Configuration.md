@@ -972,6 +972,31 @@ The content `"c"` is a string and can be any valid content.
 
 **NOTE:** Any content returned by an HTTP/TCP Send Request is ignored by the device.
 
+### Content String Enrichment
+
+_First introduced in firmware version `2.5.1`_
+<!-- FIXME: Remove this line after August 2020 -->
+
+If the string contains the _magic_ expression `#HAA@aacc` then the expression
+will be replaced by the characteristic `cc` value from the accessory `aa` e.g.
+`#HAA@0100` will be replaced with the value held by characteristic `0` from
+accessory `1`.
+
+If the accessory value `00` is used then the characteristic value is read from
+the actual accessory containing the HTTP Request Action.
+
+The _magic_ expression can be used as many times as needed in the same content
+string.
+
+The actual characteristic value entered in to the content string is dependent
+on its type:
+
+| Type | Content string substitution |
+|------|-----------------------------|
+| bool | 0 and 1 will be used for false and true values |
+| integer | An integer number, without decimals e.g. 87 or -143 |
+| float | A number with 2 decimals e.g. 24.52 |
+
 <!-- markdownlint-disable MD001 -->
 ### Send HTTP/TCP Request Example 1
 <!-- markdownlint-enable MD001 -->
@@ -1000,26 +1025,26 @@ port of 80 `"p":80`. No content is required `"c"` as we are using a GET.
 <!-- markdownlint-enable MD001 -->
 
 In this example you want to send a time series event to an influxDB database to
-record when an action occurs and what that action was e.g.
+record the current temperature and humidity readings every time the sensor
+values are read e.g.
 
 <!-- markdownlint-disable MD013 -->
-```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'switch,device=laptop value=0'```
+```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'sensor,location=office temperature=20.23,humidity=38.00'```
 
 <!-- spellchecker: disable -->
 ``` json
 {
   "c": { "l": 13 },
   "a": [{
-    "t": 1,
-    "0": {
-      "r": [{ "g": 12, "v": 0 }],
-      "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "switch,device=laptop value=0" }]
-    },
-    "1": {
-      "r": [{ "g": 12, "v": 1 }],
-      "h": [{ "h": "influxdb.lan", "p": 8086, "m": 2, "u": "write?db=haadb", "c": "switch,device=laptop value=1" }]
-    },
-    "b": [{ "g": 0, "t": 1 }]
+    "t":24,
+    "g":14,
+    "n":4,
+    "j":30,
+    "y0": [{
+      "v": 0,
+      "r": 1,
+      "0": { "h": [{ "h": "dixnas1.lan", "p": 8086, "m": 2, "u": "write?db=testdb", "c": "sensor,location=office temperature=#HAA@0000,humidity=#HAA@0001" }] }
+    }]
   }]
 }
 ```
