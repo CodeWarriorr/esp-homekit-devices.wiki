@@ -24,20 +24,26 @@ The following configuration is available for thermostats:
 
 ```json
 {
-  "c": {
-    "b": [{ "g": 0, "t": 5 }]
-  },
+  "c": { "l": 13, "b": [{ "g": 0, "t": 5 }] },
   "a": [{
     "t": 20,
-    "f0": [{ "g": 0, "t": 1 }],
-    "f1": [{ "g": 0, "t": 2 }],
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "b": [{ "g": 0, "t": 1 }],
+    "s": 0,
+    "w": 1,
+    "d": 80
   }]
 }
 ```
 
-This is an example of a water valve... ???
-
-<!-- TODO:: Add a specific water valve example -->
+The above example defines a Water Valve.
+The valve switch is controlled using GPIO 12 and the valve can be manually turned
+on and off using a single press button connected to
+GPIO 0 (`"b": [{ "g": 0, "t": 1 }]`).
+The valve is of type "Sprinkler" (`"w": 1`) and
+the maximum use time has been set to 80 seconds (`"d": 80`).
+The initial state on power up is set to "Off" (`"s": 0`)
 
 # Actions
 
