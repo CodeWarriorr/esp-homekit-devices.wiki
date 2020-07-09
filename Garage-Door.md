@@ -46,7 +46,7 @@ The following configuration is available for garage doors:
     "2":{"r":[{"g":12,"i":1.5},{"g":12,"v":1,"i":0.5},{"g":12,"v":1,"i":2}]},
     "3":{"a":2},
     "f3":[{"g":14,"t":0}],
-    "f4":[{"g":14}]
+    "f4":[{"g":14,"t":1}]
   }]
 }
 ```
@@ -63,8 +63,9 @@ The door control is done using GPIO 12 and actions `"1"` & `"3"` are duplicates
 of actions `"0"` & `"2"` respectively (see
 [Copy Action](Accessory-Configuration#Copy-Actions)).
 
-When the door is fully closed `"f3"` is triggered and then the door is fully
-open `"f4"` is triggered. GPIO 14 is used to indicate this state.
+GPIO 14 indicates the the closed state of the door i.e. when the door is
+fully closed `"f3"` is triggered. When the door begins to open `"f4"` is
+triggered indicating, via GPIO 14 that the door is no longer closed.
 
 # Actions
 
