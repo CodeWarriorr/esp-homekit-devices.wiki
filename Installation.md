@@ -93,6 +93,7 @@ supported by their respective authors. If you have any suggestion or issue,
 feel free to contact them in their GitHub repositories.
 - [Official Flash Tools for MS Windows](https://www.espressif.com/en/support/download/other-tools)
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki/Flash-a-multipart-binary)
+- [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota/releases/latest)
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases/latest)
 
 # HomeKit setup
