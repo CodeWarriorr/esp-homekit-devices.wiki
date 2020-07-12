@@ -32,18 +32,18 @@ The following configuration is available for thermostats:
     "b": [{ "g": 0, "t": 1 }],
     "s": 0,
     "w": 1,
-    "d": 80
+    "d": 600
   }]
 }
 ```
 
-The above example defines a Water Valve.
+The above example defines a Sonoff SV controlling a Water Valve.
 The valve switch is controlled using GPIO 12 and the valve can be manually turned
 on and off using a single press button connected to
 GPIO 0 (`"b": [{ "g": 0, "t": 1 }]`).
 The valve is of type "Sprinkler" (`"w": 1`) and
-the maximum use time has been set to 80 seconds (`"d": 80`).
-The initial state on power up is set to "Off" (`"s": 0`)
+the maximum use time has been set to 10 minutes (`"d": 600`).
+The initial state on power up is set to "Off" (`"s": 0`).
 
 # Actions
 
