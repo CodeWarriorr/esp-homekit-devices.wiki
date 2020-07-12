@@ -6,6 +6,7 @@ behave. The list of keys that can be used in any accessory
 are contained below. Also check each specific accessory for details of other
 keys available for that specific accessory type.
 
+<!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
@@ -23,6 +24,7 @@ keys available for that specific accessory type.
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
+<!-- markdownlint-enable MD013 -->
 
 Each element of the array is made of an accessory type
 definition, a set of [actions](#Actions) to perform when digital inputs change
@@ -383,7 +385,8 @@ is not present then no delay will be executed.
 
 <!-- FIXME: Remove Kill Switch text after October 2020 -->
 # ~~Kill Switch~~
-**REMOVED. See:** https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0
+
+**REMOVED. See:** <https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0>
 
 ~~Kill Switch is defined by the `"k"` key contained within the accessory object.~~
 
@@ -903,7 +906,7 @@ work.
 **NOTE:** An accessory can always be managed with a HomeKit client and
 automations will work.
 
-#### Example
+#### Accessory Notification Example
 
 ``` json
 {
@@ -921,12 +924,13 @@ automations will work.
 }
 ```
 
-In the above example a Homekit switch has been added that can change the internal
+In the above example a HomeKit switch has been added that can change the internal
 state of the the first accessory to be enabled `"0"` or disable `"1"`. Thus the
-outlet switch connected to GPIO `0` can be disabled using the Homekit client.
+outlet switch connected to GPIO `0` can be disabled using the HomeKit client.
 
 ### ~~Kill Switch Notification~~
-**REMOVED. See:** https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0
+
+**REMOVED. See:** <https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0>
 
 ~~The [target accessory value](#Target-Accessory-Value) for the kill switch
 notification defines which kill switch to address
@@ -1199,7 +1203,7 @@ are contained in the same `"u"` array.
 |:----:|:-----:|:---|
 | "d" | 0 - 65535 | Delay between each transmitted command
 
-### Example
+### UART Example
 
 ``` json
 {

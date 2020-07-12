@@ -335,8 +335,8 @@ an alternate protocol using the `"p"` option in the action object.
 Refer to the [IR Code Actions](Accessory-Configuration#Send-IR-Code-Actions) section
 in the Accessory Configuration details for information on defining IR code actions.
 
-Refer to the [Using Infra-red in HAA](HAA-Infra-Red) for details on defining the protocol
-and protocol codes.
+Refer to the [Using Infra-red in HAA](HAA-Infra-Red) for details on defining the
+protocol and protocol codes.
 
 ## UART Configuration
 
@@ -367,8 +367,8 @@ When UART0 is used, logs will be redirect to UART1 unless that is use also.
 
 In this example UART0 has been set up to communicate at 9600 baud, no parity
 and 0 stop bits.
+
 The UART will use GPIO lines 1 & 3 for communication.
-<!-- TODO: Document which line is receive and which is transmit -->
 
 ### UART Number
 
@@ -381,9 +381,9 @@ UART0 supports both receive and transmit, UART1 supports only transmit.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "n" | 0 | UART0, using GPIO 1 (_transmit_) & 3 (_receive_)
-| | 1 | UART1, using GPIO 2 (_transmit_)
-| | 2 | UART0, using GPIO 13 (_transmit_) & 15 (_receive_)
+| "n" | 0 | UART0, using GPIO 1 (_Tx_) & 3 (_Rx_)
+| | 1 | UART1, using GPIO 2 (_Tx_)
+| | 2 | UART0, using GPIO 13 (_Tx_) & 15 (_Rx_)
 
 ### Speed (Baudrate)
 
