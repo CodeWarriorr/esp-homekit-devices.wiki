@@ -15,7 +15,7 @@ keys available for that specific accessory type.
 | [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
 | [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 | [Delay after creation](#Delay-after-creation) | "cd" | Set delay after accessory creation
-| [Kill Switch](#Kill-Switch) | "k" | Kill switch options
+| [~~Kill Switch~~](#Kill-Switch) | ~~"k"~~ | ~~Kill switch options~~ **REMOVED IN 2.5.0**
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
 | [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
@@ -381,24 +381,25 @@ is not present then no delay will be executed.
 
 <!-- TODO: Add an example of where this is necessary -->
 
-# Kill Switch
+<!-- FIXME: Remove Kill Switch text after October 2020 -->
+# ~~Kill Switch~~
 **REMOVED. See:** https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0
 
-Kill Switch is defined by the `"k"` key contained within the accessory object.
+~~Kill Switch is defined by the `"k"` key contained within the accessory object.~~
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description
 |:----:|:-----:|:---
-| "k" | 0 | **No kill switch for this device / accessory (_default_)**
-| | 1 | Secure Switch: Accessory only works when this switch is turned on. Automations will not work.
-| | 2 | Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.
-| | 3 | Secure Switch and Kids Switch.
+| ~~"k"~~ | ~~0~~ | ~~**No kill switch for this device / accessory (_default_)**~~
+| | ~~1~~ | ~~Secure Switch: Accessory only works when this switch is turned on. Automations will not work.~~
+| | ~~2~~ | ~~Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.~~
+| | ~~3~~ | ~~Secure Switch and Kids Switch.~~
 <!-- markdownlint-enable MD013 -->
 
-Creates simple HomeKit switch to enable or disable the attached accessory
+~~Creates simple HomeKit switch to enable or disable the attached accessory
 or a part of its functions e.g. `"k": 1` will create an additional switch
 within the HomeApp for this accessory. All actions of this accessory will then
-work when the _Kill Switch_ is enabled.
+work when the _Kill Switch_ is enabled.~~
 
 ``` json
 {
@@ -413,12 +414,12 @@ work when the _Kill Switch_ is enabled.
 }
 ```
 
-In this example a secure kill switch has been added to the first accessory. When
+~~In this example a secure kill switch has been added to the first accessory. When
 viewed in the HomeApp an extra switch will show up that can be used to disable
-operation of the accessory defined in this device.
+operation of the accessory defined in this device.~~
 
-**NOTE: Adding a kill switch will change the number of accessories associated
-with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**
+~~**NOTE: Adding a kill switch will change the number of accessories associated
+with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**~~
 
 ## Wildcard Actions
 
@@ -831,14 +832,18 @@ The time can be specified in hundredths of seconds.
 
 ## Accessory Notifications
 
+<!-- FIXME: Remove Kill Switch text after October 2020 -->
+
 Accessory notifications are defined by the `"m"` key array contained within an
 accessory object.
 
+<!-- markdownlint-disable MD013 -->
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
 | [Accessory](#Target-Accessory-number) | "g" | none | integer | Accessory index
-| [Value](#Target-Accessory-Value ) | "v" | 0 | integer| Value of notification to send to accessory
-| [Kill Switch](#Kill-Switch-Notification) | "k" | none | integer| Kill switch command
+| [Value](#Target-Accessory-Value ) | "v" | 0 | integer | Value of notification to send to accessory
+| [~~Kill Switch~~](#Kill-Switch-Notification) | ~~"k"~~ | ~~none~~ | ~~integer~~ | ~~Kill switch command~~
+<!-- markdownlint-enable MD013 -->
 
 Accessory notifications are notifications sent to another accessory within the
 device.
@@ -850,8 +855,7 @@ The following can be added to the switch accessory to request the lock accessory
 to unlock when the switch is pressed: `{"m": [{"g": 2, "v": 0}]}`
 
 The accessory notification object is a list object and can contain multiple
-accessory notifications e.g.
-`{"m": [{"g": 2, "v": 1}, {"k": 1, "v": 3}]}`.
+accessory notifications.
 
 If more than one notification is contained in the list then the notifications will
 be sent in the order they appear in the list.
@@ -878,24 +882,62 @@ in the details of each accessory, in the "**Accessory Notifications**" section.
 Check this section in each accessory to determine the valid values that can
 be used for accessories.
 
-In the case of a kill switch notification the value of the `"v"` option is
-determined by the [Kill Switch Notification](Kill-Switch-Notification) table.
+There are four values common across all accessories used to control the internal
+state of an accessory:
 
-### Kill Switch Notification
+| Value | Definition |
+|-------|-----------|
+| -10000 | Disable accessory |
+| -10001 | **Enable accessory (_default_)** |
+| -20000 | Disable physical controls |
+| -20001 | **Enable physical controls (_default_)** |
 
-[Kill Switch](#Kill-Switch) Notifications were introduced in firmware version `1.0.0`
-<!-- FIXME: Remove this line after August 2020 -->
+These internal values replace a feature present in pre `2.5.0` releases called
+**Kill Switches**. Each accessory can be disabled by setting its internal state
+to `-10001`. In this state no automations will work.
 
-The [target accessory value](#Target-Accessory-Value) for the kill switch
+An accessory can also have its physical controls disabled by setting
+its internal state to `-20001`. In this state no physical button/switches will
+work.
+
+**NOTE:** An accessory can always be managed with a HomeKit client and
+automations will work.
+
+#### Example
+
+``` json
+{
+  "c": {},
+  "a": [{
+    "t": 2,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "b": [{ "g": 0 }]
+  },{
+    "s":1,
+    "0":{"m":[{"g":1,"v":-10000}]},
+    "1":{"m":[{"g":1,"v":-10001}]}
+  }]
+}
+```
+
+In the above example a Homekit switch has been added that can change the internal
+state of the the first accessory to be enabled `"0"` or disable `"1"`. Thus the
+outlet switch connected to GPIO `0` can be disabled using the Homekit client.
+
+### ~~Kill Switch Notification~~
+**REMOVED. See:** https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0
+
+~~The [target accessory value](#Target-Accessory-Value) for the kill switch
 notification defines which kill switch to address
-and whether to enable or disable it.
+and whether to enable or disable it.~~
 
 | Value | Description
 |:-----:|:---
-| 0 | **Disable Kids switch (_default_)**
-| 1 | Enable Kids switch
-| 2 | Disable Secure switch
-| 3 | Enable Secure switch
+| ~~0~~ | ~~**Disable Kids switch (_default_)**~~
+| ~~1~~ | ~~Enable Kids switch~~
+| ~~2~~ | ~~Disable Secure switch~~
+| ~~3~~ | ~~Enable Secure switch~~
 
 ## System Actions
 
