@@ -3,6 +3,7 @@ A HomeKit Lock Mechanism.
 | Type | Device Type |
 |:----:|:------------|
 | 4 | Lock Mechanism
+| 44 | Double Lock Mechanism
 
 The following configuration is available for lock mechanisms:
 
@@ -10,7 +11,8 @@ The following configuration is available for lock mechanisms:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning first mechanism to previous state
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i2" | Time period before returning second mechanism to previous state (device type `44` only)
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -18,7 +20,7 @@ The following configuration is available for lock mechanisms:
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 <!-- markdownlint-enable MD013 -->
 
-# Example
+# Example of single lock mechanism
 
 ```json
 {
@@ -33,20 +35,59 @@ The following configuration is available for lock mechanisms:
 ```
 
 This is an example of a lock mechanism with an external push button (`"t":4`).
-The Inching Time of the accessory has bee set to 3 seconds (`"i":3`), causing the
+The inching time of the accessory is set to 3 seconds (`"i":3`), causing the
 accessory to automatically re-lock, 3 seconds after being unlocked.
 The lock mechanism is controlled using GPIO 4.
 The external push button is connected to GPIO 5. With no pull-up (`"p":0),
 inverted input (`"i":1`) and single press that is opposite to the default (`"t":0`).
 
+# Example of double lock mechanism
+
+```json
+{
+  "a":[{
+    "t":4,
+    "i":3,
+    "i2":10,
+    "0":{"r":[{"g":4,"v":1,"i":0.5}]},
+    "1":{"r":[{"g":4}]},
+    "2":{"r":[{"g":12,"v":1,"i":0.5}]},
+    "3":{"r":[{"g":12}]},
+  },{
+    "t":1,
+    "0": {"m": [{"g": 1, "v": 0}]},
+    "1": {"m": [{"g": 1, "v": 1}]}
+  },{
+    "t":1,
+    "0": {"m": [{"g": 1, "v": 2}]},
+    "1": {"m": [{"g": 1, "v": 3}]}
+  }]
+}
+```
+
+This is an example of a double lock mechanism (accessory `1`) controlled from
+two HomeKit switches (accessories `2` & `3`).
+The inching time of the first lock is set to 3 seconds (`"i":3`), causing the
+accessory to automatically re-lock, 3 seconds after being unlocked.
+The inching time of the second lock is set to 10 seconds (`"i2":10`), causing the
+second lock to automatically re-lock, 10 seconds after being unlocked.
+
+The first lock mechanism is controlled using GPIO 4 & the second is controlled by
+GPIO 12.
+
+Both lock mechanisms can be locked & unlocked by HomeKit switches (accessories
+`2` & `3`).
+
 # Actions
 
-A lock mechanism has two actions.
+A lock mechanism has the following actions.
 
-| Action | Press | Description |
+| Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | UNLOCK | **(_default_)**
-| "1" | LOCK |
+| "0" | UNLOCK | **Unlock the mechanism (_default_)**
+| "1" | LOCK | Lock the mechanism
+| "2" | UNLOCK | Unlock the second mechanism (device type `44` only)
+| "3" | LOCK | Lock the second mechanism (device type `44` only)
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -57,8 +98,10 @@ The list of notifications `"m"` supported by a lock mechanism are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0 | **Lock UNLOCK (_default_)**
-| 1 | Lock LOCK
+| "0" | UNLOCK | **Unlock the mechanism (_default_)**
+| "1" | LOCK | Lock the mechanism
+| "2" | UNLOCK | Unlock the second mechanism (device type `44` only)
+| "3" | LOCK | Lock the second mechanism (device type `44` only)
 
 Accessory notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to

@@ -22,6 +22,7 @@ one of the predefined types and then refer to the type specific information.
 | | 24 | [Temperature & Humidity Sensor](Temperature-and-Humidity-Sensors)
 | | 30 | [Lightbulb](Lightbulb)
 | | 40 | [Garage Door](Garage-Door)
+| | 44 | [Double Lock Mechanism](Lock-Mechanism)
 | | 45 | [Window Covering](Window-Covering)
 | | 60 | [TV Service](TV-Service)
 | | 65 | [Fan](Fan)
