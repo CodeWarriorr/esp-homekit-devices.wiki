@@ -112,8 +112,8 @@ To understand more about defining digital inputs refer to
 |:----:|:-----:|:---|
 | "f" | 10 | **Soft debounce (_default_)**
 
-The digital input filter `"f"` can be set to any integer value between 5 (soft)
-and 245 (hard) to avoid interference such as debounce from the input when a button
+The digital input filter `"f"` can be set to any integer value between 1 (soft)
+and 255 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
 **NOTE: The digital input filter value is used for all inputs defined in the JSON
