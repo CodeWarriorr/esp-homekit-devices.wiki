@@ -16,7 +16,7 @@ This section is optional, and default values will be used if you don't use it.
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1200 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
-| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 120 | integer | mDNS Time To Live value
+| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 240 | integer | mDNS Time To Live value
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
@@ -158,7 +158,7 @@ boot, the name will be `HAA-XXXXXX`.**
 | "q" | 1 to 65535 | **1000 Hz (_default_)**
 
 This option enables the setting of a custom PWM frequency in Hz. The value can
-be set from 1 to 65535. The default is 1000 Hz.
+be set from 1 to 65535. The default is 1200 Hz.
 
 A custom PWM frequency is predominantly used when controlling lighting. If you
 see sporadic flashes the you it may help to reduce the PWM frequency to 500
@@ -230,7 +230,7 @@ HomeApp.
 | "u" | 0 | **Disable Rest API (_default_)**
 | | 1 | Enable Rest API
 
-This option enables the use of third-party tools without an encrypted
+This option enables the use of HomeKit third-party tools without an encrypted
 connection or authentication.
 
 Enabling this is not recommended for security reasons, because your accessory
@@ -263,10 +263,10 @@ This option was implemented in firmware version `2.2.0`
 
 | Key | Default | Type | Description |
 |:---:|:-------:|:----:| ----------- |
-| "ttl" | 120 | integer | HomeKit mDNS Time To Live (TTL) value
+| "ttl" | 240 | integer | HomeKit mDNS Time To Live (TTL) value
 
 Configurable option to set the TTL value of the mDNS entry held for the device.
-Setting this to a very low value such as `"ttl":5` could be used as a workaround
+Setting this to a very low value such as `"ttl":10` could be used as a workaround
 for networks without mDNS support.
 
 ## Ping Action Period
