@@ -13,7 +13,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Log output](#Log-output) | "o" | 0 | integer | UART log output
 | [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
 | [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
-| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1000 | integer | Set a custom PWM frequency
+| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1200 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 120 | integer | mDNS Time To Live value
