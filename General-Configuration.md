@@ -5,7 +5,7 @@ This section is optional, and default values will be used if you don't use it.
 |--------|:----:|:------:|------| -----------
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | array | Inputs that can be used to enter setup mode
 | [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | integer | Digital input debounce filter
-| [HomeKit Server](#Enable-HomeKit-Server) | "h" | 0 | integer | Enable / Disable HomeKit Server
+| [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
