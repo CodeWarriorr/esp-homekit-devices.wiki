@@ -1041,7 +1041,7 @@ on its type:
 |------|-----------------------------|
 | bool | 0 and 1 will be used for false and true values |
 | integer | An integer number, without decimals e.g. 87 or -143 |
-| float | A number with 2 decimals e.g. 24.52 |
+| float | A number with 3 decimals e.g. 24.520 |
 
 <!-- markdownlint-disable MD001 -->
 ### Send HTTP/TCP Request Example 1
@@ -1075,7 +1075,7 @@ record the current temperature and humidity readings every time the sensor
 values are read e.g.
 
 <!-- markdownlint-disable MD013 -->
-```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'sensor,location=office temperature=20.23,humidity=38.00'```
+```curl -X POST 'http://influxdb.lan:8086/write?db=haadb' --data-binary 'sensor,location=office temperature=20.230,humidity=38.000'```
 
 <!-- spellchecker: disable -->
 ``` json
