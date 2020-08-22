@@ -173,7 +173,7 @@ Setup mode toggle count was introduced in firmware version `0.8.7`
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "z" | 8 | **Number of times I/O line needs to be toggled (_default_)**
-|  | 1 - 65535 | Integer value specifying number of togglations
+|  | 0 - 15 | Integer value specifying number of togglations
 <!-- markdownlint-enable MD013 -->
 
 One way to enter setup mode is to toggle the I/O line of one of the buttons
