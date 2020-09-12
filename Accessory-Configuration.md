@@ -202,7 +202,6 @@ type `"t": 1` is triggered (**_the default type_**)
 # ICMP Ping Inputs
 
 ICMP Ping inputs were introduced in firmware version `1.4.0`
-<!-- FIXME: Remove this line after August 2020 -->
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
@@ -368,7 +367,6 @@ Check each accessory for details on whether Initial State is supported.
 # Execution of Actions on Boot
 
 This option was implemented in firmware version `1.10.0`
-<!-- FIXME: Remove this line after September 2020 -->
 
 The Execution of Actions on Boot is defined by the `"xa"` key within the
 accessory object.
@@ -388,7 +386,6 @@ necessary.
 # Delay after creation
 
 This option was implemented in firmware version `2.4.5`
-<!-- FIXME: Remove this line after September 2020 -->
 
 The Delay after creation option is defined by the `"cd"` key within the
 accessory object.
@@ -457,7 +454,6 @@ with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-Hom
 Wildcard actions are defined by the `"y[n]"` key within an accessory object.
 
 Wildcard actions were introduced in firmware version `1.7.0`
-<!-- FIXME: Remove this line after August 2020 -->
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
@@ -603,7 +599,6 @@ details on how to define this option.
 ## Status Inputs
 
 Status Inputs were introduced in firmware version `1.8.0`
-<!-- FIXME: Remove this line after September 2020 -->
 
 Status Inputs are very similar to State Inputs, but differ in that they only
 set the internal state of an accessory. They do not trigger any actions.
@@ -975,9 +970,6 @@ and whether to enable or disable it.~~
 
 System actions are defined by the `"s"` key array within an accessory object.
 
-System actions were introduced in firmware version `0.8.7`
-<!-- FIXME: Remove this line after July 2020 -->
-
 | Key | Value | Description
 |:----:|:-----:|:---
 | "a" | 0 | Reboot the device
@@ -992,7 +984,6 @@ accessory action is invoked.
 ## Send HTTP Request Actions
 
 Send HTTP/TCP Request Actions were first introduced in firmware version `1.3.0`
-<!-- FIXME: Remove this line after August 2020 -->
 
 Send HTTP/TCP request actions are defined by the `"h"` key array within an
 accessory object.
@@ -1049,7 +1040,6 @@ The content `"c"` is a string and can be any valid content.
 ### Content String Enrichment
 
 _First introduced in firmware version `2.5.1`_
-<!-- FIXME: Remove this line after August 2020 -->
 
 If the string contains the _magic_ expression `#HAA@aacc` then the expression
 will be replaced by the characteristic `cc` value from the accessory `aa` e.g.
@@ -1128,7 +1118,6 @@ values are read e.g.
 ## Send IR Code Actions
 
 Send IR Code Actions were introduced in firmware version `1.5.0`
-<!-- FIXME: Remove this line after September 2020 -->
 
 Send IR Code actions are defined by the `"i"` key array within an
 accessory object.
@@ -1201,7 +1190,6 @@ IR TX LED connected to GPIO 2
 ## UART Actions
 
 UART Actions were introduced in firmware version `2.1.1`
-<!-- FIXME: Remove this line after September 2020 -->
 
 UART Actions are defined by the `"u"` key array within an
 accessory object.
