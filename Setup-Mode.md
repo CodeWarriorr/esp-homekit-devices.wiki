@@ -105,6 +105,13 @@ this procedure:
 4. Select `Save`
 5. Pair the device with your Home App again
 
+# Reset Settings
+
+You can remove all current settings and reformat the flash area where settings are
+stored by enabling the `Reset Settings` option and clicking `Save`.
+This option is useful if you are experiencing problems with upgrading TUYA or
+Mongoose installations.
+
 # Remove WiFi Settings
 
 You can remove any currently saved WiFi settings by enabling the
