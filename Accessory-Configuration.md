@@ -206,6 +206,7 @@ ICMP Ping inputs were introduced in firmware version `1.4.0`
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
+| "i" | 0 | integer | Ignore last ping status
 | "l" | none | object | Ping Digital Input
 | "p[n]" | none | object | Ping State Input
 | "q[n]" | none | object | Ping Status Input
@@ -235,6 +236,11 @@ host becomes responsive and then unresponsive again.
 
 The ping interval is fixed at 5 seconds and 3 failed responses need to occur
 consecutively before a response type of `0` occurs.
+
+## Ignore Ping Status
+
+Ignore the last status for the ping and always assign the status corresponding
+to it. Add "i": 1
 
 ## Target Host
 
