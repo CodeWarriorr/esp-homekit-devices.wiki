@@ -20,6 +20,7 @@
 [Lightbulb](Lightbulb)<br>
 [Lock Mechanism](Lock-Mechanism)<br>
 [Sensors](Sensors)<br>
+[Power Measure](Power-Measure)<br>
 [Stateless Button](Stateless-Button)<br>
 [Switches](Switches)<br>
 [Temperature & Humidity](Temperature-and-Humidity-Sensors)<br>
