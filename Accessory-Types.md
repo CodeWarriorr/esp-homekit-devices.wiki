@@ -26,6 +26,7 @@ one of the predefined types and then refer to the type specific information.
 | | 45 | [Window Covering](Window-Covering)
 | | 60 | [TV Service](TV-Service)
 | | 65 | [Fan](Fan)
+| | 75 - 82 | [Power Measure](Power-Measure)
 
 Click on the accessory type to get detailed information on the options supported
 by the accessory and examples of how to configure it.
