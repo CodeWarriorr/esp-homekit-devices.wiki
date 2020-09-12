@@ -19,6 +19,7 @@ The following configuration is available for temperature and humidity sensors:
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
 | [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
+| [Sensor Index](#DS18B20-Sensor) | "u" | Sensor to use when multiple sensors attached to same GPIO. **DS18B20 only**
 <!-- markdownlint-enable MD013 -->
 
 # Example 1
@@ -156,6 +157,24 @@ Datasheet: [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf)
 The DS18B20 sensor is capable of measuring temperatures from -55ºC to +125ºC
 (-67ºF to +257ºF) and has an accuracy of ±0.5ºC. It is available for [Sonoff](https://sonoff.tech/product/accessories/ds18b20)
 TH10/TH16 devices.
+
+Firmware version 3.0.0 introduced the ability to read multiple DS18B20 sensors
+when connected to the same GPIO. The `"u"` option is used to specify the sensor
+index.
+
+### Multiple DS18B20 Sensors Example
+
+Three DS18B20 sensors connected to GPIO 14:
+
+```json
+{
+  "a": [
+    {"t": 22, "g": 14, "n": 3},
+    {"t": 22, "g": 14 , "n": 3, "u": 2},
+    {"t": 22, "g": 14, "n": 3, "u": 3}
+  ]
+}
+```
 
 ## Si7021 Sensor
 
