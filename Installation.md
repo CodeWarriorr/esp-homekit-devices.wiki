@@ -25,7 +25,7 @@ your device:
     Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
 
 4. You must configure WiFi network, and you can configure your JSON string.
-**At this step, Some devices need additional power to work, and must be 
+**At this step, Some devices need additional power to work, and must be
 connected to mains instead USB adapter.**
 To configure WiFi settings, device generates its own WiFi in AP mode. You must
 connect to it in order to setup your WiFi network. Simply take your iOS device,
@@ -36,22 +36,22 @@ password.
 
 5. To finish initial setup, click Save button and wait about 7 minutes until
 process finish (While installation is working, device doesn't show anything,
-and buttons don't work). After that, LED turns on for a couple of seconds and, 
-if you configured a JSON string, you will be able to add your accessory to your 
+and buttons don't work). After that, LED turns on for a couple of seconds and,
+if you configured a JSON string, you will be able to add your accessory to your
 HomeKit ecosystem using Home App.
 
 **_Note:_** _If installation fails, you must start all process again from step 2._
 
-![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/OTA_config.jpeg)
+![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Initial_Setup_Mode_Page.jpg)
 
 # Installing from Tasmota
 
-You can install HAA OTA from Tasmota directly uploading [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin) 
+You can install HAA OTA from Tasmota directly uploading [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin)
 from its webUI. Once file is loaded, continue from step 4.
 
 # Using a custom server for OTA updates
 
-By default, HAA OTA uses GitHub servers to update firmware. If you want, you can 
+By default, HAA OTA uses GitHub servers to update firmware. If you want, you can
 run your own HTTP web server to store and apply HAA updates Over-The-Air.
 
 To do it, you must access to web UI Setup and set following info:
@@ -123,7 +123,7 @@ start HomeKit setup again (WiFi settings keep configured)._
 
 # Capture Logs
 
-If you want to see UART output to get logs, you can use `screen` command under macOS 
+If you want to see UART output to get logs, you can use `screen` command under macOS
 and GNU/Linux after connecting your device to computer (non 230VAC):
 
 If you only want to watch the output of the debug logs then use the following
