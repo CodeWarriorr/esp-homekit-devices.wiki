@@ -89,6 +89,14 @@ The third time the input state occurs accessory action `"0"` will be triggered e
 Digital input key `"b"` is an array object. Multiple GPIO inputs can be defined
 to cause accessory actions `"0"` & `"1"` to be triggered.
 
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "g" | none | integer | [Digital Input GPIO](#Digital-Input-GPIO)
+| "p" | 1 | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
+| "i" | 0 | integer | [Inverted Digital Input](#Inverted-Digital-Input)
+| "f" | 6 | integer | [Digital Input Filter](#Digital-Input-Filter)
+| "t" | 1 | integer | [Press Type](#Press-Type)
+
 ``` json
 {
   "c": {},
@@ -142,6 +150,19 @@ With some peripherals and hardware the actual GPIO signal may need to be inverte
 to ensure the correct action is performed when the GPIO changes state. This is
 normal for digital inputs that are active _low_.
 The `"i"` option can be used to invert / leave the input signal.
+
+## Digital Input Filter
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "f" | 6 | **Soft debounce (_default_)**
+
+The digital input filter `"f"` can be set to any integer value between 1 (soft)
+and 255 (hard) to avoid interference such as debounce from the input when a button
+pressed.
+
+**NOTE: The digital input filter value overrides the general option `"f"` when
+defined for an accessory.**
 
 ## Press Type
 
