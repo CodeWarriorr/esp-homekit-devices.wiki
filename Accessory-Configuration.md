@@ -22,6 +22,7 @@ keys available for that specific accessory type.
 | [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Change the status on ping result
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
+| [HomeKit Visibility](#HomeKit-Visibility) | "h" | Determines whether accessory is visible to HomeKit
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
 <!-- markdownlint-enable MD013 -->
@@ -1226,7 +1227,22 @@ To turn off the device the string _"48656c6c6f20576f726c64"_ must be sent to it.
 To turn on the device the string _"537769746368204f6666"_, followed by
 _"4e6f77"_ 100ms later.
 
+# HomeKit Visibility
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "h" | 1 | Determines accessory visibility to HomeKit (_default_)
+
+If this option is set to `0` the accessory will become invisible to HomeKit
+but will still function as an accessory.
+Its hardware will be fully functional, as well as its status. All actions will
+function as normal too.
+
+This option is applicable to **all** accessories.
+
 # Next
+
+blah blah
 
 Now you know all about Accessory Configuration it is time to discover
 [Accessory Types](Accessory-Types)
