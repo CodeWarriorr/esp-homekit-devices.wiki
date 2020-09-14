@@ -21,6 +21,8 @@ The sensor and power measurement are not related, and they work independently.
 | 81 | Filter Change Sensor with power measure
 | 82 | Motion Sensor with power measure
 
+The sensor options remain the same, but additional power measure options can
+also be used.
 Follow the details in [Sensors](Sensors) to define the sensor requirements.
 Below are details on how to setup and use the power measurement capabilities.
 
@@ -173,8 +175,8 @@ go about calibrating a sensor.
 Once calibrated the `"vf"`, `"vo"`, `"cf"`, `"co"`, `"pf"` & `"po"` options
 need to be set within the accessory definition.
 
-**NOTE:** Currently, only the _factor_ options need to be set. The _offset_ options are
-not required.
+**NOTE:** Currently, only the _factor_ options need to be set. The _offset_
+options are not required for the currently supported chip types.
 
 # Wildcard Actions
 

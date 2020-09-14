@@ -1246,7 +1246,8 @@ _"4e6f77"_ 100ms later.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "h" | 1 | Determines accessory visibility to HomeKit (_default_)
+| "h" | 0 | Accessory invisible to HomeKit
+|  | 1 | **Accessory visible to HomeKit (_default_)**
 
 If this option is set to `0` the accessory will become invisible to HomeKit
 but will still function as an accessory.
@@ -1256,8 +1257,6 @@ function as normal too.
 This option is applicable to **all** accessories.
 
 # Next
-
-blah blah
 
 Now you know all about Accessory Configuration it is time to discover
 [Accessory Types](Accessory-Types)
