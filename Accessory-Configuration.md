@@ -205,7 +205,6 @@ ICMP Ping inputs were introduced in firmware version `1.4.0`
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "i" | 0 | integer | Ignore last ping status
 | "l" | none | object | Ping Digital Input
 | "p[n]" | none | object | Ping State Input
 | "q[n]" | none | object | Ping Status Input
@@ -236,10 +235,39 @@ host becomes responsive and then unresponsive again.
 The ping interval is fixed at 5 seconds and 3 failed responses need to occur
 consecutively before a response type of `0` occurs.
 
-## Ignore Ping Status
+The following options are available as part of the `"p[n]"` and `"q[n]"` objects:
 
-Ignore the last status for the ping and always assign the status corresponding
-to it. Add "i": 1
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| "i" | 0 | integer | [Ping State Action](#Ping-State-Action)
+| "h" | none | string | [Target Host](#Target-Host)
+| "r" | 0 | integer | [Response Type](#Response-Type)
+
+## Ping State Action
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "i" | 0 | **Ping state action is relative (_default_)**
+| | 1 | Ping state action is absolute
+
+This option defines how the ping state action should behave based on the
+target response.
+The default value of `0` indicates that the action should be relative to the
+ping response. A ping response changing from non-response to response will
+cause the action to occur only when change occurs (assuming `"r":1`)
+e.g. If the action is to turn the lights off when the TV responds to a ping then
+the lights will go off the first time the TV ping responds.
+If the lights are subsequently turned back on while the TV is still on then no
+further actions will occur unless the TV ping response status changes.
+
+A value of `1` indicates the action should be absolute to the ping response.
+A ping response changing from non-response to response will always cause the
+action to occur (assuming `"r":1`) e.g. If the action is to turn
+the lights off when the TV responds to a ping then the lights will go out the
+first time the TV ping responds.
+If the lights are subsequently turned back on while the TV is still on then the
+next ping response from the TV will cause the action to re-occur and the lights
+to go back off.
 
 ## Target Host
 
@@ -293,6 +321,8 @@ down the ping no longer gets a response and the switch can turn off the power.
 
 In this example we have a Sonoff S20 that uses ping to turn on/off the lounge
 light when ever the TV is turned on and responds to a ping request.
+The lights will always follow the inverse state of the TV even if changed by an
+external action (`"i":1`).
 
 ``` json
 {
@@ -302,8 +332,8 @@ light when ever the TV is turned on and responds to a ping request.
     "0": { "r": [{ "g":12 }] },
     "1": { "r": [{ "g":12, "v":1 } ]},
     "b": [{ "g": 0 }],
-    "p0": [{ "h":"my-tv" }],
-    "p1": [{ "h":"my-tv", "r":0 }]
+    "p0": [{ "h":"my-tv", "i":1 }],
+    "p1": [{ "h":"my-tv", "i":1, "r":0 }]
   }]
 }
 ```
