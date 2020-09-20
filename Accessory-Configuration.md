@@ -16,7 +16,6 @@ keys available for that specific accessory type.
 | [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
 | [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 | [Delay after creation](#Delay-after-creation) | "cd" | Set delay after accessory creation
-| [~~Kill Switch~~](#Kill-Switch) | ~~"k"~~ | ~~Kill switch options~~ **REMOVED IN 2.5.0**
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
 | [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
@@ -114,8 +113,7 @@ GPIO pull-up resistor is enabled (`"p": 1`), the GPIO logic is not inverted
 (`"i": 0`) and the button is activated by a single press (`"t": 1`).
 
 **NOTE: The example above has entries for the default values. It is recommended
-these are omitted in an actual configuration as it will result in a smaller in
-size and use less memory.**
+these are omitted in an actual configuration to reduce memory usage.**
 
 These options are explained in more detail below.
 
@@ -438,46 +436,9 @@ is not present then no delay will be executed.
 
 <!-- TODO: Add an example of where this is necessary -->
 
-<!-- FIXME: Remove Kill Switch text after October 2020 -->
 # ~~Kill Switch~~
 
 **REMOVED. See:** <https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0>
-
-~~Kill Switch is defined by the `"k"` key contained within the accessory object.~~
-
-<!-- markdownlint-disable MD013 -->
-| Key | Value | Description
-|:----:|:-----:|:---
-| ~~"k"~~ | ~~0~~ | ~~**No kill switch for this device / accessory (_default_)**~~
-| | ~~1~~ | ~~Secure Switch: Accessory only works when this switch is turned on. Automations will not work.~~
-| | ~~2~~ | ~~Kids Switch: Physical button/switches only works when this switch is turned on. Accessory can be managed always with a HomeKit client and automations will work.~~
-| | ~~3~~ | ~~Secure Switch and Kids Switch.~~
-<!-- markdownlint-enable MD013 -->
-
-~~Creates simple HomeKit switch to enable or disable the attached accessory
-or a part of its functions e.g. `"k": 1` will create an additional switch
-within the HomeApp for this accessory. All actions of this accessory will then
-work when the _Kill Switch_ is enabled.~~
-
-``` json
-{
-  "c":{ "l":13 },
-  "a":[{
-    "t": 2,
-    "0": { "r": [{ "g": 12 }] },
-    "1": { "r": [{ "g": 12, "v": 1 }] },
-    "b": [{ "g": 0, "t": 1 }],
-    "k": 1
-  }]
-}
-```
-
-~~In this example a secure kill switch has been added to the first accessory. When
-viewed in the HomeApp an extra switch will show up that can be used to disable
-operation of the accessory defined in this device.~~
-
-~~**NOTE: Adding a kill switch will change the number of accessories associated
-with the device and you will need to [reset the HomeKit ID](Setup-Mode#Reset-HomeKit-ID)**~~
 
 ## Wildcard Actions
 
@@ -562,7 +523,7 @@ e.g. In a lock mechanism two separate GPIO inputs could be linked to buttons.
 One button will unlock the mechanism and one will lock it.
 Using state inputs linked to each of the buttons the mechanism can be locked
 or unlocked from each button (see [below](#State-Input-Example-1) for an
-example.
+example).
 
 State inputs are defined by an `"f[n]"` key contained within the accessory
 object. Where `[n]` is the unique identifier for the state input.
@@ -742,11 +703,11 @@ from the config to save device memory.
     {
       "t": 1,
       "0": { "r": [{ "g": 12, "v": 0 }] },
-      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }, { "k": 3, "v": 3 }] },
+      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }] },
       "b": [{ "g": 0, "t": 1 }]
     },
     { "t": 1 },
-    { "t": 2, "k": 1 }
+    { "t": 2 }
   ]
 }
 ```
@@ -755,8 +716,7 @@ from the config to save device memory.
 In this example we have added a couple of extra accessories and
 [accessory notifications](#Accessory-Notifications) to the second action `"1"`
 of the first accessory. A notification is sent with value `1` to the third
-accessory, causing the switch to turn on and the third accessory (outlet) has
-its secure kill switch enabled.
+accessory, causing the switch to turn on.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
@@ -888,8 +848,6 @@ The time can be specified in hundredths of seconds.
 
 ## Accessory Notifications
 
-<!-- FIXME: Remove Kill Switch text after October 2020 -->
-
 Accessory notifications are defined by the `"m"` key array contained within an
 accessory object.
 
@@ -898,7 +856,6 @@ accessory object.
 |--------|:----:|:------:|------| -----------
 | [Accessory](#Target-Accessory-number) | "g" | none | integer | Accessory index
 | [Value](#Target-Accessory-Value ) | "v" | 0 | integer | Value of notification to send to accessory
-| [~~Kill Switch~~](#Kill-Switch-Notification) | ~~"k"~~ | ~~none~~ | ~~integer~~ | ~~Kill switch command~~
 <!-- markdownlint-enable MD013 -->
 
 Accessory notifications are notifications sent to another accessory within the
@@ -925,7 +882,7 @@ object. The target accessory index number begins with `1` i.e. the first accesso
 in the top level accessories key `"a"`.
 
 If _n_ accessories are defined in the `"a"` object, then a value of `1` for `"g"`
-or `"k"` specifies the first accessory and a value of _`n`_ specifies the last
+specifies the first accessory and a value of _`n`_ specifies the last
 accessory.
 
 ### Target Accessory Value
@@ -984,17 +941,6 @@ outlet switch connected to GPIO `0` can be disabled using the HomeKit client.
 ### ~~Kill Switch Notification~~
 
 **REMOVED. See:** <https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAA_2.5.0>
-
-~~The [target accessory value](#Target-Accessory-Value) for the kill switch
-notification defines which kill switch to address
-and whether to enable or disable it.~~
-
-| Value | Description
-|:-----:|:---
-| ~~0~~ | ~~**Disable Kids switch (_default_)**~~
-| ~~1~~ | ~~Enable Kids switch~~
-| ~~2~~ | ~~Disable Secure switch~~
-| ~~3~~ | ~~Enable Secure switch~~
 
 ## System Actions
 
