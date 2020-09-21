@@ -494,7 +494,7 @@ Device categories available are:
 | 1 | Other
 | 2 | Bridge
 | 3 | Fan
-| 4 | Garage
+| 4 | Garage Door Openers
 | 5 | Lightbulb
 | 6 | Door Lock
 | 7 | Outlet
