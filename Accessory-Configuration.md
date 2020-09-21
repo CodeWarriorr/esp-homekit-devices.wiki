@@ -27,8 +27,8 @@ keys available for that specific accessory type.
 <!-- markdownlint-enable MD013 -->
 
 Each element of the array is made of an accessory type
-definition, a set of [actions](#Actions) to perform when digital inputs change
-state and the digital inputs that cause the actions to occur.
+definition, a set of [actions](#Actions) to perform when digital inputs
+change state and the digital inputs that cause the actions to occur.
 Multiple accessories can be defined for the same physical device.
 A configuration file should have the following layout e.g.
 

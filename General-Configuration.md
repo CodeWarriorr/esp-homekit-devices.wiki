@@ -22,7 +22,10 @@ This section is optional, and default values will be used if you don't use it.
 <!-- markdownlint-enable MD013 -->
 
 Each of the above configuration options are described below, along with their
-default values
+default values.
+
+Additional to the above list of configuration options a set of [Device Actions](#Device-Actions)
+can be configured to be taken when specific device events occur.
 
 ## Log Output
 
@@ -424,3 +427,50 @@ The following options are supported:
 | | 1 | 1 bit
 | | 2 | 1.5 bits
 | | 3 | 2 bits
+
+## Device Actions
+
+This option was implemented in firmware version `3.3.0`
+<!-- FIXME: Remove this line after November 2020 -->
+
+Certain actions can occur when specific events happen within the device. These
+actions are called Device Actions and are documented below.
+
+Available Device events are:
+
+<!-- markdownlint-disable MD013 -->
+| Event | Key | Description |
+|:----|:-----------:|:------------|
+| [Boot](#Device-Actions) | "0" | Actions to occur at the boot of a device
+| [Post Accessory Declaration](#Device-Actions) | "1" |  Actions to occur after accessory declaration
+| [First WiFi Connection](#Device-Actions) | "2" | Actions to occur after first WiFi connection
+| [WiFi Reconnection](#Device-Actions) | "3" | Actions to occur on a WiFi reconnection
+| [WiFi Disconnection](#Device-Actions) | "4" | Actions to occur on a WiFi disconnection
+| [WiFi Disconnection After Retry](#Device-Actions) | "5" | Actions to occur on 20 failed connection attempts
+<!-- markdownlint-enable MD013 -->
+
+See [Actions](Accessory-Configuration#Actions) for details on the actions that
+can be defined for each of the above events.
+
+### Device Action Example
+
+In this example the device is configured to turn on an LED (GPIO 14) when the
+device has WiFi connectivity and turn it off when connectivity is lost.
+
+``` json
+{
+  "c": {
+    "l": 13,
+    "2": {  "r": [{ "g": 14, "v": 1 }] },
+    "3": {  "r": [{ "g": 14, "v": 1 }] },
+    "4": {  "r": [{ "g": 14, "v": 0 }] },
+    "5": {  "r": [{ "g": 14, "v": 0 }] }
+  },
+  "a": [{
+    "t": 1,
+    "0": { "r": [{ "g": 12, "v": 0 }] },
+    "1": { "r": [{ "g": 12, "v": 1 }] },
+    "b": [{ "g": 0, "t": 1 }]
+  }]
+}
+```
