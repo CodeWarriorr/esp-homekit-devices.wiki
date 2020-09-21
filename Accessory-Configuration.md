@@ -289,6 +289,17 @@ There is no mDNS support.**
 
 This option defines the expected response in order to trigger the defined action.
 
+## Action on Lost WiFi Connection
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "d" | 0 | **Disable the ping action when WiFi connectivity is lost (_default_)**
+| | 1 | Enable the ping action even when WiFi connectivity is lost
+
+This option defines if the ping action should occur if there is no WiFi
+connectivity. By default the ping action is disabled and no action will take
+place if the WiFi connection is lost.
+
 <!-- markdownlint-disable MD001 -->
 ### ICMP Ping Example 1
 <!-- markdownlint-enable MD001 -->
@@ -632,7 +643,7 @@ has no buttons associated with it, but does have an input to indicate
 the mechanism is locked or unlocked by a physical key turning the mechanism.
 When GPIO 14 goes high the mechanism is unlocked and the accessory status is
 set to unlocked: `"g0"`.
-WHen GPIO 14 goes low the mechanism is locked and the accessory status is set
+When GPIO 14 goes low the mechanism is locked and the accessory status is set
 to locked: `"g1"`.
 
 # Actions
