@@ -4,6 +4,7 @@ This section is optional, and default values will be used if you don't use it.
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | array | Inputs that can be used to enter setup mode
+| [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
 | [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | integer | Digital input debounce filter
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
@@ -474,3 +475,50 @@ device has WiFi connectivity and turn it off when connectivity is lost.
   }]
 }
 ```
+
+## HomeKit Device Category
+
+This option was implemented in firmware version `3.2.0`
+<!-- FIXME: Remove this line after November 2020 -->
+
+The `"ct"` option enables the HomeKit device category to be overwritten or
+customised.
+If this option is not specified then the device category that is presented to
+HomeKit when a device is added is taken from the first accessory in the
+accessory definitions list.
+
+Device categories available are:
+
+| Value | Category |
+|------:|:---------|
+| 1 | Other
+| 2 | Bridge
+| 3 | Fan
+| 4 | Garage
+| 5 | Lightbulb
+| 6 | Door Lock
+| 7 | Outlet
+| 8 | Switch
+| 9 | Thermostat
+| 10 | Sensor
+| 11| Security System
+| 12 | Door
+| 13 | Window
+| 14 | Window Covering
+| 15 | Programmable Switch
+| 16 | Range Extender
+| 17 | IP Camera
+| 18 | Video Door Bell
+| 19 | Air Purifier
+| 20 | Heater
+| 21 | Air Conditioner
+| 22 | Humidifier
+| 23 | Dehumidifier
+| 24 | Apple TV
+| 26 | Speaker
+| 27 | Airport
+| 28 | Sprinkler
+| 29 | Faucet
+| 30 | Shower Head
+| 31 | Television
+| 32 | Target Controller
