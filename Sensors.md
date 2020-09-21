@@ -12,6 +12,14 @@ defined here along with their available options.
 | 10 | Carbon Dioxide Sensor
 | 11 | Filter Change Sensor
 | 12 | Motion Sensor
+| 13 | Tricky Doorbell
+
+**NOTE** The Tricky Doorbell accessory type must be managed by a third party
+HomeKit client.
+It can be problematic.
+This accessory works like a binary sensor, and it only sends a notification when
+status 0 is reached.
+It allows power monitoring too, like other sensors.
 
 The following configuration is available for sensors:
 
