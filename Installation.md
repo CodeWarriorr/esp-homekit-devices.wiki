@@ -2,7 +2,7 @@
 
 # Installation with OTA
 
-1. Download [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin).
+1. Download [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin). Current version 4.2.0.
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
 device button while connecting).
 3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in
