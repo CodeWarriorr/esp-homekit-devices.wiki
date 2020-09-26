@@ -431,7 +431,7 @@ accessory object.
 
 | Key | Default | Type | Description |
 |:----:|:------:|:-----|-------------|
-| "cd" | disabled| float | Time in milliseconds to delay after creation
+| "cd" | disabled| float | Time in seconds to delay after creation
 
 By default an accessory is created within HAA and then the next accessory is
 immediately created.
@@ -439,7 +439,7 @@ There are times when a delay is required after an accessory has been created in
 order to exec and free memory before the next accessory is created.
 
 When this is required the `"cd"` option can be used. Set it to a positive value
-in milliseconds and a delay of that time will occur once the accessory has been
+in seconds and a delay of that time will occur once the accessory has been
 created.
 
 The option only needs to be added to an accessory if a delay is required. If it
