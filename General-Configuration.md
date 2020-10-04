@@ -17,6 +17,7 @@ This section is optional, and default values will be used if you don't use it.
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1200 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
+| [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
 | [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 240 | integer | mDNS Time To Live value
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
@@ -272,6 +273,44 @@ This option was implemented in firmware version `2.2.0`
 Configurable option to set the TTL value of the mDNS entry held for the device.
 Setting this to a very low value such as `"ttl":10` could be used as a workaround
 for networks without mDNS support.
+
+## Serial Number Prefix
+
+This option was implemented in firmware version `3.5.0`
+<!-- FIXME: Remove this line after February 2021 -->
+
+| Key | Default | Type | Description |
+|:---:|:-------:|:----:| ----------- |
+| "sn" | XXXXXX-<Acc#> | string | Serial Number Prefix
+
+This option enables you to add a prefix to the serial number supplied to HomeKit
+when pairing a device.
+
+Prior to release `3.5.0` the serial number provided for each accessory when
+pairing a device was of the format `HAA-XXXXXX` where the _XXXXXX_ part
+consists of the last 6 characters of the devices MAC address e.g. `HAA-669CD4`.
+From `3.5.0` onwards the serial number provided is of the format
+`XXXXXX-<Acc#>`. Where _<Acc#>_ is the configured accessory number e.g. `669CD4-1`.
+This change enables applications such as [Home Assistant](https://home-assistant.io)
+to recognise the multiple accessories within a device (NOTE: the Apple Home App has
+always been lenient on the serial number, but recommends a unique serial number
+for each device/accessory).
+
+The user also has the option to prefix the serial number provided with their own
+string e.g. `{ "sn": "ABC" }`. This would result in a serial number of
+`ABC-669CD4-1`
+
+Additionally, if you specify a prefix of `{ "sn": "cn" }` the HomeKit config
+number will be used as the prefix. The config number will be incremented each
+time the _Save_ button is pressed in the Setup page and after the device's
+firmware is updated e.g. `1-669CD4-1`, `2-669CD4-1`
+
+Setting this option in the General Configuration section will apply it to all
+accessories.
+
+**NOTE** This option can also be placed in an accessory's configuration section.
+If used in the [Accessory Configuration](Accessory-Configuration) section then it
+will override any value that has been set as part of the General Configuration.
 
 ## Ping Action Period
 

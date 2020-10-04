@@ -22,6 +22,8 @@ keys available for that specific accessory type.
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Change the status on ping result
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [HomeKit Visibility](#HomeKit-Visibility) | "h" | Determines whether accessory is visible to HomeKit
+| [Serial Number Prefix](General-Configuration#Serial-Number-Prefix) | "sn" | Customise serial number provided to HomeKit on pairing
+
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
 <!-- markdownlint-enable MD013 -->
