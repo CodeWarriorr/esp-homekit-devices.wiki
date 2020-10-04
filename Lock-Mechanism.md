@@ -12,7 +12,7 @@ The following configuration is available for lock mechanisms:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning first mechanism to previous state
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i2" | Time period before returning second mechanism to previous state (device type `44` only)
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i1" | Time period before returning second mechanism to previous state (device type `44` only)
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
@@ -45,22 +45,23 @@ inverted input (`"i":1`) and single press that is opposite to the default (`"t":
 
 ```json
 {
+  "c":{"o":4,"b":[{"g":0,"t":3}]},
   "a":[{
-    "t":4,
+    "t":44,
     "i":3,
-    "i2":10,
+    "i1":10,
     "0":{"r":[{"g":4,"v":1,"i":0.5}]},
     "1":{"r":[{"g":4}]},
     "2":{"r":[{"g":12,"v":1,"i":0.5}]},
-    "3":{"r":[{"g":12}]},
+    "3":{"r":[{"g":12}]}
   },{
     "t":1,
-    "0": {"m": [{"g": 1, "v": 0}]},
-    "1": {"m": [{"g": 1, "v": 1}]}
+    "0":{"m":[{"g":1,"v":0}]},
+    "1":{"m":[{"g":1,"v":1}]}
   },{
     "t":1,
-    "0": {"m": [{"g": 1, "v": 2}]},
-    "1": {"m": [{"g": 1, "v": 3}]}
+    "0":{"m":[{"g":1,"v":2}]},
+    "1":{"m":[{"g":1,"v":3}]}
   }]
 }
 ```
@@ -69,7 +70,7 @@ This is an example of a double lock mechanism (accessory `1`) controlled from
 two HomeKit switches (accessories `2` & `3`).
 The inching time of the first lock is set to 3 seconds (`"i":3`), causing the
 accessory to automatically re-lock, 3 seconds after being unlocked.
-The inching time of the second lock is set to 10 seconds (`"i2":10`), causing the
+The inching time of the second lock is set to 10 seconds (`"i1":10`), causing the
 second lock to automatically re-lock, 10 seconds after being unlocked.
 
 The first lock mechanism is controlled using GPIO 4 & the second is controlled by
