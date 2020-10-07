@@ -824,6 +824,8 @@ this case the digital output array will have multiple entries in its list e.g.
 Each defined action has an array of digital outputs `"r"` e.g. relays, LEDs etc.
 These outputs have a number of different configuration options defined below.
 
+Initial GPIO output state before accessories boot is last value of first action with a digital output array, starting with action "0" of config section.
+
 ### Output GPIO
 
 | Key | Value | Description
