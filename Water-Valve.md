@@ -15,7 +15,7 @@ The following configuration is available for thermostats:
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
-| [Sensor Type](#Sensor-Type) | "w" | Type of sensor attached to accessory
+| [Valve Type](#Valve-Type) | "w" | Type of valve
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time valve can be on
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
 <!-- markdownlint-enable MD013 -->
@@ -55,9 +55,9 @@ The initial state on power up is set to "Off" (`"s": 0`).
 A water valve has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-# Sensor Type
+# Valve Type
 
-Sensor Type defined by the `"w"` key contained within the accessory object.
+Valve Type defined by the `"w"` key contained within the accessory object.
 
 | Type | Key | Description |
 |:----:|:-----|:------------|
@@ -66,10 +66,8 @@ Sensor Type defined by the `"w"` key contained within the accessory object.
 | 2 | Shower |
 | 3 | Tap / Faucet |
 
-Set the sensor type to indicate what type of water accessory is attached e.g.
+Set the valve type to indicate what type of water accessory is attached e.g.
 `"w": 2` indicates a sprinkler is attached.
-
-A variety of one-wire sensors are available and supported by HAA.
 
 # Maximum Use Time
 
