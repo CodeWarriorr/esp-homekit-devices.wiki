@@ -30,7 +30,7 @@ The following configuration is available for window coverings:
 <!-- markdownlint-disable MD013 -->
 ```json
 {
-  "c": { "l": 0, "b": [{ "g": 2, "p": 0, "t": 5 }] },
+  "c": { "l": 0, "b": [{ "g": 2, "p": 0, "t": 5 }], "0": [{ "g": 16 }] },
   "a": [{
     "t": 45,
     "o": 18,
@@ -41,16 +41,16 @@ The following configuration is available for window coverings:
     "2": { "r": [{ "g": 15 }, { "g": 4 }] },
     "3": { "r": [{ "g": 15, "i": 1 }, { "g": 4 }] },
     "4": { "r": [{ "g": 15 }, { "g": 4, "i": 1 }] },
-    "f0": [{ "g": 5, "p": 0 }],
-    "f1": [{ "g": 13, "p": 0 }],
-    "f2": [{ "g": 5, "t": 0 }, { "g": 13, "t": 0 }]
+    "f0": [{ "g": 5, "i": 1, "p": 0, "t":0 }],
+    "f1": [{ "g": 13, "i": 1, "p": 0, "t":0 }],
+    "f2": [{ "g": 5 }, { "g": 13 }]
   }]
 }
 ```
 <!-- markdownlint-enable MD013 -->
 The above example defines a Shelly 2.5 Window Covering driver with
 external switches and a status LED `"c": { "l": 0, "b": [{ "g": 2, "p": 0,
-"t": 5 }] }`.
+"t": 5 }], "0": [{ "g": 16 }] }`.
 The opening time is defined as 18 seconds `"o": 18`.
 The closing time is defined as 14 seconds `"c": 14`.
 A non-linear correction of 70% has also been set `"f": 70`.
