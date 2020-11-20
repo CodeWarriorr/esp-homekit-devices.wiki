@@ -33,7 +33,7 @@ it will switch to AP mode and you will need to connect directly to it via the
 generated SSID e.g. `HAA-XXXXXX` (where XXXXXX are the last six characters of
 its Ethernet MAC address).
 
-**Emergency Setup Mode:** If a device has its power cut or freezes within 3
+**Emergency Setup Mode:** If a device has its power cut or freezes within 2
 seconds of boot, next time it boots it will go directly to setup mode.
 
 # Device Connection
