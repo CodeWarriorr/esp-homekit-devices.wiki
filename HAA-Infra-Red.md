@@ -41,8 +41,7 @@ document.
 HAA supports IR control by enabling the specification of either `RAW`
 or `Protocol` formats for the data to be transmitted.
 A `RAW` format defines the code to send as an exact replica of a captured signal.
-An [HAA IR Capture Tool](https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAAIR_1.0.0)
-is provided for enabling the capture of remote control codes using an IR
+HAA Setup mode is provided for enabling the capture of remote control codes using an IR
 receiver hooked up to an HAA accessory.
 A `Protocol` format defines the infra-red sequence exactly how the manufacturer
 intended the codes to be sent.
@@ -50,8 +49,7 @@ intended the codes to be sent.
 
 ## RAW Mode
 
-In `RAW` mode the IR codes are sent exactly as captured using the
-[HAA IR Capture Tool](https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAAIR_1.0.0).
+In `RAW` mode the IR codes are sent exactly as captured using the IR Capture Tool.
 Transmitting the raw captured data is not recommended because you are using a
 copy of the signal and the quality of the captured signal may be degraded. Use
 it only if you are unable to decipher the protocol being used by the equipment.
@@ -95,7 +93,7 @@ Almost all IR receivers for devices support defined protocols.
 Unfortunately different manufacturers have different protocols.
 There is no single IR protocol that is able to control all IR enabled devices.
 
-Using the [HAA IR Capture Tool](https://github.com/RavenSystem/esp-homekit-devices/releases/tag/HAAIR_1.0.0)
+Using the HAA IR Capture Tool, accessible from Setup Mode,
 it is possible to capture an IR sequence and decode that sequence into an IR protocol.
 Once the protocol has been defined it is then possible to encode IR commands in
 much shorter data strings than trying to re-transmit a `RAW` code sequence.
