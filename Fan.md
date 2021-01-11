@@ -95,8 +95,8 @@ The list of Accessory Notifications `"m"` values supported are:
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
 | "v" | 0   | **Fan OFF (_default_)**
-|     | 1 to 100 | Set fan target speed
 |     | 101 | Fan ON
+|     | 1 to 100 | Set fan target speed
 |     | -1  | Reset maximum use time `"d"`
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
