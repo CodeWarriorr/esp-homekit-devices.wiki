@@ -162,7 +162,7 @@ taken from the power sensor.
 
 The option `"j"` can be set to define the period of time to take between each
 sensor reading.
-If this option is omitted the default value of `30` will be used.
+If this option is omitted the default value of `5` will be used.
 State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by these accessories.
 
 # Factors and Offsets
