@@ -4,7 +4,7 @@
 
 - I2C devices BMP280, BME280, ADE7953...
 - MQ-135 sensor
-- More HomeKit accessory types (Light sensor...)
+- More HomeKit accessory types
 - WS2812b support
 - Custom color scenes for lightbulbs
 - Displays
