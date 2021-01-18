@@ -18,7 +18,7 @@ This section is optional, and default values will be used if you don't use it.
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
-| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 240 | integer | mDNS Time To Live value
+| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 4500 | integer | mDNS Time To Live value
 | [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable 3rd party Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
@@ -268,11 +268,11 @@ This option was implemented in firmware version `2.2.0`
 
 | Key | Default | Type | Description |
 |:---:|:-------:|:----:| ----------- |
-| "ttl" | 240 | integer | HomeKit mDNS Time To Live (TTL) value
+| "ttl" | 4500 | integer | HomeKit mDNS Time To Live (TTL) value
 
 Configurable option to set the TTL value of the mDNS entry held for the device.
-Setting this to a very low value such as `"ttl":10` could be used as a workaround
-for networks without mDNS support.
+Setting this to a very low value such as `"ttl":30` could be used as a workaround
+for networks without a good mDNS support.
 
 ## Serial Number Prefix
 
