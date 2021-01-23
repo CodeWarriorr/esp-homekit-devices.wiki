@@ -15,7 +15,7 @@ one of the predefined types and then refer to the type specific information.
 | | 10 | [Carbon Dioxide Sensor](Sensors)
 | | 11 | [Filter Change Sensor](Sensors)
 | | 12 | [Motion Sensor](Sensors)
-| | 13 | [Tricky Doorbell](Sensors)
+| | 13 | [Doorbell](Stateless-button)
 | | 20 | [Water Valve](Water-Valve)
 | | 21 | [Thermostat](Thermostat)
 | | 22 | [Temperature Sensor](Temperature-and-Humidity-Sensors)
