@@ -28,10 +28,14 @@ boot to perform it.
 
 Additionally, you can declare a [physical method to enter setup mode](General-Configuration#Buttons-to-Invoke-Setup-Mode).
 
-If the device's configured WiFi network is unavailable when entering setup mode
+**If the device's configured WiFi network is unavailable** when entering setup mode
 it will switch to AP mode and you will need to connect directly to it via the
 generated SSID e.g. `HAA-XXXXXX` (where XXXXXX are the last six characters of
-its Ethernet MAC address).
+its Ethernet MAC address), and then open URL in a web browser:
+
+```shell
+http://192.168.4.1:4567
+```
 
 **Emergency Setup Mode:** If a device has its power cut or freezes within 2
 seconds of boot, next time it boots it will go directly to setup mode.
