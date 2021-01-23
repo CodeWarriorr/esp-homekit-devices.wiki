@@ -41,8 +41,8 @@ seconds of boot, next time it boots it will go directly to setup mode.
 If a device has been through initial configuration and is already configured for
 a WiFi network then once it has entered setup mode it can be accessed using a
 web browser by connecting to its IP address or HAA auto-configured hostname
-e.g. `http://192.168.1.45` or `http://HAA-123BC7` (Note: some routers may
-require you to use the .local domain <http://HAA-123CB7.local> or if you have
+e.g. `http://192.168.1.45:4567` or `http://HAA-123BC7:4567` (Note: some routers may
+require you to use the .local domain <http://HAA-123CB7.local:4567> or if you have
 set your local domain then use this instead).
 
 The [Update all now](#Update-all-now) & [Auto OTA Updates](#Auto-OTA-Updates)
