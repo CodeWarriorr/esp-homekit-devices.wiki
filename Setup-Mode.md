@@ -137,6 +137,9 @@ Enabling the `Auto OTA Updates` option causes the firmware to search for an OTA
 update from the configured OTA repository every time the setup mode is selected and
 the setup webpage has not been loaded in a browser within 90 seconds.
 
+If setup web page is loaded, device will restart automatically after 15 minutes, 
+or try to update if auto OTA updates is enabled.
+
 **NOTE: The search is only performed if the original firmware was installed
 using the OTA procedure.**
 
