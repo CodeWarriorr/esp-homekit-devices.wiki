@@ -24,11 +24,18 @@ connected to mains instead USB adapter.**
 To configure WiFi settings, device generates its own WiFi in AP mode. You must
 connect to it in order to setup your WiFi network. Simply take your iOS device,
 go to Setting -> WiFi, and search a SSID with **HAA-** followed of last MAC
-address, connect to it, and wait a few seconds until a web appears showing
-you all WiFi networks that the device has found. Select yours, and enter
-password.
+address, connect to it, and wait a few seconds until connects.
 
-5. To finish initial setup, click Save button and wait about 7 minutes until
+5. One your device is connected to HAA Wifi, open a web browser (Safari) and type:
+
+```shell
+http://192.168.4.1:4567
+```
+
+A setup web page appears showing you all configuration options. Configure them 
+as your needs and click Save.
+
+6. To finish initial setup, click Save button and wait about 7 minutes until
 process finish (While installation is working, device doesn't show anything,
 and buttons don't work). After that, LED turns on for a couple of seconds and,
 if you configured a JSON string, you will be able to add your accessory to your
