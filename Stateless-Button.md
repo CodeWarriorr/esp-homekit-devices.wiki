@@ -6,10 +6,7 @@ the type of press placed on the button.
 | 3 | Stateless Button
 | 13 | Doorbell
 
-Doorbell accessory works like a stateless button, and it sends a notification when
-single press type is triggered.
-
-The following configuration is available for stateless buttons:
+The following configuration is available for stateless buttons and doorbells:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
@@ -18,6 +15,9 @@ The following configuration is available for stateless buttons:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 <!-- markdownlint-enable MD013 -->
+
+Doorbell accessory works like a stateless button, and it sends a notification when
+single press type is triggered.
 
 # Example
 
