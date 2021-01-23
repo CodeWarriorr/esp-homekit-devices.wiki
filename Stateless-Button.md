@@ -4,7 +4,10 @@ the type of press placed on the button.
 | Type | Device Type |
 |:----:|:------------|
 | 3 | Stateless Button
-| 13 | Tricky Doorbell
+| 13 | Doorbell
+
+Doorbell accessory works like a stateless button, and it sends a notification when
+single press type is triggered.
 
 The following configuration is available for stateless buttons:
 
