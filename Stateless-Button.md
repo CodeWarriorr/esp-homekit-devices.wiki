@@ -4,6 +4,7 @@ the type of press placed on the button.
 | Type | Device Type |
 |:----:|:------------|
 | 3 | Stateless Button
+| 13 | Tricky Doorbell
 
 The following configuration is available for stateless buttons:
 
