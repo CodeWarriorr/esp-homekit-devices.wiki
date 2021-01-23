@@ -161,7 +161,7 @@ if specified or GitHub if these fields are left blank.
 Firmware can also be downgraded by placing an older copy of the files on your
 web server.
 
-**NOTE:** Since HHABoot v3.0.0 the firmware files must be signed and verified with
+**NOTE:** Since HAABoot v3.0.0 the firmware files must be signed and verified with
 a hardcoded public key.
 
 # Saving Changes
