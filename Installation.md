@@ -1,6 +1,6 @@
 **[Go to Third-Party Installation Tools](https://github.com/RavenSystem/esp-homekit-devices/wiki/Installation#third-party-installation-tools)**
 
-# Installation with OTA
+# Installation
 
 1. Download [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin).
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
