@@ -75,11 +75,11 @@ https://github.com/RavenSystem/haa/releases
 # Installing a specific version
 Tuning custom server options, it is possible to install a specified version of HAA.
 
-- Custom server for updates: `github.com/RavenSystem/haa/releases/download/\<version\>`
+- Custom server for updates: `github.com/RavenSystem/haa/releases/download/<version>`
 - Port: `443`
 - Secure connection: `Checked`
 
-Where `\<version\>` is number in format `a.b.c`
+Where `<version>` is number in format `a.b.c`
 
 Older versions could be incompatible with actual, then you should save a copy of JSON
 before installing.
@@ -94,6 +94,10 @@ feel free to contact them in their GitHub repositories.
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki/Flash-a-multipart-binary)
 - [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota/releases/latest)
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher/releases/latest)
+
+# Installing BETA version
+Go to [HAA Beta releases site](https://github.com/RavenSystem/haabeta) and follow instructions 
+about how to configure custom server to use BETA versions channel.
 
 # HomeKit setup
 
