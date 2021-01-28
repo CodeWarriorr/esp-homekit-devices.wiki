@@ -45,11 +45,6 @@ HomeKit ecosystem using Home App.
 
 ![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Initial_Setup_Mode_Page.jpg)
 
-# Installing from Tasmota
-
-You can install HAA OTA from Tasmota directly uploading [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin)
-from its webUI. Once file is loaded, continue from step 4.
-
 # Using a custom server for OTA updates
 
 By default, HAA OTA uses GitHub servers to update firmware. If you want, you can
