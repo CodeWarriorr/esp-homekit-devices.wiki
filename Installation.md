@@ -48,7 +48,8 @@ HomeKit ecosystem using Home App.
 # Using a custom server for OTA updates
 
 By default, HAA OTA uses GitHub servers to update firmware. If you want, you can
-run your own HTTP web server to store and apply HAA updates Over-The-Air.
+run your own HTTP web server to store and apply HAA updates Over-The-Air and avoid
+external connections.
 
 To do it, you must access to web UI Setup and set following info:
 - Custom server for updates: Hostname or IP address of your server, followed of path. Ex: mynas/haa_updates
@@ -71,16 +72,17 @@ https://github.com/RavenSystem/haa/releases
 - otamain.bin.sec
 - otaversion
 
-# Installation without OTA
+# Installing a specific version
+Tuning custom server options, it is possible to install a specified version of HAA.
 
-Download Home Accessory Architect **haamain.bin** from [HAA Binary Releases](https://github.com/RavenSystem/haa/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+- Custom server for updates: `github.com/RavenSystem/haa/releases/download/\<version\>`
+- Port: `443`
+- Secure connection: `Checked`
 
-Then, continue with point 2 of [Installation with OTA](#installation-with-ota)
-using this command to flash them:
+Where `\<version\>` is number in format `a.b.c`
 
-    ```shell
-    esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 rboot.bin 0x1000 blank_config.bin 0x2000 haamain.bin
-    ```
+Older versions could be incompatible with actual, then you should save a copy of JSON
+before installing.
 
 # Third-Party Installation Tools
 
