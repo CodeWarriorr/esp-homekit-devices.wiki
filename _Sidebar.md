@@ -12,7 +12,8 @@
 **Configuration**<br>
 [About](Configuration)<br>
 [General](General-Configuration)<br>
-[Accessory](Accessory-Configuration)
+[Accessory](Accessory-Configuration)<br>
+[Actions](Actions)<br>
 
 **Device [Types](Accessory-Types)**<br>
 [Fan](Fan)<br>
