@@ -983,10 +983,10 @@ accessory object.
 |--------|:----:|:------:|------| -------
 | Host | "h" | none | string | Target host
 | Port | "p" | 80 | integer | Port
-| Method | "m" | 0 | integer | HTTP method _0=GET, 1=PUT, 2=POST_
+| Method | "m" | 0 | integer | Network method (HTTP, TCP, UDP...)
 | Headers | "e" | Content-type: text/html\\r\\n | string | Headers of HTTP request
 | URL | "u" | "/" | string | URL of HTTP request
-| Content | "c" | none | string | Content to send with PUT or POST method with HTTP
+| Content | "c" | none | string | Content to send
 
 Send Network request actions can be used to initiate a TCP or UDP request to a
 specified target host and URL when an action occurs.
