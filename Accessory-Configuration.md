@@ -653,7 +653,7 @@ to locked: `"g1"`.
 Action keys define what the accessory should do when state changes occur due to
 changes in inputs, or when specific triggers occur.
 Actions can take the form of changes to GPIO lines, system actions (reboot),
-HTTP requests, ICMP Ping requests and IR transmissions etc.
+Network requests, ICMP Ping requests and IR transmissions etc.
 Multiple actions can be defined for each accessory.
 Actions are specified by using one or more of the action types listed below.
 
@@ -671,7 +671,7 @@ Available Action Types are:
 | [Digital Output Action](#Digital-Outputs) | "r" | Change state of a GPIO
 | [Accessory Notification Action](#Accessory-Notifications) | "m" | Send notification to an accessory
 | [System Action](#System-Actions) | "s" | Perform a system action
-| [HTTP Request Action](#Send-HTTP-Request-Actions) | "h" | Send HTTP Request
+| [Network Request Action](#Send-Network-Request-Actions) | "h" | Send Network Request
 | [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes
 | [UART Actions](#UART-Actions) | "u" | Send commands via serial port
 <!-- markdownlint-enable MD013 -->
@@ -972,11 +972,11 @@ See [Actions Example 4](#Actions-Example-4) for an example.
 The system actions array is used to define system actions to perform when an
 accessory action is invoked.
 
-## Send HTTP Request Actions
+## Send Network Request Actions
 
-Send HTTP/TCP Request Actions were first introduced in firmware version `1.3.0`
+Send Network Request Actions were first introduced in firmware version `1.3.0`
 
-Send HTTP/TCP request actions are defined by the `"h"` key array within an
+Send Network request actions are defined by the `"h"` key array within an
 accessory object.
 
 | Option | Key | Default | Type | Description
@@ -984,10 +984,11 @@ accessory object.
 | Host | "h" | none | string | Target host
 | Port | "p" | 80 | integer | Port
 | Method | "m" | 0 | integer | HTTP method _0=GET, 1=PUT, 2=POST_
-| URL | "u" | "/" | string | URL
-| Content | "c" | none | string | Content to send with PUT or POST method
+| Headers | "e" | Content-type: text/html\\r\\n | string | Headers of HTTP request
+| URL | "u" | "/" | string | URL of HTTP request
+| Content | "c" | none | string | Content to send with PUT or POST method with HTTP
 
-Send HTTP/TCP request actions can be used to initiate an HTTP/TCP request to a
+Send Network request actions can be used to initiate a TCP or UDP request to a
 specified target host and URL when an action occurs.
 They might be used to communicate to non-HomeKit devices from a HAA device
 e.g. turn on a WiFI lightbulb when a HAA device button is pressed, enter a
@@ -1006,27 +1007,34 @@ The Method `"m"` is the communication method to use and can be one of:
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "m" | 0 | HTTP GET
-| | 1 | HTTP PUT
-| | 2 | HTTP POST
-| | 3 | TCP RAW
-| | 4 | TCP RAW (HEX format)
+| |  1 | HTTP PUT
+| |  2 | HTTP POST
+| |  3 | TCP RAW
+| |  4 | TCP RAW (HEX format)
+| | 12 | Wake on LAN
+| | 13 | UDP RAW
+| | 14 | UDP RAW (HEX format)
 
 When using the `HTTP` methods; 0, 1 or 2. The HTTP request is made up using the
 specified options to create a request and then sending it via the specified
 `Method` to the specified `URL` e.g. `http://<host>:<port>/<url>`
 
-When using `TCP RAW` the `Content` is sent as-is, without any HTTP header.
+When using `TCP RAW` or `UDP RAW` the `Content` is sent as-is, without any header or
+other information.
 This method is useful when communicating to websockets or any other protocol
 outside of HTTP.
-WHen using `TCP RAW` method `4` the `Content` must be in HEX format e.g.
-`{ "c":"01b364007aff04"}`.
+When using `TCP RAW` method `4` or `UDP RAW` method `14` the `Content` must be 
+in HEX format e.g. `{ "c":"01b364007aff04" }`.
 When using either of the TCP methods the `URL` is ignored.
 
 The URL `"u"` is any valid URL e.g. `{"u": "cm?cmnd=Power%20OFF"}`
 
 The content `"c"` is a string and can be any valid content.
 
-**NOTE:** Any content returned by an HTTP/TCP Send Request is ignored by the device.
+When using `Wake on LAN` method `12` the `Content` must be a valid MAC address in HEX format e.g.
+`{ "c":"0a1b2c3d4e5f" }`.
+
+**NOTE:** Any content returned by a Network Send Request is ignored by the device.
 
 ### Content String Enrichment
 
