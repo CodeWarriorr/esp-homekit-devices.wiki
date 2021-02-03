@@ -10,7 +10,7 @@ keys available for that specific accessory type.
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
-| [Digital Inputs](#Digital-Inputs) | "b" | I/O inputs available on the accessory
+| [Binary Inputs](#Binary-Inputs) | "b" | I/O inputs available on the accessory
 | [Inching Time](#Inching-Time) | "i" | Time period before returning accessory to previous state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
 | [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
@@ -29,8 +29,8 @@ keys available for that specific accessory type.
 <!-- markdownlint-enable MD013 -->
 
 Each element of the array is made of an accessory type
-definition, a set of [actions](#Actions) to perform when digital inputs
-change state and the digital inputs that cause the actions to occur.
+definition, a set of [actions](#Actions) to perform when binary inputs
+change state and the binary inputs that cause the actions to occur.
 Multiple accessories can be defined for the same physical device.
 A configuration file should have the following layout e.g.
 
@@ -42,7 +42,7 @@ A configuration file should have the following layout e.g.
       "t": 2,          <-- Accessory Type definition
       "0": { ... },    <-- Action definition
       "1": { ... },    <-- Action definition
-      "b": [{ ... }]   <-- Digital I/O input definitions
+      "b": [{ ... }]   <-- Binary I/O input definitions
       "l": [{ ... }]   <-- ICMP Ping input definitions
       "s": 5           <-- Initial State definition
       "f0": [{ ... }]  <-- State Inputs definitions
@@ -60,7 +60,7 @@ A configuration file should have the following layout e.g.
 The above outline example shows the layout for the configuration settings.
 The first accessory has been expanded to show the different objects that can be
 defined for an accessory. The documentation below details the generic information.
-Refer to each specific device type to understand the actions, digital inputs
+Refer to each specific device type to understand the actions, binary inputs
 and notifications available for it.
 
 # Accessory Type
@@ -71,32 +71,33 @@ type of device that the hardware supports e.g. switch, sensor, thermostat etc.
 Refer to the list of [accessory types](Accessory-Types) to determine the value
 to use for the `"t"` option.
 
-# Digital Inputs
+# Binary Inputs
 
-Digital inputs array e.g. buttons, are defined by the `"b"` key within an
+Binary inputs array e.g. buttons, are defined by the `"b"` key within an
 accessory object.
 
 This is an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
 the state of the input e.g. normal or inverted signal.
 
-A digital input is a GPIO pin (or pins) that causes accessory action `"0"` then
+A binary input is a GPIO pin (or pins) that causes accessory action `"0"` then
 accessory action `"1"` to be triggered
 each time the defined state in key `"b"` is met
 e.g. the first time the input state occurs accessory action `"0"` will be triggered.
 The second time the input state occurs accessory action `"1"` will triggered.
 The third time the input state occurs accessory action `"0"` will be triggered etc.
 
-Digital input key `"b"` is an array object. Multiple GPIO inputs can be defined
+Binary input key `"b"` is an array object. Multiple GPIO inputs can be defined
 to cause accessory actions `"0"` & `"1"` to be triggered.
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "g" | none | integer | [Digital Input GPIO](#Digital-Input-GPIO)
-| "p" | 1 | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
-| "i" | 0 | integer | [Inverted Digital Input](#Inverted-Digital-Input)
-| "f" | 6 | integer | [Digital Input Filter](#Digital-Input-Filter)
-| "t" | 1 | integer | [Press Type](#Press-Type)
+| "g" | none | integer | [Binary Input GPIO](#Binary-Input-GPIO)
+| "p" |   1  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
+| "i" |   0  | integer | [Inverted Binary Input](#Inverted-Binary-Input)
+| "f" |   6  | integer | [Binary Input Filter](#Binary-Input-Filter)
+| "t" |   1  | integer | [Press Type](#Press-Type)
+| "m" |   0  | integer | [Mode](#Mode)
 
 ``` json
 {
@@ -119,13 +120,13 @@ these are omitted in an actual configuration to reduce memory usage.**
 
 These options are explained in more detail below.
 
-## Digital Input GPIO
+## Binary Input GPIO
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "g" | none | integer | GPIO connected to the digital input source
+| "g" | none | integer | GPIO connected to the binary input source
 
-This option is mandatory for each digital input definition and must contain the GPIO
+This option is mandatory for each binary input definition and must contain the GPIO
 number the input is connected to.
 
 ## Internal Pull-Up Resistor
@@ -139,7 +140,7 @@ Depending on the hardware attached to a GPIO there may be a need for
 enabling an internal pull-up resistor. The `"p"` option can be used to enable /
 disable the pull-up.
 
-## Inverted Digital Input
+## Inverted Binary Input
 
 | Key | Value | Description
 |:----:|:-----:|:---
@@ -148,20 +149,20 @@ disable the pull-up.
 
 With some peripherals and hardware the actual GPIO signal may need to be inverted
 to ensure the correct action is performed when the GPIO changes state. This is
-normal for digital inputs that are active _low_.
+normal for binary inputs that are active _low_.
 The `"i"` option can be used to invert / leave the input signal.
 
-## Digital Input Filter
+## Binary Input Filter
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "f" | 6 | **Soft debounce (_default_)**
 
-The digital input filter `"f"` can be set to any integer value between 1 (soft)
+The binary input filter `"f"` can be set to any integer value between 1 (soft)
 and 255 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
-**NOTE: The digital input filter value overrides the general option `"f"` when
+**NOTE: The binary input filter value overrides the general option `"f"` when
 defined for an accessory.**
 
 ## Press Type
@@ -177,7 +178,7 @@ defined for an accessory.**
 
 This option defines the type of press required on an input to initiate an action.
 
-You can have the same digital input / GPIO with different press types
+You can have the same binary input / GPIO with different press types
 attached to different accessories or functions.
 
 ### Press Type Example
@@ -194,10 +195,19 @@ attached to different accessories or functions.
 }
 ```
 
-In this example we have created a toggle switch by declaring two digital input
+In this example we have created a toggle switch by declaring two binary input
 types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
+
+## Mode
+
+| Key | Value | Description
+|:----:|:-----:|:---
+| "m" | 0 | **Continuous (_default_)**
+|     | 1 | Pulses
+
+This option defines the type of input signal.
 
 # ICMP Ping Inputs
 
@@ -205,7 +215,7 @@ ICMP Ping inputs were introduced in firmware version `1.4.0`
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "l" | none | object | Ping Digital Input
+| "l" | none | object | Ping Binary Input
 | "p[n]" | none | object | Ping State Input
 | "q[n]" | none | object | Ping Status Input
 
@@ -214,8 +224,8 @@ whether you are trying to update the state of your accessory or perform an
 action, based on the ping response.
 
 The `"l"` and `"p[n]"` objects are action objects and follow the same rules
-as [Digital Inputs](#Digital-Inputs) and [State Inputs](#State-Inputs).
-With an `"l"` key replacing the digital input key `"b"` and `"p[n]"`
+as [Binary Inputs](#Binary-Inputs) and [State Inputs](#State-Inputs).
+With an `"l"` key replacing the binary input key `"b"` and `"p[n]"`
 objects replacing `"f[n]"` objects.
 
 The `"q[n]"` key is a status key and is used to update the accessory status
@@ -597,7 +607,7 @@ Either a `door is closing and receives opening order` accessory
 action is triggered (`"3"`) or a `garage door is closed` accessory
 action is triggered `"4"'`.
 
-See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
+See [Binary Inputs](Accessory-Configuration#Binary-Inputs) for
 details on how to define this option.
 
 ## Status Inputs
@@ -618,7 +628,7 @@ Each accessory can have its own set of Status Inputs and in most cases these are
 mapped to some of the Accessory Actions the accessory can perform, but can also
 be mapped to internal states the accessory monitors.
 
-Additionally an accessory can have button(s) or digital input(s) associated with
+Additionally an accessory can have button(s) or binary input(s) associated with
 a Status Input. When a specific state occurs then the Accessory Action status
 is set.
 
@@ -668,7 +678,7 @@ Available Action Types are:
 |:----|:-----------:|:------------|
 | [Accessory Action](#Accessory-Actions) | "[n]" | Actions specific to an accessory type
 | [Copy Action](#Copy-Actions) | "a" |  Shorthand format for copying an action
-| [Digital Output Action](#Digital-Outputs) | "r" | Change state of a GPIO
+| [Binary Output Action](#Binary-Outputs) | "r" | Change state of a GPIO
 | [Accessory Notification Action](#Accessory-Notifications) | "m" | Send notification to an accessory
 | [System Action](#System-Actions) | "s" | Perform a system action
 | [Network Request Action](#Send-Network-Request-Actions) | "h" | Send Network Request
@@ -803,38 +813,38 @@ The value defined in the key is a reference to another action to copy e.g.
 
 See [Action Example 3](#Actions-Example-3) for an example.
 
-## Digital Outputs
+## Binary Outputs
 
-The digital output array is defined by the `"r"` key within an accessory object.
+The binary output array is defined by the `"r"` key within an accessory object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
 | [Output GPIO](#output-gpio) | "g" | none | integer | GPIO changed on result of an action
 | [Inching](#Inching) | "i" | none | float | Time period before returning pin to previous state
-| [Value](#Value ) | "v" | 0 | integer | Digital level to apply to the output GPIO
+| [Value](#Value ) | "v" | 0 | integer | Binary level to apply to the output GPIO
 
-The digital output array contains a list of GPIO level changes to perform when
+The binary output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
 GPIO 12 high for 2 seconds `{"g": 12, "v": 1, "i": 2}`
 
 Sometimes multiple actions need to be performed when an action is invoked. In
-this case the digital output array will have multiple entries in its list e.g.
+this case the binary output array will have multiple entries in its list e.g.
 `{"g": 12, "i": 1.5}, "g": 12, "v": 1, "i": 2}`
 
-Each defined action has an array of digital outputs `"r"` e.g. relays, LEDs etc.
+Each defined action has an array of binary outputs `"r"` e.g. relays, LEDs etc.
 These outputs have a number of different configuration options defined below.
 
-Initial GPIO output state before accessories boot is last value of first action with a digital output array, starting with action "0" of config section.
+Initial GPIO output state before accessories boot is last value of first action with a binary output array, starting with action "0" of config section.
 
 ### Output GPIO
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "g" | integer | GPIO used as the digital output
+| "g" | integer | GPIO used as the binary output
 
 This option is mandatory for each action defined. The `"g"` specifies a GPIO
-to use as the digital output for the action performed e.g. `"g": 12` specifies
-GPIO 12 to be used as the digital output.
+to use as the binary output for the action performed e.g. `"g": 12` specifies
+GPIO 12 to be used as the binary output.
 
 ### Value
 
