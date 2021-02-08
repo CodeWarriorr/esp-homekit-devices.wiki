@@ -39,6 +39,9 @@ can be configured to be taken when specific device events occur.
 | | 3 | Enable Network log output. View with `nc -kulnw0 45678`
 | | 4 | Enable UART0 & Network log output
 | | 5 | Enable UART1 & Network log output
+| | 6 | Enable Network log output with buffer
+| | 7 | Enable UART0 & Network log output with buffer
+| | 8 | Enable UART1 & Network log output with buffer
 
 The new _Advanced Logger Library_ was implemented in HAA v2.4.0.
 This library provides additional options for outputting log information and
