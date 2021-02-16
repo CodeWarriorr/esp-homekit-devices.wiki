@@ -25,6 +25,7 @@ one of the predefined types and then refer to the type specific information.
 | | 40 | [Garage Door](Garage-Door)
 | | 44 | [Double Lock Mechanism](Lock-Mechanism)
 | | 45 | [Window Covering](Window-Covering)
+| | 50 | [Light sensor](Light-Sensor)
 | | 60 | [TV Service](TV-Service)
 | | 65 | [Fan](Fan)
 | | 75 - 82 | [Power Measure](Power-Measure)
