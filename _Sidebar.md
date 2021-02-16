@@ -18,6 +18,7 @@
 **Device [Types](Accessory-Types)**<br>
 [Fan](Fan)<br>
 [Garage Door](Garage-Door)<br>
+[Light Sensor](Light-Sensor)<br>
 [Lightbulb](Lightbulb)<br>
 [Lock Mechanism](Lock-Mechanism)<br>
 [Sensors](Sensors)<br>
