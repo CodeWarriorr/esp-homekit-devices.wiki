@@ -20,7 +20,7 @@ This section is optional, and default values will be used if you don't use it.
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
 | [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 4500 | integer | mDNS Time To Live value
-| [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable 3rd party Rest API
+| [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable HomeKit unencrypted Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
 
