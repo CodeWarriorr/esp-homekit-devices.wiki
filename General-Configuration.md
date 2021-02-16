@@ -5,7 +5,7 @@ This section is optional, and default values will be used if you don't use it.
 |--------|:----:|:------:|------| -----------
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | array | Inputs that can be used to enter setup mode
 | [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
-| [Digital Input Filter](#Digital-Input-Filter) | "f" | 10 | integer | Digital input debounce filter
+| [Binary Input Filter](#Binary-Input-Filter) | "f" | 10 | integer | Binary input debounce filter
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
@@ -116,26 +116,26 @@ to be entered e.g.
 }
 ```
 
-In this example the digital input `"b"` key contains a single definition of a
+In this example the binary input `"b"` key contains a single definition of a
 button connected to GPIO 0 (`"g": 0`) and configured with a press type of
 `Hold for 8 seconds` (`"t": 5`).
 
 See here for more examples of different [press types](Accessory-Configuration#Press-Type).
 
-To understand more about defining digital inputs refer to
-[digital input declarations](Accessory-Configuration#Digital-Inputs).
+To understand more about defining binary inputs refer to
+[binary input declarations](Accessory-Configuration#Binary-Inputs).
 
-## Digital Input Filter
+## Binary Input Filter
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "f" | 10 | **Soft debounce (_default_)**
 
-The digital input filter `"f"` can be set to any integer value between 1 (soft)
+The binary input filter `"f"` can be set to any integer value between 1 (soft)
 and 255 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
-**NOTE: The digital input filter value is used for all inputs defined in the JSON
+**NOTE: The binary input filter value is used for all binary inputs defined in the JSON
 configuration.**
 
 ## Custom Hostname
