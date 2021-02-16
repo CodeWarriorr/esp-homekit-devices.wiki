@@ -11,7 +11,8 @@ This section is optional, and default values will be used if you don't use it.
 | [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
-| [Log output](#Log-output) | "o" | 0 | integer | UART log output
+| [Log output](#Log-output) | "o" | 0 | integer | UART and network log output type
+| [Log server](#Log-server) | "ot" | "255.255.255.255:45678" | string | Host and port to send UDP network logs
 | [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
 | [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1200 | integer | Set a custom PWM frequency
@@ -61,6 +62,16 @@ using the following command on a macOS PC `nc -kulnw0 45678`.
 
 **NOTE:** If you are using firmware versions earlier than 2.4.0 only options
 `"o":0` & `"o":1` are available.
+
+## Log server
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "ot" | "255.255.255.255:45678" | **Server and port to send UDP logs (_default_)**
+| | "<server>:<port>" | Override default server and port to send UDP logs
+
+Use `"ot":"<server>:<port>"` option to specify destination address for network logs, 
+and port. A FQDN hostname can be used.
 
 ## Status LED
 
@@ -166,7 +177,7 @@ boot, the name will be `HAA-XXXXXX`.**
 | "q" | 1 to 65535 | **1000 Hz (_default_)**
 
 This option enables the setting of a custom PWM frequency in Hz. The value can
-be set from 1 to 65535. The default is 1200 Hz.
+be set from 1 to 65535. The default is 1000 Hz.
 
 A custom PWM frequency is predominantly used when controlling lighting. If you
 see sporadic flashes the you it may help to reduce the PWM frequency to 500
