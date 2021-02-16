@@ -12,6 +12,7 @@ This mode is used to configure the device and you can perform the following:
 - [Remove WiFi Settings](#Remove-WiFi-Settings)
 - [Update all now](#Update-all-now)
 - [Auto OTA Updates](#Auto-OTA-Updates)
+- [WiFi mode](#WiFi-mode) 
 - [Change WiFi Network](#Change-WiFi-Network)
 - [Input / Edit JSON configuration string](#Inputting-Configuration)
 - [Custom server for updates](#Custom-server-for-updates)
@@ -151,6 +152,25 @@ or try to update if auto OTA updates is enabled.
 
 **NOTE: The search is only performed if the original firmware was installed
 using the OTA procedure.**
+
+# Wifi mode
+
+Depending of your network, you can select a Wifi mode connection:
+
+- **Normal**: Device will connect to first available SSID found.
+- **Forced BSSID**: Device will connect only to configured SSID and BSSID, ignoring other 
+BSSIDs with same SSID.
+
+Roaming modes: These are useful when Wifi network has several APs with same SSID, or 
+network is a "commercial mesh" without roaming support (802.11v, 802.11r, 802.11k...):
+
+- **Passive roaming**: device will scan for Wifi networks at boot connecting to BSSID with best RSSI; 
+and when it disconnects, it will search and connect to BSSID with best RSSI.
+- **Active roaming**: same as Passive roaming; and every 35 minutes, device will scan for 
+Wifi networks and it will reconnect to BSSID with best RSSI when it is connected to other. 
+HAA will be unresponsive over Wifi about 2 seconds when it is performing a Wifi networks scan.
+- **Roaming at boot**: device will scan for Wifi networks at boot connecting to BSSID with best RSSI; 
+and when it disconnects, it will connect only to BSSID that found at boot.
 
 # Custom server for updates
 
