@@ -199,6 +199,8 @@ Each bus must have these settings:
 
 First declared bus will be bus 0, and second will be bus 1.
 
+Example: `"ic" : [ [ 3, 2, 100], [ 13, 14, 150] ]`
+
 ## MCP23017 Interface
 
 MCP23017 interfaces must declare in configuration section using `"mc"` key. 
