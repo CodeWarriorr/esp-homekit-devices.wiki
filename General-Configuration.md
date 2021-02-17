@@ -205,19 +205,23 @@ Example: `"ic" : [ [ 3, 2, 100], [ 13, 14, 150] ]`
 
 MCP23017 interfaces must declare in configuration section using `"mc"` key. 
 It is an array that contains all connected MCP23017 interfaces. You can connect 
-up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for outputs.
-Keys to declare a MCP23017 interface:
-  - `"b":` I2C Bus.
-  - `"a":` Address. First MCP23017 begins at 32. MCP address is configured using `A0`, `A1` and `A2` pines.
-  - `"ca":` from 0 to 259. Mode and initial state of all channel A GPIOs.
-  - `"cb":` from 0 to 259. Mode and initial state of all channel B GPIOs.
+up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for binary 
+inputs and outputs.
+Each MCP23017 interface must be declared with an array:
+[ Bus, Address, Channel A, Channel B ]
+Channel A and B are optional. If are missed, default value is `0`.
+  - `Bus`: I2C Bus.
+  - `Address`: Access address. First MCP23017 begins at 32. MCP address is configured using `A0`, `A1` and `A2` pines.
+  - `Channel A`: from 0 to 259. Mode and initial state of all channel A GPIOs.
+  - `Channel B`: from 0 to 259. Mode and initial state of all channel B GPIOs.
 
-`"ca":` and `"cb":` config values (Default `0`):
+Channel config values (Default `0`):
     `0` - `255` : OUTPUT. Values are the result of convert 8 bits binary string to decimal.
 
     `256` - `259` : INPUT
 For example, to set all channel A GPIOs to LOW, but second GPIO to HIGH, you must 
-use `00000010` in decimal: `"ca":2`.
+use `00000010` in decimal: `2`.
+
     `256` : INPUT with internal pull-up resistor.
     `257` : INPUT with internal pull-up resistor, inverted logic.
     `258` : INPUT without internal pull-up resistor.
