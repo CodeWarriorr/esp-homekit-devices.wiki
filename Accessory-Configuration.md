@@ -726,7 +726,7 @@ from the config to save device memory.
     {
       "t": 1,
       "0": { "r": [{ "g": 12, "v": 0 }] },
-      "1": { "r": [{ "g": 12, "v": 1 }], "m": [{ "g": 3, "v": 1 }] },
+      "1": { "r": [{ "g": 12, "v": 1 }], "m": [[ 3, 1 ]] },
       "b": [{ "g": 0, "t": 1 }]
     },
     { "t": 1 },
@@ -879,8 +879,9 @@ accessory object.
 <!-- markdownlint-disable MD013 -->
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| [Accessory](#Target-Accessory-number) | "g" | none | integer | Accessory index
-| [Value](#Target-Accessory-Value ) | "v" | 0 | integer | Value of notification to send to accessory
+| [ A, V ] | | | array | Each accessory notification is an array of 1 or 2 elements.
+| [Accessory](#Target-Accessory-number) | A | none | integer | Accessory index
+| [Value](#Target-Accessory-Value ) | V | 0 | integer | Value of notification to send to accessory
 <!-- markdownlint-enable MD013 -->
 
 Accessory notifications are notifications sent to another accessory within the
@@ -890,7 +891,7 @@ notifications can be sent to it and the values that can be sent
 e.g. assuming a device has two accessories;
 a switch (`"t":1`) & a lock mechanism (`"t":4`) respectively.
 The following can be added to the switch accessory to request the lock accessory
-to unlock when the switch is pressed: `{"m": [{"g": 2, "v": 0}]}`
+to unlock when the switch is pressed: `{"m": [[ 2, 0 ]]}`
 
 The accessory notification object is a list object and can contain multiple
 accessory notifications.
@@ -953,8 +954,8 @@ automations will work.
     "b": [{ "g": 0 }]
   },{
     "s":1,
-    "0":{"m":[{"g":1,"v":-10000}]},
-    "1":{"m":[{"g":1,"v":-10001}]}
+    "0":{"m":[[ 1, -10000 ]]},
+    "1":{"m":[[ 1, -10001 ]]}
   }]
 }
 ```
