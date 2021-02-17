@@ -18,7 +18,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Log server](#Log-server) | "ot" | "255.255.255.255:45678" | string | Host and port to send UDP network logs
 | [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
 | [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
-| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 1200 | integer | Set a custom PWM frequency
+| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 305 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
@@ -177,14 +177,13 @@ boot, the name will be `HAA-XXXXXX`.**
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "q" | 1 to 65535 | **1000 Hz (_default_)**
+| "q" | 1 to 2000 | **305 Hz (_default_)**
 
 This option enables the setting of a custom PWM frequency in Hz. The value can
-be set from 1 to 65535. The default is 1000 Hz.
+be set from 1 to 2000. The default is 305 Hz.
 
-A custom PWM frequency is predominantly used when controlling lighting. If you
-see sporadic flashes the you it may help to reduce the PWM frequency to 500
-or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast.
+A custom PWM frequency is predominantly used when controlling lighting. Setting `"q"` 
+to lower values may result in lights blinking very fast.
 
 ## I2C Bus
 
