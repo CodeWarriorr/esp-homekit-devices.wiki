@@ -27,8 +27,7 @@ The following configuration is available for lightbulbs:
 | [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
-| [RGBW GPIO Channels](#RGBW-GPIO-Channels) | "r", "g", "v", "w", "cw", "ww" | GPIO pins for colour controls
-| [RGBW Factor](#RGBW-Factor) | "fr", "fg", "fv", "fw", "fcw", "fww" | Factor to apply to colour value
+| [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
@@ -38,21 +37,19 @@ The following configuration is available for lightbulbs:
 
 ```json
 {
-  "c":{"q":850,"b":[{"g":0,"t":5}]},
+  "c":{"q":500,"b":[{"g":0,"t":5}]},
   "a":[{
     "t":30,
-    "r":15,
-    "g":13,
-    "v":12,
+    "g":[15,13,12],
     "b":[{"g":0}]
   }]
 }
 ```
 
 This is an example of an RGB Lightbulb (`"t":30`).
-The PWM frequency has been set to 850Hz (`"q":850`) in the general configuration.
+The PWM frequency has been set to 500Hz (`"q":500`) in the general configuration.
 The GPIO lines for the red, green & blue lights are 15, 13 & 12 respectively
-(`"r":15, "g":13, "v":12)`
+(`"g":[15,13,12])`
 The on/off button is connected to GPIO 0 (`"b":[{"g":0}]`)
 
 # Actions
@@ -68,52 +65,21 @@ A lightbulb has two actions. The [Digital Outputs](Accessory-Configuration#Digit
 # RGBW GPIO Channels
 
 Depending on the lightbulb type connected to the device you will need to define
-the GPIO channels to control it. Available channels are:
-
-| Key | Definition |
-|:----:|:----------|
-| "r"  | Red channel
-| "g"  | Green channel
-| "v"  | Blue channel
-| "w"  | Neutral white channel
-| "cw" | Cool white channel
-| "ww" | Warm white channel
+the GPIO channels to control it. Available channels must be in a array.
 
 The rules for setting these channels are as follows:
 
 <!-- markdownlint-disable MD013 -->
 | Colours | Rule |
 |---------|------|
-| Single | Declare only the `"w"` option
-| Two Colour | Declare the `"v"` for cool white and `"w"` for warm white
-| RGB | Declare `"r"`, `"g"` and `"v"` for Red, Green and Blue colours
-| RGBW | Declare `"r"`, `"g"`, `"v"` and `"w"` for Red, Green, Blue and White colors
-| RGB-CW-WW | Declare `"r"`, `"g"`, `"v"`, `"cw"` and `"ww"` for Red, Green, Blue and Cool and Warm White colors
-| RGBW-CW-WW | Declare `"r"`, `"g"`, `"v"`, `"w"`, `"cw"` and `"ww"` for Red, Green, Blue and Neutral, Cool and Warm White colors
+| Single | `"g": [ W ]` 
+| Two Colour | `"g": [ CW, WW ]`
+| RGB | `"g": [ R, G, B ]`
+| RGBW | `"g": [ R, G, B, W ]`
+| RGB-CW-WW | `"g": [ R, G, B, CW, WW ]`
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: A two colour light is a light with 2 channels to enable a colour temperature**
-
-# RGBW Factor
-
-Define the factor to be applied to the color target value.
-
-Available factors are:
-
-| Key | Factor |
-|:----:|:-------|
-| "fr"  | Red
-| "fg"  | Green
-| "fv"  | Blue
-| "fw"  | Neutral white
-| "fcw" | Cool white
-| "fww" | Warm white
-
-The default factor applied is `1` but the factor can be any value from `0.01`
-to `∞`.
-
-The value for each factor uses is a floating point value, accurate to 2 decimal
-places e.g. 1.14
 
 # Colour Transition Step
 
