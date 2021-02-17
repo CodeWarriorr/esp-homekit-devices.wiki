@@ -231,6 +231,24 @@ In this example the Setup Mode Timer has been set to `10 seconds` (`"m": 10`).
 Beware not to set it to a value to less than 8 if you are using option `"b"`
 with a long press button of 8 seconds (`"t": 5`)...
 
+# Initial delay
+
+The Delay before accesories creation option is defined by the `"cd"` key within the
+accessory object.
+
+| Key | Default | Type | Description |
+|:----:|:------:|:-----|-------------|
+| "cd" | disabled| float | Time in seconds to delay before first accessory creation
+
+By default accessories are created within HAA immediately after boot.
+There are times when a delay is required to allow some hardware to be ready.
+
+When this is required the `"cd"` option can be used. Set it to a positive value
+in seconds and a delay of that time will occur once the device has booted.
+
+The option only needs to be added if a delay is required. If it
+is not present then no delay will be executed.
+
 ## Enable HomeKit Server
 
 | Key | Value | Description |
