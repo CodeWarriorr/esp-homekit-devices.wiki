@@ -822,6 +822,7 @@ The binary output array is defined by the `"r"` key within an accessory object.
 | [Output GPIO](#output-gpio) | "g" | none | integer | GPIO changed on result of an action
 | [Inching](#Inching) | "i" | none | float | Time period before returning pin to previous state
 | [Value](#Value ) | "v" | 0 | integer | Binary level to apply to the output GPIO
+| Initial value | "n" | 0 | integer | Initial value when is declared for first time
 
 The binary output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
@@ -833,8 +834,6 @@ this case the binary output array will have multiple entries in its list e.g.
 
 Each defined action has an array of binary outputs `"r"` e.g. relays, LEDs etc.
 These outputs have a number of different configuration options defined below.
-
-Initial GPIO output state before accessories boot is last value of first action with a binary output array, starting with action "0" of config section.
 
 ### Output GPIO
 
@@ -856,6 +855,9 @@ GPIO 12 to be used as the binary output.
 This option specifies the level to drive the GPIO output pin. Driving the pin low
 normally results in an "_off_" state and a high normally results in an "_on_"
 state.
+
+Using `"n":1` key is possible to set a HIGH level when GPIO output appears for first time.
+Default value is LOW.
 
 ### Inching
 
