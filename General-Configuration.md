@@ -10,7 +10,8 @@ This section is optional, and default values will be used if you don't use it.
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
-| [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
+| [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
+| [Status LED GPIO](#Status-LED) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
 | [Log output](#Log-output) | "o" | 0 | integer | UART and network log output type
@@ -196,6 +197,40 @@ Each bus must have these settings:
   - `"q":` Bus frequency in KiloHertz.
 
 First declared bus will be bus 0, and second will be bus 1.
+
+## MCP23017 Interface
+
+MCP23017 interfaces must declare in configuration section using `"mc"` key. 
+It is an array that contains all connected MCP23017 interfaces. You can connect 
+up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for outputs.
+Keys to declare a MCP23017 interface:
+  - `"b":` I2C Bus.
+  - `"a":` Address. First MCP23017 begins at 32. MCP address is configured using `A0`, `A1` and `A2` pines.
+  - `"ca":` from 0 to 259. Mode and initial state of all channel A GPIOs.
+  - `"cb":` from 0 to 259. Mode and initial state of all channel B GPIOs.
+
+`"ca":` and `"cb":` config values (Default `0`):
+    `0` - `255` : OUTPUT. Values are the result of convert 8 bits binary string to decimal.
+
+    `256` - `259` : INPUT
+For example, to set all channel A GPIOs to LOW, but second GPIO to HIGH, you must 
+use `00000010` in decimal: `"ca":2`.
+    `256` : INPUT with internal pull-up resistor.
+    `257` : INPUT with internal pull-up resistor, inverted logic.
+    `258` : INPUT without internal pull-up resistor.
+    `259` : INPUT without internal pull-up resistor, inverted logic.
+
+MCP23017 with digital input and output actions:
+
+Use `"g":` with MCP23017 index and GPIO number. For example: GPIO 4 of channel B of first declared MCP23017 will be `"g":112`.
+
+To call a GPIO from a MCP23017 interface, you must use normal `"g":` key of `"r":` array. 
+ESP8266 GPIOs are from 0 to 16, but MCP23017 GPIOs are used in this format: `"g":XYY`
+  - X: is the index of MCP interface in JSON declaration.
+  - YY: is the number of GPIO, from 00 to 15. Channel A GPIOs are from 00 to 07; and channel B, from 08 to 15.
+
+For example, to set to HIGH GPIO 4 of third declared MCP interface:
+`"r":[{"g":304,"v":1}]`
 
 ## Setup Mode Toggle Count
 
