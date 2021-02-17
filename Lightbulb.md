@@ -164,6 +164,7 @@ The list of notifications `"m"` supported by a lightbulb are as follows:
 |:-----:|:------------|
 | 0 | **Switch is OFF (_default_)**
 | 1 | Switch is ON
+| 2 - 102 | Change brightness from 0 to 100. Final value will be `value - 2`.
 
 Accessory notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
