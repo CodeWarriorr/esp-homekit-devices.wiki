@@ -9,7 +9,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Binary Input Filter](#Binary-Input-Filter) | "f" | 10 | integer | Binary input debounce filter
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
-| [I2C Bus](#I2C-Bus) | "i2c" | none | array | I2C bus declaration
+| [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
 | [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
