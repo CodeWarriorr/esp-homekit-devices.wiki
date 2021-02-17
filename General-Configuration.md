@@ -192,9 +192,10 @@ You can declare up to 2 different I2C buses. To declare them, you must use `"ic"
 key in configuration section. It contains an array of I2C buses.
 
 Each bus must have these settings:
-  - `"c":` SCL GPIO.
-  - `"d":` SDA GPIO.
-  - `"q":` Bus frequency in KiloHertz.
+[ SCL, SDA, Frequency ]
+  - `SCL`: SCL GPIO.
+  - `SDA` SDA GPIO.
+  - `Frequency` Bus frequency in KiloHertz.
 
 First declared bus will be bus 0, and second will be bus 1.
 
