@@ -998,6 +998,7 @@ accessory object.
 | Headers | "e" | Content-type: text/html\\r\\n | string | Headers of HTTP request
 | URL | "u" | "/" | string | URL of HTTP request
 | Content | "c" | none | string | Content to send
+| Wait for response | "w" | 0 | integer | Wait for a response when a TCP/HTTP request is sent
 
 Send Network request actions can be used to initiate a TCP or UDP request to a
 specified target host and URL when an action occurs.
