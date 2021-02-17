@@ -9,6 +9,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Binary Input Filter](#Binary-Input-Filter) | "f" | 10 | integer | Binary input debounce filter
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
+| [I2C Bus](#I2C-Bus) | "i2c" | none | array | I2C bus declaration
 | [Status LED GPIO](#Status-LED ) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
@@ -183,6 +184,18 @@ be set from 1 to 65535. The default is 1000 Hz.
 A custom PWM frequency is predominantly used when controlling lighting. If you
 see sporadic flashes the you it may help to reduce the PWM frequency to 500
 or 600 Hz. Setting `"q"` to lower values may result in lights blinking very fast.
+
+## I2C Bus
+
+You can declare up to 2 different I2C buses. To declare them, you must use `"ic"` 
+key in configuration section. It contains an array of I2C buses.
+
+Each bus must have these settings:
+  - `"c":` SCL GPIO.
+  - `"d":` SDA GPIO.
+  - `"q":` Bus frequency in KiloHertz.
+
+First declared bus will be bus 0, and second will be bus 1.
 
 ## Setup Mode Toggle Count
 
