@@ -253,6 +253,8 @@ to get date and time information from a NTP server.
 |  | Any | String with desired NTP server (IP Address or FQDN)
 <!-- markdownlint-enable MD013 -->
 
+Example: `"ntp" : "pool.ntp.org"`
+
 ## Timezone
 
 <!-- markdownlint-disable MD013 -->
@@ -263,7 +265,7 @@ to get date and time information from a NTP server.
 <!-- markdownlint-enable MD013 -->
 
 Timezone for Europe/Paris with daylight saving time:
-`"tz":"CET-1CEST-2,M3.5.0/2,M10.5.0/2"`
+`"tz" : "CET-1CEST-2,M3.5.0/2,M10.5.0/2"`
 
 ## Setup Mode Toggle Count
 
