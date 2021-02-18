@@ -11,7 +11,8 @@ This section is optional, and default values will be used if you don't use it.
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
 | [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
-| [NTP Server](#NTP-Server) | "ntp" | Gateway IP Addr | string | NTP Server to get current date and time
+| [NTP Server](#NTP-Server) | "ntp" | Gateway IP Address | string | NTP Server to get current date and time
+| [Timezone](#Timezone) | "tz" | "UTC0" | string | Timezone to set internal clock
 | [Status LED GPIO](#Status-LED) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
@@ -251,6 +252,18 @@ to get date and time information from a NTP server.
 | "ntp" | Gateway IP Address | ** Gateway IP address provided by DHCP server (_default_)**
 |  | Any | String with desired NTP server (IP Address or FQDN)
 <!-- markdownlint-enable MD013 -->
+
+## Timezone
+
+<!-- markdownlint-disable MD013 -->
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "tz" | "UTC0" | ** Default**
+|  | Any | String with timezone in UNIX style
+<!-- markdownlint-enable MD013 -->
+
+Timezone for Europe/Paris with daylight saving time:
+`"tz":"CET-1CEST-2,M3.5.0/2,M10.5.0/2"`
 
 ## Setup Mode Toggle Count
 
