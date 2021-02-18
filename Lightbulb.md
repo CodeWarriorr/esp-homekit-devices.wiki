@@ -28,6 +28,7 @@ The following configuration is available for lightbulbs:
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
+| [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
