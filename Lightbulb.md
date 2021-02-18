@@ -230,7 +230,7 @@ The list of notifications `"m"` supported by a lightbulb are as follows:
 | 2 - 102 | Change brightness from 0 to 100. Final value will be `value - 2`.
 | 1000 - 1360 | Change hue from 0 to 360. Final value will be `value - 1000`.
 | 2000 - 2100 | Change saturation from 0 to 100. Final value will be `value - 2000`.
-| 3050 - 3400 | Change color temperature from 50 to 400. Final value will be `value - 2000`.
+| 3050 - 3400 | Change color temperature from 50 to 400. Final value will be `value - 3000`.
 
 Accessory notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
