@@ -49,7 +49,7 @@ The following configuration is available for lightbulbs:
 This is an example of an RGB Lightbulb (`"t":30`).
 The PWM frequency has been set to 500Hz (`"q":500`) in the general configuration.
 The GPIO lines for the red, green & blue lights are 15, 13 & 12 respectively
-(`"g":[15,13,12])`
+(`"g":[15,13,12]`)
 The on/off button is connected to GPIO 0 (`"b":[{"g":0}]`)
 
 # Actions
@@ -80,6 +80,56 @@ The rules for setting these channels are as follows:
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: A two colour light is a light with 2 channels to enable a colour temperature**
+
+Mixing up this order will result in anomalous colors, so first verify these are correct.
+
+# LED coordinates
+
+The new color mixing function supports RGB, RGBW, and RGB-CW-WW, and by default it maximizes brightness and stretches the sRGB color gamut to fill the gamut of your LEDs, meaning that that colors are as saturated as possible. The defaults in HAA work well for typical LED strips, but there are a number of ways to get your bulbs looking just right. Logs are suggested. Throughout this guide we will refer to ‘chromaticity coordinates’, meaning the tuple `[x,y]` in the CIE xyY color space corresponding to a unique color. 
+
+Attempt to get the ‘spectrum test report’ for your bulbs. This will give the xy chromaticity coordinates for each LED, and you can put this into your JSON as the coordinate array `"ca"`:
+
+- RGB: `"ca":[rx,ry,gx,gy,bx,by]`
+- RGBW: `"ca":[rx,ry,gx,gy,bx,by,wx,wy]`
+- RGB-CW-WW: `"ca":[rx,ry,gx,gy,bx,by,cwx,cwy,wwx,wwy]`
+
+The reports collected so far show that typical bulbs and strips have very similar reds and blues, with he most variation being in green and warm white. If you cannot get the test report, then you can continue to the next steps and still get good results. 
+
+# Flux array
+
+Internal color calculations assume the brightness of each channel is the same, but this is never true, especially for lightbulbs, which will have many more white LEDs than RGB LEDs. Each channel will be rescaled by the entry in the flux array. The JSON syntax is
+
+- RGB: `"fa":[R,G,B]`
+- RGBW: `"fa":[R,G,B,W]`
+- RGBW: `"fa":[R,G,B,CW,WW]`
+
+For example, an RGB-CW-WW bulb with 4 RGB modules, 12 CW modules, and 14 WW modules should be `"fa":[4,4,4,12,14]`. This is equivalent to `"fa":[2,2,2,6,7]`. These numbers can be changed further to reflect differences in intrinsic LED flux as well (white LEDS are usually brighter than RGB, and the green LED may be brighter than the red etc.). Since channel outputs are divided by the flux array, this will lead to more accurate but less bright colors. 
+
+# Color matching
+
+The current software enables users to set the act chromaticity coordinates to which the following Siri colors correspond: red, green, blue, cyan, magenta, and yellow. By default, red, green, and blue are mapped to the LED coordinates so that you will see the purest red, green, and blue that your hardware can make (that is, only one color LED is turned on). Cyan (the same as Siri teal), magenta (the same as Siri purple), and yellow are much more likely to look off, so there are two separate arrays:
+
+- `"rgb":[rx,ry,gx,gy,bx,by]`
+- `"cmy":[cx,cy,mx,my,yx,yy]`
+
+To calibrate your lights, enable logs and tell Siri to set the light cyan. Adjust this in the Home app until you get a color that you think looks the most ‘cyan’ to you. The logs will show a "new chromaticity" every time you change a color, and once you found one you like, write it down to use as [cx,cy]. Do the same for magenta and yellow. Once the CMY array is in your JSON, the bulb will now perfectly reproduce the cyan, magenta, and yellow that you chose, which should also improve the look of interpolated colors (such as orange). 
+
+# White point
+
+The D50 standard illuminant is the default, but you can change this to make your colors warmer or cooler. For example, standard illuminant A Is a lot warmer and will shift all your whites towards the warm end of the Planckian locus. Refer to the table here for a list of standard illuminates to try. The JSON syntax is `"wp":[wx,wy]`. 
+
+# Max power
+
+This variable is between 0 and 1 and can be used to limit the maximum LED usage to prevent overheating (though it seems like lower PWM has fixed that). The JSON syntax is `"mp":#`. 
+
+# Curve factor
+
+If you wish to keep your whites as bright as possible but also subdue the white LEDs for better pastels, this may be for you. This curve factor is the parameter "a" in the ‘power curve’ function 1-(exp(ax)-1)/(exp(a)-1), where x is the saturation in the range (0,1). The syntax is `"cf":#`, and typical ranges would be between -5 and 5. Negative values suppress the white LEDs and positive values keep them turned on (relative to how they are to begin with), so start with something like "cf":-1 if you want to play with it. While 0 technically corresponds to a linear power curve, I use this case to turn off the power curve altogether. If you want something close to linear, use "cf":0.1. 
+
+
+
+
+
 
 # Colour Transition Step
 
