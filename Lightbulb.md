@@ -98,10 +98,10 @@ it is possible to set number of channels manually.
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
-|:------:|:------|:------------|
-| "n" | 1 | Single channel. Only brightness is managed. **Default**
-|     | 2 | Dual channel. To manage colour temperature
-|     | 3 | Full color lightbulb
+|:---:|:-----:|:------------|
+| "n" |   1   | Single channel. Only brightness is managed. **Default**
+|     |   2   | Dual channel. To manage colour temperature
+|     |   3   | Full color lightbulb
 <!-- markdownlint-enable MD013 -->
 
 # LED coordinates
