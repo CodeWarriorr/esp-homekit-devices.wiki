@@ -110,9 +110,11 @@ The new color mixing function created by Kevin Cutler (@kevinjohncutler) at http
 
 Attempt to get the ‘spectrum test report’ for your bulbs. This will give the xy chromaticity coordinates for each LED, and you can put this into your JSON as the coordinate array `"ca"`:
 
-- RGB: `"ca":[rx,ry,gx,gy,bx,by]`
-- RGBW: `"ca":[rx,ry,gx,gy,bx,by,wx,wy]`
-- RGB-CW-WW: `"ca":[rx,ry,gx,gy,bx,by,cwx,cwy,wwx,wwy]`
+| Type   | Format |
+|:------:|:------|
+| RGB | `"ca":[rx,ry,gx,gy,bx,by]`
+| RGBW | `"ca":[rx,ry,gx,gy,bx,by,wx,wy]`
+| RGB-CW-WW | `"ca":[rx,ry,gx,gy,bx,by,cwx,cwy,wwx,wwy]`
 
 The reports collected so far show that typical bulbs and strips have very similar reds and blues, with he most variation being in green and warm white. If you cannot get the test report, then you can continue to the next steps and still get good results. 
 
@@ -120,9 +122,11 @@ The reports collected so far show that typical bulbs and strips have very simila
 
 Internal color calculations assume the brightness of each channel is the same, but this is never true, especially for lightbulbs, which will have many more white LEDs than RGB LEDs. Each channel will be rescaled by the entry in the flux array. The JSON syntax is
 
-- RGB: `"fa":[R,G,B]`
-- RGBW: `"fa":[R,G,B,W]`
-- RGBW: `"fa":[R,G,B,CW,WW]`
+| Type   | Format |
+|:------:|:------|
+| RGB | `"fa":[R,G,B]`
+| RGBW | `"fa":[R,G,B,W]`
+| RGB-CW-WW | `"fa":[R,G,B,CW,WW]`
 
 For example, an RGB-CW-WW bulb with 4 RGB modules, 12 CW modules, and 14 WW modules should be `"fa":[4,4,4,12,14]`. This is equivalent to `"fa":[2,2,2,6,7]`. These numbers can be changed further to reflect differences in intrinsic LED flux as well (white LEDS are usually brighter than RGB, and the green LED may be brighter than the red etc.). Since channel outputs are divided by the flux array, this will lead to more accurate but less bright colors. 
 
