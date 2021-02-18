@@ -92,6 +92,8 @@ The rules for setting these channels are as follows:
 
 Mixing up this order will result in anomalous colors, so first verify these are correct.
 
+Adding a value of `100` to GPIO number will declare it as inverted.
+
 # Channels
 
 When there id not any GPIO to use, for example, a lightbulb that will send UART commands, 
