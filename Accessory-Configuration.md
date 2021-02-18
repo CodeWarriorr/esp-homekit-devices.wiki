@@ -1052,7 +1052,7 @@ Complete WOL example action: "h":[{"m":12,"h":"255.255.255.255","p":9,"c":"a1b2c
 
 **NOTE:** Any content returned by a Network Send Request is ignored by the device.
 
-When using `Wait for response`, device will wait 2 seconds for a response from target 
+When using `Wait for response` with `"w":1` value, device will wait 2 seconds for a response from target 
 host, but received data will not be processed. That feature is needed for some devices
 that needs to send any kind of acknowledgment to work properly (Eg. Philips HUE Bridge).
 
