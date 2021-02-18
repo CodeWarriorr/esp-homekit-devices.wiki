@@ -32,6 +32,8 @@ The following configuration is available for lightbulbs:
 | [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
 | [Color matching](#Color-matching) | "rgb" "cmy" | To calibrate colors
 | [White point](#White-point) | "wp" | 
+| [Max power](#Max-power) | "mp" | Limit the maximum LED usage
+| [Curve factor](#Curve-factor) | "cf" | 
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
@@ -122,7 +124,7 @@ To calibrate your lights, enable logs and tell Siri to set the light cyan. Adjus
 
 The D50 standard illuminant is the default, but you can change this to make your colors warmer or cooler. For example, standard illuminant A Is a lot warmer and will shift all your whites towards the warm end of the Planckian locus. Refer to the table here for a list of standard illuminates to try. The JSON syntax is `"wp":[wx,wy]`.
 
-
+Table: TO-DO
 
 
 
@@ -133,12 +135,7 @@ This variable is between 0 and 1 and can be used to limit the maximum LED usage 
 
 # Curve factor
 
-If you wish to keep your whites as bright as possible but also subdue the white LEDs for better pastels, this may be for you. This curve factor is the parameter "a" in the ‘power curve’ function 1-(exp(ax)-1)/(exp(a)-1), where x is the saturation in the range (0,1). The syntax is `"cf":#`, and typical ranges would be between -5 and 5. Negative values suppress the white LEDs and positive values keep them turned on (relative to how they are to begin with), so start with something like "cf":-1 if you want to play with it. While 0 technically corresponds to a linear power curve, I use this case to turn off the power curve altogether. If you want something close to linear, use "cf":0.1. 
-
-
-
-
-
+If you wish to keep your whites as bright as possible but also subdue the white LEDs for better pastels, this may be for you. This curve factor is the parameter "a" in the ‘power curve’ function 1-(exp(ax)-1)/(exp(a)-1), where x is the saturation in the range (0,1). The syntax is `"cf":#`, and typical ranges would be between -5 and 5. Negative values suppress the white LEDs and positive values keep them turned on (relative to how they are to begin with), so start with something like "cf":-1 if you want to play with it. While 0 technically corresponds to a linear power curve, I use this case to turn off the power curve altogether. If you want something close to linear, use `"cf":0.1`. 
 
 # Colour Transition Step
 
