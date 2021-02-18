@@ -97,6 +97,8 @@ The list of Accessory Notifications `"m"` values supported are:
 | :--:|:-----:|:------------|
 | "v" | 0 | **Switch OFF (_default_)**
 | | 1 | Switch ON
+| | 2 | Switch state only OFF
+| | 3 | Switch state only ON
 | | -1 | Reset maximum use time `"d"`
 
 See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
