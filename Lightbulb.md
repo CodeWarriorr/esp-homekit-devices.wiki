@@ -36,6 +36,7 @@ The following configuration is available for lightbulbs:
 | [Max power](#Max-power) | "mp" | Limit the maximum LED usage
 | [Curve factor](#Curve-factor) | "cf" | 
 | [Dithering](#Dithering) | "di" | PWM dithering to avoid harmonics and noise
+| [Initial values](#Initial-values) | "it | BRI, HUE and SAT used at boot
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
@@ -167,6 +168,15 @@ If you wish to keep your whites as bright as possible but also subdue the white 
 |:-----:|:----:|:------------|
 | "di" | 0 | **(_default_)**
 | | 0 to 32768 | 
+
+# Initial values
+
+By default, lightbulb accessory will load last brightness, hue and saturation 
+used values. To set initial BRI, HUE and SAT at boot, `"it:"` key is used.
+
+- 1 channel: `"it": [ BRI ]`
+- 2 channels: `"it": [ BRI, TEMP ]`
+- 3+ channels: `"it": [ BRI, HUE, SAT ]`
 
 # Colour Transition Step
 
