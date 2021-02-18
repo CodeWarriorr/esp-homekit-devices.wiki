@@ -28,6 +28,7 @@ The following configuration is available for lightbulbs:
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
+| [Channels](#Channels) | "n" | Number of channels, if there are not GPIOs
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
 | [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
 | [Color matching](#Color-matching) | "rgb" & "cmy" | To calibrate colors
@@ -89,6 +90,19 @@ The rules for setting these channels are as follows:
 **NOTE: A two colour light is a light with 2 channels to enable a colour temperature**
 
 Mixing up this order will result in anomalous colors, so first verify these are correct.
+
+# Channels
+
+When there id not any GPIO to use, for example, a lightbulb that will send UART commands, 
+it is possible to set number of channels manually.
+
+<!-- markdownlint-disable MD013 -->
+| Key | Value | Description |
+|:------:|:------|:------------|
+| "n" | 1 | Single channel. Only brightness is managed. **Default**
+|     | 2 | Dual channel. To manage colour temperature
+|     | 3 | Full color lightbulb
+<!-- markdownlint-enable MD013 -->
 
 # LED coordinates
 
