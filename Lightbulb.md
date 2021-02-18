@@ -112,9 +112,9 @@ Attempt to get the ‘spectrum test report’ for your bulbs. This will give the
 
 | Type   | Format |
 |:------:|:------|
-| RGB | `"ca":[rx,ry,gx,gy,bx,by]`
-| RGBW | `"ca":[rx,ry,gx,gy,bx,by,wx,wy]`
-| RGB-CW-WW | `"ca":[rx,ry,gx,gy,bx,by,cwx,cwy,wwx,wwy]`
+| RGB | `"ca": [ rx, ry, gx, gy, bx, by ]`
+| RGBW | `"ca": [ rx, ry, gx, gy, bx, by, wx, wy]`
+| RGB-CW-WW | `"ca": [ rx, ry, gx, gy, bx, by, cwx, cwy, wwx, wwy ]`
 
 The reports collected so far show that typical bulbs and strips have very similar reds and blues, with he most variation being in green and warm white. If you cannot get the test report, then you can continue to the next steps and still get good results. 
 
@@ -124,9 +124,9 @@ Internal color calculations assume the brightness of each channel is the same, b
 
 | Type   | Format |
 |:------:|:------|
-| RGB | `"fa":[R,G,B]`
-| RGBW | `"fa":[R,G,B,W]`
-| RGB-CW-WW | `"fa":[R,G,B,CW,WW]`
+| RGB | `"fa": [ R, G, B ]`
+| RGBW | `"fa": [ R, G, B, W ]`
+| RGB-CW-WW | `"fa": [ R, G, B, CW, WW ]`
 
 For example, an RGB-CW-WW bulb with 4 RGB modules, 12 CW modules, and 14 WW modules should be `"fa":[4,4,4,12,14]`. This is equivalent to `"fa":[2,2,2,6,7]`. These numbers can be changed further to reflect differences in intrinsic LED flux as well (white LEDS are usually brighter than RGB, and the green LED may be brighter than the red etc.). Since channel outputs are divided by the flux array, this will lead to more accurate but less bright colors. 
 
@@ -134,8 +134,8 @@ For example, an RGB-CW-WW bulb with 4 RGB modules, 12 CW modules, and 14 WW modu
 
 The current software enables users to set the act chromaticity coordinates to which the following Siri colors correspond: red, green, blue, cyan, magenta, and yellow. By default, red, green, and blue are mapped to the LED coordinates so that you will see the purest red, green, and blue that your hardware can make (that is, only one color LED is turned on). Cyan (the same as Siri teal), magenta (the same as Siri purple), and yellow are much more likely to look off, so there are two separate arrays:
 
-- `"rgb":[rx,ry,gx,gy,bx,by]`
-- `"cmy":[cx,cy,mx,my,yx,yy]`
+- `"rgb": [ rx, ry, gx, gy, bx, by ]`
+- `"cmy": [ cx, cy, mx, my, yx, yy ]`
 
 To calibrate your lights, enable logs and tell Siri to set the light cyan. Adjust this in the Home app until you get a color that you think looks the most ‘cyan’ to you. The logs will show a "new chromaticity" every time you change a color, and once you found one you like, write it down to use as [cx,cy]. Do the same for magenta and yellow. Once the CMY array is in your JSON, the bulb will now perfectly reproduce the cyan, magenta, and yellow that you chose, which should also improve the look of interpolated colors (such as orange). 
 
@@ -150,7 +150,12 @@ Table: TO-DO
 
 # Max power
 
-This variable is between 0 and 1 and can be used to limit the maximum LED usage to prevent overheating (though it seems like lower PWM has fixed that). The JSON syntax is `"mp":#`. 
+This variable is between 0 and 1 and can be used to limit the maximum LED usage to prevent overheating (though it seems like lower PWM has fixed that).
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "mp" | 1 | ** (_default_)**
+| | 0.00000001 to 1 | 
 
 # Curve factor
 
