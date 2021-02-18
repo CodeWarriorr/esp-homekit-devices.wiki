@@ -31,7 +31,7 @@ The following configuration is available for lightbulbs:
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
 | [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
 | [Color matching](#Color-matching) | "rgb" & "cmy" | To calibrate colors
-| [White point](#White-point) | "wp" | 
+| [White point](#White-point) | "wp" | Make colors warmer or cooler
 | [Max power](#Max-power) | "mp" | Limit the maximum LED usage
 | [Curve factor](#Curve-factor) | "cf" | 
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
