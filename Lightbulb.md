@@ -30,6 +30,8 @@ The following configuration is available for lightbulbs:
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
 | [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
+| [Color matching](#Color-matching) | "rgb" "cmy" | To calibrate colors
+| [White point](#White-point) | "wp" | 
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
@@ -118,7 +120,12 @@ To calibrate your lights, enable logs and tell Siri to set the light cyan. Adjus
 
 # White point
 
-The D50 standard illuminant is the default, but you can change this to make your colors warmer or cooler. For example, standard illuminant A Is a lot warmer and will shift all your whites towards the warm end of the Planckian locus. Refer to the table here for a list of standard illuminates to try. The JSON syntax is `"wp":[wx,wy]`. 
+The D50 standard illuminant is the default, but you can change this to make your colors warmer or cooler. For example, standard illuminant A Is a lot warmer and will shift all your whites towards the warm end of the Planckian locus. Refer to the table here for a list of standard illuminates to try. The JSON syntax is `"wp":[wx,wy]`.
+
+
+
+
+
 
 # Max power
 
