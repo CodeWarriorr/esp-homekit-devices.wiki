@@ -99,7 +99,7 @@ it is possible to set number of channels manually.
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:---:|:-----:|:------------|
-| "n" |   1   | Single channel. Only brightness is managed. **Default**
+| "n" |   1   | Single channel. Only brightness is managed. (_default_)
 |     |   2   | Dual channel. To manage colour temperature
 |     |   3   | Full color lightbulb
 <!-- markdownlint-enable MD013 -->
@@ -128,7 +128,7 @@ Internal color calculations assume the brightness of each channel is the same, b
 | RGBW | `"fa": [ R, G, B, W ]`
 | RGB-CW-WW | `"fa": [ R, G, B, CW, WW ]`
 
-For example, an RGB-CW-WW bulb with 4 RGB modules, 12 CW modules, and 14 WW modules should be `"fa":[4,4,4,12,14]`. This is equivalent to `"fa":[2,2,2,6,7]`. These numbers can be changed further to reflect differences in intrinsic LED flux as well (white LEDS are usually brighter than RGB, and the green LED may be brighter than the red etc.). Since channel outputs are divided by the flux array, this will lead to more accurate but less bright colors. 
+For example, an RGB-CW-WW bulb with 4 RGB modules, 12 CW modules, and 14 WW modules should be `"fa": [ 4, 4, 4, 12, 14 ]`. This is equivalent to `"fa": [ 2, 2, 2, 6, 7 ]`. These numbers can be changed further to reflect differences in intrinsic LED flux as well (white LEDS are usually brighter than RGB, and the green LED may be brighter than the red etc.). Since channel outputs are divided by the flux array, this will lead to more accurate but less bright colors. 
 
 # Color matching
 
@@ -137,11 +137,11 @@ The current software enables users to set the act chromaticity coordinates to wh
 - `"rgb": [ rx, ry, gx, gy, bx, by ]`
 - `"cmy": [ cx, cy, mx, my, yx, yy ]`
 
-To calibrate your lights, enable logs and tell Siri to set the light cyan. Adjust this in the Home app until you get a color that you think looks the most ‘cyan’ to you. The logs will show a "new chromaticity" every time you change a color, and once you found one you like, write it down to use as [cx,cy]. Do the same for magenta and yellow. Once the CMY array is in your JSON, the bulb will now perfectly reproduce the cyan, magenta, and yellow that you chose, which should also improve the look of interpolated colors (such as orange). 
+To calibrate your lights, enable logs and tell Siri to set the light cyan. Adjust this in the Home app until you get a color that you think looks the most ‘cyan’ to you. The logs will show a "new chromaticity" every time you change a color, and once you found one you like, write it down to use as `[ cx, cy ]`. Do the same for magenta and yellow. Once the CMY array is in your JSON, the bulb will now perfectly reproduce the cyan, magenta, and yellow that you chose, which should also improve the look of interpolated colors (such as orange). 
 
 # White point
 
-The D50 standard illuminant is the default, but you can change this to make your colors warmer or cooler. For example, standard illuminant A Is a lot warmer and will shift all your whites towards the warm end of the Planckian locus. Refer to the table here for a list of standard illuminates to try. The JSON syntax is `"wp":[wx,wy]`.
+The D50 standard illuminant is the default, but you can change this to make your colors warmer or cooler. For example, standard illuminant A Is a lot warmer and will shift all your whites towards the warm end of the Planckian locus. Refer to the table here for a list of standard illuminates to try. The JSON syntax is `"wp": [ wx, wy ]`.
 
 Table: TO-DO
 
@@ -154,12 +154,19 @@ This variable is between 0 and 1 and can be used to limit the maximum LED usage 
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "mp" | 1 | ** (_default_)**
-| | 0.00000001 to 1 | 
+| "mp" | 1.00 | **(_default_)**
+| | 0.01 to 1 | Total factor applied to each PWM channel value
 
 # Curve factor
 
 If you wish to keep your whites as bright as possible but also subdue the white LEDs for better pastels, this may be for you. This curve factor is the parameter "a" in the ‘power curve’ function 1-(exp(ax)-1)/(exp(a)-1), where x is the saturation in the range (0,1). The syntax is `"cf":#`, and typical ranges would be between -5 and 5. Negative values suppress the white LEDs and positive values keep them turned on (relative to how they are to begin with), so start with something like "cf":-1 if you want to play with it. While 0 technically corresponds to a linear power curve, I use this case to turn off the power curve altogether. If you want something close to linear, use `"cf":0.1`. 
+
+# Dithering
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "di" | 0 | **(_default_)**
+| | 0 to 32768 | 
 
 # Colour Transition Step
 
