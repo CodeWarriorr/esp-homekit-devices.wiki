@@ -34,6 +34,7 @@ The following configuration is available for lightbulbs:
 | [White point](#White-point) | "wp" | Make colors warmer or cooler
 | [Max power](#Max-power) | "mp" | Limit the maximum LED usage
 | [Curve factor](#Curve-factor) | "cf" | 
+| [Dithering](#Dithering) | "di" | PWM dithering to avoid harmonics and noise
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
