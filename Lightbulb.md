@@ -36,7 +36,7 @@ The following configuration is available for lightbulbs:
 | [Max power](#Max-power) | "mp" | Limit the maximum LED usage
 | [Curve factor](#Curve-factor) | "cf" | 
 | [Dithering](#Dithering) | "di" | PWM dithering to avoid harmonics and noise
-| [Initial values](#Initial-values) | "it | BRI, HUE and SAT used at boot
+| [Initial values](#Initial-values) | "it | Brightness, hue and saturation values used at boot
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
@@ -228,6 +228,9 @@ The list of notifications `"m"` supported by a lightbulb are as follows:
 | 0 | **Switch is OFF (_default_)**
 | 1 | Switch is ON
 | 2 - 102 | Change brightness from 0 to 100. Final value will be `value - 2`.
+| 1000 - 1360 | Change hue from 0 to 360. Final value will be `value - 1000`.
+| 2000 - 2100 | Change saturation from 0 to 100. Final value will be `value - 2000`.
+| 3050 - 3400 | Change color temperature from 50 to 400. Final value will be `value - 2000`.
 
 Accessory notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
