@@ -29,6 +29,7 @@ The following configuration is available for lightbulbs:
 | [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
+| [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
 | [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
