@@ -11,6 +11,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
 | [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
+| [NTP Server](#NTP-Server) | "ntp" | Gateway IP Addr | string | NTP Server to get current date and time
 | [Status LED GPIO](#Status-LED) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
@@ -237,6 +238,19 @@ ESP8266 GPIOs are from 0 to 16, but MCP23017 GPIOs are used in this format: `"g"
 
 For example, to set to HIGH GPIO 4 of third declared MCP interface:
 `"r":[{"g":304,"v":1}]`
+
+## NTP Server
+
+HAA has an internal software clock to write a timestamp in logs and to perform
+timedate based actions. Because ESP8266 has not a RTC with a battery, it is needed
+to get date and time information from a NTP server.
+
+<!-- markdownlint-disable MD013 -->
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "ntp" | Gateway IP Address | ** Gateway IP address provided by DHCP server (_default_)**
+|  | Any | String with desired NTP server (IP Address or FQDN)
+<!-- markdownlint-enable MD013 -->
 
 ## Setup Mode Toggle Count
 
