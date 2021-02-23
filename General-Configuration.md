@@ -608,6 +608,8 @@ Available Device events are:
 See [Actions](Accessory-Configuration#Actions) for details on the actions that
 can be defined for each of the above events.
 
+Additional device actions can be declared to use with Timetable actions, up to action `"50"`.
+
 ### Device Action Example
 
 In this example the device is configured to turn on an LED (GPIO 14) when the
