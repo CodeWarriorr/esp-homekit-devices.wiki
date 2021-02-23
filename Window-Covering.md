@@ -97,10 +97,10 @@ accessory object.
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "o" | 15 | **Accessory opening time (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
+|  | float | Value specifying number of seconds
 
 This option specifies the time the accessory takes to open completely.
-It is an integer (no decimals).
+Decimals can be used.
 
 # Closing Time
 
@@ -110,10 +110,10 @@ accessory object.
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "c" | 15 | **Accessory closing time (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
+|  | float | Value specifying number of seconds
 
 This option specifies the time the accessory takes to close completely.
-It is an integer (no decimals).
+Decimals can be used.
 
 # Correction Value
 
