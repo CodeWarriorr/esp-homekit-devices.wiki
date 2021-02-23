@@ -73,7 +73,7 @@ using the following command on a macOS PC `nc -kulnw0 45678`.
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "ot" | "255.255.255.255:45678" | **Server and port to send UDP logs (_default_)**
-| | "<server>:<port>" | Override default server and port to send UDP logs
+| | "\<server\>:\<port\>" | Override default server and port to send UDP logs
 
 Use `"ot":"<server>:<port>"` option to specify destination address for network logs, 
 and port. A FQDN hostname can be used.
