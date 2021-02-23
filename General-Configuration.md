@@ -13,6 +13,7 @@ This section is optional, and default values will be used if you don't use it.
 | [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
 | [NTP Server](#NTP-Server) | "ntp" | Gateway IP Address | string | NTP Server to get current date and time
 | [Timezone](#Timezone) | "tz" | "UTC0" | string | Timezone to set internal clock
+| [Timetable Actions](#Timetable-Actions) | "tt" | none | array | Actions that occur when configured time and date
 | [Status LED GPIO](#Status-LED) | "l" | none | integer | GPIO pin for status LED
 | [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
@@ -266,6 +267,26 @@ Example: `"ntp" : "pool.ntp.org"`
 
 Timezone for Europe/Paris with daylight saving time:
 `"tz" : "CET-1CEST-2,M3.5.0/2,M10.5.0/2"`
+
+## Timetable Actions
+
+These actions will occur only if there is a working NTP server to get current date and time.
+
+<!-- markdownlint-disable MD013 -->
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "tt" | [ [ A, h, m, W, D, M ], ... ] | Array of arrays with all [device actions](#Device-actions) and timetable declarations
+|  | A | [Device action](#Device-actions) to exec, from "0" to "50"
+|  | h | Hour, from 0 to 23
+|  | m | Minute, from 0 to 59
+|  | W | Day of the week, from 0 (Sunday) to 6 (Saturday)
+|  | D | Day of the month, from 1 to 31
+|  | M | Month, from 0 (January) to 11 (December)
+<!-- markdownlint-enable MD013 -->
+
+If action must occur in all units, value of `-1` must be used.
+
+There is not needed to declare all timedate units. Missing units will take default value of `-1`.
 
 ## Setup Mode Toggle Count
 
@@ -608,7 +629,7 @@ Available Device events are:
 See [Actions](Accessory-Configuration#Actions) for details on the actions that
 can be defined for each of the above events.
 
-Additional device actions can be declared to use with Timetable actions, up to action `"50"`.
+Additional device actions can be declared to use with [Timetable Actions](#Timetable-Actions), up to action `"50"`.
 
 ### Device Action Example
 
