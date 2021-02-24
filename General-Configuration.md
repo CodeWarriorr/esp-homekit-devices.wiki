@@ -87,8 +87,17 @@ and port. A FQDN hostname can be used.
 | | GPIO # | GPIO line the status LED is connected to
 
 Set the GPIO pin used for LED status information. If you are using Sonoff
-devices the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
+devices, the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
 
+| Blinks | Description |
+|:------:|:------------|
+| 1 | Accessory changes status
+| 2 | End of initial boot process
+| 3 | WiFi disconnected
+| 4 | Connected to WiFi
+| 5 | Reboot / TH sensor error
+| 6 | Identify
+ 
 ## Invert Status LED Signal
 
 | Key | Value | Description |
