@@ -623,7 +623,7 @@ Available Device events are:
 | [First WiFi Connection](#Device-Actions) | "2" | Actions to occur after first WiFi connection
 | [WiFi Reconnection](#Device-Actions) | "3" | Actions to occur on a WiFi reconnection
 | [WiFi Disconnection](#Device-Actions) | "4" | Actions to occur on a WiFi disconnection
-| [WiFi Disconnection After Retry](#Device-Actions) | "5" | Actions to occur on 20 failed connection attempts
+| [WiFi Disconnection After Retry](#Device-Actions) | "5" | Actions to occur after 120 seconds without a WiFi reconnection
 <!-- markdownlint-enable MD013 -->
 
 See [Actions](Accessory-Configuration#Actions) for details on the actions that
