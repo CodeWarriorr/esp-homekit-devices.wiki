@@ -257,7 +257,7 @@ consistently higher or lower than the actual humidity. The humidity offset
 option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
-The option uses is a integer point value.
+The option uses is an integer point value.
 
 **NOTE:** The humidity offset can be used with a temperature sensor (`"t":22`)
 in conjunction with thermistor types `"n":5`,`"n":6`,`"n":7` & `"n":8`.
