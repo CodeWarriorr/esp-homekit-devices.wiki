@@ -244,20 +244,20 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Humidity Offset
 
-Humidity offset is defined by the `"h"` key contained within the accessory
+Humidity offset is defined by the `"k"` key contained within the accessory
 object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "h" | 0.0 | **No offset is applied (_default_)**
-| | -∞ < 0.0 > +∞ | Offset is added to humidity value read
+| "k" | 0 | **No offset is applied (_default_)**
+| | -∞ < 0 > +∞ | Offset is added to humidity value read
 
 The accuracy of the available one-wire sensors varies and may sometimes read
 consistently higher or lower than the actual humidity. The humidity offset
 option enables calibration of the sensor by specifying a positive or negative
 offset to apply to the reading.
 
-The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
+The option uses is a integer point value.
 
 **NOTE:** The humidity offset can be used with a temperature sensor (`"t":22`)
 in conjunction with thermistor types `"n":5`,`"n":6`,`"n":7` & `"n":8`.
@@ -272,7 +272,7 @@ e.g.
   "a": [{
     "t": 22,
     "n": 8,
-    "h": 0.1,
+    "h": -3,
     "j": 10
   }]
 }
