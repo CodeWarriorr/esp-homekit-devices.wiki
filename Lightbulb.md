@@ -157,7 +157,7 @@ This variable is between 0 and 1 and can be used to limit the maximum LED usage 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
 | "mp" | 1.00 | **(_default_)**
-| | 0.01 to 1 | Total factor applied to each PWM channel value
+| | 0.01 to 65535 | Total factor applied to each PWM channel value
 
 # Curve factor
 
