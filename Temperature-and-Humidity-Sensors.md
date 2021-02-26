@@ -17,7 +17,7 @@ The following configuration is available for temperature and humidity sensors:
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
-| [Humidity Offset](#Humidity-Offset) | "h" | Correction offset to apply
+| [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 | [Sensor Index](#DS18B20-Sensor) | "u" | Sensor to use when multiple sensors attached to same GPIO. **DS18B20 only**
 <!-- markdownlint-enable MD013 -->
