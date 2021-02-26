@@ -152,7 +152,8 @@ Table: TO-DO
 
 # Max power
 
-This variable is between 0 and 1 and can be used to limit the maximum LED usage to prevent overheating (though it seems like lower PWM has fixed that).
+This variable can be used to limit the maximum LED usage 
+to prevent overheating (though it seems like lower PWM has fixed that).
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
