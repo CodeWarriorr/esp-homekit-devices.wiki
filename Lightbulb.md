@@ -125,7 +125,9 @@ The reports collected so far show that typical bulbs and strips have very simila
 Internal color calculations assume the brightness of each channel is the same, but this is never true, especially for lightbulbs, which will have many more white LEDs than RGB LEDs. Each channel will be rescaled by the entry in the flux array. The JSON syntax is
 
 | Type   | Format |
-|:------:|:------|
+|:------:|:-------|
+| W | `"fa": [ W ]`
+| CW-WW | `"fa": [ CW, WW ]`
 | RGB | `"fa": [ R, G, B ]`
 | RGBW | `"fa": [ R, G, B, W ]`
 | RGB-CW-WW | `"fa": [ R, G, B, CW, WW ]`
