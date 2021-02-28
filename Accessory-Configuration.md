@@ -979,6 +979,8 @@ System actions are defined by the `"s"` key array within an accessory object.
 | "a" | 0 | Reboot the device
 | | 1 | Enter device setup mode
 | | 2 | Search for OTA firmware update (only if firmware installed via OTA method)
+| | 3 | Disconnect and reconnect to Wifi
+| | 4 | Reconnect to Wifi resetting network interface
 
 See [Actions Example 4](#Actions-Example-4) for an example.
 
