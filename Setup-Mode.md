@@ -103,10 +103,7 @@ connection until it becomes available again.
 
 Device configuration is set by inputting a JSON configuration string into the
 Setup Mode page. See the section on [Configuration](Configuration) for details
-on how to create the configuration string. Ideally you will have used something
-like the [haa-configurator](https://github.com/glumb/haa-configurator) tool being
-developed by Maximilian Beck to create your configuration string and then
-copy / paste into the `JSON Config` field.
+on how to create the configuration string.
 
 ![Basic Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Configured_Setup_Mode_Page.jpg)
 
