@@ -702,6 +702,7 @@ Device categories available are:
 | 22 | Humidifier
 | 23 | Dehumidifier
 | 24 | Apple TV
+| 25 | HomePod
 | 26 | Speaker
 | 27 | Airport
 | 28 | Sprinkler
