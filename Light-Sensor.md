@@ -27,7 +27,10 @@ The following configuration is available for temperature and humidity sensors:
   "c": { "l": 13 },
   "a": [{
     "t": 30,
-TO-DO
+    "n": 0,
+    "f": 14357564.33,
+    "po": 1.396066767,
+    "re": 8550
   }
 }
 ```
