@@ -41,8 +41,8 @@ A variety of one-wire sensors are available and supported by HAA.
 
 <!-- markdownlint-disable MD013 -->
 | Key | Type | Description |
-|:---:|:-----|:-------------|
-| "n" | 0 | [DHT11](#DHT11-Sensor) Temperature and humidity sensor
+|:---:|:----:|:-------------|
+| "n" | 0 | 
 |     | 1 | 
 <!-- markdownlint-enable MD013 -->
 
