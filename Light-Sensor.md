@@ -31,7 +31,7 @@ The following configuration is available for temperature and humidity sensors:
     "f": 14357564.33,
     "po": 1.396066767,
     "re": 8550
-  }
+  }]
 }
 ```
 <!-- spellchecker: enable -->
