@@ -95,8 +95,7 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific temperature
-| "y1" | Trigger action when accessory reaches a specific humidity
+| "y0" | Trigger action when accessory reaches a specific lux value
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
