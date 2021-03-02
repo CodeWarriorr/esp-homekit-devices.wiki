@@ -677,25 +677,25 @@ accessory definitions list.
 Device categories available are:
 
 | Value | Category |
-|------:|:---------|
-| 1 | Other
-| 2 | Bridge
-| 3 | Fan
-| 4 | Garage Door Openers
-| 5 | Lightbulb
-| 6 | Door Lock
-| 7 | Outlet
-| 8 | Switch
-| 9 | Thermostat
+|:-----:|:---------|
+| 1  | Other
+| 2  | Bridge
+| 3  | Fan
+| 4  | Garage Door Opener
+| 5  | Lightbulb
+| 6  | Door Lock
+| 7  | Outlet
+| 8  | Switch
+| 9  | Thermostat
 | 10 | Sensor
-| 11| Security System
+| 11 | Security System
 | 12 | Door
 | 13 | Window
 | 14 | Window Covering
 | 15 | Programmable Switch
 | 16 | Range Extender
 | 17 | IP Camera
-| 18 | Video Door Bell
+| 18 | Video Doorbell
 | 19 | Air Purifier
 | 20 | Heater
 | 21 | Air Conditioner
@@ -708,8 +708,8 @@ Device categories available are:
 | 29 | Faucet
 | 30 | Shower Head
 | 31 | Television
-| 32 | Target Controller
+| 32 | Remote Controller
+| 33 | Wifi Router
 | 34 | TV Recorder
 | 35 | TV + Recorder
 | 36 | HDMI Stick
-
