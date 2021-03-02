@@ -709,3 +709,7 @@ Device categories available are:
 | 30 | Shower Head
 | 31 | Television
 | 32 | Target Controller
+| 34 | TV Recorder
+| 35 | TV + Recorder
+| 36 | HDMI Stick
+
