@@ -711,6 +711,6 @@ Device categories available are:
 | 31 | Television
 | 32 | Remote Controller
 | 33 | Wifi Router
-| 34 | TV Recorder
-| 35 | TV + Recorder
-| 36 | HDMI Stick
+| 34 | Audio Receiver
+| 35 | TV Set Top Box
+| 36 | TV Streaming Stick
