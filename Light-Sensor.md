@@ -40,14 +40,20 @@ The following configuration is available for temperature and humidity sensors:
 
 Sensor type is defined by the `"n"` key contained within the accessory object.
 
-A variety of one-wire sensors are available and supported by HAA.
-
 <!-- markdownlint-disable MD013 -->
 | Key | Type | Description |
 |:---:|:----:|:-------------|
 | "n" | 0 | 
 |     | 1 | 
 <!-- markdownlint-enable MD013 -->
+
+# Resistor Value
+
+TO-DO
+
+# Power Value
+
+TO-DO
 
 # Sensor Polling Time
 
