@@ -34,7 +34,7 @@ to manage your HAA devices, with batch updates, enable setup mode, and other ext
 
 ###### The HomeKit Accessory Protocol Specification (Non-Commercial Version) can be downloaded from the [HomeKit Apple Developer page.](https://developer.apple.com/homekit/)
 
-###### Copyright © 2019-2020 Apple Inc. All rights reserved.
+###### Copyright © 2019-2021 Apple Inc. All rights reserved.
 <!-- markdownlint-enable MD001 -->
 <!-- markdownlint-enable MD013 -->
 
