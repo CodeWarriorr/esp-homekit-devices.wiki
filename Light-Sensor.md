@@ -62,7 +62,7 @@ accessory object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "j" | 3 | **Sensor is polled every 30 seconds (_default_)**
+| "j" | 3 | **Sensor is polled every 3 seconds (_default_)**
 | | 0.1 to 65535 | Float specifying the number of seconds between polls
 
 A light sensor is polled on a regular basis to read the
