@@ -275,7 +275,7 @@ Example: `"ntp" : "pool.ntp.org"`
 <!-- markdownlint-enable MD013 -->
 
 Timezone for Europe/Paris with daylight saving time:
-`"tz" : "CET-1CEST-2,M3.5.0/2,M10.5.0/2"`
+`"tz" : "CET-1CEST-2,M3.5.0/2,M10.5.0/3"`
 
 ## Timetable Actions
 
