@@ -231,6 +231,8 @@ The list of notifications `"m"` supported by a lightbulb are as follows:
 | 0 | **Switch is OFF (_default_)**
 | 1 | Switch is ON
 | 2 - 102 | Change brightness from 0 to 100. Final value will be `value - 2`.
+| 301 - 400 | Reduce brightness from 1 to 100. Final value will be `value - 300`.
+| 601 - 700 | Increase brightness from 1 to 100. Final value will be `value - 600`.
 | 1000 - 1360 | Change hue from 0 to 360. Final value will be `value - 1000`.
 | 2000 - 2100 | Change saturation from 0 to 100. Final value will be `value - 2000`.
 | 3050 - 3400 | Change color temperature from 50 to 400. Final value will be `value - 3000`.
