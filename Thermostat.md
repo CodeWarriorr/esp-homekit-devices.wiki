@@ -28,6 +28,7 @@ The following configuration is available for thermostats:
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
 | [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
 | [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of thermostat to exec Soft On Actions
+| [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process thermostat logic
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -246,6 +247,15 @@ accessory object.
 |:-----:|:----:|:------------|
 | "ds" | 0.00 | **Set temperature deadband to 0°C (_default_)**
 | | 0.00 > +∞ | Temperature deadband allowed
+
+# Delay time to process
+
+Time to wait until thermostat data in processed. It is used to avoid conflicts when many HomeKit orders are sent at same time.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "dl" | 4.0 | **Set delay time to 4 seconds (_default_)**
+| | 0.15 > +∞ | Delay time allowed in seconds
 
 # Accessory Notifications
 
