@@ -254,7 +254,7 @@ Time to wait until thermostat data in processed. It is used to avoid conflicts w
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "dl" | 4.0 | **Set delay time to 4 seconds (_default_)**
+| "dl" | 3.0 | **Set delay time to 4 seconds (_default_)**
 | | 0.15 > +∞ | Delay time allowed in seconds
 
 # Accessory Notifications
