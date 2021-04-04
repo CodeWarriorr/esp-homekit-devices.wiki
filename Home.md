@@ -18,7 +18,7 @@ HomeKit characteristics will be considered (Those that work with stock Apple
 Home App), and custom HomeKit characteristics that use third-party Apps will
 be rejected.
 
-In addition to this firmware, you can obtain [**HAA Manager**](https://apps.apple.com/us/app/haa-manager/id1556105121)
+In addition to this firmware, you can obtain [**HAA Home Manager**](https://apps.apple.com/us/app/haa-manager/id1556105121)
 , the perfect App companion
 to manage your HAA devices, with batch updates, enable setup mode, and other extra features: 
 
