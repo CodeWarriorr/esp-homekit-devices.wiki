@@ -47,7 +47,7 @@ a JSON string.
 
 ## Documentation
 
-Documentation is written and is maintained by [@WizBangCrash](https://github.com/WizBangCrash)
+Documentation was originally written by [@WizBangCrash](https://github.com/WizBangCrash).
 
 ## Helping and Supporting
 
