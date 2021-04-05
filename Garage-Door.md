@@ -30,6 +30,7 @@ The following configuration is available for garage doors:
 | [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
 | [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
 | [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
+| [Virtual Stop](#Virtual-Stop) | "vs" | Simulates stop function from Home App
 <!-- markdownlint-enable MD013 -->
 
 # Garage Door Example
@@ -137,6 +138,16 @@ It is an integer (no decimals).
 By default this option is disabled. When enabled the timer begins once the
 [Door Working Time](#Door-Working-Time) has expired. The accessory then has the
 defined number of seconds to report an obstruction is detected.
+
+# Virtual Stop
+
+When enabled, it simulates stop function from Home App when Garage Door is moving and Accessory is triggered
+again from Apple Home App, instead changing movement direction.
+
+| Key | Value | Description |
+|:----:|:-----:|:------------|
+| "vs" | 0 | **Virtual Stop disabled (_default_)**
+|  | 1 | Virtual Stop enabled
 
 # Accessory Notifications
 
