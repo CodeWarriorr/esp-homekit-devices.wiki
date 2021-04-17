@@ -1222,8 +1222,13 @@ accessory object.
 | Inter-command Delay | "d" | 0 | integer | Delay in milliseconds between each command
 
 The `UART Number` defines the UART port to use.
-See [UART Configuration](General-Configuration#UART-Configuration) for details
-of port and settings.
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| "n" | 0 | UART0 **default**
+|     | 1 | UART1
+
+See [UART Configuration](General-Configuration#UART-Configuration) for details and settings.
 
 The `Command` string in HEX format, without spaces, defining the
 command to send to the attached accessory e.g. `"41424344"`
