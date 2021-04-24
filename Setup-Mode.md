@@ -58,9 +58,6 @@ options are only valid if you installed the initial firmware using the
 If you load setup web page, device will restart automatically after 15 minutes 
 (or try to update if auto OTA updates is enabled).
 
-Using `/version` URI to check device is in setup mode and retrieve current HAA 
-version without disturbing 90 seconds setup countdown. `http://haa-4d5e6f:4567/version`
-
 There is a flash storage settings integrity that will force to enter setup mode at 
 boot if it is corrupted. A warning will be displayed in setup web page.
 
