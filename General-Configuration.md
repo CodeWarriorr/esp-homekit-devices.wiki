@@ -259,7 +259,7 @@ to get date and time information from a NTP server.
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "ntp" | Gateway IP Address | ** Gateway IP address provided by DHCP server (_default_)**
+| "ntp" | Gateway IP Address | **Gateway IP address provided by DHCP server (_default_)**
 |  | Any | String with desired NTP server (IP Address or FQDN)
 <!-- markdownlint-enable MD013 -->
 
