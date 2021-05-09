@@ -3,7 +3,7 @@ A HomeKit Lock Mechanism.
 | Type | Device Type |
 |:----:|:------------|
 | 4 | Lock Mechanism
-| 44 | Double Lock Mechanism
+| 44 | Double Lock Mechanism (deprecated, will be removed)
 
 The following configuration is available for lock mechanisms:
 
