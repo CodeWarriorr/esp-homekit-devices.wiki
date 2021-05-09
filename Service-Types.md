@@ -1,4 +1,4 @@
-A number of different HomeKit services. Set the `"t"` option to
+A number of different HomeKit services can be declared. Set the `"t"` option to
 one of the predefined types and then refer to the type specific information.
 
 | Option | Type | Description
