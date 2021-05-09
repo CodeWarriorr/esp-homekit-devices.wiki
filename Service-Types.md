@@ -1,4 +1,4 @@
-A number of different accessory types are supported. Set the `"t"` option to
+A number of different HomeKit services. Set the `"t"` option to
 one of the predefined types and then refer to the type specific information.
 
 | Option | Type | Description
