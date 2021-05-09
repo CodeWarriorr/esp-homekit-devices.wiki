@@ -16,7 +16,7 @@
 [Accessory](Accessory-Configuration)<br>
 | [Actions](Accessory-Configuration#Actions)<br>
 
-**Device [Types](Accessory-Types)**<br>
+**Service [Types](Service-Types)**<br>
 [Fan](Fan)<br>
 [Garage Door](Garage-Door)<br>
 [Light Sensor](Light-Sensor)<br>
