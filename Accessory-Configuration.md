@@ -1,34 +1,34 @@
 This section is mandatory. It contains an array of HomeKit accessories that are
 available on your device.
 
-Each accessory has a number of keys defined to describe it and how it should
-behave. The list of keys that can be used in any accessory
-are contained below. Also check each specific accessory for details of other
-keys available for that specific accessory type.
+Each accessory has a HomeKit service with a number of keys defined to describe it and how it should
+behave. The list of keys that can be used in any service
+are contained below. Also check each specific service for details of other
+keys available for that specific service type.
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Accessory Type](#Accessory-Type) | "t" | The physical type of the accessory
-| [Binary Inputs](#Binary-Inputs) | "b" | I/O inputs available on the accessory
-| [Inching Time](#Inching-Time) | "i" | Time period before returning accessory to previous state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the accessory
-| [Initial State](#Initial-State) | "s" | Accessory initial state options on boot
-| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
-| [Delay after creation](#Delay-after-creation) | "cd" | Set delay after accessory creation
+| [Service Type](#Service-Type) | "t" | The physical type of the HomeKit service
+| [Binary Inputs](#Binary-Inputs) | "b" | I/O inputs available on the service
+| [Inching Time](#Inching-Time) | "i" | Time period before returning service to previous state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the service
+| [Initial State](#Initial-State) | "s" | Service initial state options on boot
+| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Delay after creation](#Delay-after-creation) | "cd" | Set delay after service creation
 | [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
 | [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
 | [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
 | [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Change the status on ping result
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
-| [HomeKit Visibility](#HomeKit-Visibility) | "h" | Determines whether accessory is visible to HomeKit
-| [Serial Number Prefix](General-Configuration#Serial-Number-Prefix) | "sn" | Customise serial number provided to HomeKit on pairing
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
+| [HomeKit Visibility](#HomeKit-Visibility) | "h" | Determines whether service is visible to HomeKit
+| [Serial Number Prefix](General-Configuration#Serial-Number-Prefix) | "sn" | Customise serial number provided to HomeKit accessory
 
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
 <!-- markdownlint-enable MD013 -->
 
-Each element of the array is made of an accessory type
+Each element of the array is made of a service type
 definition, a set of [actions](#Actions) to perform when binary inputs
 change state and the binary inputs that cause the actions to occur.
 Multiple accessories can be defined for the same physical device.
@@ -39,7 +39,7 @@ A configuration file should have the following layout e.g.
   "c": { ... },        <-- Configuration definition
   "a": [
     {                  <-- First accessory
-      "t": 2,          <-- Accessory Type definition
+      "t": 2,          <-- Service Type definition
       "0": { ... },    <-- Action definition
       "1": { ... },    <-- Action definition
       "b": [{ ... }]   <-- Binary I/O input definitions
@@ -63,32 +63,32 @@ defined for an accessory. The documentation below details the generic informatio
 Refer to each specific device type to understand the actions, binary inputs
 and notifications available for it.
 
-# Accessory Type
+# Service Type
 
 Every accessory needs to have the type `"t"` option set. This defines the
-type of device that the hardware supports e.g. switch, sensor, thermostat etc.
+type of HomeKit service that the hardware supports e.g. switch, sensor, thermostat etc.
 
-Refer to the list of [accessory types](Accessory-Types) to determine the value
+Refer to the list of [service types](Service-Types) to determine the value
 to use for the `"t"` option.
 
 # Binary Inputs
 
 Binary inputs array e.g. buttons, are defined by the `"b"` key within an
-accessory object.
+service object.
 
 This is an array of objects defining the GPIOs the inputs use,
 configuration of the GPIO e.g. whether or not it needs a pull up resistor, and
 the state of the input e.g. normal or inverted signal.
 
-A binary input is a GPIO pin (or pins) that causes accessory action `"0"` then
-accessory action `"1"` to be triggered
+A binary input is a GPIO pin (or pins) that causes service action `"0"` then
+service action `"1"` to be triggered
 each time the defined state in key `"b"` is met
-e.g. the first time the input state occurs accessory action `"0"` will be triggered.
-The second time the input state occurs accessory action `"1"` will triggered.
-The third time the input state occurs accessory action `"0"` will be triggered etc.
+e.g. the first time the input state occurs service action `"0"` will be triggered.
+The second time the input state occurs service action `"1"` will triggered.
+The third time the input state occurs service action `"0"` will be triggered etc.
 
 Binary input key `"b"` is an array object. Multiple GPIO inputs can be defined
-to cause accessory actions `"0"` & `"1"` to be triggered.
+to cause service actions `"0"` & `"1"` to be triggered.
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
@@ -163,7 +163,7 @@ and 255 (hard) to avoid interference such as debounce from the input when a butt
 pressed.
 
 **NOTE: The binary input filter value overrides the general option `"f"` when
-defined for an accessory.**
+defined for a service.**
 
 ## Press Type
 
@@ -220,7 +220,7 @@ ICMP Ping inputs were introduced in firmware version `1.4.0`
 | "q[n]" | none | object | Ping Status Input
 
 ICMP ping inputs can be _action_ or _state_ oriented, depending on
-whether you are trying to update the state of your accessory or perform an
+whether you are trying to update the state of your service or perform an
 action, based on the ping response.
 
 The `"l"` and `"p[n]"` objects are action objects and follow the same rules
@@ -228,7 +228,7 @@ as [Binary Inputs](#Binary-Inputs) and [State Inputs](#State-Inputs).
 With an `"l"` key replacing the binary input key `"b"` and `"p[n]"`
 objects replacing `"f[n]"` objects.
 
-The `"q[n]"` key is a status key and is used to update the accessory status
+The `"q[n]"` key is a status key and is used to update the service status
 based on the result of the ping, but not perform the action.
 
 Specific states are defined using the `"p[n]"` & `"q[n]"` options (where `[n]`
