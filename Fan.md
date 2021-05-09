@@ -1,6 +1,6 @@
-A fan accessory
+A fan service
 
-This accessory was implemented in firmware version `1.7.0`
+This service was implemented in firmware version `1.7.0`
 <!-- FIXME: Remove this line after September 2020 -->
 
 | Type | Device Type |
@@ -12,9 +12,9 @@ The following configuration is available for fans:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
