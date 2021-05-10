@@ -873,22 +873,22 @@ before the output pin is returned to its previous state.
 The time can be specified in hundredths of seconds.
 **NOTE: Positive values only are allowed**
 
-## Accessory Notifications
+## Service Notifications
 
-Accessory notifications are defined by the `"m"` key array contained within an
-accessory object.
+Service notifications are defined by the `"m"` key array contained within an
+service object.
 
 <!-- markdownlint-disable MD013 -->
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
 | [ A, V ] | | | array | Each accessory notification is an array of 1 or 2 elements.
-| [Accessory](#Target-Accessory-number) | A | none | integer | Accessory index
-| [Value](#Target-Accessory-Value ) | V | 0 | integer | Value of notification to send to accessory
+| [Service](#Target-Service-number) | A | none | integer | Service index
+| [Value](#Target-Service-Value ) | V | 0 | integer | Value of notification to send to service
 <!-- markdownlint-enable MD013 -->
 
-Accessory notifications are notifications sent to another accessory within the
+Service notifications are notifications sent to another service within the
 device.
-Check each device type's **Accessory Notifications** section to see what
+Check each device type's **Service Notifications** section to see what
 notifications can be sent to it and the values that can be sent
 e.g. assuming a device has two accessories;
 a switch (`"t":1`) & a lock mechanism (`"t":4`) respectively.
@@ -903,19 +903,19 @@ be sent in the order they appear in the list.
 
 See [Actions Example 2](#Actions-Example-2) for an example.
 
-### Target Accessory Number
+### Target Service Number
 
-The target accessory number is the index into the list of accessories in the `"a"`
-object. The target accessory index number begins with `1` i.e. the first accessory
+The target service number is the index into the list of accessories in the `"a"`
+object. The target accessory index number begins with `1` i.e. the first service
 in the top level accessories key `"a"`.
 
-If _n_ accessories are defined in the `"a"` object, then a value of `1` for `"g"`
+If _n_ services are defined in the `"a"` object, then a value of `1` for `"g"`
 specifies the first accessory and a value of _`n`_ specifies the last
-accessory.
+service.
 
-### Target Accessory Value
+### Target Service Value
 
-The target accessory value is the value to send as part of the notification.
+The target service value is the value to send as part of the notification.
 
 In the case of an accessory notification the value of the `"v"` option is
 determined by the accessory type and is defined
