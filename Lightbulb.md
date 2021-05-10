@@ -1,8 +1,8 @@
-A HomeKit Dimmable Lightbulb with auto-dimmer managed by external
+A HomeKit Dimmable Lightbulb service with auto-dimmer managed by external
 switches/buttons. It can be Single Color, 2-channels selectable temperature
 color, RGB, RGBW, RGB-CW-WW and RGBW-CW-WW.
 
-The lightbulb accessory has an automatic dimmer function that will continuously
+The lightbulb service has an automatic dimmer function that will continuously
 apply the next [brightness step](#Automatic-Dimmer-Step), with a
 [delay](#Automatic-Dimmer-Step-Delay) between each step.
 
@@ -20,12 +20,12 @@ The following configuration is available for lightbulbs:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
-| [Initial State](#Initial-State) | "s" | State a lightbulb accessory enters on boot
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
+| [Initial State](#Initial-State) | "s" | State a lightbulb service enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
 | [Channels](#Channels) | "n" | Number of channels, if there are not GPIOs
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
@@ -174,7 +174,7 @@ If you wish to keep your whites as bright as possible but also subdue the white 
 
 # Initial values
 
-By default, lightbulb accessory will load last brightness, hue and saturation 
+By default, lightbulb service will load last brightness, hue and saturation 
 used values. To set initial BRI, HUE and SAT at boot, `"it:"` key is used.
 
 - 1 channel: `"it": [ BRI ]`
@@ -184,7 +184,7 @@ used values. To set initial BRI, HUE and SAT at boot, `"it:"` key is used.
 # Colour Transition Step
 
 Colour transition step is defined by the `"st"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -197,7 +197,7 @@ be applied to a colour value each time a step is requested.
 # Automatic Dimmer Step Delay
 
 Automatic dimmer step delay is defined by the `"d"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -212,7 +212,7 @@ The option uses is a floating point value, accurate to 2 decimal places e.g. 1.1
 # Automatic Dimmer Step
 
 Automatic dimmer step is defined by the `"e"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -222,7 +222,7 @@ accessory object.
 This option defines the brightness step percentage that will be applied to each
 automatic dimmer step.
 
-# Accessory Notifications
+# Service Notifications
 
 The list of notifications `"m"` supported by a lightbulb are as follows:
 
@@ -237,23 +237,23 @@ The list of notifications `"m"` supported by a lightbulb are as follows:
 | 2000 - 2100 | Change saturation from 0 to 100. Final value will be `value - 2000`.
 | 3050 - 3400 | Change color temperature from 50 to 400. Final value will be `value - 3000`.
 
-Accessory notifications can be included as part of an action definition.
+Service notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
-another accessory using the `"m"` option within the action object.
+another service using the `"m"` option within the action object.
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
@@ -268,13 +268,13 @@ more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by this accessory.
+Wildcard Actions `"y[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -290,6 +290,6 @@ more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
