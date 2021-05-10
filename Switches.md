@@ -11,15 +11,15 @@ The following configuration is available for switches:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State an accessory enters on boot
-| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time accessory can be on
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [Service Notifications](#Accessory-Notifications) | "m" | Notifications to send to another service
+| [Initial State](#Initial-State) | "s" | State an service enters on boot
+| [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time service can be on
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -54,7 +54,7 @@ as an `Outlet` e.g. when you have the device controlling a power socket or power
 strip.
 
 The switch also has a [maximum use time](#Maximum-Use_time) of 1 hour
-(`"d": 3600`) and its [initial state](#Initial-State) when the accessory is
+(`"d": 3600`) and its [initial state](#Initial-State) when the service is
 powered on or rebooted will be the last state before it was rebooted (`"s":5').
 
 **NOTE: The following options are not needed in this example as they are the
@@ -74,24 +74,24 @@ A switch has two actions. The [Digital Outputs](Accessory-Configuration#Digital-
 # Maximum Use Time
 
 Maximum use time is defined by the `"d"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
 | "d" | 0 | **Timer is disabled (_default_)**
 |  | 1 to ∞ | Integer value specifying number of seconds
 
-This option limits the maximum amount of time that the accessory can be in the
+This option limits the maximum amount of time that the service can be in the
 ON state. The default is no limit.
 
-When the timer is enabled then the accessory will be turned OFF after the maximum
+When the timer is enabled then the service will be turned OFF after the maximum
 use time has elapsed.
 
 **NOTE: The value is an integer so no decimals :-)**
 
-# Accessory Notifications
+# Service Notifications
 
-The list of Accessory Notifications `"m"` values supported are:
+The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
@@ -101,19 +101,19 @@ The list of Accessory Notifications `"m"` values supported are:
 | | 3 | Switch state only ON
 | | -1 | Reset maximum use time `"d"`
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -121,15 +121,15 @@ The supported list is:
 | "f0" | Perform action "0" (_Off_)
 | "f1" | Perform action "1" (_On_)
 ||
-| "g0" | Set accessory state to _Off_
-| "g1" | Set accessory state to _On_
+| "g0" | Set service state to _Off_
+| "g1" | Set service state to _On_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -137,14 +137,14 @@ The supported list is:
 | "p0" | Perform action "0" (_Off_)
 | "p1" | Perform action "1" (_On_)
 ||
-| "q0" | Set accessory state to _Off_
-| "q1" | Set accessory state to _On_
+| "q0" | Set service state to _Off_
+| "q1" | Set service state to _On_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
