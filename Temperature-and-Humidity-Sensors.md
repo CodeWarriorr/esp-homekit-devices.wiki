@@ -12,10 +12,10 @@ The following configuration is available for temperature and humidity sensors:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
-| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
+| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to service
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
 | [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
@@ -51,7 +51,7 @@ The device also has a switch output (`"t": 1`) connected to GPIO 12 with
 actions `"0"` & `"1"`. The switch has a button connected to GPIO 0
 (`"b": [{ "g": 0 }]`).
 
-A second accessory, the temperature & humidity sensor accessory (`"t": 24`)
+A second accessory, with the temperature & humidity sensor services (`"t": 24`),
 is attached to GPIO 14 (`"g": 14`) and is a Si7021 sensor (`"n": 4`). The
 polling time has been set to 30 seconds (`"j": 30`) and to improve the accuracy
 of the reading an offset of -0.8ºC is applied (`"z": -0.8`). No offset is being
@@ -97,7 +97,7 @@ Temperature and humidity sensors only have one action.
 
 # Sensor GPIO
 
-Sensor GPIO is defined by the `"g"` key contained within the accessory object.
+Sensor GPIO is defined by the `"g"` key contained within the service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
@@ -111,7 +111,7 @@ ignored.
 
 # Sensor Type
 
-Sensor type is defined by the `"n"` key contained within the accessory object.
+Sensor type is defined by the `"n"` key contained within the service object.
 
 A variety of one-wire sensors are available and supported by HAA.
 
@@ -212,7 +212,7 @@ for a way to reduce the raw ADC value so that it can be viewed within HomeKit.
 # Sensor Polling Time
 
 Sensor polling time is defined by the `"j"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -225,7 +225,7 @@ specified then the sensor will be polled once every 30 seconds.
 
 # Temperature Offset
 
-Temperature offset is defined by the `"z"` key contained within the accessory
+Temperature offset is defined by the `"z"` key contained within the service
 object.
 
 **NOTE: This option is NOT available for device type 23**
@@ -244,7 +244,7 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Humidity Offset
 
-Humidity offset is defined by the `"k"` key contained within the accessory
+Humidity offset is defined by the `"k"` key contained within the service
 object.
 
 | Key | Value | Description |
@@ -284,13 +284,13 @@ value a HomeKit temperature sensor can report i.e. 200°C.
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by this accessory.
+Wildcard Actions `"y[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific temperature
-| "y1" | Trigger action when accessory reaches a specific humidity
+| "y0" | Trigger action when service reaches a specific temperature
+| "y1" | Trigger action when service reaches a specific humidity
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
