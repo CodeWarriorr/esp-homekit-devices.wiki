@@ -9,13 +9,13 @@ The following configuration is available for TVs:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial State](#Initial-State) | "s" | State a switch service enters on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 | [TV Input Sources](#TV-Input-Sources) | "i" | Array of supported TV Inputs e.g. HDMI, DVB etc.
 <!-- markdownlint-enable MD013 -->
 
@@ -68,7 +68,7 @@ Refer the the [IR Action](Accessory-Configuration#Send-IR-Code-Actions)
 documentation to see how to set up IR commands to control the TV via the
 universal IR device.
 
-Additionally in this example the accessory has two [ICMP Ping Status](#ICMP-Ping-Inputs)
+Additionally in this example the service has two [ICMP Ping Status](#ICMP-Ping-Inputs)
 inputs defined. The On/Off state of this Samsung Smart TV can determined by
 pinging the IP address of the TV. If the ping is successful then the TV is on.
 The Ping Status inputs set the status the TV Power depending on the response
@@ -83,7 +83,7 @@ to enter setup mode by pressing a switch within the HomeKit application:
 A TV service can provide multiple TV Input Sources `"i"`. These are the inputs
 the TV has  e.g. HDMI1, HDMI2, USB etc.
 
-The accessory can be configured to have as many TV Input Sources as required to
+The service can be configured to have as many TV Input Sources as required to
 control the TV. TV Input Sources show up within the HomeKit TV App as a scrollable
 list of inputs that can be selected.
 
@@ -116,7 +116,7 @@ the HAA TV Service provides.
 | "23" | Volume down |
 | "30" | Show TV Settings |
 
-# Accessory Notifications
+# Service Notifications
 
 The list of Accessory Notifications `"m"` values supported by a TV Service are:
 
@@ -125,19 +125,19 @@ The list of Accessory Notifications `"m"` values supported by a TV Service are:
 | "v" | 0 | **Switch OFF (_default_)**
 | | 1 | Switch ON
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -145,15 +145,15 @@ The supported list is:
 | "f0" | Perform action "0" (_Off_)
 | "f1" | Perform action "1" (_On_)
 ||
-| "g0" | Set accessory state to _Off_
-| "g1" | Set accessory state to _On_
+| "g0" | Set service state to _Off_
+| "g1" | Set service state to _On_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -161,15 +161,15 @@ The supported list is:
 | "p0" | Perform action "0" (_Off_)
 | "p1" | Perform action "1" (_On_)
 ||
-| "q0" | Set accessory state to _Off_
-| "q1" | Set accessory state to _On_
+| "q0" | Set service state to _Off_
+| "q1" | Set service state to _On_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
 The initial state that a switch enters on boot can be set using the `"s"` option.
