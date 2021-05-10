@@ -11,12 +11,12 @@ The following configuration is available for stateless buttons and doorbells:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 <!-- markdownlint-enable MD013 -->
 
-Doorbell accessory works like a stateless button, and it sends a notification when
+Doorbell service works like a stateless button, and it sends a notification when
 single press type is triggered.
 
 # Example
@@ -52,7 +52,7 @@ A stateless button has three actions.
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-# Accessory Notifications
+# Service Notifications
 
 The list of notifications `"m"` supported by a stateless button are as follows:
 
@@ -62,12 +62,12 @@ The list of notifications `"m"` supported by a stateless button are as follows:
 | 1 | Double press
 | 2 | Long press
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
