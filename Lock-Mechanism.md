@@ -1,4 +1,4 @@
-A HomeKit Lock Mechanism.
+A HomeKit Lock Mechanism service.
 
 | Type | Device Type |
 |:----:|:------------|
@@ -10,14 +10,14 @@ The following configuration is available for lock mechanisms:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning first mechanism to previous state
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i1" | Time period before returning second mechanism to previous state (device type `44` only)
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a lock accessory enters on boot
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial State](#Initial-State) | "s" | State a lock service enters on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example of single lock mechanism
@@ -35,8 +35,8 @@ The following configuration is available for lock mechanisms:
 ```
 
 This is an example of a lock mechanism with an external push button (`"t":4`).
-The inching time of the accessory is set to 3 seconds (`"i":3`), causing the
-accessory to automatically re-lock, 3 seconds after being unlocked.
+The inching time of the service is set to 3 seconds (`"i":3`), causing the
+service to automatically re-lock, 3 seconds after being unlocked.
 The lock mechanism is controlled using GPIO 4.
 The external push button is connected to GPIO 5. With no pull-up (`"p":0),
 inverted input (`"i":1`) and single press that is opposite to the default (`"t":0`).
@@ -67,9 +67,9 @@ inverted input (`"i":1`) and single press that is opposite to the default (`"t":
 ```
 
 This is an example of a double lock mechanism (accessory `1`) controlled from
-two HomeKit switches (accessories `2` & `3`).
+two HomeKit switche services (accessories `2` & `3`).
 The inching time of the first lock is set to 3 seconds (`"i":3`), causing the
-accessory to automatically re-lock, 3 seconds after being unlocked.
+service to automatically re-lock, 3 seconds after being unlocked.
 The inching time of the second lock is set to 10 seconds (`"i1":10`), causing the
 second lock to automatically re-lock, 10 seconds after being unlocked.
 
@@ -93,7 +93,7 @@ A lock mechanism has the following actions.
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
-# Accessory Notifications
+# Service Notifications
 
 The list of notifications `"m"` supported by a lock mechanism are as follows:
 
@@ -104,16 +104,16 @@ The list of notifications `"m"` supported by a lock mechanism are as follows:
 | "2" | UNLOCK | Unlock the second mechanism (device type `44` only)
 | "3" | LOCK | Lock the second mechanism (device type `44` only)
 
-Accessory notifications can be included as part of an action definition.
+Service notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
-another accessory using the `"m"` option within the action object.
+another service using the `"m"` option within the action object.
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -121,15 +121,15 @@ The supported list is:
 | "f0" | Perform action "0" (_Unlock_)
 | "f1" | Perform action "1" (_Lock_)
 ||
-| "g0" | Set accessory state to _Unlock_
-| "g1" | Set accessory state to _Lock_
+| "g0" | Set service state to _Unlock_
+| "g1" | Set service state to _Lock_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -137,15 +137,15 @@ The supported list is:
 | "p0" | Perform action "0" (_Unlock_)
 | "p1" | Perform action "1" (_Lock_)
 ||
-| "q0" | Set accessory state to _Unlock_
-| "q1" | Set accessory state to _Lock_
+| "q0" | Set service state to _Unlock_
+| "q1" | Set service state to _Lock_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for more details.
 
 | Key | State | Description |
