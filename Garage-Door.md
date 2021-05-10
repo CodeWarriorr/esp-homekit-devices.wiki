@@ -1,4 +1,4 @@
-A HomeKit Garage Door accessory. This can be used to manage your garage
+A HomeKit Garage Door service. This can be used to manage your garage
 door driver, or be a stand-alone fully working driver.
 
 If you don't use a sensor, or use only one, [Door Working Time](#Door-Working-Time)
@@ -22,11 +22,11 @@ The following configuration is available for garage doors:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a garage door accessory enters on boot
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial State](#Initial-State) | "s" | State a garage door service enters on boot
 | [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
 | [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
 | [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
@@ -92,7 +92,7 @@ The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 # Door Opening Time
 
 The door opening time is defined by the `"d"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
@@ -108,7 +108,7 @@ Door Closing Time was introduced in firmware version `1.0.0`
 <!-- FIXME: Remove this line after July 2020 -->
 
 The door closing time is defined by the `"c"` key contained within the
-accessory object. If this key is not declared, the door opening time value will
+service object. If this key is not declared, the door opening time value will
 be used i.e. the value from the `"d"` key.
 
 | Key | Value | Description |
@@ -124,7 +124,7 @@ Obstruction detection time was introduced in firmware version `0.8.7`
 <!-- FIXME: Remove this line after July 2020 -->
 
 Obstruction detection time is defined by the `"e"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
@@ -136,12 +136,12 @@ when door open/close sensors are used.
 It is an integer (no decimals).
 
 By default this option is disabled. When enabled the timer begins once the
-[Door Working Time](#Door-Working-Time) has expired. The accessory then has the
+[Door Working Time](#Door-Working-Time) has expired. The service then has the
 defined number of seconds to report an obstruction is detected.
 
 # Virtual Stop
 
-When enabled, it simulates stop function from Home App when Garage Door is moving and Accessory is triggered
+When enabled, it simulates stop function from Home App when Garage Door is moving and service is triggered
 again from Apple Home App, instead changing movement direction.
 
 | Key | Value | Description |
@@ -149,7 +149,7 @@ again from Apple Home App, instead changing movement direction.
 | "vs" | 0 | **Virtual Stop disabled (_default_)**
 |  | 1 | Virtual Stop enabled
 
-# Accessory Notifications
+# Service Notifications
 
 The list of notifications `"m"` supported by a garage door are as follows:
 
@@ -161,19 +161,19 @@ The list of notifications `"m"` supported by a garage door are as follows:
 | 3 | Obstruction removed
 | 4 | Obstruction detected
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
@@ -193,13 +193,13 @@ more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for more details.
 
 | Key | State | Description |
