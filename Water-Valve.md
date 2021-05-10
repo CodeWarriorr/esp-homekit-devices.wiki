@@ -9,15 +9,15 @@ The following configuration is available for thermostats:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning accessory to previous state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial State](#Initial-State) | "s" | State a switch service enters on boot
 | [Valve Type](#Valve-Type) | "w" | Type of valve
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time valve can be on
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -57,7 +57,7 @@ A water valve has two actions. The [Digital Outputs](Accessory-Configuration#Dig
 
 # Valve Type
 
-Valve Type defined by the `"w"` key contained within the accessory object.
+Valve Type defined by the `"w"` key contained within the service object.
 
 | Type | Key | Description |
 |:----:|:-----|:------------|
@@ -66,12 +66,12 @@ Valve Type defined by the `"w"` key contained within the accessory object.
 | 2 | Shower |
 | 3 | Tap / Faucet |
 
-Set the valve type to indicate what type of water accessory is attached e.g.
+Set the valve type to indicate what type of water device is attached e.g.
 `"w": 2` indicates a sprinkler is attached.
 
 # Maximum Use Time
 
-Maximum use time is defined by the `"d"` key contained within the accessory
+Maximum use time is defined by the `"d"` key contained within the service
 object.
 
 | Key | State | Description |
@@ -89,9 +89,9 @@ use time has elapsed.
 
 <!-- TODO:: Find out what happens to the timer is the device is rebooted -->
 
-# Accessory Notifications
+# Service Notifications
 
-The list of Accessory Notifications `"m"` values supported by a water valve are:
+The list of Service Notifications `"m"` values supported by a water valve are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
@@ -99,12 +99,12 @@ The list of Accessory Notifications `"m"` values supported by a water valve are:
 | | 1 | Valve ON
 | | -1 | Reset maximum use time `"d"`
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -112,15 +112,15 @@ The supported list is:
 | "f0" | Perform action "0" (_Off_)
 | "f1" | Perform action "1" (_On_)
 ||
-| "g0" | Set accessory state to _Off_
-| "g1" | Set accessory state to _On_
+| "g0" | Set service state to _Off_
+| "g1" | Set service state to _On_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -128,14 +128,14 @@ The supported list is:
 | "p0" | Perform action "0" (_Off_)
 | "p1" | Perform action "1" (_On_)
 ||
-| "q0" | Set accessory state to _Off_
-| "q1" | Set accessory state to _On_
+| "q0" | Set service state to _Off_
+| "q1" | Set service state to _On_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
