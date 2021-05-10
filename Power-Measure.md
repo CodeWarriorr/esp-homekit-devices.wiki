@@ -5,7 +5,7 @@ At the time of writing these characteristics are not supported by Apple's HomeKi
 application. You will need to use other third party HomeKit clients to access
 the values that these sensors are reporting e.g. [EVE](https://www.evehome.com/en/eve-app)
 
-To declare a power measuring accessory type, you must use same sensor accessor
+To declare a power measuring service type, you must use same sensor accessor
 number type, adding 70.
 For example: "t": 77 is a Leak Sensor with PM characteristics.
 The sensor and power measurement are not related, and they work independently.
@@ -173,7 +173,7 @@ See the [Measurement Calibration](#Measurement-Calibration) section on how to
 go about calibrating a sensor.
 
 Once calibrated the `"vf"`, `"vo"`, `"cf"`, `"co"`, `"pf"` & `"po"` options
-need to be set within the accessory definition.
+need to be set within the service definition.
 
 **NOTE:** Currently, only the _factor_ options need to be set. The _offset_
 options are not required for the currently supported chip types.
@@ -185,9 +185,9 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific voltage
-| "y1" | Trigger action when accessory reaches a specific current
-| "y2" | Trigger action when accessory reaches a specific power
+| "y0" | Trigger action when service reaches a specific voltage
+| "y1" | Trigger action when service reaches a specific current
+| "y2" | Trigger action when service reaches a specific power
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
@@ -204,7 +204,7 @@ a resistive load such as a incandescent or halogen light bulb.
 **NOTE:** Equipment such as an electric kettle, heater, or blow dryer are also
 options but you will also need a power meter since the power draw could vary.
 
-Before attempting to calibrate set the accessory configuration to:
+Before attempting to calibrate set the service configuration to:
 
 ```json
 {"t":75, "j":10, "vf":0.1, "cf":0.1, "pf":1}
