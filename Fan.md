@@ -15,13 +15,13 @@ The following configuration is available for fans:
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [Initial State](#Initial-State) | "s" | State a switch accessory enters on boot
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial State](#Initial-State) | "s" | State a switch service enters on boot
 | [Speed Step](#Speed-Step) | "e" | Change in speed for each speed increment action
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -75,7 +75,7 @@ When a request is made to increment or decrement the fan speed then the next
 or previous step in speed will be selected.
 
 Speed Step is defined by the `"e"` key contained within the
-accessory object.
+service object.
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
@@ -85,12 +85,12 @@ accessory object.
 <!-- markdownlint-enable MD013 -->
 
 Setting the Speed Step to a value of 3 gives the fan three speeds, plus stop.
-When viewing the fan speed from within the Home App the fan accessory will show
+When viewing the fan speed from within the Home App the fan service will show
 speeds of 0%, 33%, 66% & 100% depending on which speed step has been selected.
 
-# Accessory Notifications
+# Service Notifications
 
-The list of Accessory Notifications `"m"` values supported are:
+The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
@@ -99,19 +99,19 @@ The list of Accessory Notifications `"m"` values supported are:
 |     | 1 to 100 | Set fan target speed
 |     | -1  | Reset maximum use time `"d"`
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -119,15 +119,15 @@ The supported list is:
 | "f0" | Perform action "0" (_Off_)
 | "f1" | Perform action "1" (_On_)
 ||
-| "g0" | Set accessory state to _Off_
-| "g1" | Set accessory state to _On_
+| "g0" | Set service state to _Off_
+| "g1" | Set service state to _On_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -135,15 +135,15 @@ The supported list is:
 | "p0" | Perform action "0" (_Off_)
 | "p1" | Perform action "1" (_On_)
 ||
-| "q0" | Set accessory state to _Off_
-| "q1" | Set accessory state to _On_
+| "q0" | Set service state to _Off_
+| "q1" | Set service state to _On_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by this accessory.
+Wildcard Actions `"y[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
@@ -159,6 +159,6 @@ more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
