@@ -179,7 +179,7 @@ defined for a service.**
 This option defines the type of press required on an input to initiate an action.
 
 You can have the same binary input / GPIO with different press types
-attached to different accessories or functions.
+attached to different services or functions.
 
 ### Press Type Example
 
@@ -364,7 +364,7 @@ external action (`"i":1`).
 <!-- markdownlint-enable MD001 -->
 
 In this example we use ping actions to reflect the current on/off state of
-the TV e.g. If the TV responds to a ping the HomeKit accessory shows as _on_ in
+the TV e.g. If the TV responds to a ping the HomeKit service shows as _on_ in
 the HomeKit application.
 
 ``` json
@@ -380,15 +380,15 @@ the HomeKit application.
 
 # Inching Time
 
-The Inching Time is an accessory option that defines a time period for an
-accessory to return to the previous state e.g. If the inching time is set to
+The Inching Time is an accessory option that defines a time period for a
+service to return to the previous state e.g. If the inching time is set to
 10 seconds a switch would turn off 10 seconds after turning on.
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "i" | 0 | float | Time period before returning accessory to previous state
+| "i" | 0 | float | Time period before returning service to previous state
 
-Inching time is started when action "1" of the accessory is triggered.
+Inching time is started when action "1" of the service is triggered.
 After the inching time has elapsed action "0" will be triggered.
 **NOTE: the lock mechanism is the opposite of this.**
 
@@ -397,7 +397,7 @@ Inching time is a float, so fractions of seconds can be specified e.g. `"i":3.5`
 A typical example of using inching time would be to reset a lock after it has
 been unlocked.
 
-**NOTE: Inching Time is not supported by all accessories, so check before using it.**
+**NOTE: Inching Time is not supported by all services, so check before using it.**
 
 # Initial State
 
@@ -411,16 +411,16 @@ Initial state is defined by the `"s"` key contained within the accessory object.
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
 
-The initial state that an accessory enters on boot can be set using the `"s"` option.
+The initial state that a service enters on boot can be set using the `"s"` option.
 
-Check each accessory for details on whether Initial State is supported.
+Check each service for details on whether Initial State is supported.
 
 # Execution of Actions on Boot
 
 This option was implemented in firmware version `1.10.0`
 
 The Execution of Actions on Boot is defined by the `"xa"` key within the
-accessory object.
+service object.
 
 | Key | State | Description |
 |:----:|:-----:|:------------|
@@ -439,22 +439,22 @@ necessary.
 This option was implemented in firmware version `2.4.5`
 
 The Delay after creation option is defined by the `"cd"` key within the
-accessory object.
+service object.
 
 | Key | Default | Type | Description |
 |:----:|:------:|:-----|-------------|
 | "cd" | disabled| float | Time in seconds to delay after creation
 
-By default an accessory is created within HAA and then the next accessory is
+By default a service is created within HAA and then the next service is
 immediately created.
-There are times when a delay is required after an accessory has been created in
-order to exec and free memory before the next accessory is created.
+There are times when a delay is required after a service has been created in
+order to exec and free memory before the next service is created.
 
 When this is required the `"cd"` option can be used. Set it to a positive value
-in seconds and a delay of that time will occur once the accessory has been
+in seconds and a delay of that time will occur once the service has been
 created.
 
-The option only needs to be added to an accessory if a delay is required. If it
+The option only needs to be added to a service if a delay is required. If it
 is not present then no delay will be executed.
 
 <!-- TODO: Add an example of where this is necessary -->
@@ -465,7 +465,7 @@ is not present then no delay will be executed.
 
 ## Wildcard Actions
 
-Wildcard actions are defined by the `"y[n]"` key within an accessory object.
+Wildcard actions are defined by the `"y[n]"` key within a service object.
 
 Wildcard actions were introduced in firmware version `1.7.0`
 
@@ -481,7 +481,7 @@ brightness of a lightbulb is set to 20%, when the fan speed reaches 40% or
 step 3 etc.
 
 Wildcard actions are defined by `"y[n]"`. Where `"y[n]"` is normally `"y0"`,
-but in the case of a device that has a humidity sensor accessory
+but in the case of a device that has a humidity sensor service
 (e.g. `"t":24` & `"t":25`) then `"y1"` refers to the humidity sensor.
 
 The Target Value `"v"` is a mandatory key for the wildcard action.
@@ -502,7 +502,7 @@ is met.
 
 The Action `"0"` is an array and contains the list of actions to perform when the
 target value is met.
-Any, or multiple accessory actions can be contained within the array.
+Any, or multiple service actions can be contained within the array.
 
 <!-- markdownlint-disable MD001 -->
 ### Wildcard Action Example 1
@@ -540,20 +540,20 @@ between readings then only the 35ºC action will be performed.
 
 ## State Inputs
 
-State Inputs manage the state of an accessory. They monitor GPIO inputs and
-set the state of the accessory when conditions are met
+State Inputs manage the state of a service. They monitor GPIO inputs and
+set the state of the service when conditions are met
 e.g. In a lock mechanism two separate GPIO inputs could be linked to buttons.
 One button will unlock the mechanism and one will lock it.
 Using state inputs linked to each of the buttons the mechanism can be locked
 or unlocked from each button (see [below](#State-Input-Example-1) for an
 example).
 
-State inputs are defined by an `"f[n]"` key contained within the accessory
+State inputs are defined by an `"f[n]"` key contained within the service
 object. Where `[n]` is the unique identifier for the state input.
 
-Each accessory can have its own set of state inputs and in most cases these are
-mapped to some of the Accessory Actions the accessory can perform.
-They can also be mapped to internal states the accessory monitors
+Each service can have its own set of state inputs and in most cases these are
+mapped to some of the Service Actions the service can perform.
+They can also be mapped to internal states the service monitors
 e.g. `"f3"` in a thermostat is used to change the target temperature.
 
 Check the device page for details of the specific states.
@@ -576,7 +576,7 @@ Check the device page for details of the specific states.
 
 In this example of a lock mechanism input action `"f0"` is defined as a
 single press on the button connected to GPIO `14`. When the button is
-pressed accessory action `"0"` will be triggered and the mechanism is unlocked.
+pressed service action `"0"` will be triggered and the mechanism is unlocked.
 When the button connected to GPIO 0 is pressed the mechanism will lock.
 
 ### State Input Example 2
@@ -603,8 +603,8 @@ In this example of a garage door state input `"f3"` is defined for a garage door
 as being when the button/sensor connected to GPIO `14` is released (goes high) and
 `"f4"` is defined as being when the button/sensor is pressed (goes low)
 press.
-Either a `door is closing and receives opening order` accessory
-action is triggered (`"3"`) or a `garage door is closed` accessory
+Either a `door is closing and receives opening order` service
+action is triggered (`"3"`) or a `garage door is closed` service
 action is triggered `"4"'`.
 
 See [Binary Inputs](Accessory-Configuration#Binary-Inputs) for
@@ -615,21 +615,21 @@ details on how to define this option.
 Status Inputs were introduced in firmware version `1.8.0`
 
 Status Inputs are very similar to State Inputs, but differ in that they only
-set the internal state of an accessory. They do not trigger any actions.
+set the internal state of a service. They do not trigger any actions.
 e.g. Staying with the lock mechanism example. A Status Input can be used to
-set the state of the accessory when a key is used in the mechanism
+set the state of the service when a key is used in the mechanism
 and it is manually locked or unlocked. See [below](#Status-Inputs-Example-1)
 for an example of how this might be done.
 
-Status Inputs are defined by an `"g[n]"` key contained within the accessory
+Status Inputs are defined by an `"g[n]"` key contained within the service
 object. Where `[n]` is the unique identifier for the Status Input.
 
-Each accessory can have its own set of Status Inputs and in most cases these are
-mapped to some of the Accessory Actions the accessory can perform, but can also
-be mapped to internal states the accessory monitors.
+Each service can have its own set of Status Inputs and in most cases these are
+mapped to some of the Service Actions the service can perform, but can also
+be mapped to internal states the service monitors.
 
-Additionally an accessory can have button(s) or binary input(s) associated with
-a Status Input. When a specific state occurs then the Accessory Action status
+Additionally a service can have button(s) or binary input(s) associated with
+a Status Input. When a specific state occurs then the Service Action status
 is set.
 
 Check the device page for details of the specific states.
@@ -650,36 +650,36 @@ Check the device page for details of the specific states.
 }
 ```
 
-In a modification to the State Inputs lock mechanism example. This accessory
+In a modification to the State Inputs lock mechanism example. This service
 has no buttons associated with it, but does have an input to indicate
 the mechanism is locked or unlocked by a physical key turning the mechanism.
-When GPIO 14 goes high the mechanism is unlocked and the accessory status is
+When GPIO 14 goes high the mechanism is unlocked and the service status is
 set to unlocked: `"g0"`.
-When GPIO 14 goes low the mechanism is locked and the accessory status is set
+When GPIO 14 goes low the mechanism is locked and the service status is set
 to locked: `"g1"`.
 
 # Actions
 
-Action keys define what the accessory should do when state changes occur due to
+Action keys define what the service should do when state changes occur due to
 changes in inputs, or when specific triggers occur.
 Actions can take the form of changes to GPIO lines, system actions (reboot),
 Network requests, ICMP Ping requests and IR transmissions etc.
 Multiple actions can be defined for each accessory.
 Actions are specified by using one or more of the action types listed below.
 
-Depending on the accessory type a range of different actions may be possible.
-See each device type for the list of actions. Refer to the **Actions** section
-in each device page.
+Depending on the service type a range of different actions may be possible.
+See each service type for the list of actions. Refer to the **Actions** section
+in each service page.
 
 Available Action Types are:
 
 <!-- markdownlint-disable MD013 -->
 | Action Type | Key | Description |
 |:----|:-----------:|:------------|
-| [Accessory Action](#Accessory-Actions) | "[n]" | Actions specific to an accessory type
+| [Service Action](#Service-Actions) | "[n]" | Actions specific to a service type
 | [Copy Action](#Copy-Actions) | "a" |  Shorthand format for copying an action
 | [Binary Output Action](#Binary-Outputs) | "r" | Change state of a GPIO
-| [Accessory Notification Action](#Accessory-Notifications) | "m" | Send notification to an accessory
+| [Service Notification Action](#Service-Notifications) | "m" | Send notification to a service within same device
 | [System Action](#System-Actions) | "s" | Perform a system action
 | [Network Request Action](#Send-Network-Request-Actions) | "h" | Send Network Request
 | [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes
@@ -706,7 +706,7 @@ be combined.**
 }
 ```
 
-In this example we have defined an accessory of type `Switch` with two actions;
+In this example we have defined an service of type `Switch` with two actions;
 action `"0"` sets GPIO 12 to a value of 0 and action `"1"` sets GPIO 12
 to a value of 1. These actions are performed when the button `"b"` attached to
 GPIO 0 is pressed with a single press.
@@ -736,10 +736,10 @@ from the config to save device memory.
 ```
 <!-- markdownlint-enable MD013 -->
 
-In this example we have added a couple of extra accessories and
-[accessory notifications](#Accessory-Notifications) to the second action `"1"`
-of the first accessory. A notification is sent with value `1` to the third
-accessory, causing the switch to turn on.
+In this example we have added a couple of extra accessories with switch and outlet services and
+[service notifications](#Service-Notifications) to the second action `"1"`
+of the first service. A notification is sent with value `1` to the third
+service, causing the switch to turn on.
 
 **NOTE: For simplicity of the example the details of the 2nd & 3rd accessories
 have not been shown**
@@ -780,33 +780,33 @@ configuration string.
 In this example the second action `"1"` sets GPIO 12 high and performs a system
 action `"s"` to enter the device setup mode (`"a": 1`).
 
-## Accessory Actions
+## Service Actions
 
-Every accessory type has a defined set of accessory actions `"[n]"`.
-An accessory action is represented by an integer e.g. `"0"`, `"1"` etc.
+Every service type has a defined set of service actions `"[n]"`.
+A service action is represented by an integer e.g. `"0"`, `"1"` etc.
 
-An accessory action is specific to the accessory e.g. turn the switch or outlet
+A service action is specific to the service e.g. turn the switch or outlet
 on (`"1"`) or off (`"0"`), turn on a lightbulb (`"1"`),
 turn on the heating (`"3"`) in a thermostat device.
 
-Almost all accessories have a minimum of two accessory actions; `"0"` & `"1"`.
-Exceptions are accessory types such as a temperature sensor or a humidity sensor.
+Almost all services have a minimum of two service actions; `"0"` & `"1"`.
+Exceptions are service types such as a temperature sensor or a humidity sensor.
 
-Accessory actions have other actions embedded within them to effect the action
-state they represent e.g. a switch On accessory action `"1"` may set a GPIO
+Service actions have other actions embedded within them to effect the action
+state they represent e.g. a switch On service action `"1"` may set a GPIO
 to cause the _on_ condition to occur e.g. `"1": { "r": [{ "g": 12, "v": 0 }] }`
 
-See above examples of accessory actions.
+See above examples of service actions.
 
 ## Copy Actions
 
-The copy action is defined by the `"a"` key array within an accessory object.
+The copy action is defined by the `"a"` key array within a service object.
 
 The copy action is mutually exclusive with all other action types i.e. if a
-copy action is present within an accessory definition then no other action types
+copy action is present within an service definition then no other action types
 can be present.
 
-If you have two or more accessory actions that do the same thing then a copy
+If you have two or more service actions that do the same thing then a copy
 action can be used as a shortcut to reduce memory for the JSON configuration data.
 The value defined in the key is a reference to another action to copy e.g.
 `"3": { "a": 0}` is a shortcut for action `"3"` to copy action `"0"`.
@@ -815,7 +815,7 @@ See [Action Example 3](#Actions-Example-3) for an example.
 
 ## Binary Outputs
 
-The binary output array is defined by the `"r"` key within an accessory object.
+The binary output array is defined by the `"r"` key within a service object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
