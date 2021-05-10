@@ -10,8 +10,8 @@ The following configuration is available for temperature and humidity sensors:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target lux value
-| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target lux value
+| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to service
 | [Resistor Value](#Resistor-Value) | "re" | 
 | [Power Value](#Power-Value) | "po" | 
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
@@ -38,7 +38,7 @@ The following configuration is available for temperature and humidity sensors:
 
 # Sensor Type
 
-Sensor type is defined by the `"n"` key contained within the accessory object.
+Sensor type is defined by the `"n"` key contained within the service object.
 
 <!-- markdownlint-disable MD013 -->
 | Key | Type | Description |
@@ -71,7 +71,7 @@ specified then the sensor will be polled once every 3 seconds.
 
 # Light Sensor Factor
 
-Light sensor factor is defined by the `"f"` key contained within the accessory
+Light sensor factor is defined by the `"f"` key contained within the service
 object.
 
 | Key | Value | Description |
@@ -84,7 +84,7 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Light Sensor Offset
 
-Light sensor offset is defined by the `"o"` key contained within the accessory
+Light sensor offset is defined by the `"o"` key contained within the service
 object.
 
 | Key | Value | Description |
@@ -96,12 +96,12 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by this accessory.
+Wildcard Actions `"y[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific lux value
+| "y0" | Trigger action when service reaches a specific lux value
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
