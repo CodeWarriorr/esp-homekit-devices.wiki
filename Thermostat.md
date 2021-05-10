@@ -1,4 +1,4 @@
-A HomeKit Thermostat. It requires a compatible sensor.
+A HomeKit Thermostat service. It requires a compatible sensor.
 
 | Type | Device Type |
 |:----:|:------------|
@@ -10,19 +10,19 @@ The following configuration is available for thermostats:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
-| [Initial State](#Initial-State) | "s" | State an accessory enters on boot
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [Service Notifications](#Accessory-Notifications) | "m" | Notifications to send to another service
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
+| [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
-| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to accessory
+| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to service
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" |How often the temperature sense is read
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 | [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
-| [Thermostat Type](#Thermostat-Type) | "w" | Type of thermostat connected to accessory
+| [Thermostat Type](#Thermostat-Type) | "w" | Type of thermostat connected to service
 | [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
@@ -84,7 +84,7 @@ Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-
 
 # Sensor GPIO
 
-Sensor GPIO is defined by the `"g"` key contained within the accessory object.
+Sensor GPIO is defined by the `"g"` key contained within the service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
@@ -96,7 +96,7 @@ e.g. `"g": 14`
 
 # Sensor Type
 
-Sensor type is defined by the `"n"` key contained within the accessory object.
+Sensor type is defined by the `"n"` key contained within the service object.
 
 A variety of one-wire sensors are available and supported by HAA.
 
@@ -106,7 +106,7 @@ details of the sensors that are supported.
 # Sensor Polling Time
 
 Sensor polling time is defined by the `"j"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -119,7 +119,7 @@ specified then the sensor will be polled once every 30 seconds.
 
 # Temperature Offset
 
-Temperature offset is defined by the `"z"` key contained within the accessory
+Temperature offset is defined by the `"z"` key contained within the service
 object.
 
 | Key | Value | Description |
@@ -136,7 +136,7 @@ The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
 # Humidity Offset
 
-Humidity offset is defined by the `"k"` key contained within the accessory
+Humidity offset is defined by the `"k"` key contained within the service
 object.
 
 **NOTE: This option is available only for device type 25**
@@ -155,7 +155,7 @@ The option uses is an integer point value.
 
 # Thermostat Type
 
-Thermostat type is defined by the `"w"` key contained within the accessory object.
+Thermostat type is defined by the `"w"` key contained within the service object.
 
 | Key | Type | Description |
 |:-----:|:----:|:------------|
@@ -169,7 +169,7 @@ device.
 # Minimum Temperature
 
 Minimum temperature is defined by the `"m"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -182,7 +182,7 @@ value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 # Maximum Temperature
 
 Maximum temperature is defined by the `"x"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -195,7 +195,7 @@ value is a floating point variable accurate to 2 decimal places e.g. 10.04.
 # Deadband Temperature
 
 Deadband temperature is defined by the `"d"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -231,7 +231,7 @@ be 26ºC.
 # Deadband Temperature Force Idle
 
 Deadband temperature force idle is defined by the `"df"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -241,7 +241,7 @@ accessory object.
 # Deadband Temperature Soft On
 
 Deadband temperature soft on is defined by the `"ds"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -257,7 +257,7 @@ Time to wait until thermostat data in processed. It is used to avoid conflicts w
 | "dl" | 3.0 | **Set delay time to 4 seconds (_default_)**
 | | 0.15 > +∞ | Delay time allowed in seconds
 
-# Accessory Notifications
+# Service Notifications
 
 The list of notifications `"m"` supported by a thermostat are as follows:
 
@@ -271,19 +271,19 @@ The list of notifications `"m"` supported by a thermostat are as follows:
 | XX.Y0 | Set heater temperature to XX.Yº
 | XX.Y1 | Set cooler temperature to XX.Yº
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
@@ -304,26 +304,26 @@ more detail and examples.
 
 # ICMP Ping Inputs
 
-ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this accessory.
+ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by this accessory.
+Wildcard Actions `"y[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific temperature
-| "y1" | Trigger action when accessory reaches a specific humidity
+| "y0" | Trigger action when service reaches a specific temperature
+| "y1" | Trigger action when service reaches a specific humidity
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
 # Initial State
 
-The Initial State key is supported by this accessory.
+The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for more details.
 
 | Key | State | Description |
