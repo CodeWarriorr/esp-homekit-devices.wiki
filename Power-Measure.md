@@ -1,19 +1,17 @@
 
 Power measuring characteristics can be added to sensors and the power measurements
 can be reported to HomeKit.
+
 At the time of writing these characteristics are not supported by Apple's Home
-application. You will need to use HAA Home Manager to access
+application. You will need to use [**HAA Home Manager**](HAA-Home-Manager) to access
 the values that these sensors are reporting.
 
 To declare a power measuring service type, 
 
 | Type | Device Type |
 |:----:|:------------|
-| 75 | Power measure
+|  75  | Power measure
 
-The sensor options remain the same, but additional power measure options can
-also be used.
-Follow the details in [Sensors](Sensors) to define the sensor requirements.
 Below are details on how to setup and use the power measurement capabilities.
 
 The following configuration options are available for power measure:
@@ -22,9 +20,7 @@ The following configuration options are available for power measure:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Chip Type](#Chip-Type) | "n" | Chip type configuration
-| [CF GPIO](#Chip-GPIOs) | "c0" | GPIO connected to CF pin
-| [CF1 GPIO](#Chip-GPIOs) | "c1" | GPIO connected to CF1 pin
-| [Sel1 GPIO](#Chip-GPIOs) | "sl" | GPIO connected to Sel1 pin
+| [Chip Data](#Chip-Data) | "dt" | Chip configuration data array
 | [Reading Period](#Reading-Period) | "j" | Period in seconds between readings
 | [Voltage Factor](#Factors-and-Offsets) | "vf" | Voltage factor adjustment
 | [Voltage Offset](#Factors-and-Offsets) | "vo" | Voltage offset adjustment
@@ -47,14 +43,12 @@ The following configuration options are available for power measure:
       "b":[{"g":13}]
     },{
       "t":75,
-      "c0":5,
-      "c1":4,
-      "sl":12,
+      "dt":[5,4,12],
       "vf":0.13334,
       "cf":0.01295,
       "pf":1.5312,
-      "y0":[{"v":245,"0":{"m":[{"g":1}]}}],
-      "y1":[{"v":15,"0":{"m":[{"g":1}]}}]
+      "y0":[{"v":245,"0":{"m":[[1]]}}],
+      "y1":[{"v":15,"0":{"m":[[1]]}}]
     }
   ]
 }
@@ -78,11 +72,9 @@ See [Measurement Calibration](#Measurement-Calibration) for setting `"vf"`,
     "b": [{"g":3}]
     },{
       "t": 75,
-      "h": 0,
+      "h": 2,
       "n": 0,
-      "c0": 4,
-      "c1": 5,
-      "sl": 12,
+      "dt": [4, 5, 12],
       "j": 60,
       "vf": 0.1674,
       "cf": 0.01768,
@@ -91,18 +83,15 @@ See [Measurement Calibration](#Measurement-Calibration) for setting `"vf"`,
         {
           "v": 0,
           "r": 1,
-          "0": {"h":[{"h":"mynas.local","p": 8086,"m": 2,"u": "write?db=outletdb","c": "sensor,device=2nice-laptop,type=BL0937,location=hall voltage=#HAA@0001,current=#HAA@0002,power=#HAA@0003"}]}
+          "0": {"h":[{"h":"mynas.local","p": 8086,"m": 2,"u": "write?db=outletdb","c": "sensor,device=2nice-laptop,type=BL0937,location=hall voltage=#HAA@0000,current=#HAA@0001,power=#HAA@0002"}]}
         },
         {
           "v": 2900,
-          "0":{"m":[{"g":1,"v":0}]}
+          "0":{"m":[[1,0]]}
         }
       ]
-    },{
-    "t": 1,
-    "i":0.5,
-    "1":{"s":[{"a":1}]}
-  }]
+    }
+  ]
 }
 ```
 
@@ -118,34 +107,29 @@ The second entry in the wildcard turns off the outlet if is consuming more than
 2.9KW of power.
 
 This example also makes use the [HomeKit Visibility](Accessory-Configuration#HomeKit-Visibility)
-option added in firmware `v3.0.0` to hide the sensor from HomeKit, but keep it
-enabled for sending readings to an influx database.
+option added in firmware `v3.0.0` to hide service from Apple Home App, but keep it
+enabled for sending readings to an influx databas, showing data in [**HAA Home Manager**](HAA-Home-Manager).
 
 # Chip Type
-
-Two chip types are currently supported; HLW8012 & BL0937.
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:------:|:------|:------------|
 | "n" | 0 | **HLW8012/BL0937 with Sel1 GPIO LOW to read current (_default)**
 |  | 1 | HLW8012/BL0937 with Sel1 GPIO HIGH to read current
+|  | 2 | ADE7953 Channel A
+|  | 3 | ADE7953 Channel B
 <!-- markdownlint-enable MD013 -->
 
-The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
-`"r": [{}]` for each should be configured to attain the desired state.
+# Chip Data
 
-# Chip GPIOs
-
-The following GPIO settings are mandatory and need defining for readings to be
-taken from the power sensor.
+This array is used to define configuration of desired chip.
 
 <!-- markdownlint-disable MD013 -->
-| Key | Value | Description |
+| Chip | Value | Description |
 |:------:|:------|:------------|
-| "c0" | GPIO # | Chip CF signal
-| "c1" | GPIO # | Chip CF1 signal
-| "sl" | GPIO # | Chip Sel signal
+| HLW8012/BL0937 | "dt" : [ CF, CF1, Sel ] | GPIOs needed. If Only CF if used you can use `"dt": [ CF ]`
+| ADE7953 | "dt" : [ I2C Bus, Chip Address (decimal) ] | I2C Bus declaration is needed
 <!-- markdownlint-enable MD013 -->
 
 # Reading Period
@@ -157,16 +141,13 @@ State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by these accessorie
 
 # Factors and Offsets
 
-Each of the measurement types Voltage, Current & Power need to be calibrated
+Each of the measurement types Voltage, Current and Power need to be calibrated
 before the sensor will return accurate and meaningful readings.
 See the [Measurement Calibration](#Measurement-Calibration) section on how to
 go about calibrating a sensor.
 
 Once calibrated the `"vf"`, `"vo"`, `"cf"`, `"co"`, `"pf"` & `"po"` options
 need to be set within the service definition.
-
-**NOTE:** Currently, only the _factor_ options need to be set. The _offset_
-options are not required for the currently supported chip types.
 
 # Wildcard Actions
 
