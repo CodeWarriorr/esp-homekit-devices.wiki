@@ -1,3 +1,5 @@
+**IMPORTANT: Some JSONs must be updated to be compatible with HAA v6**
+
 |Vendor|Model|Functions|GPIOs and notes|JSON|
 |:-----|:----|:--------|:--------------|:---|
 |Bawoo| RGBW Lightbulb|Color lightbulb||`{"c":{"b":[{"g":0}]},"a":[{"t":30,"g":[14,12,13,4],"fa":[1,1,1,4]}]}`|
