@@ -9,7 +9,8 @@ keys available for that specific service type.
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Service Type](#Service-Type) | "t" | The physical type of the HomeKit service
+| [Service Type](#Service-Type) | "t" | The type of the main HomeKit service of accessory
+| [Extra Services](#Extra-Services) | "es" | Array of extra HomeKit services of same accessory
 | [Binary Inputs](#Binary-Inputs) | "b" | I/O inputs available on the service
 | [Inching Time](#Inching-Time) | "i" | Time period before returning service to previous state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the service
@@ -70,6 +71,38 @@ type of HomeKit service that the hardware supports e.g. switch, sensor, thermost
 
 Refer to the list of [service types](Service-Types) to determine the value
 to use for the `"t"` option.
+
+# Extra Services
+
+Optionally, each accessory can have extra services, adding more features to same accessory.
+Some advantages declaring more services into an accessory instead creating a different one is
+to save RAM, to group services in Apple Home App, to create some special accessories that work
+with group of services (Power strips, irrigation systems...).
+
+It is possible to create any combination of any HomeKit Service into same accessory.
+
+**Main recommendation is to add all services into same accessory that stays at same HomeKit room.**
+
+This is an example of a Power Strip, created with 3 outlets into same accessory (2 of them are extra services):
+
+``` text
+{
+  "c": { ... },        <-- Configuration definition
+  "a": [
+    {                  <-- First accessory
+      "t": 2,          <-- Service Type definition
+      "es": [          <-- Array of extra services
+        {              <-- Second service
+          "t": 2       <-- Service Type definition
+        },
+        {              <-- Third service
+          "t": 2       <-- Service Type definition
+        }
+      ]
+    }
+  ]
+}
+```
 
 # Binary Inputs
 
@@ -881,13 +914,13 @@ service object.
 <!-- markdownlint-disable MD013 -->
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| [ A, V ] | | | array | Each accessory notification is an array of 1 or 2 elements.
+| [ A, V ] | | | array | Each service notification is an array of 1 or 2 elements.
 | [Service](#Target-Service-number) | A | none | integer | Service index
 | [Value](#Target-Service-Value ) | V | 0 | integer | Value of notification to send to service
 <!-- markdownlint-enable MD013 -->
 
 Service notifications are notifications sent to another service within the
-device.
+same device.
 Check each device type's **Service Notifications** section to see what
 notifications can be sent to it and the values that can be sent
 e.g. assuming a device has two accessories;
@@ -895,7 +928,7 @@ a switch (`"t":1`) & a lock mechanism (`"t":4`) respectively.
 The following can be added to the switch accessory to request the lock accessory
 to unlock when the switch is pressed: `{"m": [[ 2, 0 ]]}`
 
-The accessory notification object is a list object and can contain multiple
+The service notification object is a list object and can contain multiple
 accessory notifications.
 
 If more than one notification is contained in the list then the notifications will
@@ -906,11 +939,11 @@ See [Actions Example 2](#Actions-Example-2) for an example.
 ### Target Service Number
 
 The target service number is the index into the list of accessories in the `"a"`
-object. The target accessory index number begins with `1` i.e. the first service
+object. The target service index number begins with `1` i.e. the first service
 in the top level accessories key `"a"`.
 
 If _n_ services are defined in the `"a"` object, then a value of `1` for `"g"`
-specifies the first accessory and a value of _`n`_ specifies the last
+specifies the first service and a value of _`n`_ specifies the last
 service.
 
 ### Target Service Value
