@@ -79,7 +79,8 @@ Some advantages declaring more services into an accessory instead creating a dif
 to save RAM, to group services in Apple Home App, to create some special accessories that work
 with group of services (Power strips, irrigation systems...).
 
-It is possible to create any combination of any HomeKit Service into same accessory.
+It is possible to create any combination of any HomeKit Service into same accessory. Each extra service
+will can have same options that accessory main service, but [Serial Number Prefix](General-Configuration#Serial-Number-Prefix).
 
 **Main recommendation is to add all services into same accessory that stays at same HomeKit room.**
 
@@ -923,9 +924,9 @@ Service notifications are notifications sent to another service within the
 same device.
 Check each device type's **Service Notifications** section to see what
 notifications can be sent to it and the values that can be sent
-e.g. assuming a device has two accessories;
+e.g. assuming a device has two services;
 a switch (`"t":1`) & a lock mechanism (`"t":4`) respectively.
-The following can be added to the switch accessory to request the lock accessory
+The following can be added to the switch service to request the lock service
 to unlock when the switch is pressed: `{"m": [[ 2, 0 ]]}`
 
 The service notification object is a list object and can contain multiple
@@ -942,7 +943,7 @@ The target service number is the index into the list of accessories in the `"a"`
 object. The target service index number begins with `1` i.e. the first service
 in the top level accessories key `"a"`.
 
-If _n_ services are defined in the `"a"` object, then a value of `1` for `"g"`
+If _n_ services are defined in the `"a"` and `"es"` objects, then a value of `1` for `"g"`
 specifies the first service and a value of _`n`_ specifies the last
 service.
 
@@ -950,34 +951,34 @@ service.
 
 The target service value is the value to send as part of the notification.
 
-In the case of an accessory notification the value of the `"v"` option is
-determined by the accessory type and is defined
-in the details of each accessory, in the "**Accessory Notifications**" section.
-Check this section in each accessory to determine the valid values that can
-be used for accessories.
+In the case of a service notification the value of the `"v"` option is
+determined by the service type and is defined
+in the details of each accessory, in the "**Service Notifications**" section.
+Check this section in each service to determine the valid values that can
+be used for services.
 
-There are four values common across all accessories used to control the internal
-state of an accessory:
+There are four values common across all services used to control the internal
+state of a service:
 
 | Value | Definition |
 |-------|-----------|
-| -10000 | Disable accessory |
-| -10001 | **Enable accessory (_default_)** |
+| -10000 | Disable service |
+| -10001 | **Enable service (_default_)** |
 | -20000 | Disable physical controls |
 | -20001 | **Enable physical controls (_default_)** |
 
 These internal values replace a feature present in pre `2.5.0` releases called
-**Kill Switches**. Each accessory can be disabled by setting its internal state
+**Kill Switches**. Each service can be disabled by setting its internal state
 to `-10001`. In this state no automations will work.
 
-An accessory can also have its physical controls disabled by setting
+A service can also have its physical controls disabled by setting
 its internal state to `-20001`. In this state no physical button/switches will
 work.
 
-**NOTE:** An accessory can always be managed with a HomeKit client and
+**NOTE:** A service can always be managed with a HomeKit client and
 automations will work.
 
-#### Accessory Notification Example
+#### Service Notification Example
 
 ``` json
 {
@@ -996,7 +997,7 @@ automations will work.
 ```
 
 In the above example a HomeKit switch has been added that can change the internal
-state of the the first accessory to be enabled `"0"` or disable `"1"`. Thus the
+state of the the first service to be enabled `"0"` or disable `"1"`. Thus the
 outlet switch connected to GPIO `0` can be disabled using the HomeKit client.
 
 ### ~~Kill Switch Notification~~
@@ -1005,7 +1006,7 @@ outlet switch connected to GPIO `0` can be disabled using the HomeKit client.
 
 ## System Actions
 
-System actions are defined by the `"s"` key array within an accessory object.
+System actions are defined by the `"s"` key array within a service object.
 
 | Key | Value | Description
 |:----:|:-----:|:---
@@ -1017,15 +1018,15 @@ System actions are defined by the `"s"` key array within an accessory object.
 
 See [Actions Example 4](#Actions-Example-4) for an example.
 
-The system actions array is used to define system actions to perform when an
-accessory action is invoked.
+The system actions array is used to define system actions to perform when a
+service action is invoked.
 
 ## Send Network Request Actions
 
 Send Network Request Actions were first introduced in firmware version `1.3.0`
 
-Send Network request actions are defined by the `"h"` key array within an
-accessory object.
+Send Network request actions are defined by the `"h"` key array within a
+service object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -------
@@ -1096,12 +1097,12 @@ that needs to send any kind of acknowledgment to work properly (Eg. Philips HUE 
 _First introduced in firmware version `2.5.1`_
 
 If the string contains the _magic_ expression `#HAA@aacc` then the expression
-will be replaced by the characteristic `cc` value from the accessory `aa` e.g.
+will be replaced by the characteristic `cc` value from the service `aa` e.g.
 `#HAA@0100` will be replaced with the value held by characteristic `0` from
-accessory `1`.
+service `1`.
 
-If the accessory value `00` is used then the characteristic value is read from
-the actual accessory containing the HTTP Request Action.
+If the service value `00` is used then the characteristic value is read from
+the actual service containing the HTTP Request Action.
 
 The _magic_ expression can be used as many times as needed in the same content
 string.
@@ -1190,9 +1191,9 @@ The Frequency `"x"` used in an action to override the global setting defined in 
 for this action only.
 
 The Protocol `"p"` defines the IR protocol to use.
-When used in an accessory it overrides the
+When used in a service it overrides the
 [General Configuration](General-Configuration#Infra-red-Configuration)
-setting for actions within the accessory.
+setting for actions within the service.
 When used in an action it overrides the setting defined in the
 [General Configuration](General-Configuration#Infra-red-Configuration)
 setting for the action only.
@@ -1209,7 +1210,7 @@ declared, default value will be 100 milliseconds.
 The Command `"c"` defines the actual command code to be transmitted.
 At least one definition of the Protocol (`"p"`) must exist, either in the
 [General Configuration](General-Configuration#Infra-red-Configuration) section,
-in the accessory (`"a"`) object or in the action (`"p"`) object.
+in the accessory (`"a"`) object, in any extra service, or in the action (`"p"`) object.
 
 The Raw Code `"w"` defines the IR code to be transmitted.
 The `Raw Code` does not use any protocol (it is raw data) and does not require a
@@ -1264,7 +1265,7 @@ The `UART Number` defines the UART port to use.
 See [UART Configuration](General-Configuration#UART-Configuration) for details and settings.
 
 The `Command` string in HEX format, without spaces, defining the
-command to send to the attached accessory e.g. `"41424344"`
+command to send to the attached service e.g. `"41424344"`
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
@@ -1294,7 +1295,7 @@ are contained in the same `"u"` array.
 }
 ```
 
-This is a general example of using a UART attached accessory.
+This is a general example of using a UART attached service.
 The external accessory is connected to the switch on UART0 (`"n":0`) and
 used 9600 baud, no parity bits and 0 stop bits (`"s":9600,"p":0,"b":0`).
 To turn off the device the string _"48656c6c6f20576f726c64"_ must be sent to it.
@@ -1305,17 +1306,18 @@ _"4e6f77"_ 100ms later.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "h" | 0 | Accessory invisible to HomeKit
-|  | 1 | **Accessory visible to HomeKit (_default_)**
+| "h" | 0 | Service is not added to HomeKit
+|  | 1 | **Service visible to HomeKit (_default_)**
+|  | 2 | Service is hidden in Apple Home App, but is showed in **HAA Home Manager App**
 
-If this option is set to `0` the accessory will become invisible to HomeKit
-but will still function as an accessory.
+If this option is set to `0` the service will become invisible to HomeKit
+but will still function as a service.
 Its hardware will be fully functional, as well as its status. All actions will
 function as normal too.
 
-This option is applicable to **all** accessories.
+This option is applicable to **all** services.
 
 # Next
 
 Now you know all about Accessory Configuration it is time to discover
-[Accessory Types](Accessory-Types)
+[Service Types](Service-Types)
