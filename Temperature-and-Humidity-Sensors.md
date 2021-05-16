@@ -118,14 +118,16 @@ A variety of one-wire sensors are available and supported by HAA.
 <!-- markdownlint-disable MD013 -->
 | Key | Type | Device Type Support | Description |
 |:----:|:-----|:--------------------|-------------|
-| "n" | 1 | 22, 23 & 24 | [DHT11](#DHT11-Sensor) Temperature and humidity sensor
-| | 2 | 22, 23 & 24 | **[DHT22](DHT22_sensor) Type 1 (_default_) Temperature & humidity sensor**
-| | 3 | 22 | [DS18B20](#DS18B20-Sensor) Temperature sensor
-| | 4 | 22, 23 & 24 | [Si7021](#Si7021-Sensor) Temperature and humidity sensor
-| | 5 | 22 | ADC NTC [Thermistor](#Thermistor-Sensor)
-| | 6 | 22 | ADC PTC [Thermistor](#Thermistor-Sensor)
-| | 7 | 22 | Raw ADC NTC [Thermistor](#Thermistor-Sensor)
-| | 8 | 22 | Raw ADC PTC [Thermistor](#Thermistor-Sensor)
+| "n"  | 1 | 22, 23 & 24 | [DHT11](#DHT11-Sensor) Temperature and humidity sensor
+| | 2  | 22, 23 & 24 | **[DHT22](DHT22_sensor) Type 1 (_default_) Temperature & humidity sensor**
+| | 3  | 22 | [DS18B20](#DS18B20-Sensor) Temperature sensor
+| | 4  | 22, 23 & 24 | [Si7021](#Si7021-Sensor) Temperature and humidity sensor
+| | 5  | 22 | ADC NTC [Thermistor](#Thermistor-Sensor)
+| | 6  | 22 | ADC PTC [Thermistor](#Thermistor-Sensor)
+| | 7  | 22 | Raw ADC NTC [Thermistor](#Thermistor-Sensor)
+| | 8  | 22 | Raw ADC PTC [Thermistor](#Thermistor-Sensor)
+| | 9  | 23 | Raw ADC Humidity Sensor
+| | 10 | 23 | Raw ADC Humidity Sensor (Inverted logic)
 <!-- markdownlint-enable MD013 -->
 
 Sensor type 3 can only be used with device type 22 (`Temperature Sensor`),
