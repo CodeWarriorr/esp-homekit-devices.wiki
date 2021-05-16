@@ -1,25 +1,15 @@
 
 Power measuring characteristics can be added to sensors and the power measurements
 can be reported to HomeKit.
-At the time of writing these characteristics are not supported by Apple's HomeKit
-application. You will need to use other third party HomeKit clients to access
-the values that these sensors are reporting e.g. [EVE](https://www.evehome.com/en/eve-app)
+At the time of writing these characteristics are not supported by Apple's Home
+application. You will need to use HAA Home Manager to access
+the values that these sensors are reporting.
 
-To declare a power measuring service type, you must use same sensor accessor
-number type, adding 70.
-For example: "t": 77 is a Leak Sensor with PM characteristics.
-The sensor and power measurement are not related, and they work independently.
+To declare a power measuring service type, 
 
 | Type | Device Type |
 |:----:|:------------|
-| 75 | Contact Sensor with power measure
-| 76 | Occupancy Sensor with power measure
-| 77 | Leak Sensor with power measure
-| 78 | Smoke Sensor with power measure
-| 79 | Carbon Monoxide Sensor with power measure
-| 80 | Carbon Dioxide Sensor with power measure
-| 81 | Filter Change Sensor with power measure
-| 82 | Motion Sensor with power measure
+| 75 | Power measure
 
 The sensor options remain the same, but additional power measure options can
 also be used.
