@@ -1,7 +1,7 @@
 A switch can be defined as a `Switch` or an `Outlet`. Both types have the same
 set of options available to them.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 1 | Switch
 | 2 | Outlet
@@ -15,7 +15,7 @@ The following configuration is available for switches:
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage accessory state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
 | [Service Notifications](#Accessory-Notifications) | "m" | Notifications to send to another service
 | [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time service can be on
