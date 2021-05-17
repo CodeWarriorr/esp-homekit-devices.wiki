@@ -1,6 +1,6 @@
 A HomeKit TV service.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 60 | TV Service
 
@@ -118,7 +118,7 @@ the HAA TV Service provides.
 
 # Service Notifications
 
-The list of Accessory Notifications `"m"` values supported by a TV Service are:
+The list of Service Notifications `"m"` values supported by a TV Service are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
