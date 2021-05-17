@@ -11,7 +11,7 @@ press button. To stop, press it again once.
 
 **To use PWM, hardware must be PWM controlled. Max total PWM channels are 8.**
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 |  30  | Lightbulb
 
