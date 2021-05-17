@@ -1,6 +1,6 @@
 A HomeKit Thermostat service. It requires a compatible sensor.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 21 | Thermostat
 | 25 | Thermostat with humidity sensor
