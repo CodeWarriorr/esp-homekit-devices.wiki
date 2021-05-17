@@ -1,6 +1,6 @@
 A HomeKit Lock Mechanism service.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 4 | Lock Mechanism
 
