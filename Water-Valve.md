@@ -1,6 +1,6 @@
 A HomeKit water valve.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 20 | Water Value
 
