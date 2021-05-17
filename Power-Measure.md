@@ -138,7 +138,7 @@ This array is used to define configuration of desired chip.
 The option `"j"` can be set to define the period of time to take between each
 sensor reading.
 If this option is omitted the default value of `5` will be used.
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by these accessories.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by these services.
 
 # Factors and Offsets
 
@@ -152,7 +152,7 @@ need to be set within the service definition.
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by these accessories.
+Wildcard Actions `"y[n]"` are supported by these services.
 The supported list is:
 
 | Key | Action |
