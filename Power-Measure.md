@@ -8,7 +8,7 @@ the values that these sensors are reporting.
 
 To declare a power measuring service type, 
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 |  75  | Power measure
 
