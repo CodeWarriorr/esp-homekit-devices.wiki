@@ -1,11 +1,11 @@
 The HomeKit temperature and humidity sensors have a number of common options and
 are grouped here.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 22 | Temperature Sensor
 | 23 | Humidity Sensor
-| 24 | Temperature & Humidity Sensor
+| 24 | Temperature & Humidity Sensors
 
 The following configuration is available for temperature and humidity sensors:
 
