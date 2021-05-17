@@ -1,6 +1,6 @@
-A HomeKit Window Covering accessory.
+A HomeKit Window Covering service.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 45 | Window Covering
 
@@ -12,15 +12,15 @@ The following configuration is available for window coverings:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the accessory
+| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Accessory Notifications](#Accessory-Notifications) | "m" | Notifications to send to another accessory
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage accessory state
-| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of accessory actions on boot
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an accessory reaches a target value
+| [Service Notifications](#Accessory-Notifications) | "m" | Notifications to send to another service
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
 | [Covering Type](#Covering-Type) | "w" | Type of covering
-| [Opening Time](#Opening-Time) | "o" | Time for accessory to completely open
-| [Closing Time](#Closing-Time) | "c" | Time for accessory to completely close
+| [Opening Time](#Opening-Time) | "o" | Time for service to completely open
+| [Closing Time](#Closing-Time) | "c" | Time for service to completely close
 | [Correction Value](#Correction-Value) | "f" | Non-linear correction value for
 | [Margin](#Margin) | "m" | Percentage margin to sync cover when fully open / close
 | [Virtual Stop](#Virtual-Stop) | "vs" | Simulates stop function from Home App
@@ -79,7 +79,7 @@ The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 # Covering Type
 
 The covering type is defined by the `"w"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
@@ -93,33 +93,33 @@ see details on the differences between these device types.
 # Opening Time
 
 Opening time is defined by the `"o"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "o" | 15 | **Accessory opening time (_default_)**
+| "o" | 15 | **Service opening time (_default_)**
 |  | float | Value specifying number of seconds
 
-This option specifies the time the accessory takes to open completely.
+This option specifies the time the service takes to open completely.
 Decimals can be used.
 
 # Closing Time
 
 Closing time is defined by the `"c"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "c" | 15 | **Accessory closing time (_default_)**
+| "c" | 15 | **Service closing time (_default_)**
 |  | float | Value specifying number of seconds
 
-This option specifies the time the accessory takes to close completely.
+This option specifies the time the service takes to close completely.
 Decimals can be used.
 
 # Correction Value
 
 Correction value is defined by the `"f"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
@@ -134,7 +134,7 @@ as it opens due to the drum of the shutter.
 You can modify how the position of the shutter is calculated by providing a
 non-linear correction value.
 
-When a correction value is provided the position of the accessory is calculated
+When a correction value is provided the position of the service is calculated
 as follows:
 
 `HomeKit Position = motorPosition / (1 + ((100 - motorPosition) * correctionValue * 0.0002))`
@@ -144,7 +144,7 @@ This option specifies a percentage. It is an integer between 0 and 100.
 # Margin
 
 Margin is defined by the `"m"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
@@ -152,13 +152,13 @@ accessory object.
 |  | 0 - 100 | Integer value specifying percentage
 
 This option specifies the margin used to determine whether a cover is fully open
-or fully closed e.g. setting the margin to 10 results in the accessory stopping
+or fully closed e.g. setting the margin to 10 results in the service stopping
 when it is closed 90% or more or when it is open 10% or less.
 It is an integer (no decimals) specifying the percentage.
 
 # Virtual Stop
 
-When enabled, it simulates stop function from Home App when window covering is moving and Accessory is triggered
+When enabled, it simulates stop function from Home App when window covering is moving and service is triggered
 again from Apple Home App, instead changing movement direction.
 
 | Key | Value | Description |
@@ -166,7 +166,7 @@ again from Apple Home App, instead changing movement direction.
 | "vs" | 0 | **Virtual Stop disabled (_default_)**
 |  | 1 | Virtual Stop enabled
 
-# Accessory Notifications
+# Service Notifications
 
 The list of notifications `"m"` supported by a window covering are as follows:
 
@@ -177,19 +177,19 @@ The list of notifications `"m"` supported by a window covering are as follows:
 | 0 - 100 | Set window covering to specified open percentage
 | 101 | It will stop the window covering opening or closing
 
-See the general [Accessory Notifications](Accessory-Configuration#Accessory-Notifications)
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
 # Digital Inputs
 
-Digital Inputs `"b"` are supported by this accessory.
+Digital Inputs `"b"` are supported by this service.
 
 See [Digital Inputs](Accessory-Configuration#Digital-Inputs) for
 details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this accessory.
+State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
@@ -207,19 +207,19 @@ more detail and examples.
 
 # Execution of Actions on Boot
 
-Actions on Boot `"xa"` are supported by this accessory.
+Actions on Boot `"xa"` are supported by this service.
 
 See [Execution of Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot)
 for details on how to define this mandatory option.
 
 # Wildcard Actions
 
-Wildcard Actions `"y[n]"` are supported by this accessory.
+Wildcard Actions `"y[n]"` are supported by this service.
 The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific position
+| "y0" | Trigger action when service reaches a specific position
 
 The position of the window covering is expressed as a percentage
 e.g. `{"y0":[{"v": 20, "0"{...}}]}`
