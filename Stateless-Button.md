@@ -1,10 +1,10 @@
 Stateless buttons can be used to trigger state changes in HomeKit based on
 the type of press placed on the button.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 3 | Stateless Button
-| 13 | Doorbell
+| 13 | Stateless Button + Doorbell
 
 The following configuration is available for stateless buttons and doorbells:
 
@@ -17,7 +17,7 @@ The following configuration is available for stateless buttons and doorbells:
 <!-- markdownlint-enable MD013 -->
 
 Doorbell service works like a stateless button, and it sends a notification when
-single press type is triggered.
+single press type is triggered. All Stateless Button functions will work too.
 
 # Example
 
