@@ -13,7 +13,7 @@ then the sum of the Working Time and Obstruction Detection Time is used.
 When an obstruction is detected, the door cannot be operated until the
 obstruction is removed.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 40 | Garage Door
 
