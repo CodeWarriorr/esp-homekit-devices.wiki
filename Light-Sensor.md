@@ -1,7 +1,7 @@
 The HomeKit light sensors have a number of common options and
 are grouped here.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 50 | Light Sensor
 
@@ -58,7 +58,7 @@ TO-DO
 # Sensor Polling Time
 
 Sensor polling time is defined by the `"j"` key contained within the
-accessory object.
+service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
