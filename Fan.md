@@ -3,7 +3,7 @@ A fan service
 This service was implemented in firmware version `1.7.0`
 <!-- FIXME: Remove this line after September 2020 -->
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 65 | Fan
 
