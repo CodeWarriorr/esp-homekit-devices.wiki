@@ -1,7 +1,7 @@
 Many HomeKit sensors have the same configurable options. The common sensors are
 defined here along with their available options.
 
-| Type | Device Type |
+| Type | Service Type |
 |:----:|:------------|
 | 5 | Contact Sensor
 | 6 | Occupancy Sensor
