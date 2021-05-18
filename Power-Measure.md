@@ -41,15 +41,16 @@ The following configuration options are available for power measure:
       "t":2,
       "0":{"r":[{"g":15},{"g":0,"v":1}]},
       "1":{"r":[{"g":15,"v":1},{"g":0}]},
-      "b":[{"g":13}]
-    },{
-      "t":75,
-      "dt":[5,4,12],
-      "vf":0.13334,
-      "cf":0.01295,
-      "pf":1.5312,
-      "y0":[{"v":245,"0":{"m":[[1]]}}],
-      "y1":[{"v":15,"0":{"m":[[1]]}}]
+      "b":[{"g":13}],
+      "es":[{
+        "t":75,
+        "dt":[5,4,12],
+        "vf":0.13334,
+        "cf":0.01295,
+        "pf":1.5312,
+        "y0":[{"v":245,"0":{"m":[[1]]}}],
+        "y1":[{"v":15,"0":{"m":[[1]]}}]
+      }]
     }
   ]
 }
@@ -71,7 +72,7 @@ See [Measurement Calibration](#Measurement-Calibration) for setting `"vf"`,
     "0": {"r":[{"g":14,"v":0},{"g":13,"v":1}]},
     "1": {"r":[{"g":14,"v":1},{"g":13,"v":0}]},
     "b": [{"g":3}]
-    },{
+    "es":[{
       "t": 75,
       "h": 2,
       "n": 0,
@@ -91,8 +92,8 @@ See [Measurement Calibration](#Measurement-Calibration) for setting `"vf"`,
           "0":{"m":[[1,0]]}
         }
       ]
-    }
-  ]
+    }]
+  }]
 }
 ```
 
@@ -182,7 +183,7 @@ Before attempting to calibrate set the service configuration to:
 {"t":75, "j":10, "vf":0.1, "cf":0.1, "pf":1}
 ```
 
-**NOTE** You will also need to include values for `"c0"`, `"c1"` & `"sl"`.
+**NOTE** You will also need to include values for `"dt":`.
 
 ## Calibrate the Voltage Factor
 
