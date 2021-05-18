@@ -1,10 +1,12 @@
 
-Power measuring characteristics can be added to sensors and the power measurements
+Power measuring characteristics can be added as extra service to any accessory and the power measurements
 can be reported to HomeKit.
 
-At the time of writing these characteristics are not supported by Apple's Home
-application. You will need to use [**HAA Home Manager**](HAA-Home-Manager) to access
+You will need to use [**HAA Home Manager**](HAA-Home-Manager) to access
 the values that these sensors are reporting.
+
+It is possible to declare this service as primary, but it is not recommended because it
+is incompatible with Apple's Home App and an incompatible icon will appear.
 
 To declare a power measuring service type, 
 
