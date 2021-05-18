@@ -82,6 +82,9 @@ with group of services (Power strips, irrigation systems...).
 It is possible to create any combination of any HomeKit Service into same accessory. Each extra service
 will can have same options that accessory main service, but [Serial Number Prefix](General-Configuration#Serial-Number-Prefix).
 
+Since extra services are related only to HomeKit accessories, those services declared with `"h":0` to not add them
+to HomeKit can not be into `"es":` array and must be declared as stand-alone accessories.
+
 **Main recommendation is to add all services into same accessory that stays at same HomeKit room.**
 
 This is an example of a Power Strip, created with 3 outlets into same accessory (2 of them are extra services):
