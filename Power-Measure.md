@@ -163,6 +163,7 @@ The supported list is:
 | "y0" | Trigger action when service reaches a specific voltage
 | "y1" | Trigger action when service reaches a specific current
 | "y2" | Trigger action when service reaches a specific power
+| "y3" | Trigger action when service reaches a specific consumption
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
