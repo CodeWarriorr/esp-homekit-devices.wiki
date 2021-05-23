@@ -2,7 +2,7 @@
 Power measuring characteristics can be added as extra service to any accessory and the power measurements
 can be reported to HomeKit.
 
-You will need to use [**HAA Home Manager**](HAA-Home-Manager) to access
+You will need to use [**HAA Home Manager**](HAA-Home-Manager) or other compatible HomeKit application to access
 the values that these sensors are reporting.
 
 It is possible to declare this service as primary, but it is not recommended because it
