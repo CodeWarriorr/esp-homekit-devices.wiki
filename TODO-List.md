@@ -2,10 +2,8 @@
 
 #### Next versions:
 
-- I2C devices BMP280, BME280, ADE7953...
+- Lightbulb: WS2812b and my92xx support
+- I2C devices BMP280, BME280...
 - MQ-135 sensor
 - More HomeKit accessory types
-- WS2812b support
-- Custom color scenes for lightbulbs
-- Displays
-- ...
+- Other features
