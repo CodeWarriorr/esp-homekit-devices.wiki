@@ -1,9 +1,14 @@
 ## Home Accessory Architect
 
-#### Next versions:
+#### Possible future features:
 
-- Lightbulb: WS2812b and my92xx support
+- Lightbulb: WS2812b and my92xx support.
 - I2C devices BMP280, BME280...
-- MQ-135 sensor
-- More HomeKit accessory types
-- Other features
+- MQ-135 sensor.
+- More HomeKit accessory types.
+- Other features.
+
+#### Features that will never be supported:
+
+- Non-HomeKit smart home protocols.
+- Displays.
