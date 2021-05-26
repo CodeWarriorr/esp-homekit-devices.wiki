@@ -62,7 +62,7 @@ Valve Type defined by the `"w"` key contained within the service object.
 | Type | Key | Description |
 |:----:|:-----|:------------|
 | 0 | Water Valve | **(_default_)**
-| 1 | Sprinkler |
+| 1 | Irrigation (Sprinkler) |
 | 2 | Shower |
 | 3 | Tap / Faucet |
 
