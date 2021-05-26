@@ -67,7 +67,7 @@ Valve Type defined by the `"w"` key contained within the service object.
 | 3 | Tap / Faucet |
 
 Set the valve type to indicate what type of water device is attached e.g.
-`"w": 2` indicates a sprinkler is attached.
+`"w":1` indicates a sprinkler is attached.
 
 # Maximum Use Time
 
