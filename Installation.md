@@ -106,6 +106,7 @@ feel free to contact them in their GitHub repositories.
 - [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota)
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki)
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher)
+- [Sonoff DIY mode](https://github.com/RavenSystem/esp-homekit-devices/issues/1434#issuecomment-849478261)
 
 # HomeKit setup
 
