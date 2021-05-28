@@ -30,6 +30,7 @@ The following configuration options are available for power measure:
 | [Current Offset](#Factors-and-Offsets) | "co" | Current offset adjustment
 | [Power Factor](#Factors-and-Offsets) | "pf" | Power factor adjustment
 | [Power Offset](#Factors-and-Offsets) | "po" | Power offset adjustment
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
 <!-- markdownlint-enable MD013 -->
 
