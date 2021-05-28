@@ -154,6 +154,17 @@ go about calibrating a sensor.
 Once calibrated the `"vf"`, `"vo"`, `"cf"`, `"co"`, `"pf"` & `"po"` options
 need to be set within the service definition.
 
+# Service Notifications
+
+The list of Service Notifications `"m"` values supported are:
+
+| Key | Value | Notification |
+| :--:|:-----:|:------------|
+| "v" | -1 | Reset consumption. Internal clock must be set.
+
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
+section for details of how to configure these notifications.
+
 # Wildcard Actions
 
 Wildcard Actions `"y[n]"` are supported by these services.
