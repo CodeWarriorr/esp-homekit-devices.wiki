@@ -38,7 +38,7 @@ The following configuration is available for garage doors:
 <!-- markdownlint-disable MD013 -->
 ```json
 {
-  "c":{"l":13,"b":[{"g":0,"t":5}],"0":{"r":[{"g":12}]}},
+  "c":{"l":13,"b":[{"g":0,"t":5}]},
   "a":[{
     "t":40,
     "d":18,
