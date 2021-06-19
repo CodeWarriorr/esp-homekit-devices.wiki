@@ -235,7 +235,7 @@ use `00000010` in decimal: `2`.
 
     `256` : INPUT with internal pull-up resistor.
     `257` : INPUT with internal pull-up resistor, inverted logic.
-    `258` : INPUT without internal pull-up resistor.
+    `258` : INPUT without internal pull-up resistor. Use this if channel is not used.
     `259` : INPUT without internal pull-up resistor, inverted logic.
 
 MCP23017 with digital input and output actions:
