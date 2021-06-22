@@ -220,7 +220,7 @@ up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for binary
 inputs and outputs.
 Each MCP23017 interface must be declared with an array:
 [ Bus, Address, Channel A, Channel B ]
-Channel A and B are optional. If are missed, default value is `0`.
+Channel A and B are optional. If are missed, default value is `258`.
   - `Bus`: I2C Bus.
   - `Address`: Access address. First MCP23017 begins at 32. MCP address is configured using `A0`, `A1` and `A2` pines.
   - `Channel A`: from 0 to 259. Mode and initial state of all channel A GPIOs.
