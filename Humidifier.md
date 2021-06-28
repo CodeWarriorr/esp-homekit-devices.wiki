@@ -22,7 +22,7 @@ The following configuration is available:
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" | How often the humidity sense is read
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 | [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
-| [Thermostat Type](#Thermostat-Type) | "w" | Type of humidifier connected to service
+| [Humidifier Type](#Humidifier-Type) | "w" | Type of humidifier connected to service
 | [Deadband Humidity](#Deadband-Humidity) | "d" | Deadband/Hysteresis of humidifier
 | [Deadband Humidity Force Idle](#Deadband-Humidity-Force-Idle) | "df" | Deadband/Hysteresis of humidifier to exec Force Idle Actions
 | [Deadband Humidity Soft On](#Deadband-Humidity-Soft-On) | "ds" | Deadband/Hysteresis of humidifier to exec Soft On Actions
