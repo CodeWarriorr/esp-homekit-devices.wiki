@@ -19,6 +19,7 @@
 **Service [Types](Service-Types)**<br>
 [Fan](Fan)<br>
 [Garage Door](Garage-Door)<br>
+[Humidifier](Humidifier)<br>
 [Light Sensor](Light-Sensor)<br>
 [Lightbulb](Lightbulb)<br>
 [Lock Mechanism](Lock-Mechanism)<br>
