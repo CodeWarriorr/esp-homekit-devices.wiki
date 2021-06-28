@@ -21,6 +21,7 @@ one of the predefined types and then refer to the type specific information.
 | | 22 | [Temperature Sensor](Temperature-and-Humidity-Sensors)
 | | 23 | [Humidity Sensor](Temperature-and-Humidity-Sensors)
 | | 24 | [Temperature & Humidity Sensor](Temperature-and-Humidity-Sensors)
+| | 26 | [Humidifier](Humidifier)
 | | 30 | [Lightbulb](Lightbulb)
 | | 40 | [Garage Door](Garage-Door)
 | | 45 | [Window Covering](Window-Covering)
