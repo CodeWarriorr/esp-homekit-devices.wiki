@@ -1,4 +1,4 @@
-<p align="center"><a href="https://apps.apple.com/us/app/haa-manager/id1556105121"><img src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/badge-app-store.png"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/id1556105121"><img src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/badge-app-store.png"></a></p>
 
 HAA Home Manager is the best companion App for your HomeKit accessories running Home Accessory Architect firmware.
 
