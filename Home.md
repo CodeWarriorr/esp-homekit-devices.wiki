@@ -22,7 +22,7 @@ In addition to this firmware, you can obtain [**HAA Home Manager**](HAA-Home-Man
 , the perfect App companion
 to manage your HAA devices, with batch updates, enable setup mode, and other extra features: 
 
-<p align="center"><a href="https://apps.apple.com/us/app/haa-manager/id1556105121"><img src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/badge-app-store.png"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/id1556105121"><img src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/badge-app-store.png"></a></p>
 
 <!-- markdownlint-disable MD013 -->
 <img src="https://raw.githubusercontent.com/AchimPieters/ESP8266-HomeKit-Fountain-light/master/Images/apple_logo.png" width="20"/>
