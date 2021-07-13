@@ -29,7 +29,7 @@ one of the predefined types and then refer to the type specific information.
 | | 60 | [TV Service](TV-Service)
 | | 65 | [Fan](Fan)
 | | 75 | [Power Measure](Power-Measure)
-| | 99 | iAirZoning
+| | 99 | [iAirZoning](iAirZoning)
 
 Click on the accessory type to get detailed information on the options supported
 by the accessory and examples of how to configure it.
