@@ -5,7 +5,7 @@ are grouped here.
 |:----:|:------------|
 | 50 | Light Sensor
 
-The following configuration is available for temperature and humidity sensors:
+The following configuration is available:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
