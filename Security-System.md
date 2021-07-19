@@ -12,6 +12,7 @@ The following configuration is available:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send by another service
+| [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 <!-- markdownlint-enable MD013 -->
 
@@ -70,4 +71,8 @@ Setting status only will not exec any associated action.
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
+# Initial State
 
+The Initial State key is supported by this service.
+Refer to [Initial State](Accessory-Configuration#Initial-State) for details
+of the available values.
