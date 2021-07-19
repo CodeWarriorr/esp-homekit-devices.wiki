@@ -52,9 +52,20 @@ The list of notifications `"m"` supported are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0 | **Single press (_default_)**
-| 1 | Double press
-| 2 | Long press
+| 0 | Set Stay at Home mode | **(_default_)**
+| 1 | Set Away from Home mode |
+| 2 | Set Night mode |
+| 3 | Set OFF mode |
+| 4 | Trigger alarm |
+| 5 | Trigger alarm if Stay at Home mode selected |
+| 6 | Trigger alarm if Away from Home mode selected |
+| 7 | Trigger alarm if Night mode selected |
+| 10 | Set Stay at Home mode status only |
+| 11 | Set Away from Home mode status only |
+| 12 | Set Night mode status only |
+| 13 | Set OFF mode status only |
+
+Setting status only will not exec any associated action.
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
