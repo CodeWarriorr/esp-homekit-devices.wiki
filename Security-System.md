@@ -70,16 +70,4 @@ Setting status only will not exec any associated action.
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
 
-# State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
-The supported list is:
-
-| Key | Required State |
-|:------:|:-----|
-| "f0" | Single press
-| "f1" | Double press
-| "f2" | Long press
-
-Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
-more detail and examples.
