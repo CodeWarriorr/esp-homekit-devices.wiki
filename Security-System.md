@@ -35,13 +35,16 @@ to trigger alarm when security system is activated.
 
 # Actions
 
-A stateless button has three actions.
-
-| Action | Press | Description |
+| Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | Single | **(_default_)**
-| "1" | Double |
-| "2" | Long |
+| "0" | Stay at Home mode selected | **(_default_)**
+| "1" | Away from Home mode selected |
+| "2" | Night mode selected |
+| "3" | OFF mode selected |
+| "4" | Alarm triggered |
+| "5" | Alarm triggered when Stay at Home mode selected |
+| "6" | Alarm triggered when Away from Home mode selected |
+| "7" | Alarm triggered when Night mode selected |
 
 # Service Notifications
 
