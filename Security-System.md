@@ -22,6 +22,7 @@ The following configuration is available:
 {
   "a": [{
     "t": 55,
+    "s": 5,
     "es":[{
       "h": 2,
       "i": 1,
