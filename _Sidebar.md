@@ -26,8 +26,9 @@
 [Lock Mechanism](Lock-Mechanism)<br>
 [Sensors](Sensors)<br>
 [Power Measure](Power-Measure)<br>
+[Security System](Security-System)<br>
 [Stateless Button](Stateless-Button)<br>
-[Switches](Switches)<br>
+[Switch](Switches)<br>
 [Temperature & Humidity](Temperature-and-Humidity-Sensors)<br>
 [Thermostat](Thermostat)<br>
 [TV Service](TV-Service)<br>
