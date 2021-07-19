@@ -33,7 +33,8 @@ The following configuration is available:
 ```
 
 This is an example of a security system (`"t": 55`) with a hidden switch used
-to trigger alarm when security system is activated.
+to trigger alarm when security system is activated. If you want to use a standar
+switch visible in Apple Home App, remove `"h":2`.
 
 # Actions
 
