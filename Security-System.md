@@ -6,11 +6,11 @@ activated with a group of sensors using HomeKit automations.
 | 55 | Security System
 | 56 | Security System Simple mode
 
-Standard HomeKit Security System has 4 states:
-- Home
-- Away
-- Night
-- OFF
+Standard HomeKit Security System has 4 states (Descriptions by @Unteins):
+- Home: People at home, ignore some sensors like your front door sensor and your motion sensors because you’re coming and going through the house
+- Away: No one at home, listen to ALL the sensors and sound alarms.
+- Night: everyone should be inside, ignore motion sensors in the house because we might get a glass of water in the middle of the night but all door and window sensors should trigger alarms because no one should be going on and out.
+- Off: self explanatory.
 
 And HomeKit Security System Simple has only 2 states:
 - Away
