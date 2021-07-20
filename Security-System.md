@@ -4,6 +4,17 @@ activated with a group of sensors using HomeKit automations.
 | Type | Service Type |
 |:----:|:------------|
 | 55 | Security System
+| 56 | Security System Simple mode
+
+Standard HomeKit Security System has 4 states:
+- Home
+- Away
+- Night
+- OFF
+
+And HomeKit Security System Simple has only 2 states:
+- Away
+- OFF
 
 The following configuration is available:
 
