@@ -8,6 +8,8 @@ activated with a group of sensors using HomeKit automations.
 | 57 | Security System Home mode
 | 58 | Security System Night mode
 
+IMPORTANT: types from 56 to 58 will be replaced by a new system to declare any user selected combination. 
+
 Standard HomeKit Security System has 4 states (Descriptions by @Unteins):
 - Home: People at home, ignore some sensors like your front door sensor and your motion sensors because you’re coming and going through the house
 - Away: No one at home, listen to ALL the sensors and sound alarms.
