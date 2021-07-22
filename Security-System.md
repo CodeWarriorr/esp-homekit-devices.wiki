@@ -91,6 +91,14 @@ section for details of how to configure these notifications.
 
 # Initial State
 
-The Initial State key is supported by this service.
-Refer to [Initial State](Accessory-Configuration#Initial-State) for details
-of the available values.
+Initial state is defined by the `"s"` key contained within the accessory object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| "s" | 0 | At Home
+| | 1 | Away from Home
+| | 2 | Night
+| | 3 | **OFF (_default_)**
+| | 5 | Last state before restart
+
+The initial state that a service enters on boot can be set using the `"s"` option.
