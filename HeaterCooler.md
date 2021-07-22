@@ -1,11 +1,11 @@
-A HomeKit Thermostat service. It requires a compatible sensor.
+A HomeKit HeaterCooler service. It requires a compatible sensor.
 
 | Type | Service Type |
 |:----:|:------------|
-| 21 | Thermostat
-| 25 | Thermostat with humidity sensor
+| 21 | HeaterCooler
+| 25 | HeaterCooler with humidity sensor
 
-The following configuration is available for thermostats:
+The following configuration is available:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
@@ -22,13 +22,13 @@ The following configuration is available for thermostats:
 | [Sensor Polling Time](#Sensor-Polling-Time) | "j" |How often the temperature sense is read
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 | [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
-| [Thermostat Type](#Thermostat-Type) | "w" | Type of thermostat connected to service
+| [HeaterCooler Type](#HeaterCooler-Type) | "w" | Type of HeaterCooler connected to service
 | [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
-| [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of thermostat
-| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of thermostat to exec Force Idle Actions
-| [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of thermostat to exec Soft On Actions
-| [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process thermostat logic
+| [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of HeaterCooler
+| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of HeaterCooler to exec Force Idle Actions
+| [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of HeaterCooler to exec Soft On Actions
+| [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process HeaterCooler logic
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -52,10 +52,10 @@ The following configuration is available for thermostats:
 }
 ```
 
-This is an example of a Mitsubishi HVAC IrDA Remote Thermostat and
+This is an example of a Mitsubishi HVAC IrDA Remote HeaterCooler and
 Humidity sensor (`"t":25`).
-The type (`"w":3`) is a heater & cooler thermostat.
-The thermostat is controlled via a infra-red and the protocol is defined by
+The type (`"w":3`) is a heater & cooler.
+The HeaterCooler is controlled via a infra-red and the protocol is defined by
 `"p":"HPDRAGAAAGCKAE"`.
 A sensor is connected to GPIO 14 (`"g":14`) and is is the default type 2 (`"n":2`
 not required as the default).
@@ -66,20 +66,20 @@ The initial state has been set to "last state before restart" (`"s":5`).
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0"  | All OFF | Turns off all components of the thermostat
-| "1"  | Thermostat ON, Heating OFF | Turn on thermostat but heating is in idle-mode
-| "2"  | Thermostat ON, Cooling OFF | Turn on thermostat but cooling is in idle-mode
-| "3"  | Thermostat ON, Heating ON | Thermostat is active and heating
-| "4"  | Thermostat ON, Cooling ON | Thermostat is active and cooling
+| "0"  | All OFF | Turns off all components of the HeaterCooler
+| "1"  | HeaterCooler ON, Heating OFF | Turn on HeaterCooler but heating is in idle-mode
+| "2"  | HeaterCooler ON, Cooling OFF | Turn on HeaterCooler but cooling is in idle-mode
+| "3"  | HeaterCooler ON, Heating ON | HeaterCooler is active and heating
+| "4"  | HeaterCooler ON, Cooling ON | HeaterCooler is active and cooling
 | "5"  | Sensor Error | Action to perform when there is a sensor error
 | "6"  | `"f3"` triggered | Change target temperature by +0.5°C
 | "7"  | `"f4"` triggered | Change target temperature by -0.5°C
-| "8"  | Thermostat ON, Heating Force OFF | Turn on thermostat but heating is in force idle-mode
-| "9"  | Thermostat ON, Cooling Force OFF | Turn on thermostat but cooling is in force idle-mode
-| "10" | Thermostat ON, Heating Soft ON | Thermostat is active and heating in soft mode
-| "11" | Thermostat ON, Cooling Soft ON | Thermostat is active and cooling in soft mode
+| "8"  | HeaterCooler ON, Heating Force OFF | Turn on HeaterCooler but heating is in force idle-mode
+| "9"  | HeaterCooler ON, Cooling Force OFF | Turn on HeaterCooler but cooling is in force idle-mode
+| "10" | HeaterCooler ON, Heating Soft ON | HeaterCooler is active and heating in soft mode
+| "11" | HeaterCooler ON, Cooling Soft ON | HeaterCooler is active and cooling in soft mode
 
-Multiple actions are supported by a thermostat. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
+Multiple actions are supported by a HeaterCooler. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
 
 # Sensor GPIO
@@ -113,7 +113,7 @@ service object.
 | "j" | 30 | **Sensor is polled every 30 seconds (_default_)**
 | | 0.1 to 65535 | Float specifying the number of seconds between polls
 
-The thermostat temperature is polled on a regular basis to read the
+The HeaterCooler temperature is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
 specified then the sensor will be polled once every 30 seconds.
 
@@ -153,9 +153,9 @@ offset to apply to the reading.
 
 The option uses is an integer point value.
 
-# Thermostat Type
+# HeaterCooler Type
 
-Thermostat type is defined by the `"w"` key contained within the service object.
+HeaterCooler type is defined by the `"w"` key contained within the service object.
 
 | Key | Type | Description |
 |:-----:|:----:|:------------|
@@ -163,7 +163,7 @@ Thermostat type is defined by the `"w"` key contained within the service object.
 | | 2 | Cooler
 | | 3 | Heater and Cooler
 
-This option is used to select the type of thermostat controlled by the
+This option is used to select the type of HeaterCooler controlled by the
 device.
 
 # Minimum Temperature
@@ -203,12 +203,12 @@ service object.
 | | 0.00 > +∞ | Temperature deadband allowed
 
 The `"d"` option is used to set the temperature deadband in °C to adjust how
-thermostat works. The value is a floating point variable accurate to 2 decimal
+HeaterCooler works. The value is a floating point variable accurate to 2 decimal
 places e.g. 10.04.
 
-![Thermostat Deadband](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Thermostat_Deadband.svg)
+![HeaterCooler Deadband](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Thermostat_Deadband.svg)
 
-A thermostat deadband (or hysteresis) is designed to lag the inputs
+A HeaterCooler deadband (or hysteresis) is designed to lag the inputs
 from the environment for the purposes of saving you energy and saving your
 air conditioner or furnace wear and tear from turning on and off frequently.
 
@@ -221,7 +221,7 @@ between heating and cooling when in automatic mode.
 When temperatures fall within the deadband, neither heating nor cooling can occur.
 A larger deadband will have your system run more economically, while a smaller
 deadband will have your system hold the temperature closer to the setpoint and
-increase comfort. The deadband does not affect your thermostat’s operation when
+increase comfort. The deadband does not affect your HeaterCooler's operation when
 in HEAT or COOL modes.
 
 Example: If you have an 8ºC deadband and you set your desired temperature to 22ºC
@@ -250,7 +250,7 @@ service object.
 
 # Delay time to process
 
-Time to wait until thermostat data in processed. It is used to avoid conflicts when many HomeKit orders are sent at same time.
+Time to wait until HeaterCooler data in processed. It is used to avoid conflicts when many HomeKit orders are sent at same time.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
@@ -259,12 +259,12 @@ Time to wait until thermostat data in processed. It is used to avoid conflicts w
 
 # Service Notifications
 
-The list of notifications `"m"` supported by a thermostat are as follows:
+The list of notifications `"m"` supported by this service are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0.02  | Thermostat OFF
-| 0.03  | Thermostat ON
+| 0.02  | HeaterCooler OFF
+| 0.03  | HeaterCooler ON
 | 0.04  | Cooler mode
 | 0.05  | Heater mode
 | 0.06  | Auto mode
@@ -288,15 +288,15 @@ The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
-| "f0" | Thermostat `OFF`
-| "f1" | Thermostat `ON`
+| "f0" | HeaterCooler `OFF`
+| "f1" | HeaterCooler `ON`
 | "f3" | Change target temperature by +0.5°C
 | "f4" | Change target temperature by -0.5°C
 | "f5" | Cooler mode `ON`
 | "f6" | Heater mode `ON`
 | "f7" | Auto mode `ON`
 
-**NOTE: Fixed states `"f5"`, `"f6"` & `"f7"` are only available when thermostat
+**NOTE: Fixed states `"f5"`, `"f6"` & `"f7"` are only available when HeaterCooler
 type `3` is selected (`"w": 3`)**
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
