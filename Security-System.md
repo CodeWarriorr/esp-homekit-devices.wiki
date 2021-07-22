@@ -48,7 +48,9 @@ Standard HomeKit Security System has 4 modes (Descriptions by @Unteins):
 - `2` Night. everyone should be inside, ignore motion sensors in the house because we might get a glass of water in the middle of the night but all door and window sensors should trigger alarms because no one should be going on and out.
 - `3` Off. self explanatory.
 
-You can override those modes and select your own combination declaring `"n":[...]` array with modes that you want. Order must be from lower to higher.
+You can override those modes and select your own combination declaring `"n":[...]` array with modes that you want.
+
+IMPORTANT: Order must be from lower to higher.
 
 # Actions
 
