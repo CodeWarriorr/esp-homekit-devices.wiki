@@ -52,6 +52,8 @@ You can override those modes and select your own combination declaring `"n":[...
 
 IMPORTANT: Order must be from lower to higher.
 
+Some modes combinations could not work in HomeKit.
+
 # Actions
 
 | Key | Action | Description |
