@@ -19,6 +19,7 @@
 **Service [Types](Service-Types)**<br>
 [Fan](Fan)<br>
 [Garage Door](Garage-Door)<br>
+[HeaterCooler](HeaterCooler)<br>
 [Humidifier](Humidifier)<br>
 [iAirZoning](iAirZoning)<br>
 [Light Sensor](Light-Sensor)<br>
@@ -30,7 +31,6 @@
 [Stateless Button](Stateless-Button)<br>
 [Switch](Switches)<br>
 [Temperature & Humidity](Temperature-and-Humidity-Sensors)<br>
-[Thermostat](Thermostat)<br>
 [TV Service](TV-Service)<br>
 [Water Valve](Water-Valve)<br>
 [Window Covering](Window-Covering)<br>
