@@ -248,6 +248,8 @@ The supported list is:
 |:------:|:-----|
 | "y0" | Trigger action when service reaches a specific temperature
 | "y1" | Trigger action when service reaches a specific humidity
+| "y2" | Trigger action when humidifier target humidity reaches a specific value
+| "y3" | Trigger action when dehumidifier target humidity reaches a specific value
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
