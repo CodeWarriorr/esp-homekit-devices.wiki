@@ -216,7 +216,7 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "e" | 20 | **Automatically step the dimmer brightness by 10% (_default_)**
+| "e" | 20 | **Automatically step the dimmer brightness by 20% (_default_)**
 | | 1 to 50 | Brightness percentage step to apply when dimming
 
 This option defines the brightness step percentage that will be applied to each
