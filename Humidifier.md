@@ -125,6 +125,7 @@ Humidifier type is defined by the `"w"` key contained within the service object.
 | "w" | 1 | **Humidifier (_default_)**
 | | 2 | Dehumidifier
 | | 3 | Humidifier and Dehumidifier
+| | 4 | Humidifier and Dehumidifier without Auto mode
 
 This option is used to select the type of humidifier controlled by the
 device.
