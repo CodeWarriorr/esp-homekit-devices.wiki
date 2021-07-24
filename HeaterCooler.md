@@ -25,6 +25,7 @@ The following configuration is available:
 | [HeaterCooler Type](#HeaterCooler-Type) | "w" | Type of HeaterCooler connected to service
 | [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
 | [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
+| [Target Temperature Step](#Target-Temperature-Step) | "st" | Target temperature step to use by HomeKit clients
 | [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of HeaterCooler
 | [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of HeaterCooler to exec Force Idle Actions
 | [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of HeaterCooler to exec Soft On Actions
@@ -162,6 +163,7 @@ HeaterCooler type is defined by the `"w"` key contained within the service objec
 | "w" | 1 | **Heater (_default_)**
 | | 2 | Cooler
 | | 3 | Heater and Cooler
+| | 4 | Heater and Cooler without Auto mode
 
 This option is used to select the type of HeaterCooler controlled by the
 device.
@@ -191,6 +193,15 @@ service object.
 
 This option is used to set the maximum temperature in °C you can set. The
 value is a floating point variable accurate to 2 decimal places e.g. 10.04.
+
+# Target Temperature Step
+
+Target temperature step to use by HomeKit clients.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "st" | 0.1 | **Set step to 0.1°C (_default_)**
+| | 0.00 > +∞ | Step value allowed
 
 # Deadband Temperature
 
