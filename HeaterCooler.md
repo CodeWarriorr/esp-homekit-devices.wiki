@@ -201,7 +201,7 @@ Target temperature step to use by HomeKit clients.
 | Key | Value | Description |
 |:-----:|:----:|:------------|
 | "st" | 0.1 | **Set step to 0.1°C (_default_)**
-| | 0.00 > +∞ | Step value allowed
+| | 0.1 > +∞ | Step value allowed
 
 # Deadband Temperature
 
