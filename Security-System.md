@@ -46,7 +46,7 @@ Standard HomeKit Security System has 4 modes (Descriptions by @Unteins):
 - `0` At Home. People at home, ignore some sensors like your front door sensor and your motion sensors because you’re coming and going through the house
 - `1` Away from Home. No one at home, listen to ALL the sensors and sound alarms.
 - `2` Night. everyone should be inside, ignore motion sensors in the house because we might get a glass of water in the middle of the night but all door and window sensors should trigger alarms because no one should be going on and out.
-- `3` Off. self explanatory.
+- `3` Off.
 
 You can override those modes and select your own combination declaring `"n":[...]` array with modes that you want. For example, to have only 2 states: `"n":[1,3]`
 
