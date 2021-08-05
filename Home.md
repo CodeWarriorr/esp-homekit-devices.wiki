@@ -72,8 +72,16 @@ about hardware...
 
 [![Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.gg/v8hyxj2)
 
-## About issues
+## Issues
 
-- Before opening a new issue, check if there is another of same topic.
-- If you have bugs, please, attach a .txt file with logs. Read [how to capture
-  logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
+Issues must be used only to report bugs and collect data to solve them. For questions, suggestion... use Discussions section or Discord chat.
+
+Before opening a new issue, check if there is another of same topic.
+
+To open a new issue, is important to provide all possible information about it:
+- Detailed steps to reproduce it.
+- Used device.
+- JSON String.
+- iOS/iPadOS version.
+- A .txt file with logs. Read [how to capture logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
+- Screen-shots or videos showing issue.
