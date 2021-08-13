@@ -49,6 +49,13 @@ a JSON string.
 
 Documentation was originally written by [@WizBangCrash](https://github.com/WizBangCrash).
 
+## Community JSONs
+
+There are many JSONs in [Wiki Database](https://github.com/RavenSystem/esp-homekit-devices/wiki/Devices-Database), but users can submit their own JSONs here:
+https://github.com/RavenSystem/esp-homekit-devices/discussions/1506
+
+Documentation was originally written by [@WizBangCrash](https://github.com/WizBangCrash).
+
 ## Helping and Supporting
 
 This firmware will always be open source and free to use. I'm not in this for the money, but donations are humbly accepted.
