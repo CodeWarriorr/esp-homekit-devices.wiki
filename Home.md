@@ -51,10 +51,7 @@ Documentation was originally written by [@WizBangCrash](https://github.com/WizBa
 
 ## Community JSONs
 
-There are many JSONs in [Wiki Database](https://github.com/RavenSystem/esp-homekit-devices/wiki/Devices-Database), but users can submit their own JSONs here:
-https://github.com/RavenSystem/esp-homekit-devices/discussions/1506
-
-Documentation was originally written by [@WizBangCrash](https://github.com/WizBangCrash).
+There are many JSONs in [Wiki Database](https://github.com/RavenSystem/esp-homekit-devices/wiki/Devices-Database), but users can submit their own JSONs here: [JSONs Collection](https://github.com/RavenSystem/esp-homekit-devices/discussions/categories/json-collection)
 
 ## Helping and Supporting
 
