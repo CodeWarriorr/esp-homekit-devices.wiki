@@ -80,6 +80,8 @@ The initial state has been set to "last state before restart" (`"s":5`).
 | "9"  | HeaterCooler ON, Cooling Force OFF | Turn on HeaterCooler but cooling is in force idle-mode
 | "10" | HeaterCooler ON, Heating Soft ON | HeaterCooler is active and heating in soft mode
 | "11" | HeaterCooler ON, Cooling Soft ON | HeaterCooler is active and cooling in soft mode
+| "12" | Close gate | Close gate when it is managed by a [HAA iAirZoning](HAA-iAirZoning) service
+| "13" | Open gate | Open gate when it is managed by a [HAA iAirZoning](HAA-iAirZoning) service
 
 Multiple actions are supported by a HeaterCooler. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
