@@ -30,6 +30,7 @@ The following configuration is available:
 | [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of HeaterCooler to exec Force Idle Actions
 | [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of HeaterCooler to exec Soft On Actions
 | [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process HeaterCooler logic
+| [HAA iAirZoning Index](#HAA-iAirZoning-Index) | "ia" | Number of HAA iAirZoning Service that manages this HeaterCooler
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -267,6 +268,14 @@ Time to wait until HeaterCooler data in processed. It is used to avoid conflicts
 |:-----:|:----:|:------------|
 | "dl" | 3.0 | **Set delay time to 4 seconds (_default_)**
 | | 0.15 > +∞ | Delay time allowed in seconds
+
+# HAA iAirZoning Index
+
+This service can be part of a [HAA iAirZoning](HAA-iAirZoning) service, working as a group in a different way.
+
+| Key  | Description |
+|:----:|:------------|
+| "ai" |  Index of HAA iAirZoning service that manages this HeaterCooler
 
 # Service Notifications
 
