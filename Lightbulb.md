@@ -217,10 +217,13 @@ service object.
 | Key | Value | Description |
 |:-----:|:----:|:------------|
 | "e" | 20 | **Automatically step the dimmer brightness by 20% (_default_)**
-| | 1 to 50 | Brightness percentage step to apply when dimming
+| | 1 to 100 | Brightness percentage step to apply when dimming
+| | 0 | Disable feature
 
 This option defines the brightness step percentage that will be applied to each
 automatic dimmer step.
+
+A value of `0` will disable Automatic dimmer feature.
 
 # Service Notifications
 
