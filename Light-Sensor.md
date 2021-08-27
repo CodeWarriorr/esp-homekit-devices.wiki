@@ -27,7 +27,7 @@ The following configuration is available:
 {
   "c": { "l": 13 },
   "a": [{
-    "t": 30,
+    "t": 50,
     "n": 0,
     "f": 14357564.33,
     "po": 1.396066767,
