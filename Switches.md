@@ -16,7 +16,7 @@ The following configuration is available for switches:
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
 | [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time service can be on
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
@@ -99,6 +99,8 @@ The list of Service Notifications `"m"` values supported are:
 | | 1 | Switch ON
 | | 2 | Switch state only OFF
 | | 3 | Switch state only ON
+| | 4 | Toggle switch
+| | 5 | Toggle switch state
 | | -1 | Reset maximum use time `"d"`
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
