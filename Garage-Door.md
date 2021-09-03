@@ -25,7 +25,7 @@ The following configuration is available for garage doors:
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
 | [Initial State](#Initial-State) | "s" | State a garage door service enters on boot
 | [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
 | [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
@@ -85,6 +85,7 @@ A garage door has a number of actions as documented below:
 | "8" | Obstruction removed | Handle the removal of an obstruction
 | "9" | Obstruction detected | Handle the detection of an obstruction
 | "10" | Emergency stop | Handle an emergency stop
+| "11" | Obstruction detected by time | Handle the detection of an obstruction by [Obstruction Detection Time](#Obstruction-Detection-Time)
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -160,6 +161,7 @@ The list of notifications `"m"` supported by a garage door are as follows:
 | 2 | Emergency stop
 | 3 | Obstruction removed
 | 4 | Obstruction detected
+| 6 | Obstruction detected by [Obstruction Detection Time](#Obstruction-Detection-Time)
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
