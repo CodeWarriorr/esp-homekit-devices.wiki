@@ -21,6 +21,7 @@
 [Garage Door](Garage-Door)<br>
 [HAA iAirZoning](HAA-iAirZoning)<br>
 [HeaterCooler](HeaterCooler)<br>
+[Historical Data](Historical-Data)<br>
 [Humidifier](Humidifier)<br>
 [Light Sensor](Light-Sensor)<br>
 [Lightbulb](Lightbulb)<br>
