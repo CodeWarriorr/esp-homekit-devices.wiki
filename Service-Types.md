@@ -32,6 +32,7 @@ one of the predefined types and then refer to the type specific information.
 | | 60 | [TV Service](TV-Service)
 | | 65 | [Fan](Fan)
 | | 75 | [Power Measure](Power-Measure)
+| | 95 | [Historical Data](Historical-Data)
 | | 99 | [HAA iAirZoning](HAA-iAirZoning)
 
 Click on the accessory type to get detailed information on the options supported
