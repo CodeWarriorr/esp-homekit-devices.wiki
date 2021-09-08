@@ -5,8 +5,7 @@ numeric value from any characteristic of any service, even from hidden services.
 |:----:|:------------|
 | 95 | Historical data
 
-HAA Home Manager App is needed to read historical data. Other third-party HomeKit clients will not work. It will save
-all data in your device only opening it. There is not needed to enter into each Historical data service.
+[HAA Home Manager App](HAA-Home-Manager) is needed to read historical data. Other third-party HomeKit clients will not work. It will save all data in your device only opening it. There is not needed to enter into each Historical data service.
 
 A NTP server is required in order to this service works.
 
