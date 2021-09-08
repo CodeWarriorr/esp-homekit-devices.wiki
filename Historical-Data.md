@@ -1,1 +1,68 @@
-Soon.
+This service allow to save a register in time of a defined characteristic of other service. It can save any
+numeric value from any characteristic of any service, even from hidden services.
+
+HAA Home Manager App is needed to read historical data. Other third-party HomeKit clients will not work. It will save
+all data in your device only opening it. There is not needed to enter into each Historical data service.
+
+A NTP server is required in order to this service works.
+
+This service can be declared as a main service of an accessory, however, it is recommended to setup it into extra services array.
+
+| Type | Service Type |
+|:----:|:------------|
+| 95 | Historical data
+
+The following configuration is available:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Key | Description |
+|---------|:-----:|-------------|
+| [Configuration Data](#Configuration-Data) | "h" | Information to configure the service
+| [Polling Time](#Polling-Time) | "j" | How often the characteristic value is read
+<!-- markdownlint-enable MD013 -->
+
+# Example
+
+```json
+{
+  "a": [{
+    "t": 1,
+    "es": [{
+      "t": 95,
+      "h": [ 1, 0, 5 ]
+    }]
+  }]
+}
+```
+
+In this example, there is an accessory with a switch as a main service, and a historical data as an extra service.
+That service will store switch (service number 1) value (characteristic 0) each time it is triggered, saving last 500 changes (5 blocks).
+
+# Configuration Data
+
+This array is used to define configuration of service.
+
+<!-- markdownlint-disable MD013 -->
+| Key | Value |
+|:------:|:------|
+| "h" | [ Service, Characteristic, Blocks ]
+<!-- markdownlint-enable MD013 -->
+
+- Service: Index number of the service that has the characteristic to register. It is the same used by Service Notification action.
+- Characteristic: Index number of characteristic to register. See each service to know them.
+- Blocks: Number of blocks used to store data in DRAM. Each block can store 100 registers, and used about 1KB of DRAM.
+
+When all blocks are full, oldest values will be overwritten with news.
+
+# Polling Time
+
+Polling time is defined by the `"j"` key contained within the service object.
+
+This is only needed for several characteristics, but it is compatible for all.
+
+Characteristic value will be read each defined polling time seconds.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "j" | 0 | **Polled is desabled (_default_)**
+| | 0.1 to 65535 | Float specifying the number of seconds between polls
