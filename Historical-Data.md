@@ -58,7 +58,7 @@ When all blocks are full, oldest values will be overwritten with news.
 
 Polling time is defined by the `"j"` key contained within the service object.
 
-This is only needed for several characteristics, but it is compatible for all.
+This is only needed for several characteristics, marked with *, but it is compatible for all.
 
 Characteristic value will be read each defined polling time seconds.
 
