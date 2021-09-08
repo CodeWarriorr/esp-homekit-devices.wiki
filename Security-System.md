@@ -15,6 +15,7 @@ The following configuration is available:
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send by another service
 | [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -106,3 +107,9 @@ Initial state is defined by the `"s"` key contained within the accessory object.
 | | 5 | Last state before restart
 
 The initial state that a service enters on boot can be set using the `"s"` option.
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | Current State
