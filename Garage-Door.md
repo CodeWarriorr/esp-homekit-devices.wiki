@@ -31,6 +31,7 @@ The following configuration is available for garage doors:
 | [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
 | [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
 | [Virtual Stop](#Virtual-Stop) | "vs" | Simulates stop function from Home App
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Garage Door Example
@@ -210,3 +211,11 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 | | 1 | **Closed (_default_)**
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | Current Door State
+| 1 | Target Door State
+| 2 | Obstruction detected
