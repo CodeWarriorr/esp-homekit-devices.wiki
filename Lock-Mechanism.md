@@ -118,4 +118,3 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 | Characteristic | Description |
 |:------:|:-----|
 | 0 | Lock Current State
-| 1 | Lock Target State
