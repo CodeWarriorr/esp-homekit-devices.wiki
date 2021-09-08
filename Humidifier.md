@@ -273,8 +273,8 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | Current Temperature
-| 1 | Current Humidity
+| 0 | * Current Temperature
+| 1 | * Current Humidity
 | 2 | On / Off
 | 3 | Current Humidifier/Dehumidifier State
 | 4 | Target Humidifier/Dehumidifier State
