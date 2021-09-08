@@ -16,6 +16,7 @@ The following configuration is available for lock mechanisms:
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Initial State](#Initial-State) | "s" | State a lock service enters on boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example of single lock mechanism
@@ -111,3 +112,10 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 | | 4 | Defined by fixed state inputs
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | Lock Current State
+| 1 | Lock Target State
