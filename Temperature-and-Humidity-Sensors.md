@@ -20,6 +20,7 @@ The following configuration is available for temperature and humidity sensors:
 | [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
 | [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
 | [Sensor Index](#DS18B20-Sensor) | "u" | Sensor to use when multiple sensors attached to same GPIO. **DS18B20 only**
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example 1
@@ -296,3 +297,10 @@ The supported list is:
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | * Current Temperature
+| 1 | * Current Relative Humidity
