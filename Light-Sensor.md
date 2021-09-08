@@ -124,4 +124,4 @@ more detail.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | * Luxes
+| 0 | * Current light level
