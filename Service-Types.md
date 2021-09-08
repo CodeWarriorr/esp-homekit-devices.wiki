@@ -35,5 +35,5 @@ one of the predefined types and then refer to the type specific information.
 | | 95 | [Historical Data](Historical-Data)
 | | 99 | [HAA iAirZoning](HAA-iAirZoning)
 
-Click on the accessory type to get detailed information on the options supported
-by the accessory and examples of how to configure it.
+Click on the service type to get detailed information on the options supported
+by the service and examples of how to configure it.
