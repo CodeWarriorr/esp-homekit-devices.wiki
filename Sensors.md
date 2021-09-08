@@ -22,6 +22,7 @@ The following configuration is available for sensors:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -108,3 +109,9 @@ The supported list is:
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | Sensor State
