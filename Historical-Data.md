@@ -6,7 +6,7 @@ all data in your device only opening it. There is not needed to enter into each 
 
 A NTP server is required in order to this service works.
 
-This service can be declared as a main service of an accessory, however, it is recommended to setup it into extra services array.
+This service can be declared as a main service of an accessory, however, it is recommended to setup it into extra services array, but it must be declared in JSON after target service.
 
 | Type | Service Type |
 |:----:|:------------|
