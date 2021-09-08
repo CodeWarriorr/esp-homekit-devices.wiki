@@ -32,6 +32,7 @@ The following configuration options are available for power measure:
 | [Power Offset](#Factors-and-Offsets) | "po" | Power offset adjustment
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example 1
@@ -252,3 +253,13 @@ the _real power_ value
 ```text
 cf = (real power value / real voltage value) / (sensor value average * 10)
 ```
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | * Voltage
+| 1 | * Current
+| 2 | * Power
+| 3 | * Consumption
+| 4 | Consumption before reset
