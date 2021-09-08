@@ -14,6 +14,7 @@ The following configuration is available for stateless buttons and doorbells:
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 Doorbell service works like a stateless button, and it sends a notification when
@@ -78,3 +79,10 @@ The supported list is:
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | Triggered event
+| 1 | Triggered Doorbell
