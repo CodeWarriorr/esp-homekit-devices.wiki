@@ -17,6 +17,7 @@ The following configuration is available for TVs:
 | [Initial State](#Initial-State) | "s" | State a switch service enters on boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 | [TV Input Sources](#TV-Input-Sources) | "i" | Array of supported TV Inputs e.g. HDMI, DVB etc.
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -173,3 +174,10 @@ The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
 The initial state that a switch enters on boot can be set using the `"s"` option.
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | On / Off
+| ... TO-DO
