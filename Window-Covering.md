@@ -24,6 +24,7 @@ The following configuration is available for window coverings:
 | [Correction Value](#Correction-Value) | "f" | Non-linear correction value for
 | [Margin](#Margin) | "m" | Percentage margin to sync cover when fully open / close
 | [Virtual Stop](#Virtual-Stop) | "vs" | Simulates stop function from Home App
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Window Covering Example
@@ -226,3 +227,13 @@ e.g. `{"y0":[{"v": 20, "0"{...}}]}`
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
+
+# Historical Data Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | Current position
+| 1 | Target position
+| 2 | Position state
+| 3 | Obstruction detected
+
