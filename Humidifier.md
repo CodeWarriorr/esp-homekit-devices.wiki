@@ -27,6 +27,7 @@ The following configuration is available:
 | [Deadband Humidity Force Idle](#Deadband-Humidity-Force-Idle) | "df" | Deadband/Hysteresis of humidifier to exec Force Idle Actions
 | [Deadband Humidity Soft On](#Deadband-Humidity-Soft-On) | "ds" | Deadband/Hysteresis of humidifier to exec Soft On Actions
 | [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process humidifier logic
+| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Actions
