@@ -1,16 +1,16 @@
 This service allow to save a register in time of a defined characteristic of other service. It can save any
 numeric value from any characteristic of any service, even from hidden services.
 
+| Type | Service Type |
+|:----:|:------------|
+| 95 | Historical data
+
 HAA Home Manager App is needed to read historical data. Other third-party HomeKit clients will not work. It will save
 all data in your device only opening it. There is not needed to enter into each Historical data service.
 
 A NTP server is required in order to this service works.
 
 This service can be declared as a main service of an accessory, however, it is recommended to setup it into extra services array, but it must be declared in JSON after target service.
-
-| Type | Service Type |
-|:----:|:------------|
-| 95 | Historical data
 
 The following configuration is available:
 
