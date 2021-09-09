@@ -146,5 +146,5 @@ of the available values.
 | Characteristic | Description |
 |:------:|:-----|
 | 0 | On / Off
-| 2 | * Set duration
+| 2 | Set duration
 | 3 | * Remaining duration
