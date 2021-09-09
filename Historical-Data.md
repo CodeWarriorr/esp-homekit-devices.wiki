@@ -18,6 +18,7 @@ The following configuration is available:
 |---------|:-----:|-------------|
 | [Configuration Data](#Configuration-Data) | "h" | Information to configure the service
 | [Polling Time](#Polling-Time) | "j" | How often the characteristic value is read
+| [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -51,17 +52,28 @@ This array is used to define configuration of service.
 - Characteristic: Index number of characteristic to register. See each service to know them.
 - Blocks: Number of blocks used to store data in DRAM. Each block can store 100 registers, and used about 1KB of DRAM.
 
+Characteristics marked with **\*** will not be saved with each change. However, they must be read using [Polling Time](#Polling-Time) or [Service Notifications](#Service-Notifications).
+
 When all blocks are full, oldest values will be overwritten with news.
 
 # Polling Time
 
 Polling time is defined by the `"j"` key contained within the service object.
 
-This is only needed for several characteristics, marked with **\***, but it is compatible for all.
-
-Characteristic value will be read each defined polling time seconds.
+Characteristic value will be saved each defined polling time seconds.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
 | "j" | 0 | **Polled is desabled (_default_)**
 | | 0.1 to 65535 | Float specifying the number of seconds between polls
+
+# Service Notifications
+
+The list of Service Notifications `"m"` values supported are:
+
+| Key | Value | Notification |
+| :--:|:-----:|:------------|
+| "v" | 0 | **Save current characteristic value (_default_)**
+
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
+section for details of how to configure these notifications.
