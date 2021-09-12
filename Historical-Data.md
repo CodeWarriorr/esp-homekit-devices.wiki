@@ -18,6 +18,7 @@ The following configuration is available:
 |---------|:-----:|-------------|
 | [Configuration Data](#Configuration-Data) | "h" | Information to configure the service
 | [Polling Time](#Polling-Time) | "j" | How often the characteristic value is read
+| [Read on Clock Ready](#Read-on-Clock-Ready) | "x" | Read value when HAA clock is ready
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
 <!-- markdownlint-enable MD013 -->
 
@@ -64,8 +65,17 @@ Characteristic value will be saved each defined polling time seconds.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "j" | 0 | **Polled is desabled (_default_)**
+| "j" | 0 | **Polled is disabled (_default_)**
 | | 0.1 to 65535 | Float specifying the number of seconds between polls
+
+# Read on Clock Ready
+
+Take a read when HAA clock is ready with NTP server.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "x" | 0 | **Disabled (_default_)**
+| | 1 | Enable
 
 # Service Notifications
 
