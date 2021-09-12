@@ -6,7 +6,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | array | Inputs that can be used to enter setup mode
 | [Initial delay](#Initial-delay) | "cd" | 0 | float | Set delay in seconds before first accessory creation
 | [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
-| [Binary Input Filter](#Binary-Input-Filter) | "f" | 10 | integer | Binary input debounce filter
+| [Binary Input Filter](#Binary-Input-Filter) | "f" | 20 | integer | Binary input debounce filter
 | [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
@@ -144,9 +144,9 @@ To understand more about defining binary inputs refer to
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "f" | 10 | **Soft debounce (_default_)**
+| "f" | 20 | **Soft debounce (_default_)**
 
-The binary input filter `"f"` can be set to any integer value between 1 (soft)
+The binary input filter `"f"` can be set to any integer value between 10 (soft)
 and 255 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
