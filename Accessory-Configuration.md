@@ -132,7 +132,7 @@ to cause service actions `"0"` & `"1"` to be triggered.
 | "g" | none | integer | [Binary Input GPIO](#Binary-Input-GPIO)
 | "p" |   1  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
 | "i" |   0  | integer | [Inverted Binary Input](#Inverted-Binary-Input)
-| "f" |   6  | integer | [Binary Input Filter](#Binary-Input-Filter)
+| "f" |   4  | integer | [Binary Input Filter](#Binary-Input-Filter)
 | "t" |   1  | integer | [Press Type](#Press-Type)
 | "m" |   0  | integer | [Mode](#Mode)
 
@@ -193,7 +193,7 @@ The `"i"` option can be used to invert / leave the input signal.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "f" | 6 | **Soft debounce (_default_)**
+| "f" | 4 | **Soft debounce (_default_)**
 
 The binary input filter `"f"` can be set to any integer value between 1 (soft)
 and 255 (hard) to avoid interference such as debounce from the input when a button
