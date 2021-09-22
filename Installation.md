@@ -11,10 +11,10 @@ your device:
     Flash the new firmware:
 
     ```shell
-    esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
+    export ESPPORT=/dev/<your_ESPPort> && esptool.py --after no_reset erase_flash && esptool.py --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
     ```
 
-    _Normally, your ESPPort will be something like /dev/tty.USB0000_
+    _Normally, your ESPPort will be something like /dev/cu.usbserial-0000_
 
     Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
 
