@@ -942,13 +942,17 @@ See [Actions Example 2](#Actions-Example-2) for an example.
 
 ### Target Service Number
 
-The target service number is the index into the list of accessories in the `"a"`
+The target service number is the index into the list of services of accessories in the `"a"`
 object. The target service index number begins with `1` i.e. the first service
 in the top level accessories key `"a"`.
 
-If _n_ services are defined in the `"a"` and `"es"` objects, then a value of `1` for `"g"`
-specifies the first service and a value of _`n`_ specifies the last
-service.
+If _n_ services are defined in the `"a"` and `"es"` objects, then a value of `1`
+specifies the first service and a value of _`n`_ specifies the last service.
+
+Since HAA v7.5.0, relative index can be used:
+- `0`: Target Service will be own service.
+- `-N`: Target Service will be own service index -N services.
+- `7000 + N`: Target Service will be own service index +N services.
 
 ### Target Service Value
 
