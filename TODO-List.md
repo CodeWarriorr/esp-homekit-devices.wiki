@@ -4,7 +4,6 @@
 
 - ESP32 compatibility
 - Lightbulb: WS2812b and my92xx support.
-- Historical data.
 - I2C devices BMP280, BME280...
 - MQ-135 sensor.
 - More HomeKit accessory types.
