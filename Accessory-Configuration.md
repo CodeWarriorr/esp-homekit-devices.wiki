@@ -288,7 +288,7 @@ The following options are available as part of the `"p[n]"` and `"q[n]"` objects
 |:----:|:------:|------| -----------
 | "i" | 0 | integer | [Ping State Action](#Ping-State-Action)
 | "h" | none | string | [Target Host](#Target-Host)
-| "r" | 0 | integer | [Response Type](#Response-Type)
+| "r" | 1 | integer | [Response Type](#Response-Type)
 
 ## Ping State Action
 
