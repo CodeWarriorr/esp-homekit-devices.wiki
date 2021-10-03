@@ -88,6 +88,10 @@ The list of notifications `"m"` supported are as follows:
 | 11 | Set Away from Home mode status only |
 | 12 | Set Night mode status only |
 | 13 | Set OFF mode status only |
+| 14 | Trigger recurrent alarm |
+| 15 | Trigger recurrent alarm if Stay at Home mode selected |
+| 16 | Trigger recurrent alarm if Away from Home mode selected |
+| 17 | Trigger recurrent alarm if Night mode selected |
 
 Setting status only will not exec any associated action.
 
