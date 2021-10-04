@@ -27,7 +27,7 @@ The following configuration is available:
     "s": 5,
     "es":[{
       "i": 1,
-      "1": { "m": [ [ 1, 4 ] ] }
+      "1": { "m": [ [ -1, 4 ] ] }
     }]
   }]
 }
