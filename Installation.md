@@ -115,6 +115,9 @@ feel free to contact them in their GitHub repositories.
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher)
 - [Sonoff DIY mode](https://github.com/RavenSystem/esp-homekit-devices/issues/1434#issuecomment-849478261)
 
+When you do a fresh install of HAA using OTA, remember to do a complete power cycle to reboot all
+additional hardware of device.
+
 # HomeKit setup
 
 Once you configure your JSON string in Home Accessory Architect firmware using
