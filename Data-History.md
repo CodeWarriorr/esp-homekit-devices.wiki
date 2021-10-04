@@ -2,8 +2,8 @@ This service allow to save a register in time of a defined characteristic of oth
 numeric value from any characteristic of any service, even from hidden services.
 
 | Type | Service Type |
-|:----:|:------------|
-| 95 | Historical data
+|:----:|:-------------|
+|  95  | Data History
 
 [HAA Home Manager App](HAA-Home-Manager) is needed to read data history. Other third-party HomeKit clients will not work. It will save all data in your device only opening it. There is not needed to enter into each data history service.
 
