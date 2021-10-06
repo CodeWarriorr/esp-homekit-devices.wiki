@@ -163,7 +163,7 @@ use the following command. The logs will be recorded into a file named
 screen -L /dev/<your_device> 115200
 ```
 
-To exit screen mode type: `Ctl-a k` and answer 'y'.
+To exit screen mode type: `Ctl-a`, `Ctl-k`, and answer 'y'.
 
 ## HAA OTA Logs
 
