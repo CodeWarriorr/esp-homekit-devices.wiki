@@ -7,7 +7,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Initial delay](#Initial-delay) | "cd" | 0 | float | Set delay in seconds before first accessory creation
 | [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
 | [Binary Input Filter](#Binary-Input-Filter) | "f" | 20 | integer | Binary input debounce filter
-| [HomeKit Server](#Enable-HomeKit-Server) | "h" | 1 | integer | Enable / Disable HomeKit Server
+| [HomeKit Clients](#HomeKit-Clients) | "h" | 8 | integer | Maximum number of simultaneous HomeKit Clients
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
 | [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
@@ -362,17 +362,23 @@ in seconds and a delay of that time will occur once the device has booted.
 The option only needs to be added if a delay is required. If it
 is not present then no delay will be executed.
 
-## Enable HomeKit Server
+## HomeKit Clients
 
 | Key | Value | Description |
-|:----:|:-----:|:---|
-| "h" | 0 | Disable
-| | 1 | **Enable HomeKit Server (_default_)**
+|:---:|:-----:|:---|
+| "h" | 8 | **Maximum number of simultaneous Homekit Clients (_default_)**
+|     | 0 | Disable HomeKit Server
+|     | 1 - 32 | 
 
-The `"h"` option allows you to completely disable the HomeKit server component
-of the device. Doing this will stop all Accessory Notifications and state changes
-being processed. You device will also no longer be seen and accessible from the
-HomeApp.
+The `"h"` option allows you to change maximum number of simultaneous HomeKit clients that
+can connect to device, or completely disable the HomeKit server component.
+
+HomeKit clients are iPhones, iPads, Macs, HomePods, AppleTVs and AppleWatches.
+
+By default, up to 8 concurrent clients can be connected; and allowing to connect new clients while 
+dropping others. Then, there is not limit of clients to connect, but new clients access will be
+a bit slower than connected clients. If there are many HomeKit clients, it is possible to increase
+this limit to let more clients to connect before dropping others, but this will use more DRAM.
 
 ## Enable HomeKit Rest API
 
