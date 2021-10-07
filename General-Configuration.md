@@ -368,7 +368,7 @@ is not present then no delay will be executed.
 |:---:|:-----:|:---|
 | "h" | 8 | **Maximum number of simultaneous Homekit Clients (_default_)**
 |     | 0 | Disable HomeKit Server
-|     | 1 - 32 | 
+|     | 1 - 20 | 
 
 The `"h"` option allows you to change maximum number of simultaneous HomeKit clients that
 can connect to device, or completely disable the HomeKit server component.
