@@ -20,6 +20,7 @@ The following configuration is available:
 | [Polling Time](#Polling-Time) | "j" | How often the characteristic value is read
 | [Read on Clock Ready](#Read-on-Clock-Ready) | "x" | Read value when HAA clock is ready
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -87,3 +88,12 @@ The list of Service Notifications `"m"` values supported are:
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | Locked
+| | 1 | Unlocked (_default_)**
