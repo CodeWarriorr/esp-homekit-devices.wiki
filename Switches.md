@@ -17,6 +17,7 @@ The following configuration is available for switches:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time service can be on
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
@@ -146,6 +147,17 @@ The supported list is:
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Initial State
 
