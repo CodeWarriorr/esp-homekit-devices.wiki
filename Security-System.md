@@ -13,6 +13,7 @@ The following configuration is available:
 | [Modes](#Modes) | "n" | Customize modes to use
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send by another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State an service enters on boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 | [Historical Data Characteristics](#Historical-Data-Characteristics) ||
@@ -97,6 +98,17 @@ Setting status only will not exec any associated action.
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Initial State
 
