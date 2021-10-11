@@ -12,6 +12,7 @@ The following configuration is available for stateless buttons and doorbells:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Historical Data Characteristics](#Historical-Data-Characteristics) ||
@@ -65,6 +66,17 @@ The list of notifications `"m"` supported by a stateless button are as follows:
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # State and Status Inputs
 
