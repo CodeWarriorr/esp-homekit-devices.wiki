@@ -15,6 +15,7 @@ The following configuration is available for window coverings:
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [Service Notifications](#Accessory-Notifications) | "m" | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
@@ -205,6 +206,17 @@ The supported list is:
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Execution of Actions on Boot
 
