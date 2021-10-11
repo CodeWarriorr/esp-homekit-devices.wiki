@@ -14,6 +14,7 @@ The following configuration is available for thermostats:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a switch service enters on boot
 | [Valve Type](#Valve-Type) | "w" | Type of valve
 | [Maximum Use Time](#Maximum-Use-Time) | "d" | Maximum time valve can be on
@@ -135,6 +136,17 @@ The supported list is:
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Initial State
 
