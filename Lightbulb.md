@@ -25,6 +25,7 @@ The following configuration is available for lightbulbs:
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a lightbulb service enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
 | [Channels](#Channels) | "n" | Number of channels, if there are not GPIOs
@@ -293,6 +294,17 @@ wildcard action when a lightbulb reaches 20% brightness then use
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Initial State
 
