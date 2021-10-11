@@ -26,6 +26,7 @@ The following configuration is available for garage doors:
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a garage door service enters on boot
 | [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
 | [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
@@ -199,6 +200,17 @@ more detail and examples.
 ICMP Ping inputs `"p[n]"` and `"q[n]"` are supported by this service.
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Initial State
 
