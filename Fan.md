@@ -98,7 +98,8 @@ The list of Service Notifications `"m"` values supported are:
 | "v" | 0   | **Fan OFF (_default_)**
 |     | 101 | Fan ON
 |     | 1 to 100 | Set fan target speed
-|     | -1  | Reset maximum use time `"d"`
+|     | -100 to -1 | Increase fan target speed
+|     | -200 to -101 | Decrease fan target speed (-100)
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
