@@ -964,7 +964,7 @@ in the details of each accessory, in the "**Service Notifications**" section.
 Check this section in each service to determine the valid values that can
 be used for services.
 
-There are four values common across all services used to control the internal
+There are some values common across all services used to control the internal
 state of a service:
 
 | Value | Definition |
