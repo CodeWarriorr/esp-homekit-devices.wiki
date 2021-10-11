@@ -102,7 +102,8 @@ The list of Service Notifications `"m"` values supported are:
 | | 3 | Switch state only ON
 | | 4 | Toggle switch
 | | 5 | Toggle switch state
-| | -1 | Reset maximum use time `"d"`
+| | -1 | Reset timer
+| | -N < -1 | Set time to `N - 1`
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
