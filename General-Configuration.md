@@ -7,7 +7,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Initial delay](#Initial-delay) | "cd" | 0 | float | Set delay in seconds before first accessory creation
 | [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
 | [Binary Input Filter](#Binary-Input-Filter) | "f" | 20 | integer | Binary input debounce filter
-| [HomeKit Clients](#HomeKit-Clients) | "h" | 8 | integer | Maximum number of simultaneous HomeKit Clients
+| [HomeKit Clients](#HomeKit-Clients) | "h" | 20 | integer | Maximum number of simultaneous HomeKit Clients
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
 | [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
