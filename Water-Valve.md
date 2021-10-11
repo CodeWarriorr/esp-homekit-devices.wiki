@@ -98,7 +98,8 @@ The list of Service Notifications `"m"` values supported by a water valve are:
 | :--:|:-----:|:------------|
 | "v" | 0 | **Valve OFF (_default_)**
 | | 1 | Valve ON
-| | -1 | Reset maximum use time `"d"`
+| | -1 | Reset timer
+| | -N < -1 | Set time to `N - 1`
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
