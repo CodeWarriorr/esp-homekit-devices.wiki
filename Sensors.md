@@ -21,6 +21,7 @@ The following configuration is available for sensors:
 | [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
 | [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
@@ -77,6 +78,17 @@ The list of notifications `"m"` supported by a sensor are as follows:
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # State and Status Inputs
 
