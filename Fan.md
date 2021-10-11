@@ -19,6 +19,7 @@ The following configuration is available for fans:
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a switch service enters on boot
 | [Speed Step](#Speed-Step) | "e" | Change in speed for each speed increment action
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
@@ -158,6 +159,17 @@ can be set for 0, 1, 2 & 3.
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | All locked
+| | 1 | Service unlocked. Physical controls locked
+| | 2 | Service locked. Physical controls unlocked
+| | 3 | **All unlocked (_default_)**
 
 # Initial State
 
