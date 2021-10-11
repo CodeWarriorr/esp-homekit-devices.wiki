@@ -971,8 +971,10 @@ state of a service:
 |-------|-----------|
 | -10000 | Disable service |
 | -10001 | **Enable service (_default_)** |
+| -10002 | Toggle service state |
 | -20000 | Disable physical controls |
 | -20001 | **Enable physical controls (_default_)** |
+| -20002 | Toggle physical controls state |
 
 These internal values replace a feature present in pre `2.5.0` releases called
 **Kill Switches**. Each service can be disabled by setting its internal state
