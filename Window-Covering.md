@@ -39,7 +39,6 @@ The following configuration is available for window coverings:
     "o": 18,
     "c": 14,
     "f": 70,
-    "cd": 2,
     "0": { "r": [{ "g": 15, "v": 1 }, { "g": 4 }] },
     "1": { "r": [{ "g": 15 }, { "g": 4, "v": 1 }] },
     "2": { "r": [{ "g": 15 }, { "g": 4 }] },
