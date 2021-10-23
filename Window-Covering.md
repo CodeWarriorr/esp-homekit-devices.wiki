@@ -190,7 +190,7 @@ details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
+State inputs `"f[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
