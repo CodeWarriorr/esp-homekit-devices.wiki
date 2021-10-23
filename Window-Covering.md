@@ -14,7 +14,7 @@ The following configuration is available for window coverings:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Service Notifications](#Accessory-Notifications) | "m" | Notifications to send to another service
+| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
