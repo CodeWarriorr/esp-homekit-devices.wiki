@@ -639,6 +639,8 @@ Available Device events are:
 | [WiFi Reconnection](#Device-Actions) | "3" | Actions to occur on a WiFi reconnection
 | [WiFi Disconnection](#Device-Actions) | "4" | Actions to occur on a WiFi disconnection
 | [WiFi Disconnection After Retry](#Device-Actions) | "5" | Actions to occur after 120 seconds without a WiFi reconnection
+| New WiFi Channel | "6" | Actions to occur when WiFi channel has changed
+| New IP Address | "7" | Actions to occur when IP address has changed
 <!-- markdownlint-enable MD013 -->
 
 See [Actions](Accessory-Configuration#Actions) for details on the actions that
