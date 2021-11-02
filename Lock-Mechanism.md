@@ -61,7 +61,11 @@ The list of notifications `"m"` supported by a lock mechanism are as follows:
 |:-----:|:------------|
 | 0 | UNLOCK | **Unlock the mechanism (_default_)**
 | 1 | LOCK | Lock the mechanism
-| 2 | Toggle state | Toggle current lock state
+| 2 | UNLOCK Status | Change status only to unlock
+| 3 | LOCK Status | Change status only to lock
+| 4 | Toggle state | Toggle current lock state
+| 5 | Toggle status | Toggle current lock status only
+| -1 | Reset inching timer
 
 Service notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
