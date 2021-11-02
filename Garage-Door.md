@@ -163,6 +163,7 @@ The list of notifications `"m"` supported by a garage door are as follows:
 | 2 | Emergency stop
 | 3 | Obstruction removed
 | 4 | Obstruction detected
+| 5 | Toggle door target state
 | 6 | Obstruction detected by [Obstruction Detection Time](#Obstruction-Detection-Time)
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
