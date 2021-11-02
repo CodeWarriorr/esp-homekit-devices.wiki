@@ -75,6 +75,11 @@ The list of notifications `"m"` supported by a sensor are as follows:
 |:-----:|:------------|
 | 0 | **Sensor DEACTIVATED (_default_)**
 | 1 | Sensor ACTIVATED
+| 2 | Sensor status only DEACTIVATED
+| 3 | Sensor status only ACTIVATED
+| 4 | Toggle current state
+| 5 | Toggle status only
+| -1 | Reset inching timer
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
