@@ -91,7 +91,7 @@ A lightbulb has two actions. The [Digital Outputs](Accessory-Configuration#Digit
 Depending on the lightbulb type connected to the device you will need to define
 the GPIO channels to control it. Available channels must be in a array.
 
-The rules for setting these channels are as follows:
+The rules for setting these channels with a PWM Lightbulb type are as follows:
 
 <!-- markdownlint-disable MD013 -->
 | Colours | Rule |
@@ -109,17 +109,28 @@ Mixing up this order will result in anomalous colors, so first verify these are 
 
 Adding a value of `100` to GPIO number will declare it as inverted.
 
+NRZ Protocol type uses declaration as follow:
+
+<!-- markdownlint-disable MD013 -->
+| Array |
+|---------|
+| `"g": [ GPIO, First LED of range, Last LED of range ]`
+<!-- markdownlint-enable MD013 -->
+
+Different NRZ Lightbulbs can be declared using same GPIO but different LED ranges.
+
 # Channels
 
-When there id not any GPIO to use, for example, a lightbulb that will send UART commands, 
-it is possible to set number of channels manually.
+It is possible to set number of channels manually.
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:---:|:-----:|:------------|
 | "n" |   1   | Single channel. Only brightness is managed. (_default_)
 |     |   2   | Dual channel. To manage colour temperature
-|     |   3   | Full color lightbulb
+|     |   3   | Full color RGB
+|     |   4   | Full color RGBW
+|     |   5   | Full color RGB-CW-WW
 <!-- markdownlint-enable MD013 -->
 
 # LED coordinates
