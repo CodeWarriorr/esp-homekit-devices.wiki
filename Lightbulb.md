@@ -69,7 +69,7 @@ The on/off button is connected to GPIO 0 (`"b":[{"g":0}]`)
 It defines type of lightbulb based on hardware to use.
 
 | Key | Value | Description
-|:---:|:------|:-----------
+|:---:|:-----:|:-----------
 |"ty"| 0 | Virtual lightbulb, without any hardware management
 | | 1 | Standard PWM system
 | | 2 | 2 Channels PWM. One to manage brightness and other temperature color
