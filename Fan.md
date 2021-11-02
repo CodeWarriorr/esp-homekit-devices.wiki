@@ -94,13 +94,14 @@ speeds of 0%, 33%, 66% & 100% depending on which speed step has been selected.
 
 The list of Service Notifications `"m"` values supported are:
 
-| Key | Value | Notification |
-| :--:|:-----:|:------------|
-| "v" | 0   | **Fan OFF (_default_)**
-|     | 101 | Fan ON
-|     | 1 to 100 | Set fan target speed
-|     | -100 to -1 | Increase fan target speed
-|     | -200 to -101 | Decrease fan target speed (-100)
+| Value | Notification |
+|:-----:|:------------|
+| 0   | **Fan OFF (_default_)**
+| 101 | Fan ON
+| 1 to 100 | Set fan target speed
+| -100 to -1 | Increase fan target speed
+| -200 to -101 | Decrease fan target speed (-100)
+| -201 | Resent inching timer
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
