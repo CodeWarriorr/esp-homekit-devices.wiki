@@ -29,7 +29,7 @@ The following configuration is available for lightbulbs:
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a lightbulb service enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
-| [NRZ Times](#NRZ-Times) | "nrz" | Times of NRZ Protocol
+| [NRZ Protocol](#NRZ-Times) | "nrz" | NRZ Protocol to use
 | [Color Map](#Color-Map) | "cm" | Set order of colors for some lightbulb types
 | [Channels](#Channels) | "n" | Number of channels
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
