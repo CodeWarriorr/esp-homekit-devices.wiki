@@ -177,6 +177,7 @@ The list of notifications `"m"` supported by a window covering are as follows:
 | -1 | Obstruction detected
 | 0 - 100 | Set window covering to specified open percentage
 | 101 | It will stop the window covering opening or closing
+| 200 - 300 | Set window covering state only to specified open percentage - 200
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
