@@ -20,6 +20,7 @@ The following configuration is available for lightbulbs:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
+| [Type](#Type) | "ty" | Type of lightbulb
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
@@ -28,7 +29,8 @@ The following configuration is available for lightbulbs:
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a lightbulb service enters on boot
 | [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
-| [Channels](#Channels) | "n" | Number of channels, if there are not GPIOs
+| [Color Map](#Color-Map) | "cm" | Set order of colors for some lightbulb types
+| [Channels](#Channels) | "n" | Number of channels
 | [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
 | [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
 | [Color matching](#Color-matching) | "rgb" & "cmy" | To calibrate colors
@@ -61,6 +63,17 @@ The PWM frequency has been set to 500Hz (`"q":500`) in the general configuration
 The GPIO lines for the red, green & blue lights are 15, 13 & 12 respectively
 (`"g":[15,13,12]`)
 The on/off button is connected to GPIO 0 (`"b":[{"g":0}]`)
+
+# Type
+
+It defines type of lightbulb based on hardware to use.
+
+| Key | Value | Description
+|:---:|:------|:-----------
+|"ty"| 0 | Virtual lightbulb, without any hardware management
+| | 1 | Standard PWM system
+| | 2 | 2 Channels PWM. One to manage brightness and other temperature color
+| | 8 | NRZ Protocol
 
 # Actions
 
