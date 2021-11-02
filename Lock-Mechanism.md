@@ -57,8 +57,8 @@ The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 
 The list of notifications `"m"` supported by a lock mechanism are as follows:
 
-| Value | Notification |
-|:-----:|:------------|
+| Value | Notification | Description 
+|:-----:|:------------|:---------
 | 0 | UNLOCK | **Unlock the mechanism (_default_)**
 | 1 | LOCK | Lock the mechanism
 | 2 | UNLOCK Status | Change status only to unlock
