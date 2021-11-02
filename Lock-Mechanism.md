@@ -59,8 +59,9 @@ The list of notifications `"m"` supported by a lock mechanism are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| "0" | UNLOCK | **Unlock the mechanism (_default_)**
-| "1" | LOCK | Lock the mechanism
+| 0 | UNLOCK | **Unlock the mechanism (_default_)**
+| 1 | LOCK | Lock the mechanism
+| 2 | Toggle state | Toggle current lock state
 
 Service notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
