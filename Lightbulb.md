@@ -71,10 +71,10 @@ It defines type of lightbulb based on hardware to use.
 
 | Key | Value | Description
 |:---:|:-----:|:-----------
-|"ty"| 0 | Virtual lightbulb, without any hardware management
-| | 1 | Standard PWM system
-| | 2 | 2 Channels PWM. One to manage brightness and other temperature color
-| | 8 | NRZ Protocol
+|"ty"| 0 | Virtual lightbulb, without any hardware management. Default channels: 1
+| | 1 | Standard PWM system. Default channels: number of GPIOs.
+| | 2 | 2 Channels PWM. One to manage brightness and other temperature color. Default channels: 2
+| | 8 | NRZ Protocol. Default channels: 3.
 
 # Actions
 
