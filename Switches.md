@@ -103,7 +103,7 @@ The list of Service Notifications `"m"` values supported are:
 | | 3 | Switch state only ON
 | | 4 | Toggle switch
 | | 5 | Toggle switch state
-| | -1 | Reset timer
+| | -1 | Reset inching and timer
 | | -N < -1 | Set time to `N - 1`. If timer is working and new value is lower than current countdown, it will be reset.
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
