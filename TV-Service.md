@@ -122,10 +122,12 @@ the HAA TV Service provides.
 
 The list of Service Notifications `"m"` values supported by a TV Service are:
 
-| Key | Value | Notification |
+| Value | Notification |
 | :--:|:-----:|:------------|
-| "v" | 0 | **Switch OFF (_default_)**
-| | 1 | Switch ON
+| 0 | **Turn OFF (_default_)**
+| 1 | Turn ON
+| -1 | Set status to ON
+| -2 | Set status to OFF
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
