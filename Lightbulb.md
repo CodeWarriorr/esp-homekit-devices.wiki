@@ -119,6 +119,29 @@ NRZ Protocol type uses declaration as follow:
 
 Different NRZ Lightbulbs can be declared using same GPIO but different LED ranges.
 
+# NRZ Protocol
+
+When NRZ Lightbulb type is selected, a NRZ Protocol must be defined. This protocol uses different times of pulses to 
+manage an array of LEDs. By default, NRZ Protocol uses WS2812b at 800MHz times, but any other protocol times can be used.
+
+Times are available in datasheet of each LED type. Needed vales are `T0H`, `T1H` and `T0L`, and must be in us (microseconds).
+
+If several lightbulbs with NRZ Protocol and same GPIO are declared, `"nrz"` array must be declare only once, in one of them.
+
+Format and some of them are:
+
+| Protocol | Array |
+|:---------|:------
+|          | `"nrz" : [ T0H, T1H, T0L ]`
+| WS2812B 800Mhz | `"nrz" : [ 0.4, 0.8, 0.85 ]` **Default**
+| WS2811 Slow  | `"nrz" : [ 0.5, 1.2, 2 ]`
+| WS2811 Fast  | `"nrz" : [ 0.25, 0.6, 1 ]`
+| WS2812 | `"nrz" : [ 0.35, 0.7, 0.9 ]`
+| WS2812B 400MHz | `"nrz" : [ 0.8, 1.6, 1.7 ]`
+| WS2813 | `"nrz" : [ 0.22, 0.58, 1.03 ]`
+| WS2815 | `"nrz" : [ 0.22, 0.75, 0.75 ]`
+| SK6812 | `"nrz" : [ 0.3, 0.6, 0.9 ]`
+
 # Channels
 
 It is possible to set number of channels manually.
