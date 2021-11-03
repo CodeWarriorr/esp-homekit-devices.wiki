@@ -142,7 +142,7 @@ Format and some of them are:
 | WS2815 | `"nrz" : [ 0.22, 0.75, 0.75 ]`
 | SK6812 | `"nrz" : [ 0.3, 0.6, 0.9 ]`
 
-## Examples
+### NRZ Protocol Examples
 
 A WS2812B 800MHz LED strip with a total of 20 LEDs attached to GPIO 5:
 
