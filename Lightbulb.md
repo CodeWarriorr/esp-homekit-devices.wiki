@@ -144,7 +144,7 @@ Format and some of them are:
 
 ### NRZ Protocol Examples
 
-A WS2812B 800MHz LED strip with a total of 20 LEDs attached to GPIO 5:
+A WS2812B 800MHz RGB LED strip with a total of 20 LEDs attached to GPIO 5:
 
 ```json
 {
