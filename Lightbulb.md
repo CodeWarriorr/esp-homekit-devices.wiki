@@ -142,6 +142,44 @@ Format and some of them are:
 | WS2815 | `"nrz" : [ 0.22, 0.75, 0.75 ]`
 | SK6812 | `"nrz" : [ 0.3, 0.6, 0.9 ]`
 
+## Examples
+
+A WS2812B 800MHz LED strip with a total of 20 LEDs attached to GPIO 5:
+
+```json
+{
+  "a":[{
+    "t":30,
+    "ty":8,
+    "g":[5,1,20]
+  }]
+}
+```
+
+A SK6812 RGBW LED strip configured in 3 segments (5, 10 and 5 LEDs) attached to GPIO 5:
+
+```json
+{
+  "a":[{
+    "t":30,
+    "ty":8,
+    "n":4,
+    "nrz":[0.3,0.6,0.9]
+    "g":[5,1,5]
+    },{
+    "t":30,
+    "ty":8,
+    "n":4,
+    "g":[5,6,15]
+    },{
+    "t":30,
+    "ty":8,
+    "n":4,
+    "g":[5,16,20]
+  }]
+}
+``` 
+
 # Channels
 
 It is possible to set number of channels manually.
