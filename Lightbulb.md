@@ -164,7 +164,7 @@ A SK6812 RGBW LED strip configured in 3 segments (5, 10 and 5 LEDs) attached to 
     "t":30,
     "ty":8,
     "n":4,
-    "nrz":[0.3,0.6,0.9]
+    "nrz":[0.3,0.6,0.9],
     "g":[5,1,5]
   },{
     "t":30,
