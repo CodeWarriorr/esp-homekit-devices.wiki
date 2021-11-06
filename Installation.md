@@ -42,7 +42,7 @@ http://192.168.4.1:4567
 A setup web page appears showing you all configuration options. Configure them 
 as your needs and click Save.
 
-6. To finish initial setup, click Save button and wait about 4 minutes until
+6. To finish initial setup, click Save button and wait about 10 minutes until
 process finish (While installation is working, device doesn't show anything,
 and buttons don't work). After that, LED turns on for a couple of seconds and,
 if you configured a JSON string, you will be able to add your accessory to your
