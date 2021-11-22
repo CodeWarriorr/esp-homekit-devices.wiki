@@ -24,7 +24,7 @@ The following configuration is available for garage doors:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Initial State](#Initial-State) | "s" | State a garage door service enters on boot
@@ -178,7 +178,7 @@ details on how to define this mandatory option.
 
 # State and Status Inputs
 
-State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by this service.
+State inputs `"f[n]"` are supported by this service.
 The supported list is:
 
 | Key | Required State |
