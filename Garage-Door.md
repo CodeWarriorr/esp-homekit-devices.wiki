@@ -158,13 +158,17 @@ The list of notifications `"m"` supported by a garage door are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0 | **Door open (_default_)**
-| 1 | Door close
-| 2 | Emergency stop
-| 3 | Obstruction removed
-| 4 | Obstruction detected
-| 5 | Toggle door target state
-| 6 | Obstruction detected by [Obstruction Detection Time](#Obstruction-Detection-Time)
+|  0 | **Door open (_default_)**
+|  1 | Door close
+|  2 | Emergency stop
+|  3 | Obstruction removed
+|  4 | Obstruction detected
+|  5 | Toggle door target state
+|  6 | Obstruction detected by [Obstruction Detection Time](#Obstruction-Detection-Time)
+| 10 | Set Door state to opened
+| 11 | Set Door state to closed
+| 12 | Set Door state to opening
+| 13 | Set Door state to closing
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
