@@ -192,4 +192,4 @@ a hardcoded public key.
 # Saving Changes
 
 Clicking `Save` will save any changes you have made while in setup mode,
-apply them and reboot the device to use them.
+apply them and reboot the device to use them. All saved states will be removed, and WiFi stack will be cleaned.
