@@ -1215,7 +1215,7 @@ values are read e.g.
                     "m": 2,
                     "e": "X-THINGSPEAKAPIKEY: GHAXXXXXXXXXX\r\nContent-type: application/x-www-form-urlencoded\r\n",
                     "u": "update",
-                    "c": "field1=#HAA@0001"
+                    "c": "field2=#HAA@0001"
                 }]
             }
         }]
