@@ -1188,6 +1188,7 @@ values are read e.g.
 
 <!-- markdownlint-disable MD013 -->
 <!-- spellchecker: disable -->
+```json
 {
     "a": [{
         "t": 24,
@@ -1220,6 +1221,7 @@ values are read e.g.
         }]
     }]
 }
+```
 <!-- spellchecker: enable -->
 <!-- markdownlint-enable MD013 -->
 
