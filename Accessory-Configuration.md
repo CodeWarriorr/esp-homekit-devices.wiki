@@ -1179,6 +1179,50 @@ values are read e.g.
 <!-- spellchecker: enable -->
 <!-- markdownlint-enable MD013 -->
 
+### Send HTTP/TCP Request Example 3
+<!-- markdownlint-enable MD001 -->
+
+In this example you want to send a time series event to [ThingSpeak](https://thingspeak.com) Internet server, to
+record the current temperature and humidity readings every time the sensor
+values are read e.g.
+
+<!-- markdownlint-disable MD013 -->
+<!-- spellchecker: disable -->
+{
+    "a": [{
+        "t": 24,
+        "g": 5,
+        "y0": [{
+            "v": -100,
+            "r": 1,
+            "0": {
+                "h": [{
+                    "h": "api.thingspeak.com",
+                    "m": 2,
+                    "e": "X-THINGSPEAKAPIKEY: GHAXXXXXXXXXX\r\nContent-type: application/x-www-form-urlencoded\r\n",
+                    "u": "update",
+                    "c": "field1=#HAA@0000"
+                }]
+            }
+        }],
+        "y1": [{
+            "v": 0,
+            "r": 1,
+            "0": {
+                "h": [{
+                    "h": "api.thingspeak.com",
+                    "m": 2,
+                    "e": "X-THINGSPEAKAPIKEY: GHAXXXXXXXXXX\r\nContent-type: application/x-www-form-urlencoded\r\n",
+                    "u": "update",
+                    "c": "field1=#HAA@0001"
+                }]
+            }
+        }]
+    }]
+}
+<!-- spellchecker: enable -->
+<!-- markdownlint-enable MD013 -->
+
 ## Send IR Code Actions
 
 Send IR Code Actions were introduced in firmware version `1.5.0`
