@@ -3,8 +3,7 @@
 <!-- markdownlint-disable MD024 -->
 <!-- markdownlint-disable MD025 -->
 
-### This version of RavenCore firmware is NOT available because Maxim
-
+This version of RavenCore firmware is NOT available because Maxim
 Kulkin's [HomeKit framework](https://github.com/maximkulkin/esp-homekit)
 version used by RavenCore v1 had a network security issue which allows
 unsecured and unauthorized connections (It was fixed in newer versions).
