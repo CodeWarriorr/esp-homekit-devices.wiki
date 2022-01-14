@@ -12,7 +12,7 @@ And it uses a modified version of the OTA update system
 [Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager)
 from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
 
-This work is focused on any device that uses an esp8266 chip, like Sonoff,
+This work is focused on any device that uses an ESP8266 chip (ESP8266EX and ESP8285), like Sonoff,
 Shelly, and custom devices. Any suggestion is welcome, but only official Apple
 HomeKit characteristics will be considered (Those that work with stock Apple
 Home App), and custom HomeKit characteristics that use third-party Apps will
