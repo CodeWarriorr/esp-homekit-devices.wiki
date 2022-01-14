@@ -4,7 +4,7 @@ Air Quality HomeKit Service.
 |:----:|:------------|
 | 15 | Air Quality
 
-Air Quality was introduced in firmware version `10.0.0 Kestrel`
+Air Quality was introduced in firmware version `10.0 Kestrel`
 <!-- FIXME: Remove this line after July 2022 -->
 
 The following configuration is available:
