@@ -4,7 +4,7 @@ A special HomeKit Custom Service, able to obtain data from different sources, li
 |:----:|:------------|
 | 80 | Free Monitor
 
-Free Monitor was introduced in firmware version `10.0.0 Kestrel`
+Free Monitor was introduced in firmware version `10.0 Kestrel`
 <!-- FIXME: Remove this line after July 2022 -->
 
 The following configuration is available:
