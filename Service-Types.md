@@ -16,6 +16,7 @@ one of the predefined types and then refer to the type specific information.
 | | 11 | [Filter Change Sensor](Sensors)
 | | 12 | [Motion Sensor](Sensors)
 | | 13 | [Doorbell](Stateless-button)
+| | 15 | [Air Quality](Air-Quality)
 | | 20 | [Water Valve](Water-Valve)
 | | 21 | [HeaterCooler](HeaterCooler)
 | | 22 | [Temperature Sensor](Temperature-and-Humidity-Sensors)
