@@ -3,7 +3,7 @@ one of the predefined types and then refer to the type specific information.
 
 | Option | Type | Description
 |:----:|:-----:|:---
-| "t" | 1 | **[Switch](Switches) (_default_)**
+| "t" | 1 | [Switch](Switches) (_default_)
 | | 2 | [Outlet](Switches)
 | | 3 | [Stateless Button](Stateless-button)
 | | 4 | [Lock Mechanism](Lock-Mechanism)
