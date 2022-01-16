@@ -7,7 +7,7 @@ Air Quality HomeKit Service.
 Air Quality was introduced in firmware version `10.0 Kestrel`
 <!-- FIXME: Remove this line after July 2022 -->
 
-Status must be set using [Service Notifications](#Service-Notifications). There is not input available. To use specific hardware,
+Status must be set using [Service Notifications](#Service-Notifications). There is not inputs available. To use specific hardware,
 [Free Monitor Service](Free-Monitor) supports many different data sources that can provide needed information to manage this service.
 
 The following configuration is available:
