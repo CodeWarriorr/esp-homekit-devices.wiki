@@ -1,3 +1,5 @@
+**Important:** This service is in a BETA stage, and its configuration can change between versions.
+
 A special HomeKit Custom Service, able to obtain data from different sources, like analog pin, GPIO pulses, network, I2C devices, UART and even other services.
 
 | Type | Service Type |
@@ -12,5 +14,49 @@ The following configuration is available:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
+| [Free Monitor Type](#Free-Monitor-Type) | "n" | Type of source
+| [Service Notifications](#Service-Notifications) | "m" | Notifications received from another service
+| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
+| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when service reaches a target value
+| [Data History Characteristics](#Data-History-Characteristics) ||
+
+# Free Monitor Type
 
 TO-DO
+
+
+# Service Notifications
+
+The list of Service Notifications `"m"` values supported are:
+
+| Key | Value | Notification |
+| :--:|:-----:|:------------|
+| "v" | `0` | Set current value to `0` **(_default_)**
+|     | `N` | Set current value to `N`
+
+# Initial Lock State
+
+The Initial Lock State about Service.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| "ks" | 0 | Service locked
+| | 1 | Service unlocked
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this service.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| "y0" | Trigger action when service reaches a specific value
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
+more detail.
+
+# Data History Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| 0 | * Current value
