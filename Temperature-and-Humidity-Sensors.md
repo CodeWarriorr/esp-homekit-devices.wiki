@@ -120,7 +120,7 @@ A variety of one-wire sensors are available and supported by HAA.
 | Key | Type | Device Type Support | Description |
 |:----:|:-----|:--------------------|-------------|
 | "n"  | 1 | 22, 23 & 24 | [DHT11](#DHT11-Sensor) Temperature and humidity sensor
-| | 2  | 22, 23 & 24 | **[DHT22](DHT22_sensor) Type 1 (_default_) Temperature & humidity sensor**
+| | 2  | 22, 23 & 24 | **[DHT22](DHT22-Sensor) Type 1 (_default_) Temperature & humidity sensor**
 | | 3  | 22 | [DS18B20](#DS18B20-Sensor) Temperature sensor
 | | 4  | 22, 23 & 24 | [Si7021](#Si7021-Sensor) Temperature and humidity sensor
 | | 5  | 22 | ADC NTC [Thermistor](#Thermistor-Sensor)
