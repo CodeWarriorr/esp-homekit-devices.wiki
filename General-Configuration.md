@@ -203,14 +203,20 @@ You can declare up to 2 different I2C buses. To declare them, you must use `"ic"
 key in configuration section. It contains an array of I2C buses.
 
 Each bus must have these settings:
-`[ SCL, SDA, Frequency ]`
+```json
+[ SCL, SDA, Frequency ]
+```
+
   - `SCL`: SCL GPIO.
   - `SDA` SDA GPIO.
   - `Frequency` Bus frequency in KiloHertz.
 
 First declared bus will be bus 0, and second will be bus 1.
 
-Example: `"ic" : [ [ 3, 2, 100], [ 13, 14, 150] ]`
+Example:
+```json
+"ic" : [ [ 3, 2, 100], [ 13, 14, 150] ]
+```
 
 ## MCP23017 Interface
 
@@ -220,10 +226,14 @@ up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for binary
 inputs and outputs.
 
 Each MCP23017 interface must be declared with an array:
-`[ Bus, Address, Channel A, Channel B ]`
+```json
+[ Bus, Address, Channel A, Channel B ]
+```
 
 Example of 2 MCPs declaration (first for inputs and second for outputs):
-`"mc" : [ [0, 32, 256, 256], [0, 33, 0, 0] ]`
+```json
+"mc" : [ [0, 32, 256, 256], [0, 33, 0, 0] ]
+```
 
 Channel A and B are optional. If they are missed, default value is `258`.
   - `Bus`: I2C Bus.
@@ -253,7 +263,9 @@ ESP8266 GPIOs are from 0 to 16, but MCP23017 GPIOs are used in this format: `"g"
   - YY: is the number of GPIO, from 00 to 15. Channel A GPIOs are from 00 to 07; and channel B, from 08 to 15.
 
 For example, to set to HIGH GPIO 4 of third declared MCP interface:
-`"r":[{"g":304,"v":1}]`
+```json
+"r":[{"g":304,"v":1}]
+```
 
 ## NTP Server
 
@@ -268,7 +280,10 @@ to get date and time information from a NTP server.
 |  | Any | String with desired NTP server (IP Address or FQDN)
 <!-- markdownlint-enable MD013 -->
 
-Example: `"ntp" : "pool.ntp.org"`
+Example: 
+```json
+"ntp" : "pool.ntp.org"
+```
 
 ## Timezone
 
@@ -280,7 +295,9 @@ Example: `"ntp" : "pool.ntp.org"`
 <!-- markdownlint-enable MD013 -->
 
 Timezone for Europe/Paris with daylight saving time:
-`"tz" : "CET-1CEST-2,M3.5.0/2,M10.5.0/3"`
+```json
+"tz" : "CET-1CEST-2,M3.5.0/2,M10.5.0/3"
+```
 
 ## Timetable Actions
 
