@@ -203,7 +203,7 @@ You can declare up to 2 different I2C buses. To declare them, you must use `"ic"
 key in configuration section. It contains an array of I2C buses.
 
 Each bus must have these settings:
-[ SCL, SDA, Frequency ]
+`[ SCL, SDA, Frequency ]`
   - `SCL`: SCL GPIO.
   - `SDA` SDA GPIO.
   - `Frequency` Bus frequency in KiloHertz.
@@ -218,9 +218,14 @@ MCP23017 interfaces must declare in configuration section using `"mc"` key.
 It is an array that contains all connected MCP23017 interfaces. You can connect 
 up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for binary 
 inputs and outputs.
+
 Each MCP23017 interface must be declared with an array:
-[ Bus, Address, Channel A, Channel B ]
-Channel A and B are optional. If are missed, default value is `258`.
+`[ Bus, Address, Channel A, Channel B ]`
+
+Example of 2 MCPs declaration (first for inputs and second for outputs):
+`"mc" : [ [0, 32, 256, 256], [0, 33, 0, 0] ]`
+
+Channel A and B are optional. If they are missed, default value is `258`.
   - `Bus`: I2C Bus.
   - `Address`: Access address. First MCP23017 begins at 32. MCP address is configured using `A0`, `A1` and `A2` pines.
   - `Channel A`: from 0 to 259. Mode and initial state of all channel A GPIOs.
