@@ -73,7 +73,7 @@ The Initial Lock State about Service.
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
 | `"ks"` | `0` | Service locked
-| | `1` | Service unlocked **(_Default_)**
+| | `1` | Service unlocked **(_default_)**
 
 # Wildcard Actions
 
