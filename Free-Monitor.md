@@ -4,7 +4,7 @@ A special HomeKit Custom Service, able to obtain data from different sources, li
 
 | Type | Service Type |
 |:----:|:------------|
-| 80 | Free Monitor
+| `80` | Free Monitor
 
 Free Monitor was introduced in firmware version `10.0 Kestrel`
 <!-- FIXME: Remove this line after July 2022 -->
@@ -14,12 +14,12 @@ The following configuration is available:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Free Monitor Type](#Free-Monitor-Type) | "n" | Type of source
-| [Value Factor](#Factor-and-Offset) | "vf" | Value factor adjustment
-| [Value Offset](#Factor-and-Offset) | "vo" | Value offset adjustment
-| [Service Notifications](#Service-Notifications) | "m" | Notifications received from another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when service reaches a target value
+| [Free Monitor Type](#Free-Monitor-Type) | `"n"` | Type of source
+| [Value Factor](#Factor-and-Offset) | `"vf"` | Value factor adjustment
+| [Value Offset](#Factor-and-Offset) | `"vo"` | Value offset adjustment
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications received from another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when service reaches a target value
 | [Data History Characteristics](#Data-History-Characteristics) ||
 
 # Free Monitor Type
@@ -37,8 +37,8 @@ Final Value = (Value * Factor) + offset
 
 | Key | Default Value | Description |
 | :--:|:-----:|:------------|
-| "vf" | `1` | Set factor value
-| "vo" | `0` | Set offset value
+| `"vf"` | `1` | Set factor value
+| `"vo"` | `0` | Set offset value
 
 # Service Notifications
 
@@ -46,7 +46,7 @@ The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
-| "v" | `0` | Set current value to `0` **(_default_)**
+| `"v"` | `0` | Set current value to `0` **(_default_)**
 |     | `N` | Set current value to `N`
 
 # Initial Lock State
@@ -55,8 +55,8 @@ The Initial Lock State about Service.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | Service locked
-| | 1 | Service unlocked
+| `"ks"` | `0` | Service locked
+| | `1` | Service unlocked
 
 # Wildcard Actions
 
@@ -65,7 +65,7 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when service reaches a specific value
+| `"y0"` | Trigger action when service reaches a specific value
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
@@ -74,4 +74,4 @@ more detail.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | * Current value
+| `0` | * Current value
