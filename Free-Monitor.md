@@ -15,6 +15,8 @@ The following configuration is available:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Free Monitor Type](#Free-Monitor-Type) | "n" | Type of source
+| [Value Factor](#Factor-and-Offset) | "vf" | Value factor adjustment
+| [Value Offset](#Factor-and-Offset) | "vo" | Value offset adjustment
 | [Service Notifications](#Service-Notifications) | "m" | Notifications received from another service
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when service reaches a target value
@@ -24,6 +26,19 @@ The following configuration is available:
 
 TO-DO
 
+# Factor and Offset
+
+Sometimes, read value needs to be recalculated in order to obtain the final value. Factor and offset values are values
+applied as:
+
+```
+Final Value = (Value * Factor) + offset
+```
+
+| Key | Default Value | Description |
+| :--:|:-----:|:------------|
+| "vf" | `1` | Set factor value
+| "vo" | `0` | Set offset value
 
 # Service Notifications
 
