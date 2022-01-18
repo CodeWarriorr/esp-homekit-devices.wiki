@@ -17,6 +17,7 @@ The following configuration is available:
 | [Free Monitor Type](#Free-Monitor-Type) | `"n"` | Type of source
 | [Value Factor](#Factor-and-Offset) | `"vf"` | Value factor adjustment
 | [Value Offset](#Factor-and-Offset) | `"vo"` | Value offset adjustment
+| [Value Limits](#Value-Limits) | `"l"` | Array to set lower and upper limits
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications received from another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when service reaches a target value
@@ -39,6 +40,20 @@ Final Value = (Value * Factor) + offset
 | :--:|:-----:|:------------|
 | `"vf"` | `1` | Set factor value
 | `"vo"` | `0` | Set offset value
+
+# Value Limits
+
+By default, there is not any limit of final value, but it is possible to add a lower and a upper limit
+to final value with `"l":` key:
+
+```
+"l" : [ Lower Limit, Upper Limit ]
+```
+
+For example, if final value must be a number between 5 and 24, declaration will be:
+```json
+"l" : [ 5, 24 ]
+```
 
 # Service Notifications
 
