@@ -237,7 +237,7 @@ Example of 2 MCPs declaration (first for inputs and second for outputs):
 
 Channel A and B are optional. If they are missed, default value is `258`.
   - `Bus`: I2C Bus.
-  - `Address`: Access address. First MCP23017 begins at 32. MCP address is configured using `A0`, `A1` and `A2` pines.
+  - `Address`: Access address. First MCP23017 begins at 32. MCP address is configured using `A2`, `A1` and `A0` pines. FInal address will be `32 + A2, A1, A0`; where A2, A1 and A0 represent a binary number of 3 bits, and each bit is 0 or 1 depending is pin is connected to GND or VCC.
   - `Channel A`: from 0 to 259. Mode and initial state of all channel A GPIOs.
   - `Channel B`: from 0 to 259. Mode and initial state of all channel B GPIOs.
 
