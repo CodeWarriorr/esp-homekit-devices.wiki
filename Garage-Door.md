@@ -85,8 +85,8 @@ A garage door has a number of actions as documented below:
 | "9" | Obstruction detected | Handle the detection of an obstruction
 | "10" | Emergency stop | Handle an emergency stop
 | "11" | Obstruction detected by time | Handle the detection of an obstruction by [Obstruction Detection Time](#Obstruction-Detection-Time)
-| "12" | Close a middle open door | Handle request to close a middle open stopped door
-| "13" | Open a middle open door | Handle request to open a middle open stopped door
+| "12" | Close a stopped door | Handle request to close a middle open stopped door
+| "13" | Open a stopped door | Handle request to open a middle open stopped door
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
