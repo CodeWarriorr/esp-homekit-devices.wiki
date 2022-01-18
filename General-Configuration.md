@@ -243,14 +243,15 @@ Channel A and B are optional. If they are missed, default value is `258`.
 
 Channel config values (Default `0`):
   - `0 - 255` : OUTPUT. Values are the result of convert 8 bits binary string to decimal.
-  - `256 - 259` : INPUT
+
 For example, to set all channel A GPIOs to LOW, but second GPIO to HIGH, you must 
 use `00000010` in decimal: `2`.
 
-  - `256` : INPUT with internal pull-up resistor.
-  - `257` : INPUT with internal pull-up resistor, inverted logic.
-  - `258` : INPUT without internal pull-up resistor. Use this if channel is not used.
-  - `259` : INPUT without internal pull-up resistor, inverted logic.
+  - `256 - 259` : INPUTs
+    - `256` : INPUT with internal pull-up resistor.
+    - `257` : INPUT with internal pull-up resistor, inverted logic.
+    - `258` : INPUT without internal pull-up resistor. Use this if channel is not used.
+    - `259` : INPUT without internal pull-up resistor, inverted logic.
 
 MCP23017 with digital input and output actions:
 
