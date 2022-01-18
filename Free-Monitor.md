@@ -63,7 +63,7 @@ The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
-| `"v"` | `0` | Set current value to `0` **(_default_)**
+| `"v"` | `0` | Set current value to `0` **(__default__)**
 |     | `N` | Set current value to `N`
 
 # Initial Lock State
