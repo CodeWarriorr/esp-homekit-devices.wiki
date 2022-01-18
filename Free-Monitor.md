@@ -50,6 +50,8 @@ to final value with `"l":` key:
 "l" : [ Lower Limit, Upper Limit ]
 ```
 
+Final values outside these limits will be ignored.
+
 For example, if final value must be a number between 5 and 24, declaration will be:
 ```json
 "l" : [ 5, 24 ]
