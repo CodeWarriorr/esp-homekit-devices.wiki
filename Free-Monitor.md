@@ -43,7 +43,7 @@ Final Value = (Value * Factor) + offset
 
 # Value Limits
 
-By default, there is not any limit of final value, but it is possible to add a lower and a upper limit
+By default, there is not any limit final value can take, but it is possible to add a lower and a upper limit
 to final value with `"l":` key:
 
 ```
