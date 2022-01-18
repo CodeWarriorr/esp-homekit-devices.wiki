@@ -15,8 +15,8 @@ The following configuration is available:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Free Monitor Type](#Free-Monitor-Type) | `"n"` | Type of source
-| [Value Factor](#Factor-and-Offset) | `"vf"` | Value factor adjustment
-| [Value Offset](#Factor-and-Offset) | `"vo"` | Value offset adjustment
+| [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
+| [Value Offset](#Factor-and-Offset) | `"fo"` | Value offset adjustment
 | [Value Limits](#Value-Limits) | `"l"` | Array to set lower and upper limits
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications received from another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
@@ -38,8 +38,8 @@ Final Value = (Value * Factor) + offset
 
 | Key | Default Value | Description |
 | :--:|:-----:|:------------|
-| `"vf"` | `1` | Set factor value
-| `"vo"` | `0` | Set offset value
+| `"ff"` | `1` | Set factor value
+| `"fo"` | `0` | Set offset value
 
 # Value Limits
 
