@@ -141,8 +141,8 @@ defined number of seconds to report an obstruction is detected.
 
 # Virtual Stop
 
-When enabled, it simulates stop function from Home App when Garage Door is moving and service is triggered
-again from Apple Home App, instead changing movement direction.
+When enabled, it simulates emergency stop function from Home App when Garage Door is moving and service is triggered
+again from Apple Home App, instead changing movement direction. It will exec Emergency Stop action.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
