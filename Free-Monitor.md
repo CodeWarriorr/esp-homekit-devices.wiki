@@ -33,7 +33,7 @@ Sometimes, read value needs to be recalculated in order to obtain the final valu
 applied as:
 
 ```
-Final Value = (Value * Factor) + offset
+Final Value = (Value * Factor) + Offset
 ```
 
 | Key | Default Value | Description |
