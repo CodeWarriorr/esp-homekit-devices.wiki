@@ -203,7 +203,7 @@ You can declare up to 2 different I2C buses. To declare them, you must use `"ic"
 key in configuration section. It contains an array of I2C buses.
 
 Each bus must have these settings:
-```json
+```
 [ SCL, SDA, Frequency ]
 ```
 
@@ -226,13 +226,13 @@ up to 16 MCP interfaces (8 per I2C bus), having up to 256 extra GPIOs for binary
 inputs and outputs.
 
 Each MCP23017 interface must be declared with an array:
-```json
+```
 [ Bus, Address, Channel A, Channel B ]
 ```
 
 Example of 2 MCPs declaration (first for inputs and second for outputs):
 ```json
-"mc" : [ [0, 32, 256, 256], [0, 33, 0, 0] ]
+"mc" : [ [ 0, 32, 256, 256 ], [ 0, 33, 0, 0 ] ]
 ```
 
 Channel A and B are optional. If they are missed, default value is `258`.
