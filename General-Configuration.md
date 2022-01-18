@@ -242,20 +242,19 @@ Channel A and B are optional. If they are missed, default value is `258`.
   - `Channel B`: from 0 to 259. Mode and initial state of all channel B GPIOs.
 
 Channel config values (Default `0`):
-    `0` - `255` : OUTPUT. Values are the result of convert 8 bits binary string to decimal.
-
-    `256` - `259` : INPUT
+  - `0 - 255` : OUTPUT. Values are the result of convert 8 bits binary string to decimal.
+  - `256 - 259` : INPUT
 For example, to set all channel A GPIOs to LOW, but second GPIO to HIGH, you must 
 use `00000010` in decimal: `2`.
 
-    `256` : INPUT with internal pull-up resistor.
-    `257` : INPUT with internal pull-up resistor, inverted logic.
-    `258` : INPUT without internal pull-up resistor. Use this if channel is not used.
-    `259` : INPUT without internal pull-up resistor, inverted logic.
+  - `256` : INPUT with internal pull-up resistor.
+  - `257` : INPUT with internal pull-up resistor, inverted logic.
+  - `258` : INPUT without internal pull-up resistor. Use this if channel is not used.
+  - `259` : INPUT without internal pull-up resistor, inverted logic.
 
 MCP23017 with digital input and output actions:
 
-Use `"g":` with MCP23017 index and GPIO number. For example: GPIO 4 of channel B of first declared MCP23017 will be `"g":112`.
+Use `"g":` with MCP23017 index and GPIO number. For example: GPIO 4 of channel B of first declared MCP23017 will be `"g" : 112`.
 
 To call a GPIO from a MCP23017 interface, you must use normal `"g":` key of `"r":` array. 
 ESP8266 GPIOs are from 0 to 16, but MCP23017 GPIOs are used in this format: `"g":XYY`
@@ -264,7 +263,7 @@ ESP8266 GPIOs are from 0 to 16, but MCP23017 GPIOs are used in this format: `"g"
 
 For example, to set to HIGH GPIO 4 of third declared MCP interface:
 ```json
-"r":[{"g":304,"v":1}]
+"r" : [ { "g" : 304, "v" : 1 } ]
 ```
 
 ## NTP Server
