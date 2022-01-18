@@ -147,6 +147,22 @@ State inputs `"f[n]"` & Status Inputs `"g[n]"` are supported by these services.
 
 # Factors and Offsets
 
+Sometimes, read value needs to be recalculated in order to obtain the final value. Factor and offset values are values
+applied as:
+
+```
+Final Value = (Value * Factor) + offset
+```
+
+| Key | Default Value | Description |
+| :--:|:-----:|:------------|
+| "vf" | `1` | Set factor for voltage
+| "vo" | `0` | Set offset for voltage
+| "cf" | `1` | Set factor for current
+| "co" | `0` | Set offset for current
+| "pf" | `1` | Set factor for power
+| "po" | `0` | Set offset for power
+
 Each of the measurement types Voltage, Current and Power need to be calibrated
 before the sensor will return accurate and meaningful readings.
 See the [Measurement Calibration](#Measurement-Calibration) section on how to
