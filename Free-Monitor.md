@@ -63,7 +63,7 @@ The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
-| `"v"` | `0` | Set current value to `0` **(__default__)**
+| `"v"` | `0` | Set current value to `0` **(_default_)**
 |     | `N` | Set current value to `N`
 
 # Initial Lock State
@@ -73,7 +73,7 @@ The Initial Lock State about Service.
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
 | `"ks"` | `0` | Service locked
-| | `1` | Service unlocked **(__Default__)**
+| | `1` | Service unlocked **(_Default_)**
 
 # Wildcard Actions
 
