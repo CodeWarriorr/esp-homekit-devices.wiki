@@ -73,8 +73,8 @@ A garage door has a number of actions as documented below:
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | Close an open door | Handle request to open a closed door
-| "1" | Open a closed door | Handle request to close an open door
+| "0" | Close an open door | Handle request to close an open door
+| "1" | Open a closed door | Handle request to open a closed door
 | "2" | Close an opening door | Handle changing direction of opening action
 | "3" | Open a closing door | Handle changing direction of closing action
 | "4" | Opened door detected | Handle door has opened
