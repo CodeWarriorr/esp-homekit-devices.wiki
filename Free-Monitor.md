@@ -25,6 +25,21 @@ The following configuration is available:
 
 # Free Monitor Type
 
+This service can get data from different source types. This key indicates that type:
+
+|  Key  | Value | Description |
+| :----:|:-----:|:------------|
+| `"n"` |  `1`  | Free **(_default_)**
+|       |  `2`  | Pulse
+|       |  `3`  | ADC
+|       |  `4`  | Inverted ADC
+|       |  `5`  | Network request with text response
+|       |  `6`  | Network request with text response and patterns filter
+|       |  `7`  | Network request with binary response and patterns filter
+|       |  `8`  | I2C
+|       |  `9`  | UART Receiver
+|       |  `10` | UART Receiver with patterns filter
+
 TO-DO
 
 # Factor and Offset
