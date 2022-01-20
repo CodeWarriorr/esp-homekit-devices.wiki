@@ -2,6 +2,8 @@
 
 A special HomeKit Custom Service, able to obtain data from different sources, like analog pin, GPIO pulses, network, I2C devices, UART and even other services.
 
+Obtained final data must be a number, with or without decimals.
+
 | Type | Service Type |
 |:----:|:------------|
 | `80` | Free Monitor
