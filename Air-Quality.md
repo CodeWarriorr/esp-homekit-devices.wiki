@@ -20,6 +20,15 @@ The following configuration is available:
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Data History Characteristics](#Data-History-Characteristics) ||
 
+Example:
+```json
+{ "a" :
+  [
+    { "t" : 15 }
+  ]
+}
+```
+
 # Actions
 
 | Key | Action | Description |
