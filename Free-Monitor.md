@@ -91,7 +91,7 @@ Final value can be copied to any characteristic of any service declared before t
 "tg" : [ Service, Characteristic ]
 ```
 
-- `Service` is the target service index (Only absolute index is valid).
+- `Service` is the target service index. Absolute index or relative index (negative) can be used.
 - `Characteristic` is the target Data History Charateristic.
 
 Value of target characteristic will be overwritten, but no actions will be triggered. Only [HeaterCooler](https://github.com/RavenSystem/esp-homekit-devices/wiki/HeaterCooler) and [Humidifier](https://github.com/RavenSystem/esp-homekit-devices/wiki/Humidifier) will be evaluated. To use actions with other target services, you must use directly Free Monitor [Wildcard Actions](#Wildcard-Actions).
