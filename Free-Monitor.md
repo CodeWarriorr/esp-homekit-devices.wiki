@@ -17,9 +17,16 @@ The following configuration is available:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Free Monitor Type](#Free-Monitor-Type) | `"n"` | Type of source
+| [Target HomeKit Characteristic](#Target-HomeKit-Characteristic) | `"tg"` | 
+| [GPIO](#GPIO) | `"g"` | 
+| [I2C Data](#I2C-Data) | `"ic"` | 
+| [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | 
+| [Patterns](#Patterns) | `"pt"` | 
+| [Data Format](#Data-Format) | `"dt"` | 
 | [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
 | [Value Offset](#Factor-and-Offset) | `"fo"` | Value offset adjustment
 | [Value Limits](#Value-Limits) | `"l"` | Array to set lower and upper limits
+| [Polling Time](#Polling-Time) | "j" | Frequency value is read
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications received from another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when service reaches a target value
@@ -73,6 +80,20 @@ For example, if final value must be a number between 5 and 24, declaration will 
 ```json
 "l" : [ 5, 24 ]
 ```
+
+# Polling Time
+
+Polling time is defined by the `"j"` key contained within the
+service object.
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| "j" | 30 | **Value is polled every 30 seconds (_default_)**
+| | 0.1 to 65535 | Float specifying the number of seconds between polls
+
+Value is polled on a regular basis to read the
+latest values. These values are then posted to HomeKit. If this option is not
+specified then the value will be polled once every 30 seconds.
 
 # Service Notifications
 
