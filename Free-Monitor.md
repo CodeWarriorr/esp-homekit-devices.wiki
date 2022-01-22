@@ -73,6 +73,8 @@ Response of type `7` will be processed as bytes, and [Data Format](#Data-Format)
 
 When patterns filter is used, value will be search after filter.
 
+When several network requests are declared, raw value will be last valid value read from all network requests.
+
 ## 8: I2C
 
 
