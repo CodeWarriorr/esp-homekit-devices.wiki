@@ -49,6 +49,14 @@ This service can get data from different source types. This key indicates that t
 |       |  `9`  | UART Receiver
 |       |  `10` | UART Receiver with patterns filter
 
+## Free
+
+**Type `0` (default):** This does not read values from any source. Values are sent from other services using [Service Notifications](#Service-Notifications).
+
+## Pulse
+
+**Type `1`:**
+
 TO-DO
 
 # Factor and Offset
