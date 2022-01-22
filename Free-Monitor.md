@@ -49,15 +49,55 @@ This service can get data from different source types. This key indicates that t
 |       |  `9`  | UART Receiver
 |       |  `10` | UART Receiver with patterns filter
 
-## Free
+## 1: Free
 
-**Type `0` (default):** This does not read values from any source. Values are sent from other services using [Service Notifications](#Service-Notifications).
+Default type. This does not read values from any source. Raw values are sent from other services using [Service Notifications](#Service-Notifications).
 
-## Pulse
+## 2: Pulse
 
-**Type `1`:**
+Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both.
 
-TO-DO
+## 3 and 4: ADC and Inverted ADC
+
+Raw values come from Analog Pin (ADC). Those raw values are from 0 to 1023. Inverted ADC means that raw value will be `1023 - ADC`.
+
+## 5, 6 and 7: Network Requests
+
+
+
+## 8: I2C
+
+
+
+## 9 and 10: UART Receiver
+
+
+
+# GPIO
+
+Array that contains GPIO and pulse type, used by Free Monitor Pulse Type.
+
+```
+"g" : [ GPIO, Type ]
+```
+
+| Type | Description |
+|:-----:|:------------|
+| `1` | LOW to HIGH
+| `2` | HIGH to LOW
+| `3` | Both
+
+# I2C Data
+
+
+# I2C Initial Commands
+
+
+# Patterns
+
+
+# Data Format
+
 
 # Factor and Offset
 
@@ -65,7 +105,7 @@ Sometimes, read value needs to be recalculated in order to obtain the final valu
 applied as:
 
 ```
-Final Value = (Value * Factor) + Offset
+Final Value = (Raw Value * Factor) + Offset
 ```
 
 | Key | Default Value | Description |
