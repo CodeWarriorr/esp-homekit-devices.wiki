@@ -19,8 +19,9 @@ The following configuration is available:
 | [Free Monitor Type](#Free-Monitor-Type) | `"n"` | Type of source
 | [Target HomeKit Characteristic](#Target-HomeKit-Characteristic) | `"tg"` | Characteristic of other service that receives Free Monitor value
 | [GPIO](#GPIO) | `"g"` | Declarations used by Pulse Type
-| [I2C Data](#I2C-Data) | `"ic"` | Declarations used by I2C to read value
+| [I2C Data](#I2C-Data) | `"ic"` | Declarations to connect to target I2C device
 | [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | Declarations used by I2C to init connected hardware
+| [I2C Address to Read](#I2C-Address-to-Read) | `"ir"` | I2C register address to read
 | [Patterns](#Patterns) | `"pt"` | Pattern filters
 | [Data Format](#Data-Format) | `"dt"` | Byte format of read value
 | [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
@@ -114,6 +115,9 @@ Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 1
 
 
 # I2C Initial Commands
+
+
+# I2C Address to Read
 
 
 # Patterns
