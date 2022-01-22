@@ -77,6 +77,19 @@ Read raw values from `UART0` (`UART1` has not RX). Raw value is defined by [Data
 
 In order to work with this type, [UART Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Configuration) is required, and [UART Receiver Lengths](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Receiver-Lengths) is available.
 
+# Target HomeKit Characteristic
+
+Final value can be copied to any characteristic of any service declared before this Free Monitor Service.
+
+```
+"tg" : [ Service, Characteristic ]
+```
+
+- `Service` is the target service index (Only absolute index is valid).
+- `Characteristic` is the target Data History Charateristic.
+
+Value of target characteristic will be overwritten, but no actions will be triggered. Only [HeaterCooler](https://github.com/RavenSystem/esp-homekit-devices/wiki/HeaterCooler) and [Humidifier](https://github.com/RavenSystem/esp-homekit-devices/wiki/Humidifier) will be evaluated. To use actions with other target services, you must use directly Free Monitor [Wildcard Actions](#Wildcard-Actions).
+
 # GPIO
 
 Array that contains GPIO and pulse type, used by Free Monitor Pulse Type.
