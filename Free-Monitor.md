@@ -17,12 +17,12 @@ The following configuration is available:
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Free Monitor Type](#Free-Monitor-Type) | `"n"` | Type of source
-| [Target HomeKit Characteristic](#Target-HomeKit-Characteristic) | `"tg"` | 
-| [GPIO](#GPIO) | `"g"` | 
-| [I2C Data](#I2C-Data) | `"ic"` | 
-| [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | 
-| [Patterns](#Patterns) | `"pt"` | 
-| [Data Format](#Data-Format) | `"dt"` | 
+| [Target HomeKit Characteristic](#Target-HomeKit-Characteristic) | `"tg"` | Characteristic of other service that receives Free Monitor value
+| [GPIO](#GPIO) | `"g"` | Declarations used by Pulse Type
+| [I2C Data](#I2C-Data) | `"ic"` | Declarations used by I2C to read value
+| [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | Declarations used by I2C to init connected hardware
+| [Patterns](#Patterns) | `"pt"` | Pattern filters
+| [Data Format](#Data-Format) | `"dt"` | Byte format of read value
 | [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
 | [Value Offset](#Factor-and-Offset) | `"fo"` | Value offset adjustment
 | [Value Limits](#Value-Limits) | `"l"` | Array to set lower and upper limits
