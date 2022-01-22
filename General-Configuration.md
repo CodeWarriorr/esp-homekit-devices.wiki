@@ -23,7 +23,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 305 | integer | Set a custom PWM frequency
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
-| [UART Receiver-Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
+| [UART Receiver Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
 | [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 4500 | integer | mDNS Time To Live value
