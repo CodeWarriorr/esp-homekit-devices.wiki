@@ -120,7 +120,7 @@ length and byte format:
 "dt" : [ Length, Format ]
 ```
 
-`Length` is the number of bytes to process, from `0` to `4`.
+`Length` is the number of bytes to process, from `1` to `4`.
 `Format` determines endian and sign, as follow:
 | Format | Description |
 |:-----:|:------------|
