@@ -92,7 +92,7 @@ Value of target characteristic will be overwritten, but no actions will be trigg
 
 # GPIO
 
-Array that contains GPIO and pulse type, used by Free Monitor Pulse Type.
+Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 16 can NOT be used because it does not support hardware interrupts.
 
 ```
 "g" : [ GPIO, Type ]
