@@ -38,16 +38,16 @@ This service can get data from different source types. This key indicates that t
 
 |  Key  | Value | Description |
 | :----:|:-----:|:------------|
-| `"n"` |  `1`  | Free **(_default_)**
-|       |  `2`  | Pulse
-|       |  `3`  | ADC
-|       |  `4`  | Inverted ADC
-|       |  `5`  | Network request with text response
-|       |  `6`  | Network request with text response and patterns filter
-|       |  `7`  | Network request with binary response and patterns filter
-|       |  `8`  | I2C
-|       |  `9`  | UART Receiver
-|       |  `10` | UART Receiver with patterns filter
+| `"n"` |  `1`  | [Free](#1-Free) **(_default_)**
+|       |  `2`  | [Pulse](#2-Pulse)
+|       |  `3`  | [ADC](#3-and-4-ADC)
+|       |  `4`  | [Inverted ADC](#3-and-4-ADC)
+|       |  `5`  | [Network request with text response](#5-6-and-7-Network-Requests)
+|       |  `6`  | [Network request with text response and patterns filter](#5-6-and-7-Network-Requests)
+|       |  `7`  | [Network request with binary response and patterns filter](#5-6-and-7-Network-Requests)
+|       |  `8`  | [I2C](#8-I2C)
+|       |  `9`  | [UART Receiver](#9-and-10-uart-receiver)
+|       |  `10` | [UART Receiver with patterns filter](#9-and-10-uart-receiver)
 
 ## 1: Free
 
@@ -57,7 +57,7 @@ Default type. This does not read values from any source. Raw values are sent fro
 
 Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both.
 
-## 3 and 4: ADC and Inverted ADC
+## 3 and 4: ADC
 
 Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. 
 
