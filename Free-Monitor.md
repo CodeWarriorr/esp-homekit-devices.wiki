@@ -59,7 +59,9 @@ Raw value is the frequency, in Hertz, that selected GPIO changes the defined sta
 
 ## 3 and 4: ADC and Inverted ADC
 
-Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. Inverted ADC means that raw value will be `1023 - ADC`.
+Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. 
+
+Inverted ADC means that raw value will be `1023 - ADC`.
 
 ## 5, 6 and 7: Network Requests
 
@@ -71,7 +73,9 @@ Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. 
 
 ## 9 and 10: UART Receiver
 
+Read raw values from `UART0` (`UART1` has not RX). Raw value is defined by [Data Format](#Data-Format) array.
 
+In order to work with this type, [UART Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Configuration) is required, and [UART Receiver Lengths](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Receiver-Lengths) is available.
 
 # GPIO
 
