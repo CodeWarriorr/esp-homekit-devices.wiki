@@ -59,7 +59,7 @@ Raw value is the frequency, in Hertz, that selected GPIO changes the defined sta
 
 ## 3 and 4: ADC and Inverted ADC
 
-Raw values come from Analog Pin (ADC). Those raw values are from 0 to 1023. Inverted ADC means that raw value will be `1023 - ADC`.
+Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. Inverted ADC means that raw value will be `1023 - ADC`.
 
 ## 5, 6 and 7: Network Requests
 
@@ -95,9 +95,39 @@ Array that contains GPIO and pulse type, used by Free Monitor Pulse Type.
 
 # Patterns
 
+Array used by those Free Monitor Types that need patterns filter:
+
+```
+"pt" : [ [ "Pattern 1", Offset 1 ], [ "Patter 2", Offset 2 ], ... ]
+```
+
+Pattern is, in text or hexadecimal format (depending of Free Monitor Type), the string to search into received response. 
+
+- Type `6`: Text.
+- Types `7` and `10`: Hexadecimal.
+
+When pattern is found, its offset is applied to forward that value, and keep searching for next pattern.
+
+After all patterns are matched, value is read. If a pattern is not found, none value will be read. Patterns are processed in 
+same order as declaration into `"pt"` array. 
 
 # Data Format
 
+It applies to Network with hex patterns, I2C and UART (Types `7`, `8`, `9` and `10`). It is an array that determines 
+length and byte format:
+
+```
+"dt" : [ Length, Format ]
+```
+
+`Length` is the number of bytes to process, from `0` to `4`.
+`Format` determines endian and sign, as follow:
+| Format | Description |
+|:-----:|:------------|
+| `0` | Big endian, unsigned
+| `1` | Big endian, signed
+| `2` | Little endian, unsigned
+| `3` | Little endian, signed
 
 # Factor and Offset
 
