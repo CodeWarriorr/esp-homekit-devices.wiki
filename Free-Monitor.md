@@ -75,7 +75,7 @@ Inverted ADC means that raw value will be `1023 - ADC`.
 
 Read raw values from `UART0` (`UART1` has not RX). Raw value is defined by [Data Format](#Data-Format) array.
 
-In order to work with this type, [UART Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Configuration) is required, and [UART Receiver Lengths](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Receiver-Lengths) is available.
+In order to work with these types, [UART Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Configuration) is required; and [UART Receiver Lengths](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#UART-Receiver-Lengths) is available.
 
 # Target HomeKit Characteristic
 
