@@ -55,7 +55,7 @@ Default type. This does not read values from any source. Raw values are sent fro
 
 ## 2: Pulse
 
-Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both.
+Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both. See [GPIO](#GPIO)
 
 ## 3 and 4: ADC
 
