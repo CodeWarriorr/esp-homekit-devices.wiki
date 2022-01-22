@@ -150,8 +150,8 @@ length and byte format:
 | Format | Description |
 |:-----:|:------------|
 | `0` | Big endian, unsigned
-| `1` | Big endian, signed
-| `2` | Little endian, unsigned
+| `1` | Little endian, unsigned
+| `2` | Big endian, signed
 | `3` | Little endian, signed
 
 # Factor and Offset
