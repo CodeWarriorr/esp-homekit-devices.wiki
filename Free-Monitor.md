@@ -55,7 +55,7 @@ Default type. This does not read values from any source. Raw values are sent fro
 
 ## 2: Pulse
 
-Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both. See [GPIO](#GPIO)
+Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both. See [GPIO](#GPIO).
 
 ## 3 and 4: ADC
 
@@ -65,7 +65,13 @@ Inverted ADC means that raw value will be `1023 - ADC`.
 
 ## 5, 6 and 7: Network Requests
 
+This service can send a network request and read the network response. To request, action `0` must be used with an array of [Network Request Actions](https://github.com/RavenSystem/esp-homekit-devices/wiki/Accessory-Configuration#send-network-request-actions).
 
+Response of types `5` and `6` will be processed as text, allowing signed and decimals values. Read raw value will begin at first numeric character found into the received payload.
+
+Response of type `7` will be processed as bytes, and [Data Format](#Data-Format) is mandatory.
+
+When patterns filter is used, value will be search after filter.
 
 ## 8: I2C
 
