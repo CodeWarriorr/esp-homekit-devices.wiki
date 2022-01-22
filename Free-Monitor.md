@@ -26,7 +26,7 @@ The following configuration is available:
 | [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
 | [Value Offset](#Factor-and-Offset) | `"fo"` | Value offset adjustment
 | [Value Limits](#Value-Limits) | `"l"` | Array to set lower and upper limits
-| [Polling Time](#Polling-Time) | "j" | Frequency value is read
+| [Polling Time](#Polling-Time) | `"j"` | Frequency value is read
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications received from another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when service reaches a target value
