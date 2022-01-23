@@ -27,7 +27,7 @@ This section is optional, and default values will be used if you don't use it.
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
 | [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 4500 | integer | mDNS Time To Live value
-| [Rest API](#Enable-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable HomeKit unencrypted Rest API
+| [Unsecure Rest API](#Enable-Unsecure-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable HomeKit unencrypted Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
 
@@ -403,17 +403,17 @@ dropping others. Then, there is not limit of clients to connect, but new clients
 a bit slower than connected clients. If there are many HomeKit clients, it is possible to increase
 this limit to let more clients to connect before dropping others, but this will use more DRAM.
 
-## Enable HomeKit Rest API
+## Enable Unsecure HomeKit Rest API
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "u" | 0 | **Disable Rest API (_default_)**
-| | 1 | Enable Rest API
+| "u" | 0 | **Disable Unsecure Rest API (_default_)**
+| | 1 | Enable Unsecure Rest API
 
 This option enables the use of HomeKit third-party tools without an encrypted
 connection or authentication.
 
-Enabling this is not recommended for security reasons, because your accessory
+Enabling this is **NOT** recommended for security reasons, because your accessory
 will be exposed without any security mechanism, but you can use this feature
 to manage it under other domestic systems.
 
