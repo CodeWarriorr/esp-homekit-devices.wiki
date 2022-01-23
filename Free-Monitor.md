@@ -115,7 +115,9 @@ Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 1
 # I2C Data
 
 
+
 # I2C Initial Commands
+
 
 
 # Patterns
@@ -135,6 +137,10 @@ When pattern is found, its offset is applied to forward that value, and keep sea
 
 After all patterns are matched, value is read. If a pattern is not found, none value will be read. Patterns are processed in 
 same order as declaration into `"pt"` array. 
+
+If only offset is needed, without any pattern, you can use `""` as pattern.
+
+Offset is optional; if offset is not declared, a value of `0` will be used as offset.
 
 # Data Format
 
