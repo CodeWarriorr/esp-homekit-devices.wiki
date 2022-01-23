@@ -9,7 +9,6 @@ Obtained final data must be a number, with or without decimals.
 | `80` | Free Monitor
 
 Free Monitor was introduced in firmware version `10.0 Kestrel`
-<!-- FIXME: Remove this line after July 2022 -->
 
 The following configuration is available:
 
@@ -77,7 +76,7 @@ When several network requests are declared, raw value will be last valid value r
 
 ## 8: I2C
 
-
+TO-DO
 
 ## 9 and 10: UART Receiver
 
@@ -114,10 +113,28 @@ Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 1
 
 # I2C Data
 
+It is an array to declare information about I2C communication. This information is available in datasheet of I2C device.
 
+All values must be in numeric decimal format:
+
+```
+"ic" : [ bus, address, register 1, register 2, ... ]
+```
+
+- `bus`: HAA I2C bus. Can be `0` or `1`. See [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus)
+- `address`: I2C address used by device, from `0` to `255`. Most of I2C devices have options to customize it.
+- `registers`: These are the register addresses used to read the target value. Each register is an address from `0` to `255`.
 
 # I2C Initial Commands
 
+Typically, I2C devices need an initial setup in order to be configured and work. With this array of arrays, it is possible to
+declare all information that I2C device needs.
+
+```
+"in" : [ [ length, register 1, register 2, ..., value 1, value 2, ... ], [...], ... ]
+```
+
+TO-DO
 
 
 # Patterns
