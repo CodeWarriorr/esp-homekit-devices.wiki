@@ -76,7 +76,13 @@ When several network requests are declared, raw value will be last valid value r
 
 ## 8: I2C
 
-TO-DO
+It is possible to get raw values from I2C devices. It is necessary to know how I2C device works and what register addresses are needed.
+
+Requirements are:
+- [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus)
+- [I2C Data](#I2C-Data)
+- [I2C Initial Commands](#I2C-Initial-Commands)
+- [Data Format](#Data-Format)
 
 ## 9 and 10: UART Receiver
 
@@ -121,7 +127,7 @@ All values must be in numeric decimal format:
 "ic" : [ bus, address, register 1, register 2, ... ]
 ```
 
-- `bus`: HAA I2C bus. Can be `0` or `1`. See [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus)
+- `bus`: HAA I2C bus. Can be `0` or `1`. See [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus).
 - `address`: I2C address used by device, from `0` to `255`. Most of I2C devices have options to customize it.
 - `registers`: These are the register addresses used to read the target value. Each register is an address from `0` to `255`.
 
@@ -134,8 +140,13 @@ declare all information that I2C device needs.
 "in" : [ [ length, register 1, register 2, ..., value 1, value 2, ... ], [...], ... ]
 ```
 
-TO-DO
+- `length`: Number of registers to write.
+- `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`.
+- `values`: Vales to be written. Each must be a decimal number from `0` to `255`.
 
+Commands will be sent to I2C device in same order as declared in `"in"` array.
+
+If an I2C device is accessed from several Free Monitor Services, `"in"` array must be placed at first of them in JSON declaration.
 
 # Patterns
 
