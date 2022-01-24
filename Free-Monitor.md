@@ -20,6 +20,7 @@ The following configuration is available:
 | [GPIO](#GPIO) | `"g"` | Declarations used by Pulse Type
 | [I2C Data](#I2C-Data) | `"ic"` | Declarations to connect to target I2C device
 | [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | Declarations used by I2C to init connected hardware
+| [I2C Value Offset](#I2C-Value-Offset) | `"io"` | Offset added to read value
 | [Patterns](#Patterns) | `"pt"` | Pattern filters
 | [Data Format](#Data-Format) | `"dt"` | Byte format of read value
 | [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
@@ -152,6 +153,15 @@ declare all information that I2C device needs.
 Commands will be sent to I2C device in same order as declared in `"in"` array.
 
 If an I2C device is accessed from several Free Monitor Services, `"in"` array must be placed at first of them in JSON declaration.
+
+# I2C Value Offset
+
+| Key | Default Value | Description |
+| :--:|:-----:|:------------|
+| `"io"` | `0` | Set I2C offset to 0 **(_default_)**
+|| `1` to `255` | Set I2C offset to specified value in bytes
+
+Raw value, declared in [Data Format](#Data-Format), will begin before offset is applied to read I2C bus data.
 
 # Patterns
 
