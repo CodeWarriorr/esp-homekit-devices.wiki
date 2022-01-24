@@ -82,8 +82,11 @@ It is possible to get raw values from I2C devices. It is necessary to know how I
 Requirements are:
 - [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus) in [General Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration).
 - [I2C Data](#I2C-Data)
-- [I2C Initial Commands](#I2C-Initial-Commands)
 - [Data Format](#Data-Format)
+
+Optional:
+- [I2C Initial Commands](#I2C-Initial-Commands)
+- [I2C Value Offset](#I2C-Value-Offset)
 
 ## 9 and 10: UART Receiver
 
