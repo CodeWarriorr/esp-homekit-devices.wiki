@@ -159,7 +159,7 @@ If an I2C device is accessed from several Free Monitor Services, `"in"` array mu
 | Key | Default Value | Description |
 | :--:|:-----:|:------------|
 | `"io"` | `0` | Set I2C offset to 0 **(_default_)**
-|| `1` to `255` | Set I2C offset to specified value in bytes
+|| `0` to `127` | Set I2C offset to specified value in bytes
 
 Raw value, declared in [Data Format](#Data-Format), will begin before offset is applied to read I2C bus data.
 
