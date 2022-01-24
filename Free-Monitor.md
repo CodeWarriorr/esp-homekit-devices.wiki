@@ -108,7 +108,7 @@ Value of target characteristic will be overwritten, but no actions will be trigg
 Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 16 can NOT be used because it does not support hardware interrupts.
 
 ```
-"g" : [ GPIO, Type ]
+"g" : [ GPIO, Type, Pull-up ]
 ```
 
 | Type | Description |
@@ -116,6 +116,11 @@ Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 1
 | `1` | LOW to HIGH
 | `2` | HIGH to LOW
 | `3` | Both
+
+| Pull-up | Description |
+|:-----:|:------------|
+| `0` | Disable internal pull-up resistor
+| `1` | Enable internal pull-up resistor
 
 # I2C Data
 
