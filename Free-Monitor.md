@@ -159,6 +159,8 @@ If an I2C device is accessed from several Free Monitor Services, `"in"` array mu
 
 # I2C Value Offset
 
+Number of bytes to forward before read raw value bytes.
+
 | Key | Default Value | Description |
 | :--:|:-----:|:------------|
 | `"io"` | `0` | Set I2C offset to 0 **(_default_)**
