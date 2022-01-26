@@ -1,5 +1,3 @@
-**Important:** This service is in a BETA stage, and its configuration can change between versions.
-
 A special HomeKit Custom Service, able to obtain data from different sources, like analog pin, GPIO pulses, network, I2C devices, UART and even other services.
 
 Obtained final data must be a number, with or without decimals.
