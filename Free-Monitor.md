@@ -63,6 +63,39 @@ Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`.
 
 Inverted ADC means that raw value will be `1023 - ADC`.
 
+**Example** of a Free Monitor reading a MQ-135 sensor connected to ADC pin and setting the state of an Air Quality Service:
+```json
+{
+  "a":[
+    {
+      "t" : 15,
+    }, {
+      "t" : 80,
+      "h" : 0,
+      "n" : 3,
+      "y0" : [
+        {
+          "v" : 300,
+          "0" : { "m" : [ [ -1, 1 ] ] }
+        }, {
+          "v" : 500,
+          "0" : { "m" : [ [ -1, 2 ] ] }
+        }, {
+          "v" : 600,
+          "0" : { "m" : [ [ -1, 3 ] ] }
+        }, {
+          "v" : 700,
+          "0" : { "m" : [ [ -1, 4 ] ] }
+        }, {
+          "v" : 800,
+          "0" : { "m" : [ [ -1, 5] ] }
+        }
+      ]
+    }
+  ]
+}
+```
+
 ## 5, 6 and 7: Network Requests
 
 This service can send a network request and read the network response. To request, action `0` must be used with an array of [Network Request Actions](https://github.com/RavenSystem/esp-homekit-devices/wiki/Accessory-Configuration#send-network-request-actions).
