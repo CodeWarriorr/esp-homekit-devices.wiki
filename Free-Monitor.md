@@ -210,6 +210,9 @@ length and byte format:
 | `2` | Big endian, signed
 | `3` | Little endian, signed
 
+- Big Endian (Most common): from MSB (Most Significant Byte) to LSB (Less Significant Byte).
+- Little Endian: from LSB to MSB.
+
 # Factor and Offset
 
 Sometimes, read value needs to be recalculated in order to obtain the final value. Factor and offset values are values
