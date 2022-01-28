@@ -19,6 +19,7 @@ The following configuration is available:
 | [I2C Data](#I2C-Data) | `"ic"` | Declarations to connect to target I2C device
 | [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | Declarations used by I2C to init connected hardware
 | [I2C Value Offset](#I2C-Value-Offset) | `"io"` | Offset added to read value
+| [Buffer Limits](#Buffer-Limits) | `"bl"` | Length limits of receive data
 | [Patterns](#Patterns) | `"pt"` | Pattern filters
 | [Data Format](#Data-Format) | `"dt"` | Byte format of read value
 | [Value Factor](#Factor-and-Offset) | `"ff"` | Value factor adjustment
@@ -198,6 +199,16 @@ Number of bytes to forward before read raw value bytes.
 || `0` to `127` | Set I2C offset to specified value in bytes
 
 Raw value, declared in [Data Format](#Data-Format), will begin before offset is applied to read I2C bus data.
+
+# Buffer Limits
+
+It is an optional array to define limits to received data when Network request or UART are used. If the received data length is out of declared limits, data will be dropped.
+
+There are no limits by default.
+
+```
+"bl" : [ min, max ]
+```
 
 # Patterns
 
