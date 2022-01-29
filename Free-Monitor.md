@@ -47,8 +47,9 @@ This service can get data from different source types. This key indicates that t
 |       |  `6`  | [Network request with text response and patterns filter](#5-6-and-7-Network-Requests)
 |       |  `7`  | [Network request with binary response and patterns filter](#5-6-and-7-Network-Requests)
 |       |  `8`  | [I2C](#8-I2C)
-|       |  `9`  | [UART Receiver](#9-and-10-uart-receiver)
-|       |  `10` | [UART Receiver with patterns filter](#9-and-10-uart-receiver)
+|       |  `9`  | [UART Receiver with binary response](#9-and-10-uart-receiver)
+|       |  `10` | [UART Receiver with binary response and patterns filter](#9-and-10-uart-receiver)
+|       |  `11` | TO-DO [UART Receiver with text response and patterns filter](#9-and-10-uart-receiver)
 
 ## 1: Free
 
@@ -112,6 +113,8 @@ When several network requests are declared, raw value will be last valid value r
 ## 8: I2C
 
 It is possible to get raw values from I2C devices. It is necessary to know how I2C device works and what register addresses are needed.
+
+Declaration of [Free Monitor Type](#Free-Monitor-Type) is not necessary when this type is used.
 
 Requirements are:
 - [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus) in [General Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration).
