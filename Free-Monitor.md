@@ -188,7 +188,7 @@ declare all information that I2C device needs.
 
 - `length`: Number of registers to write.
 - `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`.
-- `values`: Vales to be written. Each must be a decimal number from `0` to `255`.
+- `values`: Values to be written. Each must be a decimal number from `0` to `255`.
 
 Commands will be sent to I2C device in same order as declared in `"in"` array.
 
