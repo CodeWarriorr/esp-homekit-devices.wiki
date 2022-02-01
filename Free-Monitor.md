@@ -41,7 +41,7 @@ This service can get data from different source types. This key indicates that t
 | :----:|:-----:|:------------|
 | `"n"` |  `1`  | [Free](#1-Free) **(_default_)**
 |       |  `2`  | [Pulse Frequency](#2-Pulse-Frequency)
-|       |  `3`  | TO-DO [Pulse Width](#3-Pulse-Width)
+|       |  `3`  | [Pulse Width](#3-Pulse-Width)
 |       |  `10` | [ADC](#10-and-11-ADC)
 |       |  `11` | [Inverted ADC](#10-and-11-ADC)
 |       |  `15` | [Network request with text response](#15-16-and-17-Network-Requests)
@@ -59,6 +59,33 @@ Default type. This does not read values from any source. Raw values are sent fro
 ## 2: Pulse Frequency
 
 Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both. See [GPIO](#GPIO).
+
+## 3: Pulse Width
+
+Raw value is the duration, in microseconds, of a received pulse, direct or inverted. An optional GPIO can be declared to send a pulse of 20us before read raw value. See [GPIO](#GPIO).
+
+Example of a Occupancy Sensor service with Free Monitor reading values from a HC-SR04 Ultrasonic sensor using trigger with GPIO 4 and Echo with GPIO 5 and a threshold of 300cm:
+```json
+{"a":[{
+  "t": 6,
+  "es": [{
+    "t": 80,
+    "n": 3,
+    "g": [5, 3, 0, 4],
+    "j": 1,
+    "ff": 0.01718213058,
+    "y0": [{
+        "v": 0,
+        "0": {"m": [[-1]]}
+      },
+      {
+        "v": 300,
+        "0": {"m": [[-1, 1]]}
+      }
+    ]}
+  ]}
+]}
+```
 
 ## 10 and 11: ADC
 
@@ -151,6 +178,12 @@ Array that contains GPIO and pulse type, used by Free Monitor Pulse Type. GPIO 1
 
 ```
 "g" : [ GPIO, Type, Pull-up ]
+```
+
+Optionally, an extra GPIO can be declared to send a trigger pulse when [Pulse Width](#3-Pulse-Width) is used. If trigger GPIO is inverted, a value of 100 must be added to GPIO number. Example: Inverted GPIO `4` will be `104`.
+
+```
+"g" : [ GPIO, Type, Pull-up, Trigger GPIO ]
 ```
 
 | Type | Description |
