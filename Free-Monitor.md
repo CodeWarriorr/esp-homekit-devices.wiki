@@ -40,26 +40,27 @@ This service can get data from different source types. This key indicates that t
 |  Key  | Value | Description |
 | :----:|:-----:|:------------|
 | `"n"` |  `1`  | [Free](#1-Free) **(_default_)**
-|       |  `2`  | [Pulse](#2-Pulse)
-|       |  `3`  | [ADC](#3-and-4-ADC)
-|       |  `4`  | [Inverted ADC](#3-and-4-ADC)
-|       |  `5`  | [Network request with text response](#5-6-and-7-Network-Requests)
-|       |  `6`  | [Network request with text response and patterns filter](#5-6-and-7-Network-Requests)
-|       |  `7`  | [Network request with binary response and patterns filter](#5-6-and-7-Network-Requests)
-|       |  `8`  | [I2C](#8-I2C)
-|       |  `9`  | [UART Receiver with binary response](#9-and-10-uart-receiver)
-|       |  `10` | [UART Receiver with binary response and patterns filter](#9-and-10-uart-receiver)
-|       |  `11` | TO-DO [UART Receiver with text response and patterns filter](#9-and-10-uart-receiver)
+|       |  `2`  | [Pulse Frequency](#2-Pulse-Frequency)
+|       |  `3`  | TO-DO [Pulse Width](#3-Pulse-Width)
+|       |  `10` | [ADC](#10-and-11-ADC)
+|       |  `11` | [Inverted ADC](#10-and-11-ADC)
+|       |  `15` | [Network request with text response](#15-16-and-17-Network-Requests)
+|       |  `16` | [Network request with text response and patterns filter](#15-16-and-17-Network-Requests)
+|       |  `17` | [Network request with binary response and patterns filter](#15-16-and-17-Network-Requests)
+|       |  `20` | [I2C](#20-I2C)
+|       |  `23` | [UART Receiver with binary response](#23-24-and-25-uart-receiver)
+|       |  `24` | [UART Receiver with binary response and patterns filter](#23-24-and-25-uart-receiver)
+|       |  `25` | TO-DO [UART Receiver with text response and patterns filter](#23-24-and-25-uart-receiver)
 
 ## 1: Free
 
 Default type. This does not read values from any source. Raw values are sent from other services using [Service Notifications](#Service-Notifications).
 
-## 2: Pulse
+## 2: Pulse Frequency
 
 Raw value is the frequency, in Hertz, that selected GPIO changes the defined state. That change can be from LOW to HIGH, from HIGH to LOW, or both. See [GPIO](#GPIO).
 
-## 3 and 4: ADC
+## 10 and 11: ADC
 
 Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. 
 
@@ -98,19 +99,19 @@ Inverted ADC means that raw value will be `1023 - ADC`.
 }
 ```
 
-## 5, 6 and 7: Network Requests
+## 15, 16 and 17: Network Requests
 
 This service can send a network request and read the network response. To request, action `0` must be used with an array of [Network Request Actions](https://github.com/RavenSystem/esp-homekit-devices/wiki/Accessory-Configuration#send-network-request-actions).
 
-Response of types `5` and `6` will be processed as text, allowing signed and decimals values. Read raw value will begin at first numeric character found into the received payload.
+Response of types `15` and `16` will be processed as text, allowing signed and decimals values. Read raw value will begin at first numeric character found into the received payload.
 
-Response of type `7` will be processed as bytes, and [Data Format](#Data-Format) is mandatory.
+Response of type `17` will be processed as bytes, and [Data Format](#Data-Format) is mandatory.
 
 When patterns filter is used, value will be search after filter.
 
 When several network requests are declared, raw value will be last valid value read from all network requests.
 
-## 8: I2C
+## 20: I2C
 
 It is possible to get raw values from I2C devices. It is necessary to know how I2C device works and what register addresses are needed.
 
@@ -125,7 +126,7 @@ Optional:
 - [I2C Initial Commands](#I2C-Initial-Commands)
 - [I2C Value Offset](#I2C-Value-Offset)
 
-## 9 and 10: UART Receiver
+## 23, 24 and 25: UART Receiver
 
 Read raw values from `UART0` (`UART1` has not RX). Raw value is defined by [Data Format](#Data-Format) array.
 
@@ -225,8 +226,8 @@ Array used by those Free Monitor Types that need patterns filter:
 
 Pattern is, in text or hexadecimal format (depending of Free Monitor Type), the string to search into received response. 
 
-- Type `6`: Text.
-- Types `7` and `10`: Hexadecimal.
+- Type `16` and `25`: Text.
+- Types `17` and `24`: Hexadecimal.
 
 When pattern is found, its offset is applied to forward that value, and keep searching for next pattern.
 
