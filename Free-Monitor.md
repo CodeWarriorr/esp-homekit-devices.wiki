@@ -76,11 +76,11 @@ Example of a Occupancy Sensor service with Free Monitor reading values from a HC
     "ff": 0.01718213058,
     "y0": [{
         "v": 0,
-        "0": {"m": [[-1]]}
+        "0": {"m": [[-1, 1]]}
       },
       {
         "v": 300,
-        "0": {"m": [[-1, 1]]}
+        "0": {"m": [[-1]]}
       }
     ]}
   ]}
