@@ -99,10 +99,10 @@ Inverted ADC means that raw value will be `1023 - ADC`.
   "a":[
     {
       "t" : 15,
-    }, {
+      "es" : [{
       "t" : 80,
       "h" : 0,
-      "n" : 3,
+      "n" : 10,
       "y0" : [
         {
           "v" : 300,
