@@ -183,11 +183,13 @@ Three DS18B20 sensors connected to GPIO 14:
 
 Datasheet: [Si7021](https://www.silabs.com/documents/public/data-sheets/Si7021-A20.pdf)
 
+**HAA supported version is 1-Wire.**
+
 The Si7021 sensor chip is an I<sup>2</sup>C device.
 The [Sonoff](https://www.itead.cc/wiki/Sonoff_Sensor_Si7021) branded sensor has
 a Si7021 sensor and an 8-bit MCU combined.
 The MCU translates the I<sup>2</sup>C commands into a 1-bit interface suitable
-for one-wire communication.
+for 1-Wire communication.
 
 **NOTE:** The Si7021 sensor contains an integrated resistive heating element that
 can be used to drive off condensation. The data sheet recommends enabling the
