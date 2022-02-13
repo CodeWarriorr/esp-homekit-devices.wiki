@@ -48,8 +48,8 @@ This service can get data from different source types. This key indicates that t
 |       |  `15` | [Network request with text response](#15-16-and-17-Network-Requests)
 |       |  `16` | [Network request with text response and patterns filter](#15-16-and-17-Network-Requests)
 |       |  `17` | [Network request with binary response and patterns filter](#15-16-and-17-Network-Requests)
-|       |  `20` | [I2C](#20-I2C)
-|       |  `21` | [I2C with Trigger](#20-I2C)
+|       |  `20` | [I2C](#20-and-21-I2C)
+|       |  `21` | [I2C with Trigger](#20-and-21-I2C)
 |       |  `23` | [UART Receiver with binary response](#23-24-and-25-uart-receiver)
 |       |  `24` | [UART Receiver with binary response and patterns filter](#23-24-and-25-uart-receiver)
 |       |  `25` | TO-DO [UART Receiver with text response and patterns filter](#23-24-and-25-uart-receiver)
@@ -140,7 +140,7 @@ When patterns filter is used, value will be search after filter.
 
 When several network requests are declared, raw value will be last valid value read from all network requests.
 
-## 20: I2C
+## 20 and 21: I2C
 
 It is possible to get raw values from I2C devices. It is necessary to know how I2C device works and what register addresses are needed.
 
@@ -154,6 +154,11 @@ Requirements are:
 Optional:
 - [I2C Initial Commands](#I2C-Initial-Commands)
 - [I2C Value Offset](#I2C-Value-Offset)
+
+I2C with Trigger:
+This mode will send the specified I2C command to device, and will wait specified time, before read value from I2C bus. It needs additional declarations:
+- [I2C Trigger Command](#I2C-Trigger-Command)
+- [I2C Delay](#I2C-Delay)
 
 ## 23, 24 and 25: UART Receiver
 
