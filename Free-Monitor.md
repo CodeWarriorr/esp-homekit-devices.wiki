@@ -21,6 +21,7 @@ The following configuration is available:
 | [GPIO](#GPIO) | `"g"` | Declarations used by Pulse Type
 | [I2C Data](#I2C-Data) | `"ic"` | Declarations to connect to target I2C device
 | [I2C Initial Commands](#I2C-Initial-Commands) | `"in"` | Declarations used by I2C to init connected hardware
+| [I2C Trigger Command](#I2C-Trigger-Command) | `"it"` | Declarations used by I2C to configure trigger command
 | [I2C Value Offset](#I2C-Value-Offset) | `"io"` | Offset added to read value
 | [Buffer Limits](#Buffer-Limits) | `"bl"` | Length limits of receive data
 | [Patterns](#Patterns) | `"pt"` | Pattern filters
@@ -158,7 +159,6 @@ Optional:
 I2C with Trigger:
 This mode will send the specified I2C command to device, and will wait specified time, before read value from I2C bus. It needs additional declarations:
 - [I2C Trigger Command](#I2C-Trigger-Command)
-- [I2C Delay](#I2C-Delay)
 
 ## 23, 24 and 25: UART Receiver
 
@@ -234,6 +234,19 @@ declare all information that I2C device needs.
 Commands will be sent to I2C device in same order as declared in `"in"` array.
 
 If an I2C device is accessed from several Free Monitor Services, `"in"` array must be placed at first of them in JSON declaration.
+
+# I2C Trigger Command
+
+It is needed when I2C Trigger Command is used.
+
+```
+"it" : [ delay, length, register 1, register 2, ..., value 1, value 2, ... ]
+```
+
+- `delay`: Seconds to wait after send trigger command and before read new value.
+- `length`: Number of registers to write.
+- `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`.
+- `values`: Values to be written. Each must be a decimal number from `0` to `255`.
 
 # I2C Value Offset
 
