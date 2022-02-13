@@ -7,6 +7,7 @@ Obtained final data must be a number, with or without decimals.
 | Type | Service Type |
 |:----:|:------------|
 | `80` | Free Monitor
+| `81` | Free Monitor Accumulative
 
 Free Monitor was introduced in firmware version `10.0 Kestrel`
 
