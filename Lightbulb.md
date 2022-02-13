@@ -184,6 +184,22 @@ A SK6812 RGBW LED strip configured in 3 segments (5, 10 and 5 LEDs) attached to 
 }
 ``` 
 
+# Color Map
+
+Used by NRZ Protocol Lightbulb to swap channels.
+
+Definitions are:
+
+- 0: Red
+- 1: Green
+- 2: Blue
+- 3: Cool white
+- 4: Warm white
+
+By default, `"cm" : [ 0, 1, 2, 3, 4 ]` is used, meaning that LED order is GRB (default for WS2812B 800MHz).
+
+Declare each color in right order.
+
 # Channels
 
 It is possible to set number of channels manually.
