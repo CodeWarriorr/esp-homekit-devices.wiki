@@ -34,6 +34,7 @@ one of the predefined types and then refer to the type specific information.
 | | 65 | [Fan](Fan)
 | | 75 | [Power Measure](Power-Measure)
 | | 80 | [Free Monitor](Free-Monitor)
+| | 81 | [Free Monitor Accumulative](Free-Monitor)
 | | 95 | [Data History](Data-History)
 | | 99 | [HAA iAirZoning](HAA-iAirZoning)
 
