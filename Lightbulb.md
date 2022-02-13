@@ -39,6 +39,7 @@ The following configuration is available for lightbulbs:
 | [Max power](#Max-power) | "mp" | Limit the maximum LED usage
 | [Curve factor](#Curve-factor) | "cf" | 
 | [Dithering](#Dithering) | "di" | PWM dithering to avoid harmonics and noise
+| [Trailing Leading](#Trailing-Leading) | "ld" | Trailing or leading type for each channel
 | [Initial values](#Initial-values) | "it" | Brightness, hue and saturation values used at boot
 | [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
 | [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
@@ -258,10 +259,21 @@ If you wish to keep your whites as bright as possible but also subdue the white 
 
 # Dithering
 
+Deformation of PWM to avoid noises and armonic interferences.
+
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "di" | 0 | **(_default_)**
-| | 0 to 32768 | 
+| `"di"` | `0` | **(_default_)**
+| | `0` to `32768` | 
+
+# Trailing Leading
+
+By default, trailing mode is used. But some hardware may require to use leading, like TRIACs. This array will specify which channels must be leading:
+
+| Key | Value | Description |
+|:-----:|:----:|:------------|
+| `"ld"` | none | **(_default_)**
+|| `[ N, ... ]` | `N` must be `0` (Trailing) or `1` (Leading) for each channel
 
 # Initial values
 
