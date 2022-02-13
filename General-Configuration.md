@@ -22,6 +22,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
 | [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 305 | integer | Set a custom PWM frequency
+| [Zero Cross GPIO](#Zero-Cross-GPIO) | `"zc"` | none | array | Configure Zero-Cross GPIO
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [UART Receiver Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
@@ -197,6 +198,32 @@ be set from 1 to 2000. The default is 305 Hz.
 
 A custom PWM frequency is predominantly used when controlling lighting. Setting `"q"` 
 to lower values may result in lights blinking very fast.
+
+## Zero Cross GPIO
+
+Enables PWM to be used by Zero-Cross detection. [PWM Frequency](#Custom-PWM-Frequency) should be double of AC frequency, and even a bit more (Double + 10%). For example, for AC 50Hz, a right value of [PWM Frequency](#Custom-PWM-Frequency) could be `"q" : 110`.
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| `"zc"` | array | `[ GPIO, Interruption type, Internal pullup resistor ]`
+
+- GPIO: Number of GPIO where Zero-Cross pin is connected.
+
+- Interrupt type:
+Depending of how Zero-Cross hardware works, it is necessary to select correct interrupt. Normally, `HIGH to LOW` is the recommended value.
+
+| Type | Description |
+|:-----:|:------------|
+| `1` | LOW to HIGH
+| `2` | HIGH to LOW
+| `3` | Both
+
+- Internal pullup resistor:
+
+| Type | Description |
+|:-----:|:------------|
+| `0` | Disable
+| `1` | Enable
 
 ## I2C Bus
 
