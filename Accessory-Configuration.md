@@ -164,7 +164,7 @@ These options are explained in more detail below.
 | "g" | none | integer | GPIO connected to the binary input source
 
 This option is mandatory for each binary input definition and must contain the GPIO
-number the input is connected to.
+number the input is connected to. If you want to use ESP8266 ADC as binary input, declare it as GPIO 17.
 
 ## Internal Pull-Up Resistor
 
