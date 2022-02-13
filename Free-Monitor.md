@@ -49,6 +49,7 @@ This service can get data from different source types. This key indicates that t
 |       |  `16` | [Network request with text response and patterns filter](#15-16-and-17-Network-Requests)
 |       |  `17` | [Network request with binary response and patterns filter](#15-16-and-17-Network-Requests)
 |       |  `20` | [I2C](#20-I2C)
+|       |  `21` | [I2C with Trigger](#20-I2C)
 |       |  `23` | [UART Receiver with binary response](#23-24-and-25-uart-receiver)
 |       |  `24` | [UART Receiver with binary response and patterns filter](#23-24-and-25-uart-receiver)
 |       |  `25` | TO-DO [UART Receiver with text response and patterns filter](#23-24-and-25-uart-receiver)
