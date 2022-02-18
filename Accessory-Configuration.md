@@ -1306,7 +1306,7 @@ accessory object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| UART Number | "n" | 0 | integer |  The UART to use
+| UART Number | "n" | 0 | integer |  The UART to use and format of command
 | Command | "v" | none | string | The command code to transmit
 | Inter-command Delay | "d" | 0 | integer | Delay in milliseconds between each command
 
@@ -1314,17 +1314,19 @@ The `UART Number` defines the UART port to use.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "n" | 0 | UART0 **default**
-|     | 1 | UART1
+| "n" | 0  | UART0 and HEX format command **default**
+|     | 1  | UART1 and HEX format command
+| "n" | 10 | UART0 and TEXT format command **default**
+|     | 11 | UART1 and TEXT format command
 
 See [UART Configuration](General-Configuration#UART-Configuration) for details and settings.
 
-The `Command` string in HEX format, without spaces, defining the
+The `Command` string in HEX or TEXT format, defining the
 command to send to the attached service e.g. `"41424344"`
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "v" | string | Data to be transmitted as HEX code string
+| "v" | string | Data to be transmitted as HEX or TEX code string
 
 The `Inter-command Delay` is the time in milliseconds to delay
 before transmitting subsequent commands to the same UART when multiple commands
@@ -1344,7 +1346,7 @@ are contained in the same `"u"` array.
     "0": { "u":[{"n":0, "v": "48656c6c6f20576f726c64" }]},
     "1": { "u":[
       {"n":0, "d":100, "v": "537769746368204f6666" },
-      {"n":0, "v": "4e6f77" }
+      {"n":10, "v": "ACK" }
     ]}
   }]
 }
