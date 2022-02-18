@@ -1314,10 +1314,10 @@ The `UART Number` defines the UART port to use.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "n" | 0  | UART0 and HEX format command **default**
-|     | 1  | UART1 and HEX format command
-| "n" | 10 | UART0 and TEXT format command **default**
-|     | 11 | UART1 and TEXT format command
+| `"n"` | `0`  | UART0 and HEX format command **default**
+|     | `1`  | UART1 and HEX format command
+|     | `10` | UART0 and TEXT format command **default**
+|     | `11` | UART1 and TEXT format command
 
 See [UART Configuration](General-Configuration#UART-Configuration) for details and settings.
 
@@ -1326,7 +1326,7 @@ command to send to the attached service e.g. `"41424344"`
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "v" | string | Data to be transmitted as HEX or TEX code string
+| `"v"` | string | Data to be transmitted as HEX or TEX code string
 
 The `Inter-command Delay` is the time in milliseconds to delay
 before transmitting subsequent commands to the same UART when multiple commands
@@ -1334,7 +1334,7 @@ are contained in the same `"u"` array.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "d" | 0 - 65535 | Delay between each transmitted command
+| `"d"` | `0` - `65535` | Delay between each transmitted command
 
 ### UART Example
 
