@@ -78,7 +78,7 @@ about hardware...
 
 [Join Official Community Chat](https://discord.gg/v8hyxj2)
 
-[![Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.gg/v8hyxj2)
+[![Discord Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.gg/v8hyxj2)
 
 ## Issues
 
