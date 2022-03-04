@@ -15,9 +15,10 @@ The following configuration is available:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
+| [Actions](#Actions) | `"0"`, `"1"` etc. | The actions performed by the service
+| [Extra Data](#Extra-Data) | `"dt"` | Array to enable extra characteristics with more info
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent from another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Data History Characteristics](#Data-History-Characteristics) ||
 
 Example:
@@ -39,6 +40,10 @@ Example:
 | "3" | Fair |
 | "4" | Inferior |
 | "5" | Poor |
+
+# Extra Data
+
+TO-DO
 
 # Service Notifications
 
