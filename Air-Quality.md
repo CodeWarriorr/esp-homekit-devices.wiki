@@ -2,7 +2,7 @@ Air Quality HomeKit Service.
 
 | Type | Service Type |
 |:----:|:------------|
-| 15 | Air Quality
+| `15` | Air Quality Sensor
 
 Air Quality was introduced in firmware version `10.0 Kestrel`
 <!-- FIXME: Remove this line after July 2022 -->
@@ -34,12 +34,12 @@ Example:
 
 | Key | Action | Description |
 |:----:|:-------|:------------|
-| "0" | Unknown Status | The default action after boot
-| "1" | Excellent |
-| "2" | Good |
-| "3" | Fair |
-| "4" | Inferior |
-| "5" | Poor |
+| `"0"` | Unknown Status | The default action after boot
+| `"1"` | Excellent |
+| `"2"` | Good |
+| `"3"` | Fair |
+| `"4"` | Inferior |
+| `"5"` | Poor |
 
 # Extra Data
 
@@ -66,15 +66,15 @@ Elements order in the declaration is important because [Service Notifications](#
 
 The list of Service Notifications `"m"` values supported are:
 
-| Key | Value | Notification |
-| :--:|:-----:|:------------|
-| "v" | `0` | **Unknown Status (_default_)**
-| | `1` | Excellent
-| | `2` | Good
-| | `3` | Fair
-| | `4` | Inferior
-| | `5` | Poor
-| | `N * 10000 + value` | Where `N` is [Extra Data](#Extra-Data) and value is the value to set
+| Value | Notification |
+|:-----:|:------------|
+| `0` | **Unknown Status (_default_)**
+| `1` | Excellent
+| `2` | Good
+| `3` | Fair
+| `4` | Inferior
+| `5` | Poor
+| `N * 10000 + value` | Where `N` is [Extra Data](#Extra-Data) and `value` is the value to set
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -85,8 +85,8 @@ The Initial Lock State about Service.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | Service locked
-| | 1 | Service unlocked
+| `"ks"` | `0` | Service locked
+| | `1` | Service unlocked
 
 # Data History Characteristics
 
