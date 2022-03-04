@@ -43,7 +43,22 @@ Example:
 
 # Extra Data
 
-TO-DO
+Some extra characteristics can be added to this service:
+
+| Key | Description |
+|:----:|:------------|
+| `1` | Ozone Density
+| `2` | Nitrogen Dioxide Density
+| `3` | Sulphur Dioxide Density
+| `4` | PM25 Density
+| `5` | PM10 Density
+| `6` | VOC Density
+
+It is possible to add some or all of them using `"dt"` array.
+
+To populate this information, [Service Notifications](#Service-Notifications) or [Free Monitors](https://github.com/RavenSystem/esp-homekit-devices/wiki/Free-Monitor) must be used.
+
+Elements order in the declaration is important because [Service Notifications](#Service-Notifications) and [Data History Characteristics](#Data-History-Characteristics) will use place number instead characteristic keys. For example, `"dt" : [ 2, 4 ]` will add Nitrogen Dioxide Density and PM25 Density, but these characteristics will be `1` and `2` when use them in [Service Notifications](#Service-Notifications) and [Data History Characteristics](#Data-History-Characteristics).
 
 # Service Notifications
 
@@ -51,7 +66,7 @@ The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
-| "v" | 0 | ** Unknown Status (_default_)**
+| "v" | 0 | **Unknown Status (_default_)**
 | | 1 | Excellent
 | | 2 | Good
 | | 3 | Fair
