@@ -68,12 +68,13 @@ The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
-| "v" | 0 | **Unknown Status (_default_)**
-| | 1 | Excellent
-| | 2 | Good
-| | 3 | Fair
-| | 4 | Inferior
-| | 5 | Poor
+| "v" | `0` | **Unknown Status (_default_)**
+| | `1` | Excellent
+| | `2` | Good
+| | `3` | Fair
+| | `4` | Inferior
+| | `5` | Poor
+| | `N * 10000 + value` | Where `N` is [Extra Data](#Extra-Data) and value is the value to set
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -91,4 +92,5 @@ The Initial Lock State about Service.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | * Current State
+| `0` | * Current State
+| `1` to `6` | * [Extra Data](#Extra-Data) 
