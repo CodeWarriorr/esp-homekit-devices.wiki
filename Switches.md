@@ -13,7 +13,7 @@ The following configuration is available for switches:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to off state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
