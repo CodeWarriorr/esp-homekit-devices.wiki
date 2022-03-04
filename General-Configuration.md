@@ -23,6 +23,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
 | [PWM Frequency](#Custom-PWM-Frequency) | "q" | 305 | integer | Set a custom PWM frequency
 | [Zero Cross GPIO](#Zero-Cross-GPIO) | `"zc"` | none | array | Configure Zero-Cross GPIO
+| [HAA Setup Service](#HAA-Setup-Service) | `"s"` | 1 | integer | Set accessory number where HAA Setup Service will be
 | [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
 | [UART Receiver Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
@@ -224,6 +225,14 @@ Depending of how Zero-Cross hardware works, it is necessary to select correct in
 |:-----:|:------------|
 | `0` | Disable
 | `1` | Enable
+
+## HAA Setup Service
+
+Determines accessory number where HAA Setup Service will be placed. This service is only compatible with [HAA Home Manager](https://github.com/RavenSystem/esp-homekit-devices/wiki/HAA-Home-Manager) App, to update, enable setup mode, reboot...
+
+By default, service is placed at first accessory. But in some cases it is useful to put it in other accessory, for example, when first accessory has a TV Service, that is not showed in HomeKit third-party Apps.
+
+A value of `0` will disable HAA Setup Service. Useful to save DRAM when [HAA Home Manager](https://github.com/RavenSystem/esp-homekit-devices/wiki/HAA-Home-Manager) App is not used.
 
 ## I2C Bus
 
