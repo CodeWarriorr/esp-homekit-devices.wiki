@@ -47,6 +47,7 @@ The following configuration is available:
 | "9"  | Device ON, Dehumidifying Force OFF | Turn on but dehumidifier is in force idle-mode
 | "10" | Device ON, Humidifying Soft ON | Humidifier is active and humidifying in soft mode
 | "11" | Device ON, Dehumidifying Soft ON | Humidifier is active and dehumidifying in soft mode
+| "14" | Device ON | Humidifier is active
 
 Multiple actions are supported by a humidifier. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
