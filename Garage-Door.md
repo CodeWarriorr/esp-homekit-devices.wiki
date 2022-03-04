@@ -21,6 +21,7 @@ The following configuration is available for garage doors:
 |---------|:-----:|-------------|
 | [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
+| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to close state
 | [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
@@ -168,6 +169,7 @@ The list of notifications `"m"` supported by a garage door are as follows:
 | 11 | Set Door state to closed
 | 12 | Set Door state to opening
 | 13 | Set Door state to closing
+| -1 | Reset inching time
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
