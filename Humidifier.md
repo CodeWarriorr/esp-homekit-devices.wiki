@@ -35,7 +35,7 @@ The following configuration is available:
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0"  | All OFF | Turns off all components of the thermostat
+| "0"  | All OFF | Turns off all components of the humidifier
 | "1"  | Device ON, Humidifying OFF | Turn on but humidifier is in idle-mode
 | "2"  | Device ON, Dehumidifying OFF | Turn on but dehumidifier is in idle-mode
 | "3"  | Device ON, Humidifying ON | Humidifier is active and humidifying
@@ -47,7 +47,7 @@ The following configuration is available:
 | "9"  | Device ON, Dehumidifying Force OFF | Turn on but dehumidifier is in force idle-mode
 | "10" | Device ON, Humidifying Soft ON | Humidifier is active and humidifying in soft mode
 | "11" | Device ON, Dehumidifying Soft ON | Humidifier is active and dehumidifying in soft mode
-| "14" | Device ON | Humidifier is active
+| "14" | Device ON | Humidifier is active. It execs only when prior state was All OFF
 
 Multiple actions are supported by a humidifier. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
