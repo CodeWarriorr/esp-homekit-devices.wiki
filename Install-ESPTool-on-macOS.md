@@ -1,7 +1,7 @@
 Open a Terminal, and launch following commands:
 
 ```shell
-python 3 -m pip3 install esptool
+python3 -m pip install esptool
 ```
 
 In order to launch `esptool.py`, you must add it to `PATH`, or exec directly with this:
