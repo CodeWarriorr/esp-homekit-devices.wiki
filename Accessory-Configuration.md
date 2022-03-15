@@ -1093,7 +1093,10 @@ The content `"c"` is a string and can be any valid content.
 When using `Wake on LAN` method `12` the `Content` must be a valid MAC address in HEX format e.g.
 `{ "c":"0a1b2c3d4e5f" }`.
 
-Complete WOL example action: "h":[{"m":12,"h":"255.255.255.255","p":9,"c":"a1b2c3d4e5f6"}]
+Complete WOL example action:
+```json
+"h":[{"m":12,"h":"255.255.255.255","p":9,"c":"a1b2c3d4e5f6"}]
+```
 
 **NOTE:** Any content returned by a Network Send Request is ignored by the device.
 
