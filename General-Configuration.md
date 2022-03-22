@@ -7,7 +7,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Initial delay](#Initial-delay) | "cd" | 0 | float | Set delay in seconds before first accessory creation
 | [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
 | [Binary Input Filter](#Binary-Input-Filter) | "f" | 20 | integer | Binary input debounce filter
-| [HomeKit Clients](#HomeKit-Clients) | "h" | 20 | integer | Maximum number of simultaneous HomeKit Clients
+| [HomeKit Clients](#HomeKit-Clients) | "h" | 8 | integer | Maximum number of simultaneous HomeKit Clients
 | [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
 | [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
@@ -28,7 +28,7 @@ This section is optional, and default values will be used if you don't use it.
 | [UART Receiver Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
-| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 4500 | integer | mDNS Time To Live value
+| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 3492 | integer | mDNS Time To Live value
 | [Unsecure Rest API](#Enable-Unsecure-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable HomeKit unencrypted Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
@@ -425,9 +425,9 @@ is not present then no delay will be executed.
 
 | Key | Value | Description |
 |:---:|:-----:|:---|
-| "h" | 20 | **Maximum number of simultaneous Homekit Clients (_default_)**
+| "h" | 8 | **Maximum number of simultaneous Homekit Clients (_default_)**
 |     | 0 | Disable HomeKit Server
-|     | 3 - 20 | 
+|     | 2 - 8 | 
 
 The `"h"` option allows you to change maximum number of simultaneous HomeKit clients that
 can connect to device, or completely disable the HomeKit server component.
