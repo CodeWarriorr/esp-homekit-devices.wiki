@@ -479,10 +479,10 @@ This option was implemented in firmware version `2.2.0`
 
 | Key | Default | Type | Description |
 |:---:|:-------:|:----:| ----------- |
-| "ttl" | 4500 | integer | HomeKit mDNS Time To Live (TTL) value
+| "ttl" | 3492 | integer | HomeKit mDNS Time To Live (TTL) value
 
 Configurable option to set the TTL value of the mDNS entry held for the device.
-Setting this to a very low value such as `"ttl":30` could be used as a workaround
+Setting this to a very low value such as `"ttl":32` could be used as a workaround
 for networks without a good mDNS support.
 
 ## Serial Number Prefix
