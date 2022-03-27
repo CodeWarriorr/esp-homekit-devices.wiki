@@ -1,4 +1,4 @@
-## Build Instructions
+DEPRECATED
 
 1. After cloning repo, initialize and sync all submodules (recursively):
 
