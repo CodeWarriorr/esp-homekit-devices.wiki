@@ -100,7 +100,7 @@ The list of Service Notifications `"m"` values supported by a water valve are:
 | "v" | 0 | **Valve OFF (_default_)**
 | | 1 | Valve ON
 | | -1 | Reset timer
-| | -N < -1 | Set time to `N - 1`. If timer is working and new value is lower than current countdown, it will be reset.
+| | -N < -1 | Set time to `N - 2`. If timer is working and new value is lower than current countdown, it will be reset.
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
