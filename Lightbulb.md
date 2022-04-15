@@ -307,11 +307,11 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "st" | 1024 | **Step the colour transition value by 1024 (_default_)**
+| "st" | 2048 | **Step the colour transition value by 2048 (_default_)**
 | | 1 to 65535 | Step value to apply to colour transitions
 
 The `"st"` option defines the colour step value. This is the increment that will
-be applied to a colour value each time a step is requested.
+be applied to a colour value each time a step is requested, each 20ms.
 
 # Automatic Dimmer Step Delay
 
