@@ -196,7 +196,7 @@ Definitions are:
 - 3: Cool white
 - 4: Warm white
 
-By default, `"cm" : [ 0, 1, 2, 3, 4 ]` is used, meaning that LED order is GRB (default for WS2812B 800MHz).
+By default, `"cm" : [ 1, 0, 2, 3, 4 ]` is used, meaning that LED order is GRB (default for WS2812B 800MHz).
 
 Declare each color in right order.
 
