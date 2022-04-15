@@ -435,5 +435,5 @@ of the available values.
 |:------:|:-----|
 | 0 | On / Off
 | 1 | Brightness
-| 2 | Hue or Color temperate
+| 2 | Hue or Color temperature
 | 3 | Saturation
