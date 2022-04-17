@@ -215,7 +215,7 @@ All values must be in numeric decimal format:
 ```
 
 - `bus`: HAA I2C bus. Can be `0` or `1`. See [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus) in [General Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration).
-- `device address`: I2C address used by device, from `0` to `255`. Most of I2C devices have options to customize it.
+- `device address`: I2C address used by device, from `0` to `127`. Many I2C devices have options to customize it.
 - `registers`: These are the register addresses used to read the target value. Each register is an address from `0` to `255`.
 
 # I2C Initial Commands
