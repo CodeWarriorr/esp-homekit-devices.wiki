@@ -244,8 +244,8 @@ It is needed when I2C Trigger Command is used.
 ```
 
 - `delay`: Seconds to wait after send trigger command and before read new value.
-- `length`: Number of registers to write.
-- `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`.
+- `length`: Number of registers to write. If none register is used, set it to `0`.
+- `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`. They are optional.
 - `values`: Values to be written. Each must be a decimal number from `0` to `255`.
 
 # I2C Value Offset
