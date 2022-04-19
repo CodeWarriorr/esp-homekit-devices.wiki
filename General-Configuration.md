@@ -481,8 +481,8 @@ This option was implemented in firmware version `2.2.0`
 
 | Key | Format | Type | Description |
 |:---:|:-------:|:----:| ----------- |
-| `"ttl"` | `[ TTL, period ]` | array | HomeKit mDNS/Bonjour Time To Live (TTL) value, in seconds.
-|         | `32 - 65535` | Min - Max for TTL and period
+| `"ttl"` | `[ TTL, period ]` | array | HomeKit mDNS/Bonjour Time To Live and period
+|         | `32 - 65535` | Min - Max values for TTL and period, in seconds
 
 Default: `"ttl" : [ 4500 ]`
 
