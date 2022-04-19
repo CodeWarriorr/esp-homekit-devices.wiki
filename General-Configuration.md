@@ -480,14 +480,14 @@ This option was implemented in firmware version `2.2.0`
 | Key | Format | Type | Description |
 |:---:|:-------:|:----:| ----------- |
 | `"ttl"` | `[ TTL, period ]` | array | HomeKit mDNS/Bonjour Time To Live (TTL) value, in seconds.
-|         | `32 - 65535` | Min - Max
+|         | `32 - 65535` | Min - Max for TTL and period
 
 Default: `"ttl" : [ 4500 ]`
 
 If period is not given, it will be same value as TTL.
 
 Configurable option to set the TTL value of the mDNS entry held for the device.
-Setting period to a very low value such as `"ttl":120` could be used as a workaround
+Setting period to a very low value such as `"ttl" : [ 4500, 300 ]` could be used as a workaround
 for networks without a good mDNS support.
 
 ## Serial Number Prefix
