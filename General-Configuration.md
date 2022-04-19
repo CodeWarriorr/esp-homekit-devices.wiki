@@ -474,6 +474,8 @@ here: <https://developer.apple.com/homekit/specification/>
 
 ## HomeKit mDNS TTL
 
+Configurable option to set the TTL value of the mDNS entry held for the device.
+
 This option was implemented in firmware version `2.2.0`
 <!-- FIXME: Remove this line after September 2020 -->
 
@@ -486,7 +488,6 @@ Default: `"ttl" : [ 4500 ]`
 
 If period is not given, it will be same value as TTL.
 
-Configurable option to set the TTL value of the mDNS entry held for the device.
 Setting period to a very low value such as `"ttl" : [ 4500, 300 ]` could be used as a workaround
 for networks without a good mDNS support.
 
