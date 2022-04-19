@@ -28,7 +28,7 @@ This section is optional, and default values will be used if you don't use it.
 | [UART Receiver Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
 | [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
-| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | 4365 | integer | mDNS Time To Live value
+| [mDNS TTL](#HomeKit-mDNS-TTL) | "ttl" | [4500] | array | mDNS/Bonjour Time To Live configuration
 | [Unsecure Rest API](#Enable-Unsecure-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable HomeKit unencrypted Rest API
 | [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
@@ -477,12 +477,17 @@ here: <https://developer.apple.com/homekit/specification/>
 This option was implemented in firmware version `2.2.0`
 <!-- FIXME: Remove this line after September 2020 -->
 
-| Key | Default | Type | Description |
+| Key | Format | Type | Description |
 |:---:|:-------:|:----:| ----------- |
-| "ttl" | 4365 | integer | HomeKit mDNS Time To Live (TTL) value
+| `"ttl"` | `[ TTL, period ]` | array | HomeKit mDNS/Bonjour Time To Live (TTL) value, in seconds.
+|         | `32 - 65535` | Min - Max
+
+Default: `"ttl" : [ 4500 ]`
+
+If period is not given, it will be same value as TTL.
 
 Configurable option to set the TTL value of the mDNS entry held for the device.
-Setting this to a very low value such as `"ttl":32` could be used as a workaround
+Setting period to a very low value such as `"ttl":120` could be used as a workaround
 for networks without a good mDNS support.
 
 ## Serial Number Prefix
