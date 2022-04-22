@@ -713,7 +713,7 @@ Available Action Types are:
 <!-- markdownlint-disable MD013 -->
 | Action Type | Key | Description |
 |:----|:-----------:|:------------|
-| [Service Action](#Service-Actions) | `"n"` | Actions specific to a service type
+| [Service Action](#Service-Actions) | `"[n]"` | Actions specific to a service type
 | [Copy Action](#Copy-Actions) | `"a"` |  Shorthand format for copying an action
 | [Binary Output Action](#Binary-Outputs) | `"r"` | Change state of a GPIO
 | [Service Notification Action](#Service-Notifications) | `"m"` | Send notification to a service within same device
@@ -819,7 +819,7 @@ action `"s"` to enter the device setup mode (`"a": 1`).
 
 ## Service Actions
 
-Every service type has a defined set of service actions `"n"`.
+Every service type has a defined set of service actions `"[n]"`.
 A service action is represented by an integer e.g. `"0"`, `"1"` etc.
 
 A service action is specific to the service e.g. turn the switch or outlet
