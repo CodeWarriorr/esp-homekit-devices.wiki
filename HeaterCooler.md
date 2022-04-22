@@ -32,7 +32,7 @@ The following configuration is available:
 | [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of HeaterCooler to exec Soft On Actions
 | [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process HeaterCooler logic
 | [HAA iAirZoning Index](#HAA-iAirZoning-Index) | "ia" | Number of HAA iAirZoning Service that manages this HeaterCooler
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -373,7 +373,7 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
 
-# Historical Data Characteristics
+# Data History Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
