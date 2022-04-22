@@ -3,7 +3,7 @@ numeric value from any characteristic of any service, even from hidden services.
 
 | Type | Service Type |
 |:----:|:-------------|
-|  95  | Data History
+| `95` | Data History
 
 [HAA Home Manager App](HAA-Home-Manager) is needed to read data history. Other third-party HomeKit clients will not work. It will save all data in your device only opening it. There is not needed to enter into each data history service.
 
@@ -16,11 +16,11 @@ The following configuration is available:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Configuration Data](#Configuration-Data) | "h" | Information to configure the service
-| [Polling Time](#Polling-Time) | "j" | How often the characteristic value is read
-| [Read on Clock Ready](#Read-on-Clock-Ready) | "x" | Read value when HAA clock is ready
-| [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
+| [Configuration Data](#Configuration-Data) | `"h"` | Information to configure the service
+| [Polling Time](#Polling-Time) | `"j"` | How often the characteristic value is read
+| [Read on Clock Ready](#Read-on-Clock-Ready) | `"x"` | Read value when HAA clock is ready
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent from another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -47,7 +47,7 @@ This array is used to define configuration of service.
 <!-- markdownlint-disable MD013 -->
 | Key | Value |
 |:------:|:------|
-| "h" | [ Service, Characteristic, Blocks ]
+| `"h"` | `[ Service, Characteristic, Blocks ]`
 <!-- markdownlint-enable MD013 -->
 
 - Service: Index number of the service that has the characteristic to register. It is the same used by Service Notification action.
@@ -66,8 +66,8 @@ Characteristic value will be saved each defined polling time seconds.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "j" | 0 | **Polled is disabled (_default_)**
-| | 0.1 to 65535 | Float specifying the number of seconds between polls
+| `"j"` | `0` | **Polled is disabled (_default_)**
+| | `0.1` to `65535` | Float specifying the number of seconds between polls
 
 # Read on Clock Ready
 
@@ -75,8 +75,8 @@ Take a read when HAA clock is ready with NTP server.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "x" | 0 | **Disabled (_default_)**
-| | 1 | Enable
+| `"x"` | `0` | **Disabled (_default_)**
+| | `1` | Enable
 
 # Service Notifications
 
@@ -84,7 +84,7 @@ The list of Service Notifications `"m"` values supported are:
 
 | Key | Value | Notification |
 | :--:|:-----:|:------------|
-| "v" | 0 | **Save current characteristic value (_default_)**
+| `"v"` | `0` | **Save current characteristic value (_default_)**
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -95,5 +95,5 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | Locked
-| | 1 | Unlocked (_default_)**
+| `"ks"` | `0` | Locked
+| | `1` | Unlocked (_default_)**
