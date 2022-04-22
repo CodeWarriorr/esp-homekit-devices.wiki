@@ -333,8 +333,8 @@ There is no mDNS support.**
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "r" | 0 | Target host does not respond to ICMP ping
-| | 1 | **Target host responds to the ICMP ping (_default_)**
+| `"r"` | `0` | Target host does not respond to ICMP ping
+| | `1` | **Target host responds to the ICMP ping (_default_)**
 
 This option defines the expected response in order to trigger the defined action.
 
@@ -342,8 +342,8 @@ This option defines the expected response in order to trigger the defined action
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "d" | 0 | **Disable the ping action when WiFi connectivity is lost (_default_)**
-| | 1 | Enable the ping action even when WiFi connectivity is lost
+| `"d"` | `0` | **Disable the ping action when WiFi connectivity is lost (_default_)**
+| | `1` | Enable the ping action even when WiFi connectivity is lost
 
 This option defines if the ping action should occur if there is no WiFi
 connectivity. By default the ping action is disabled and no action will take
@@ -419,14 +419,14 @@ the HomeKit application.
 
 The Inching Time is an accessory option that defines a time period for a
 service to return to the previous state e.g. If the inching time is set to
-10 seconds a switch would turn off 10 seconds after turning on.
+`10` seconds a switch would turn off 10 seconds after turning on.
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "i" | 0 | float | Time period before returning service to previous state
+| `"i"` | `0` | float | Time period before returning service to previous state
 
-Inching time is started when action "1" of the service is triggered.
-After the inching time has elapsed action "0" will be triggered.
+Inching time is started when action `"1"` of the service is triggered.
+After the inching time has elapsed action `"0"` will be triggered.
 **NOTE: the lock mechanism is the opposite of this.**
 
 Inching time is a float, so fractions of seconds can be specified e.g. `"i":3.5`
@@ -442,11 +442,11 @@ Initial state is defined by the `"s"` key contained within the accessory object.
 
 | Key | State | Description |
 |:----:|:-----:|:------------|
-| "s" | 0 | **OFF (_default_)**
-| | 1 | ON
-| | 4 | Defined by fixed state inputs
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
+| `"s"` | `0` | **OFF (_default_)**
+| | `1` | ON
+| | `4` | Defined by fixed state inputs
+| | `5` | Last state before restart
+| | `6` | Opposite to last state before restart
 
 The initial state that a service enters on boot can be set using the `"s"` option.
 
@@ -461,8 +461,8 @@ service object.
 
 | Key | State | Description |
 |:----:|:-----:|:------------|
-| "xa" | 0 | Disabled
-| | 1 | **Enabled (_default_)**
+| `"xa"` | `0` | Disabled
+| | `1` | **Enabled (_default_)**
 
 By default actions are enabled on boot, but some circumstances require no
 actions to be performed during the boot of an accessory. When this is the case
@@ -480,7 +480,7 @@ service object.
 
 | Key | Default | Type | Description |
 |:----:|:------:|:-----|-------------|
-| "cd" | disabled| float | Time in seconds to delay after creation
+| `"cd"` | disabled | float | Time in seconds to delay after creation
 
 By default a service is created within HAA and then the next service is
 immediately created.
@@ -508,9 +508,9 @@ Wildcard actions were introduced in firmware version `1.7.0`
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| Target Value | "v" | none | float | Minimum target value to trigger action
-| Repeat | "r" | 0 | integer | Repeat each time value is assessed.
-| Action | "0" | none | array | Array of actions to perform
+| Target Value | `"v"` | none | float | Minimum target value to trigger action
+| Repeat | `"r"` | `0` | integer | Repeat each time value is assessed.
+| Action | `"0"` | none | array | Array of actions to perform
 
 Wildcard actions are used to trigger state changes when a minimum value
 criteria has been met e.g. when a window cover is opened 68%, when the
@@ -546,7 +546,7 @@ Any, or multiple service actions can be contained within the array.
 <!-- markdownlint-enable MD001 -->
 In this temperature sensor example wildcard actions have been defined to
 perform actions when the temperature sensor reaches a temperature of 35ºC or
-20ºC. Switching GPIO 12 on or off.
+20ºC. Switching GPIO `12` on or off.
 
 Each time the temperature sensor returns a reading above 35ºC the action will
 be repeated.
@@ -713,14 +713,14 @@ Available Action Types are:
 <!-- markdownlint-disable MD013 -->
 | Action Type | Key | Description |
 |:----|:-----------:|:------------|
-| [Service Action](#Service-Actions) | "[n]" | Actions specific to a service type
-| [Copy Action](#Copy-Actions) | "a" |  Shorthand format for copying an action
-| [Binary Output Action](#Binary-Outputs) | "r" | Change state of a GPIO
-| [Service Notification Action](#Service-Notifications) | "m" | Send notification to a service within same device
-| [System Action](#System-Actions) | "s" | Perform a system action
-| [Network Request Action](#Send-Network-Request-Actions) | "h" | Send Network Request
-| [IR Action](#Send-IR-Code-Actions) | "i" | Send IR codes
-| [UART Actions](#UART-Actions) | "u" | Send commands via serial port
+| [Service Action](#Service-Actions) | `"n"` | Actions specific to a service type
+| [Copy Action](#Copy-Actions) | `"a"` |  Shorthand format for copying an action
+| [Binary Output Action](#Binary-Outputs) | `"r"` | Change state of a GPIO
+| [Service Notification Action](#Service-Notifications) | `"m"` | Send notification to a service within same device
+| [System Action](#System-Actions) | `"s"` | Perform a system action
+| [Network Request Action](#Send-Network-Request-Actions) | `"h"` | Send Network Request
+| [IR Action](#Send-IR-Code-Actions) | `"i"` | Send IR codes
+| [UART Actions](#UART-Actions) | `"u"` | Send commands via serial port
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
@@ -819,7 +819,7 @@ action `"s"` to enter the device setup mode (`"a": 1`).
 
 ## Service Actions
 
-Every service type has a defined set of service actions `"[n]"`.
+Every service type has a defined set of service actions `"n"`.
 A service action is represented by an integer e.g. `"0"`, `"1"` etc.
 
 A service action is specific to the service e.g. turn the switch or outlet
@@ -856,10 +856,10 @@ The binary output array is defined by the `"r"` key within a service object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| [Output GPIO](#output-gpio) | "g" | none | integer | GPIO changed on result of an action
-| [Inching](#Inching) | "i" | none | float | Time period before returning pin to previous state
-| [Value](#Value ) | "v" | 0 | integer | Binary level to apply to the output GPIO
-| Initial value | "n" | 0 | integer | Initial value when is declared for first time
+| [Output GPIO](#output-gpio) | `"g"` | none | integer | GPIO changed on result of an action
+| [Inching](#Inching) | `"i"` | none | float | Time period before returning pin to previous state
+| [Value](#Value ) | `"v"` | `0` | integer | Binary level to apply to the output GPIO
+| Initial value | `"n"` | `0` | integer | Initial value when is declared for first time
 
 The binary output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
@@ -876,18 +876,18 @@ These outputs have a number of different configuration options defined below.
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "g" | integer | GPIO used as the binary output
+| `"g"` | integer | GPIO used as the binary output
 
 This option is mandatory for each action defined. The `"g"` specifies a GPIO
 to use as the binary output for the action performed e.g. `"g": 12` specifies
-GPIO 12 to be used as the binary output.
+GPIO `12` to be used as the binary output.
 
 ### Value
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "v" | 0 | **Drive output low (_default_)**
-| | 1 | Drive output high
+| `"v"` | `0` | **Drive output low (_default_)**
+| | `1` | Drive output high
 
 This option specifies the level to drive the GPIO output pin. Driving the pin low
 normally results in an "_off_" state and a high normally results in an "_on_"
@@ -900,7 +900,7 @@ Default value is LOW.
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "i" | 0.02 to very large | The time in seconds to wait
+| `"i"` | `0.02` to very large | The time in seconds to wait
 
 This option can be used to trigger an automatic return of the output to its
 previous state after a preset period of time has elapsed.
@@ -918,9 +918,9 @@ service object.
 <!-- markdownlint-disable MD013 -->
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| [ A, V ] | | | array | Each service notification is an array of 1 or 2 elements.
-| [Service](#Target-Service-number) | A | none | integer | Service index
-| [Value](#Target-Service-Value ) | V | 0 | integer | Value of notification to send to service
+| `[ A, V ]` | | | array | Each service notification is an array of 1 or 2 elements.
+| [Service](#Target-Service-number) | `A` | none | integer | Service index
+| [Value](#Target-Service-Value ) | `V` | `0` | integer | Value of notification to send to service
 <!-- markdownlint-enable MD013 -->
 
 Service notifications are notifications sent to another service within the
@@ -969,12 +969,12 @@ state of a service:
 
 | Value | Definition |
 |-------|-----------|
-| -10000 | Disable service |
-| -10001 | **Enable service (_default_)** |
-| -10002 | Toggle service state |
-| -20000 | Disable physical controls |
-| -20001 | **Enable physical controls (_default_)** |
-| -20002 | Toggle physical controls state |
+| `-10000` | Disable service |
+| `-10001` | **Enable service (_default_)** |
+| `-10002` | Toggle service state |
+| `-20000` | Disable physical controls |
+| `-20001` | **Enable physical controls (_default_)** |
+| `-20002` | Toggle physical controls state |
 
 These internal values replace a feature present in pre `2.5.0` releases called
 **Kill Switches**. Each service can be disabled by setting its internal state
@@ -1019,11 +1019,11 @@ System actions are defined by the `"s"` key array within a service object.
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "a" | 0 | Reboot the device
-| | 1 | Enter device setup mode
-| | 2 | Search for OTA firmware update (only if firmware installed via OTA method)
-| | 3 | Disconnect and reconnect to Wifi
-| | 4 | Reconnect to Wifi resetting network interface
+| `"a"` | `0` | Reboot the device
+| | `1` | Enter device setup mode
+| | `2` | Search for OTA firmware update (only if firmware installed via OTA method)
+| | `3` | Disconnect and reconnect to Wifi
+| | `4` | Reconnect to Wifi resetting network interface
 
 See [Actions Example 4](#Actions-Example-4) for an example.
 
@@ -1039,13 +1039,13 @@ service object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -------
-| Host | "h" | none | string | Target host
-| Port | "p" | 80 | integer | Port
-| Method | "m" | 0 | integer | Network method (HTTP, TCP, UDP...)
-| Headers | "e" | Content-type: text/html\\r\\n | string | Headers of HTTP request
-| URL | "u" | "/" | string | URL of HTTP request
-| Content | "c" | none | string | Content to send
-| Wait for response | "w" | 0 | integer | Wait for a response when a TCP/HTTP request is sent
+| Host | `"h"` | none | string | Target host
+| Port | `"p"` | `80` | integer | Port
+| Method | `"m"` | `0` | integer | Network method (HTTP, TCP, UDP...)
+| Headers | `"e"` | Content-type: text/html\\r\\n | string | Headers of HTTP request
+| URL | `"u"` | `"/"` | string | URL of HTTP request
+| Content | `"c"` | none | string | Content to send
+| Wait for response | `"w"` | `0` | integer | Wait for a response when a TCP/HTTP request is sent
 
 Send Network request actions can be used to initiate a TCP or UDP request to a
 specified target host and URL when an action occurs.
