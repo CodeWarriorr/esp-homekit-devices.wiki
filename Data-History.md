@@ -96,4 +96,4 @@ The Initial Lock State about Service and Physical controls.
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
 | `"ks"` | `0` | Locked
-| | `1` | Unlocked (_default_)**
+| | `1` | **Unlocked (_default_)**
