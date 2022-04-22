@@ -1042,7 +1042,7 @@ service object.
 | Host | `"h"` | none | string | Target host
 | Port | `"p"` | `80` | integer | Port
 | Method | `"m"` | `0` | integer | Network method (HTTP, TCP, UDP...)
-| Headers | `"e"` | Content-type: text/html\\r\\n | string | Headers of HTTP request
+| Headers | `"e"` | `"Content-type: text/html\r\n"` | string | Headers of HTTP request
 | URL | `"u"` | `"/"` | string | URL of HTTP request
 | Content | `"c"` | none | string | Content to send
 | Wait for response | `"w"` | `0` | integer | Wait for a response when a TCP/HTTP request is sent
@@ -1065,14 +1065,14 @@ The Method `"m"` is the communication method to use and can be one of:
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "m" | 0 | HTTP GET
-| |  1 | HTTP PUT
-| |  2 | HTTP POST
-| |  3 | TCP RAW
-| |  4 | TCP RAW (HEX format)
-| | 12 | Wake on LAN
-| | 13 | UDP RAW
-| | 14 | UDP RAW (HEX format)
+| `"m"` | `0` | HTTP GET
+| |  `1` | HTTP PUT
+| |  `2` | HTTP POST
+| |  `3` | TCP RAW
+| |  `4` | TCP RAW (HEX format)
+| | `12` | Wake on LAN
+| | `13` | UDP RAW
+| | `14` | UDP RAW (HEX format)
 
 When using the `HTTP` methods; 0, 1 or 2. The HTTP request is made up using the
 specified options to create a request and then sending it via the specified
@@ -1124,9 +1124,9 @@ on its type:
 
 | Type | Content string substitution |
 |------|-----------------------------|
-| bool | 0 and 1 will be used for false and true values |
-| integer | An integer number, without decimals e.g. 87 or -143 |
-| float | A number with 3 decimals e.g. 24.520 |
+| bool | `0` and `1` will be used for false and true values |
+| integer | An integer number, without decimals e.g. `87` or `-143` |
+| float | A number with 3 decimals e.g. `24.520` |
 
 <!-- markdownlint-disable MD001 -->
 ### Send HTTP/TCP Request Example 1
@@ -1237,12 +1237,12 @@ accessory object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| Frequency | "x" | 38 | integer | Frequency of IR marks, in KHz
-| Protocol | "p" | none | string | IR Protocol to use for the action
-| Repeats | "r" | 1 | integer | The number of times the IR command code will be repeated
-| Inter-Repeat-Delay | "d" | 100 | integer | Custom delay between repeats in milliseconds
-| Command | "c" | none | string | The IR command code to transmit
-| Raw Code | "w" | none | string | The raw IR code in HAA format to transmit
+| Frequency | `"x"` | `38` | integer | Frequency of IR marks, in KHz
+| Protocol | `"p"` | none | string | IR Protocol to use for the action
+| Repeats | `"r"` | `1` | integer | The number of times the IR command code will be repeated
+| Inter-Repeat-Delay | `"d"` | `100` | integer | Custom delay between repeats in milliseconds
+| Command | `"c"` | none | string | The IR command code to transmit
+| Raw Code | `"w"` | none | string | The raw IR code in HAA format to transmit
 
 The Frequency `"x"` used in an action to override the global setting defined in the
 [General Configuration](General-Configuration#Infra-red-Configuration)
@@ -1309,9 +1309,9 @@ accessory object.
 
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| UART Number | "n" | 0 | integer |  The UART to use and format of command
-| Command | "v" | none | string | The command code to transmit
-| Inter-command Delay | "d" | 0 | integer | Delay in milliseconds between each command
+| UART Number | `"n"` | `0` | integer |  The UART to use and format of command
+| Command | `"v"` | none | string | The command code to transmit
+| Inter-command Delay | `"d"` | `0` | integer | Delay in milliseconds between each command
 
 The `UART Number` defines the UART port to use.
 
@@ -1319,7 +1319,7 @@ The `UART Number` defines the UART port to use.
 |:----:|:-----:|:---|
 | `"n"` | `0`  | UART0 and HEX format command **default**
 |     | `1`  | UART1 and HEX format command
-|     | `10` | UART0 and TEXT format command **default**
+|     | `10` | UART0 and TEXT format command
 |     | `11` | UART1 and TEXT format command
 
 See [UART Configuration](General-Configuration#UART-Configuration) for details and settings.
@@ -1366,9 +1366,9 @@ _"4e6f77"_ 100ms later.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "h" | 0 | Service is not added to HomeKit
-|  | 1 | **Service visible to HomeKit (_default_)**
-|  | 2 | Service is hidden in Apple Home App, but is showed in [**HAA Home Manager**](HAA-Home-Manager) and compatible Apps
+| `"h"` | `0` | Service is not added to HomeKit
+|  | `1` | **Service visible to HomeKit (_default_)**
+|  | `2` | Service is hidden in Apple Home App, but is showed in [**HAA Home Manager**](HAA-Home-Manager) and compatible Apps
 
 If this option is set to `0` the service will become invisible to HomeKit
 but will still function as a service.
