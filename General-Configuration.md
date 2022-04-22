@@ -67,7 +67,11 @@ When enabling serial port logging ensure that you have a terminal attached to
 the UART output. In order to view the output.
 
 If network logging is enabled then the log output can be captured and viewed
-using the following command on a macOS PC `nc -kulnw0 45678`.
+using the following command on macOS or GNU/Linux:
+
+```shell
+nc -kulnw0 45678
+```
 
 **NOTE:** Network logs can impact system stability. If you want to use network logs for
 a long time, buffered options are recommended (6, 7 and 8), but they take more RAM memory.
