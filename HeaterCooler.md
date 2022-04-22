@@ -2,36 +2,36 @@ A HomeKit HeaterCooler service. It requires a compatible sensor.
 
 | Type | Service Type |
 |:----:|:------------|
-| 21 | HeaterCooler
-| 25 | HeaterCooler with humidity sensor
+| `21` | HeaterCooler
+| `25` | HeaterCooler with humidity sensor
 
 The following configuration is available:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
+| [Actions](#Actions) | `"0"`, `"1"`, etc. | The actions performed by the service
+| [Digital Inputs](#Digital-Inputs) | `"b"` | GPIOs that invoke specific actions
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Initial State](#Initial-State) | "s" | State an service enters on boot
-| [Sensor GPIO](#Sensor-GPIO) | "g" | GPIO line sensor is attached to
-| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to service
-| [Sensor Polling Time](#Sensor-Polling-Time) | "j" |How often the temperature sense is read
-| [Temperature Offset](#Temperature-Offset) | "z" | Correction offset to apply
-| [Humidity Offset](#Humidity-Offset) | "k" | Correction offset to apply
-| [HeaterCooler Type](#HeaterCooler-Type) | "w" | Type of HeaterCooler connected to service
-| [Minimum Temperature](#Minimum-Temperature) | "m" | Minimum temperature that can be set
-| [Maximum Temperature](#Maximum-Temperature) | "x" | Maximum temperature that can be set
-| [Target Temperature Step](#Target-Temperature-Step) | "st" | Target temperature step to use by HomeKit clients
-| [Deadband Temperature](#Deadband-Temperature) | "d" | Deadband/Hysteresis of HeaterCooler
-| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | "df" | Deadband/Hysteresis of HeaterCooler to exec Force Idle Actions
-| [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | "ds" | Deadband/Hysteresis of HeaterCooler to exec Soft On Actions
-| [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process HeaterCooler logic
-| [HAA iAirZoning Index](#HAA-iAirZoning-Index) | "ia" | Number of HAA iAirZoning Service that manages this HeaterCooler
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"q[n]"` & `"p[n]"` | Ping inputs that manage service state
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Initial State](#Initial-State) | `"s"` | State an service enters on boot
+| [Sensor GPIO](#Sensor-GPIO) | `"g"` | GPIO line sensor is attached to
+| [Sensor Type](#Sensor-Type) | `"n"` | Type of sensor attached to service
+| [Sensor Polling Time](#Sensor-Polling-Time) | `"j"` |How often the temperature sense is read
+| [Temperature Offset](#Temperature-Offset) | `"z"` | Correction offset to apply
+| [Humidity Offset](#Humidity-Offset) | `"k"` | Correction offset to apply
+| [HeaterCooler Type](#HeaterCooler-Type) | `"w"` | Type of HeaterCooler connected to service
+| [Minimum Temperature](#Minimum-Temperature) | `"m"` | Minimum temperature that can be set
+| [Maximum Temperature](#Maximum-Temperature) | `"x"` | Maximum temperature that can be set
+| [Target Temperature Step](#Target-Temperature-Step) | `"st"` | Target temperature step to use by HomeKit clients
+| [Deadband Temperature](#Deadband-Temperature) | `"d"` | Deadband/Hysteresis of HeaterCooler
+| [Deadband Temperature Force Idle](#Deadband-Temperature-Force-Idle) | `"df"` | Deadband/Hysteresis of HeaterCooler to exec Force Idle Actions
+| [Deadband Temperature Soft On](#Deadband-Temperature-Soft-On) | `"ds"` | Deadband/Hysteresis of HeaterCooler to exec Soft On Actions
+| [Delay time to process](#Delay-time-to-process) | `"dl"` | Time in seconds to wait for process HeaterCooler logic
+| [HAA iAirZoning Index](#HAA-iAirZoning-Index) | `"ia"` | Number of HAA iAirZoning Service that manages this HeaterCooler
 | [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
