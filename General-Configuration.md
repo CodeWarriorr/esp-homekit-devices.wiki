@@ -3,34 +3,34 @@ This section is optional, and default values will be used if you don't use it.
 <!-- markdownlint-disable MD013 -->
 | Option | Key | Default | Type | Description
 |--------|:----:|:------:|------| -----------
-| [Invoke setup mode](#Buttons-to-invoke-setup-mode) | "b" | none | array | Inputs that can be used to enter setup mode
-| [Initial delay](#Initial-delay) | "cd" | 0 | float | Set delay in seconds before first accessory creation
-| [HomeKit Device Category](#HomeKit-Device-Category) | "ct" | none | integer | Customised device category
-| [Binary Input Filter](#Binary-Input-Filter) | "f" | 20 | integer | Binary input debounce filter
-| [HomeKit Clients](#HomeKit-Clients) | "h" | 20 | integer | Maximum number of simultaneous HomeKit Clients
-| [Invert Status LED](#Invert-status-LED-signal) | "i" | 1 | integer | Invert status LED GPIO
-| [I2C Bus](#I2C-Bus) | "ic" | none | array | I2C bus declaration
-| [MCP23017 Interface](#MCP23017-Interface) | "mc" | none | array | MCP23017 GPIO Expansion interface
-| [NTP Server](#NTP-Server) | "ntp" | Gateway IP Address | string | NTP Server to get current date and time
-| [Timezone](#Timezone) | "tz" | "UTC0" | string | Timezone to set internal clock
-| [Timetable Actions](#Timetable-Actions) | "tt" | none | array | Actions that occur when configured time and date
-| [Status LED GPIO](#Status-LED) | "l" | none | integer | GPIO pin for status LED
-| [Setup mode timeout](#Setup-Mode-Timer) | "m" | 0 | integer | Time after boot setup mode can be invoked
-| [Hostname](#Custom-Hostname) | "n" | "HAA-XXXXXX" | string | Set a custom hostname in DHCP request
-| [Log output](#Log-output) | "o" | 0 | integer | UART and network log output type
-| [Log server](#Log-server) | "ot" | "255.255.255.255:45678" | string | Host and port to send UDP network logs
-| [Ping Action Period](#Ping-Action-Period) | "pt" | 5 | float | Time between ping actions
-| [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | "w" | disabled | integer | Network watchdog action
-| [PWM Frequency](#Custom-PWM-Frequency) | "q" | 305 | integer | Set a custom PWM frequency
+| [Invoke setup mode](#Buttons-to-invoke-setup-mode) | `"b` | none | array | Inputs that can be used to enter setup mode
+| [Initial delay](#Initial-delay) | `"cd"` | `0` | float | Set delay in seconds before first accessory creation
+| [HomeKit Device Category](#HomeKit-Device-Category) | `"ct"` | none | integer | Customised device category
+| [Binary Input Filter](#Binary-Input-Filter) | `"f"` | `20` | integer | Binary input debounce filter
+| [HomeKit Clients](#HomeKit-Clients) | `"h"` | `20` | integer | Maximum number of simultaneous HomeKit Clients
+| [Invert Status LED](#Invert-status-LED-signal) | `"i"` | `1` | integer | Invert status LED GPIO
+| [I2C Bus](#I2C-Bus) | `"ic"` | none | array | I2C bus declaration
+| [MCP23017 Interface](#MCP23017-Interface) | `"mc"` | none | array | MCP23017 GPIO Expansion interface
+| [NTP Server](#NTP-Server) | `"ntp"` | Gateway IP Address | string | NTP Server to get current date and time
+| [Timezone](#Timezone) | `"tz"` | `"UTC0"` | string | Timezone to set internal clock
+| [Timetable Actions](#Timetable-Actions) | `"tt"` | none | array | Actions that occur when configured time and date
+| [Status LED GPIO](#Status-LED) | `"l"` | none | integer | GPIO pin for status LED
+| [Setup mode timeout](#Setup-Mode-Timer) | `"m"` | 0 | integer | Time after boot setup mode can be invoked
+| [Hostname](#Custom-Hostname) | `"n"` | `"HAA-XXXXXX"` | string | Set a custom hostname in DHCP option
+| [Log output](#Log-output) | `"o"` | `0` | integer | UART and network log output type
+| [Log server](#Log-server) | `"ot"` | `"255.255.255.255:45678"` | string | Host and port to send UDP network logs
+| [Ping Action Period](#Ping-Action-Period) | `"pt"` | `5` | float | Time between ping actions
+| [Ping Gateway Watchdog](#Ping-Gateway-Watchdog) | `"w"` | disabled | integer | Network watchdog action
+| [PWM Frequency](#Custom-PWM-Frequency) | `"q"` | `305` | integer | Set a custom PWM frequency
 | [Zero Cross GPIO](#Zero-Cross-GPIO) | `"zc"` | none | array | Configure Zero-Cross GPIO
-| [HAA Setup Service](#HAA-Setup-Service) | `"s"` | 1 | integer | Set accessory number where HAA Setup Service will be
-| [UART Configuration](#UART-Configuration) | "r" | none | array | UART configuration settings
-| [UART Receiver Lengths](#UART-Receiver-Lengths) | "ul" | `[1,128]` | array | UART Receiver minimum and maximum length
-| [IR Configuration](#Infra-red-Configuration) | "t"<br>"j"<br>"x"<br>"p" | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
-| [Serial Number Prefix](#Serial-Number-Prefix) | "sn" | XXXXXX-<Acc#> | string | Customise serial number provided to HomeKit on pairing
+| [HAA Setup Service](#HAA-Setup-Service) | `"s"` | `1` | integer | Set accessory number where HAA Setup Service will be
+| [UART Configuration](#UART-Configuration) | `"r"` | none | array | UART configuration settings
+| [UART Receiver Lengths](#UART-Receiver-Lengths) | `"ul"` | `[1,128]` | array | UART Receiver minimum and maximum length
+| [IR Configuration](#Infra-red-Configuration) | `"t"`<br>`"j"`<br>`"x"`<br>`"p"` | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
+| [Serial Number Prefix](#Serial-Number-Prefix) | `"sn"` | `XXXXXX-<Acc#>` | string | Customise serial number provided to HomeKit on pairing
 | [mDNS TTL](#HomeKit-mDNS-TTL) | `"ttl"` | `[4500]` | array | mDNS/Bonjour Time To Live configuration
-| [Unsecure Rest API](#Enable-Unsecure-HomeKit-rest-API) | "u" | 0 | integer | Enable / Disable HomeKit unencrypted Rest API
-| [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | "z" | 8 | integer | Count of times I/O must be toggled to enter setup mode
+| [Unsecure Rest API](#Enable-Unsecure-HomeKit-rest-API) | `"u"` | `0` | integer | Enable / Disable HomeKit unencrypted Rest API
+| [Setup Mode Toggle Count](#Setup-Mode-Toggle-Count) | `"z"` | `8` | integer | Count of times I/O must be toggled to enter setup mode
 <!-- markdownlint-enable MD013 -->
 
 Each of the above configuration options are described below, along with their
@@ -43,15 +43,15 @@ can be configured to be taken when specific device events occur.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "o" | 0 | **Disable log output (_default_)**
-| | 1 | Enable UART0 log output
-| | 2 | Enable UART1 log output
-| | 3 | Enable Network log output. View with `nc -kulnw0 45678`
-| | 4 | Enable UART0 & Network log output
-| | 5 | Enable UART1 & Network log output
-| | 6 | Enable Network log output with buffer
-| | 7 | Enable UART0 & Network log output with buffer
-| | 8 | Enable UART1 & Network log output with buffer
+| `"o"` | `0` | **Disable log output (_default_)**
+| | `1` | Enable UART0 log output
+| | `2` | Enable UART1 log output
+| | `3` | Enable Network log output. View with `nc -kulnw0 45678`
+| | `4` | Enable UART0 & Network log output
+| | `5` | Enable UART1 & Network log output
+| | `6` | Enable Network log output with buffer
+| | `7` | Enable UART0 & Network log output with buffer
+| | `8` | Enable UART1 & Network log output with buffer
 
 The new _Advanced Logger Library_ was implemented in HAA v2.4.0.
 This library provides additional options for outputting log information and
@@ -76,8 +76,8 @@ a long time, buffered options are recommended (6, 7 and 8), but they take more R
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "ot" | "255.255.255.255:45678" | **Server and port to send UDP logs (_default_)**
-| | "\<server\>:\<port\>" | Override default server and port to send UDP logs
+| `"ot"` | `"255.255.255.255:45678"` | **Server and port to send UDP logs (_default_)**
+| | `"<server>:<port>"` | Override default server and port to send UDP logs
 
 Use `"ot":"<server>:<port>"` option to specify destination address for network logs, 
 and port. A FQDN hostname can be used.
@@ -86,27 +86,27 @@ and port. A FQDN hostname can be used.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "l" | none | **No status LED  (_default_)**
-| | GPIO # | GPIO line the status LED is connected to
+| `"l"` | none | **No status LED  (_default_)**
+| | `GPIO #` | GPIO line the status LED is connected to
 
 Set the GPIO pin used for LED status information. If you are using Sonoff
 devices, the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
 
 | Blinks | Description |
 |:------:|:------------|
-| 1 | Accessory changes status
-| 2 | End of initial boot process
-| 3 | WiFi disconnected
-| 4 | Connected to WiFi
-| 5 | Reboot / TH sensor error
-| 6 | Identify
+| `1` | Accessory changes status
+| `2` | End of initial boot process
+| `3` | WiFi disconnected
+| `4` | Connected to WiFi
+| `5` | Reboot / TH sensor error
+| `6` | Identify
  
 ## Invert Status LED Signal
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "i" | 0 | Do not invert
-| | 1 | **Invert (_default_)**
+| `"i"` | `0` | Do not invert
+| | `1` | **Invert (_default_)**
 
 Set the activation level for the LED GPIO output. On a Sonoff device the LED
 GPIO is usually active low, so you will need to invert the output of the GPIO
@@ -118,7 +118,7 @@ device memory.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "b" | none | **No button array (_default_)**
+| `"b"` | none | **No button array (_default_)**
 
 If your device has one or more buttons and you want to use any of them to have
 a physical means of invoking the setup mode then you will need to define `"b"`
