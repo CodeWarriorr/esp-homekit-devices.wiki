@@ -9,21 +9,21 @@ keys available for that specific service type.
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Service Type](#Service-Type) | "t" | The type of the main HomeKit service of accessory
-| [Extra Services](#Extra-Services) | "es" | Array of extra HomeKit services of same accessory
-| [Binary Inputs](#Binary-Inputs) | "b" | I/O inputs available on the service
-| [Inching Time](#Inching-Time) | "i" | Time period before returning service to previous state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "l" | Ping inputs available on the service
-| [Initial State](#Initial-State) | "s" | Service initial state options on boot
-| [Actions on Boot](#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
-| [Delay after creation](#Delay-after-creation) | "cd" | Set delay after service creation
-| [State Inputs](#State-Inputs) | "f[n]" | Inputs that set state and/or trigger an action
-| [Status Inputs](#Status-Inputs) | "g[n]" | Inputs that set a fixed status but no actions
-| [ICMP Ping State](#ICMP-Ping-Inputs) | "p[n]" | Change the state on a ping result
-| [ICMP Ping Status](#ICMP-Ping-Inputs) | "q[n]" | Change the status on ping result
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
-| [HomeKit Visibility](#HomeKit-Visibility) | "h" | Determines whether service is visible to HomeKit
-| [Serial Number Prefix](General-Configuration#Serial-Number-Prefix) | "sn" | Customise serial number provided to HomeKit accessory
+| [Service Type](#Service-Type) | `"t"` | The type of the main HomeKit service of accessory
+| [Extra Services](#Extra-Services) | `"es"` | Array of extra HomeKit services of same accessory
+| [Binary Inputs](#Binary-Inputs) | `"b"` | I/O inputs available on the service
+| [Inching Time](#Inching-Time) | `"i"` | Time period before returning service to previous state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"l"` | Ping inputs available on the service
+| [Initial State](#Initial-State) | `"s"` | Service initial state options on boot
+| [Actions on Boot](#Execution-of-Actions-on-Boot) | `"xa"` | Enable / Disable execution of service actions on boot
+| [Delay after creation](#Delay-after-creation) | `"cd"` | Set delay after service creation
+| [State Inputs](#State-Inputs) | `"f[n]"` | Inputs that set state and/or trigger an action
+| [Status Inputs](#Status-Inputs) | `"g[n]"` | Inputs that set a fixed status but no actions
+| [ICMP Ping State](#ICMP-Ping-Inputs) | `"p[n]"` | Change the state on a ping result
+| [ICMP Ping Status](#ICMP-Ping-Inputs) | `"q[n]"` | Change the status on ping result
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when a service reaches a target value
+| [HomeKit Visibility](#HomeKit-Visibility) | `"h"` | Determines whether service is visible to HomeKit
+| [Serial Number Prefix](General-Configuration#Serial-Number-Prefix) | `"sn"` | Customise serial number provided to HomeKit accessory
 
 <!-- Input Actions used to be called State Inputs -->
 <!-- Input Statuses were originally called Fixed Inputs -->
@@ -35,7 +35,7 @@ change state and the binary inputs that cause the actions to occur.
 Multiple accessories can be defined for the same physical device.
 A configuration file should have the following layout e.g.
 
-``` text
+```json
 {
   "c": { ... },        <-- Configuration definition
   "a": [
@@ -89,7 +89,7 @@ to HomeKit can not be into `"es":` array and must be declared as stand-alone acc
 
 This is an example of a Power Strip, created with 3 outlets into same accessory (2 of them are extra services):
 
-``` text
+``json
 {
   "c": { ... },        <-- Configuration definition
   "a": [
@@ -129,14 +129,14 @@ to cause service actions `"0"` & `"1"` to be triggered.
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "g" | none | integer | [Binary Input GPIO](#Binary-Input-GPIO)
-| "p" |   1  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
-| "i" |   0  | integer | [Inverted Binary Input](#Inverted-Binary-Input)
-| "f" |   4  | integer | [Binary Input Filter](#Binary-Input-Filter)
-| "t" |   1  | integer | [Press Type](#Press-Type)
-| "m" |   0  | integer | [Mode](#Mode)
+| `"g"` | none | integer | [Binary Input GPIO](#Binary-Input-GPIO)
+| `"p"` |   `1`  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
+| `"i"` |   `0`  | integer | [Inverted Binary Input](#Inverted-Binary-Input)
+| `"f"` |   `4`  | integer | [Binary Input Filter](#Binary-Input-Filter)
+| `"t"` |   `1`  | integer | [Press Type](#Press-Type)
+| `"m"` |   `0`  | integer | [Mode](#Mode)
 
-``` json
+```json
 {
   "c": {},
   "a": [{
@@ -161,7 +161,7 @@ These options are explained in more detail below.
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "g" | none | integer | GPIO connected to the binary input source
+| `"g"` | none | integer | GPIO connected to the binary input source
 
 This option is mandatory for each binary input definition and must contain the GPIO
 number the input is connected to. If you want to use ESP8266 ADC as binary input, declare it as GPIO 17.
@@ -170,8 +170,8 @@ number the input is connected to. If you want to use ESP8266 ADC as binary input
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "p" | 0 | No pull-up resistor required
-| | 1 | **Enable pull-up resistor on GPIO input (_default_)**
+| `"p"` | `0` | No pull-up resistor required
+| | `1` | **Enable pull-up resistor on GPIO input (_default_)**
 
 Depending on the hardware attached to a GPIO there may be a need for
 enabling an internal pull-up resistor. The `"p"` option can be used to enable /
@@ -181,8 +181,8 @@ disable the pull-up.
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "i" | 0 | **Normal input (_default_)**
-| | 1 | Inverted input
+| `"i"` | `0` | **Normal input (_default_)**
+| | `1` | Inverted input
 
 With some peripherals and hardware the actual GPIO signal may need to be inverted
 to ensure the correct action is performed when the GPIO changes state. This is
@@ -193,10 +193,10 @@ The `"i"` option can be used to invert / leave the input signal.
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "f" | 4 | **Soft debounce (_default_)**
+| `"f"` | `4` | **Soft debounce (_default_)**
 
-The binary input filter `"f"` can be set to any integer value between 1 (soft)
-and 255 (hard) to avoid interference such as debounce from the input when a button
+The binary input filter `"f"` can be set to any integer value between `1` (soft)
+and `255` (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
 **NOTE: The binary input filter value overrides the general option `"f"` when
@@ -206,12 +206,12 @@ defined for a service.**
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "t" | 0 | Single press, opposite to 1
-| | 1 | **Single press (_default_)**
-| | 2 | Double press
-| | 3 | Long press
-| | 4 | Very long press
-| | 5 | Hold press during 8 seconds
+| `"t"` | `0` | Single press, opposite to 1
+| | `1` | **Single press (_default_)**
+| | `2` | Double press
+| | `3` | Long press
+| | `4` | Very long press
+| | `5` | Hold press during 8 seconds
 
 This option defines the type of press required on an input to initiate an action.
 
@@ -220,7 +220,7 @@ attached to different services or functions.
 
 ### Press Type Example
 
-``` json
+```json
 {
   "c": { "l": 13 },
   "a": [{
@@ -233,7 +233,7 @@ attached to different services or functions.
 ```
 
 In this example we have created a toggle switch by declaring two binary input
-types with the same GPIO `"g": 14` one of press type 1 and one of press type 0.
+types with the same GPIO `"g": 14` one of press type `1` and one of press type `0`.
 When you press the button _down_ type `"t": 0` is triggered and on button _up_
 type `"t": 1` is triggered (**_the default type_**)
 
@@ -241,8 +241,8 @@ type `"t": 1` is triggered (**_the default type_**)
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "m" | 0 | **Continuous (_default_)**
-|     | 1 | Pulses
+| `"m"` | `0` | **Continuous (_default_)**
+|     | `1` | Pulses
 
 This option defines the type of input signal.
 
@@ -252,9 +252,9 @@ ICMP Ping inputs were introduced in firmware version `1.4.0`
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "l" | none | object | Ping Binary Input
-| "p[n]" | none | object | Ping State Input
-| "q[n]" | none | object | Ping Status Input
+| `"l"` | none | object | Ping Binary Input
+| `"p[n]"` | none | object | Ping State Input
+| `"q[n]"` | none | object | Ping Status Input
 
 ICMP ping inputs can be _action_ or _state_ oriented, depending on
 whether you are trying to update the state of your service or perform an
@@ -286,16 +286,16 @@ The following options are available as part of the `"p[n]"` and `"q[n]"` objects
 
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
-| "i" | 0 | integer | [Ping State Action](#Ping-State-Action)
-| "h" | none | string | [Target Host](#Target-Host)
-| "r" | 1 | integer | [Response Type](#Response-Type)
+| `"i"` | `0` | integer | [Ping State Action](#Ping-State-Action)
+| `"h"` | none | string | [Target Host](#Target-Host)
+| `"r"` | `1` | integer | [Response Type](#Response-Type)
 
 ## Ping State Action
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "i" | 0 | **Ping state action is relative (_default_)**
-| | 1 | Ping state action is absolute
+| `"i"` | `0` | **Ping state action is relative (_default_)**
+| | `1` | Ping state action is absolute
 
 This option defines how the ping state action should behave based on the
 target response.
@@ -320,7 +320,7 @@ to go back off.
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| "h" | string | Target host, with DNS resolution
+| `"h"` | `string` | Target host, with DNS resolution
 
 This option is mandatory and must contain the IP address or host name of the
 device to be targeted with a ping.
