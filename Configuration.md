@@ -6,14 +6,14 @@ The JSON data has two sections:
 
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Config](General-Configuration) | "c" | Section containing all the objects & name / value pairs for configuration of the device |
-| [Accessories](Accessory-Configuration) | "a" | Section containing all the accessory objects controlled by the device |
+| [Config](General-Configuration) | `"c"` | Section containing all the objects & name / value pairs for configuration of the device |
+| [Accessories](Accessory-Configuration) | `"a"` | Section containing all the accessory objects controlled by the device |
 
 ## JSON Layout
 
 The JSON configuration is made of up two distinct sections:
 
-``` text
+```json
 {
   "c": {
     // Configuration options
@@ -43,7 +43,7 @@ and remove your device from HomeKit; and then you must pair it again._**
 Also, you can use the tool [Maximilian Beck](https://github.com/glumb) is
 developing:
 
-**[JSON Configurator Tool (Beta)](https://github.com/glumb/haa-configurator)**
+**[JSON Configurator Tool (Derprecated)](https://github.com/glumb/haa-configurator)**
 
 Not all keys are mandatory, and default values will be applied when optional
 keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator)
