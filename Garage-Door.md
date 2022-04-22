@@ -12,25 +12,25 @@ then the sum of the Working Time and Obstruction Detection Time is used.
 
 | Type | Service Type |
 |:----:|:------------|
-| 40 | Garage Door
+| `40` | Garage Door
 
 The following configuration is available for garage doors:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to close state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" | Inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications sent from another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Initial State](#Initial-State) | "s" | State a garage door service enters on boot
-| [Door Opening Time](#Door-Opening-Time) | "d" | Time door takes to open
-| [Door Closing Time](#Door-Closing-Time) | "c" | Time door takes to close
-| [Obstruction Detection Time](#Obstruction-Detection-Time) | "e" | Time allowed to detect door obstruction
-| [Virtual Stop](#Virtual-Stop) | "vs" | Simulates stop function from Home App
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Actions](#Actions) | `"0"`, `"1"`, etc. | The actions performed by the service
+| [Digital Inputs](#Digital-Inputs) | `"b"` | GPIOs that invoke specific actions
+| [Inching Time](Accessory-Configuration#Inching-Time) | `"i"` | Time period before returning service to close state
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent from another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Initial State](#Initial-State) | `"s"` | State a garage door service enters on boot
+| [Door Opening Time](#Door-Opening-Time) | `"d"` | Time door takes to open
+| [Door Closing Time](#Door-Closing-Time) | `"c"` | Time door takes to close
+| [Obstruction Detection Time](#Obstruction-Detection-Time) | `"e"` | Time allowed to detect door obstruction
+| [Virtual Stop](#Virtual-Stop) | `"vs"` | Simulates stop function from Home App
+| [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Garage Door Example
@@ -60,13 +60,13 @@ The four key actions are defined; Door is opened and receives closing order (`"0
 door is closed and receives opening order (`"1"`), door is opening and receives
 closing order (`"2"`) & door is closing and receives opening order (`"3"`).
 
-The door control is done using GPIO 12 and actions `"1"` & `"3"` are duplicates
-of actions `"0"` & `"2"` respectively (see
+The door control is done using GPIO 12 and actions `"1"` and `"3"` are duplicates
+of actions `"0"` and `"2"` respectively (see
 [Copy Action](Accessory-Configuration#Copy-Actions)).
 
 GPIO 14 indicates the the closed state of the door i.e. when the door is
 fully closed `"f3"` is triggered. When the door begins to open `"f4"` is
-triggered indicating, via GPIO 14 that the door is no longer closed.
+triggered indicating, via GPIO `14` that the door is no longer closed.
 
 # Actions
 
@@ -74,20 +74,20 @@ A garage door has a number of actions as documented below:
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | Close an open door | Handle request to close an open door
-| "1" | Open a closed door | Handle request to open a closed door
-| "2" | Close an opening door | Handle changing direction of opening action
-| "3" | Open a closing door | Handle changing direction of closing action
-| "4" | Opened door detected | Handle door has opened
-| "5" | Closed door detected | Handle door has closed
-| "6" | Opening door detected | Handle door opening
-| "7" | Closing door detected | Handle door closing
-| "8" | Obstruction removed | Handle the removal of an obstruction
-| "9" | Obstruction detected | Handle the detection of an obstruction
-| "10" | Emergency stop | Handle an emergency stop
-| "11" | Obstruction detected by time | Handle the detection of an obstruction by [Obstruction Detection Time](#Obstruction-Detection-Time)
-| "12" | Close a stopped door | Handle request to close a middle open stopped door
-| "13" | Open a stopped door | Handle request to open a middle open stopped door
+| `"0"` | Close an open door | Handle request to close an open door
+| `"1"` | Open a closed door | Handle request to open a closed door
+| `"2"` | Close an opening door | Handle changing direction of opening action
+| `"3"` | Open a closing door | Handle changing direction of closing action
+| `"4"` | Opened door detected | Handle door has opened
+| `"5"` | Closed door detected | Handle door has closed
+| `"6"` | Opening door detected | Handle door opening
+| `"7"` | Closing door detected | Handle door closing
+| `"8"` | Obstruction removed | Handle the removal of an obstruction
+| `"9"` | Obstruction detected | Handle the detection of an obstruction
+| `"10"` | Emergency stop | Handle an emergency stop
+| `"11"` | Obstruction detected by time | Handle the detection of an obstruction by [Obstruction Detection Time](#Obstruction-Detection-Time)
+| `"12"` | Close a stopped door | Handle request to close a middle open stopped door
+| `"13"` | Open a stopped door | Handle request to open a middle open stopped door
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -99,8 +99,8 @@ service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "d" | 30 | **Door takes 30 seconds to open (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
+| `"d"` | `30` | **Door takes 30 seconds to open (_default_)**
+|  | `1` to `65535` | Integer value specifying number of seconds
 
 This option specifies the time needed for the garage door to completely open.
 It is an integer (no decimals).
@@ -116,7 +116,7 @@ be used i.e. the value from the `"d"` key.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "c" | 1 - 65535 | Integer value specifying number of seconds
+| `"c"` | `1` to `65535` | Integer value specifying number of seconds
 
 This option specifies the time needed for the garage door to completely close.
 It is an integer (no decimals).
@@ -131,8 +131,8 @@ service object.
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "e" | 0 | **Door obstruction detection disabled (_default_)**
-|  | 1 - 65535 | Integer value specifying number of seconds
+| `"e"` | `0` | **Door obstruction detection disabled (_default_)**
+|  | `1` to `65535` | Integer value specifying number of seconds
 
 This option specifies the time allowed for the garage door to detect an obstruction
 when door open/close sensors are used.
@@ -149,8 +149,8 @@ again from Apple Home App, instead changing movement direction. It will exec Eme
 
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "vs" | 0 | **Virtual Stop disabled (_default_)**
-|  | 1 | Virtual Stop enabled
+| `"vs"` | `0` | **Virtual Stop disabled (_default_)**
+|  | `1` | Virtual Stop enabled
 
 # Service Notifications
 
@@ -158,18 +158,18 @@ The list of notifications `"m"` supported by a garage door are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-|  0 | **Door open (_default_)**
-|  1 | Door close
-|  2 | Emergency stop
-|  3 | Obstruction removed
-|  4 | Obstruction detected
-|  5 | Toggle door target state
-|  6 | Obstruction detected by [Obstruction Detection Time](#Obstruction-Detection-Time)
-| 10 | Set Door state to opened
-| 11 | Set Door state to closed
-| 12 | Set Door state to opening
-| 13 | Set Door state to closing
-| -1 | Reset inching time
+|  `0` | **Door open (_default_)**
+|  `1` | Door close
+|  `2` | Emergency stop
+|  `3` | Obstruction removed
+|  `4` | Obstruction detected
+|  `5` | Toggle door target state
+|  `6` | Obstruction detected by [Obstruction Detection Time](#Obstruction-Detection-Time)
+| `10` | Set Door state to opened
+| `11` | Set Door state to closed
+| `12` | Set Door state to opening
+| `13` | Set Door state to closing
+| `-1` | Reset inching time
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -188,15 +188,15 @@ The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
-| "f0" | Set garage door to open
-| "f1" | Set garage door to close
-| "f2" | Indicates that garage door is open
-| "f3" | Indicates that garage door is closed
-| "f4" | Indicates that garage door is opening
-| "f5" | Indicates that garage door is closing
-| "f6" | Indicates that there is not obstruction
-| "f7" | Indicates that there is obstruction
-| "f8" | Emergency stop
+| `"f0"` | Set garage door to open
+| `"f1"` | Set garage door to close
+| `"f2"` | Indicates that garage door is open
+| `"f3"` | Indicates that garage door is closed
+| `"f4"` | Indicates that garage door is opening
+| `"f5"` | Indicates that garage door is closing
+| `"f6"` | Indicates that there is not obstruction
+| `"f7"` | Indicates that there is obstruction
+| `"f8"` | Emergency stop
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
@@ -213,10 +213,10 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | All locked
-| | 1 | Service unlocked. Physical controls locked
-| | 2 | Service locked. Physical controls unlocked
-| | 3 | **All unlocked (_default_)**
+| `"ks"` | `0` | All locked
+| | `1` | Service unlocked. Physical controls locked
+| | `2` | Service locked. Physical controls unlocked
+| | `3` | **All unlocked (_default_)**
 
 # Initial State
 
@@ -225,15 +225,15 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 
 | Key | State | Description |
 |:----:|:-----:|:------------|
-| "s" | 0 | Open
-| | 1 | **Closed (_default_)**
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
+| `"s"` | `0` | Open
+| | `1` | **Closed (_default_)**
+| | `5` | Last state before restart
+| | `6` | Opposite to last state before restart
 
-# Historical Data Characteristics
+# Data History Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | Current Door State
-| 1 | Target Door State
-| 2 | Obstruction detected
+| `0` | Current Door State
+| `1` | Target Door State
+| `2` | Obstruction detected
