@@ -7,4 +7,5 @@
 #### Features that will never be supported:
 
 - Non-HomeKit smart home protocols.
+- Cameras.
 - Displays.
