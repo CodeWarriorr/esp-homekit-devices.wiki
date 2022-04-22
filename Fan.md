@@ -23,7 +23,7 @@ The following configuration is available for fans:
 | [Initial State](#Initial-State) | `"s"` | State a switch service enters on boot
 | [Speed Step](#Speed-Step) | `"e"` | Change in speed for each speed increment action
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | `"xa"` | Enable / Disable execution of service actions on boot
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -177,7 +177,7 @@ The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
 
-# Historical Data Characteristics
+# Data History Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
