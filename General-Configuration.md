@@ -15,7 +15,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Timezone](#Timezone) | `"tz"` | `"UTC0"` | string | Timezone to set internal clock
 | [Timetable Actions](#Timetable-Actions) | `"tt"` | none | array | Actions that occur when configured time and date
 | [Status LED GPIO](#Status-LED) | `"l"` | none | integer | GPIO pin for status LED
-| [Setup mode timeout](#Setup-Mode-Timer) | `"m"` | 0 | integer | Time after boot setup mode can be invoked
+| [Setup mode timeout](#Setup-Mode-Timer) | `"m"` | `0` | integer | Time after boot setup mode can be invoked
 | [Hostname](#Custom-Hostname) | `"n"` | `"HAA-XXXXXX"` | string | Set a custom hostname in DHCP option
 | [Log output](#Log-output) | `"o"` | `0` | integer | UART and network log output type
 | [Log server](#Log-server) | `"ot"` | `"255.255.255.255:45678"` | string | Host and port to send UDP network logs
