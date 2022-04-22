@@ -38,10 +38,7 @@ and remove your device from HomeKit; and then you must pair it again._**
 
 **[See here some examples and templates](HAA-Templates)**
 
-<!-- TODO:: Add a full _Examples_ section to the Wiki**
-
-Also, you can use the tool [Maximilian Beck](https://github.com/glumb) is
-developing:
+Also, you can use the deprecated tool [Maximilian Beck](https://github.com/glumb) developed:
 
 **[JSON Configurator Tool (Derprecated)](https://github.com/glumb/haa-configurator)**
 
@@ -49,4 +46,3 @@ Not all keys are mandatory, and default values will be applied when optional
 keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator)
 to check your string.
 
-<!-- TODO:: Add a separate section on configuration tools -->
