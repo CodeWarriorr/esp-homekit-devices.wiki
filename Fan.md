@@ -5,24 +5,24 @@ This service was implemented in firmware version `1.7.0`
 
 | Type | Service Type |
 |:----:|:------------|
-| 65 | Fan
+| `65` | Fan
 
 The following configuration is available for fans:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Initial State](#Initial-State) | "s" | State a switch service enters on boot
-| [Speed Step](#Speed-Step) | "e" | Change in speed for each speed increment action
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Actions](#Actions) | `"0"`, `"1"`, etc. | The actions performed by the service
+| [Digital Inputs](#Digital-Inputs) | `"b"` | GPIOs that invoke specific actions
+| [Inching Time](Accessory-Configuration#Inching-Time) | `"i"` | Time period before returning service to previous state
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"q[n]"` & `"p[n]"` | Ping inputs that manage service state
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Initial State](#Initial-State) | `"s"` | State a switch service enters on boot
+| [Speed Step](#Speed-Step) | `"e"` | Change in speed for each speed increment action
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | `"xa"` | Enable / Disable execution of service actions on boot
 | [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
@@ -51,8 +51,8 @@ The following configuration is available for fans:
 <!-- markdownlint-enable MD013 -->
 
 This is an example of a Sonoff iFan03 (`"t":65`).
-The fan speed is controlled using GPIOs 15, 12 & 14.
-The button is connected to GPIO 0 and the on/off relay is connected to GPIO 9.
+The fan speed is controlled using GPIOs `15`, `12` and `14`.
+The button is connected to GPIO `0` and the on/off relay is connected to GPIO `9`.
 A wildcard action (`"y0"`) is defined to control the speed of the fan.
 Each step change in the value monitored by the wildcard action changes the
 fan control GPIO lines to adjust its speed.
@@ -62,8 +62,8 @@ fan control GPIO lines to adjust its speed.
 <!-- markdownlint-disable MD013 -->
 | Key | Action | Description |
 |:----:|:-------|:------------|
-| "0" | Off | The default action after boot unless the [Initial State](#Initial-State) has been set
-| "1" | On |
+| `"0"` | Off | The default action after boot unless the [Initial State](#Initial-State) has been set
+| `"1"` | On |
 <!-- markdownlint-enable MD013 -->
 
 A fan has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
@@ -81,8 +81,8 @@ service object.
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:----:|:-----:|:------------|
-| "e" | 100 | **(_default_)**
-|  | 1 - 100 | Integer value specifying percentage or step change on each speed change request
+| `"e"` | `100` | **(_default_)**
+|  | `1` to `100` | Integer value specifying percentage or step change on each speed change request
 <!-- markdownlint-enable MD013 -->
 
 Setting the Speed Step to a value of 3 gives the fan three speeds, plus stop.
@@ -95,12 +95,12 @@ The list of Service Notifications `"m"` values supported are:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0   | **Fan OFF (_default_)**
-| 101 | Fan ON
-| 1 to 100 | Set fan target speed
-| -100 to -1 | Increase fan target speed
-| -200 to -101 | Decrease fan target speed (-100)
-| -201 | Resent inching timer
+| `0`   | **Fan OFF (_default_)**
+| `101` | Fan ON
+| `1` to `100` | Set fan target speed
+| `-100` to `-1` | Increase fan target speed
+| `-200` to `-101` | Decrease fan target speed (-100)
+| `-201` | Resent inching timer
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -119,11 +119,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "f0" | Perform action "0" (_Off_)
-| "f1" | Perform action "1" (_On_)
+| `"f0"` | Set service state and perform action `"0"` (_Off_)
+| `"f1"` | Set service state and perform action `"1"` (_On_)
 ||
-| "g0" | Set service state to _Off_
-| "g1" | Set service state to _On_
+| `"g0"` | Set service state to _Off_
+| `"g1"` | Set service state to _On_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
@@ -135,11 +135,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "p0" | Perform action "0" (_Off_)
-| "p1" | Perform action "1" (_On_)
+| `"p0"` | Set service state and perform action `"0"` (_Off_)
+| `"p1"` | Set service state and perform action `"1"` (_On_)
 ||
-| "q0" | Set service state to _Off_
-| "q1" | Set service state to _On_
+| `"q0"` | Set service state to _Off_
+| `"q1"` | Set service state to _On_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
@@ -151,11 +151,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when accessory reaches a specific fan speed
+| `"y0"` | Trigger action when accessory reaches a specific fan speed
 
 Wildcard actions cam be mapped to each of the [Speed Steps](#Speed-Step).
-For example, if 3 Speed Steps have been defined (`"e":3`) then wildcard actions
-can be set for 0, 1, 2 & 3.
+For example, if `3` Speed Steps have been defined (`"e":3`) then wildcard actions
+can be set for `0`, `1`, `2` and `3`.
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
@@ -166,10 +166,10 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | All locked
-| | 1 | Service unlocked. Physical controls locked
-| | 2 | Service locked. Physical controls unlocked
-| | 3 | **All unlocked (_default_)**
+| `"ks"` | `0` | All locked
+| | `1` | Service unlocked. Physical controls locked
+| | `2` | Service locked. Physical controls unlocked
+| | `3` | **All unlocked (_default_)**
 
 # Initial State
 
@@ -181,5 +181,5 @@ of the available values.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | On / Off
-| 1 | Rotation speed
+| `0` | On / Off
+| `1` | Rotation speed
