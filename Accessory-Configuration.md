@@ -89,7 +89,7 @@ to HomeKit can not be into `"es":` array and must be declared as stand-alone acc
 
 This is an example of a Power Strip, created with 3 outlets into same accessory (2 of them are extra services):
 
-``json
+```json
 {
   "c": { ... },        <-- Configuration definition
   "a": [
