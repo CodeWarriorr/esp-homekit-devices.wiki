@@ -26,7 +26,7 @@ This section is optional, and default values will be used if you don't use it.
 | [HAA Setup Service](#HAA-Setup-Service) | `"s"` | `1` | integer | Set accessory number where HAA Setup Service will be
 | [UART Configuration](#UART-Configuration) | `"r"` | none | array | UART configuration settings
 | [UART Receiver Lengths](#UART-Receiver-Lengths) | `"ul"` | `[1,128]` | array | UART Receiver minimum and maximum length
-| [IR Configuration](#Infra-red-Configuration) | `"t"`<br>`"j"`<br>`"x"`<br>`"p"` | none | integer<br>integer<br>integer<br>integer | Infra-red configuration settings
+| [IR Configuration](#Infra-red-Configuration) | `"t"`<br>`"j"`<br>`"x"`<br>`"p"` | none | integer<br>integer<br>integer<br>string | Infra-red configuration settings
 | [Serial Number Prefix](#Serial-Number-Prefix) | `"sn"` | `XXXXXX-<Acc#>` | string | Customise serial number provided to HomeKit on pairing
 | [mDNS TTL](#HomeKit-mDNS-TTL) | `"ttl"` | `[4500]` | array | mDNS/Bonjour Time To Live configuration
 | [Unsecure Rest API](#Enable-Unsecure-HomeKit-rest-API) | `"u"` | `0` | integer | Enable / Disable HomeKit unencrypted Rest API
