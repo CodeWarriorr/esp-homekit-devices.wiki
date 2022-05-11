@@ -110,7 +110,8 @@ supported by their respective authors. If you have any suggestion or issue,
 feel free to contact them in their GitHub repositories.
 - [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher)
 - [Official Flash Tools for MS Windows](https://www.espressif.com/en/support/download/other-tools)
-- [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota) IMPORTANT: Install Tasmota, then [Tasmota Minimal](http://ota.tasmota.com/tasmota/tasmota-minimal.bin.gz) from WebUI, and then [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin) from WebUI.
+- [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota)
+  - IMPORTANT: Install Tasmota, then [Tasmota Minimal](http://ota.tasmota.com/tasmota/tasmota-minimal.bin.gz) from WebUI, and then [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin) from WebUI.
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki)
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher)
 - [Sonoff DIY mode](https://github.com/RavenSystem/esp-homekit-devices/issues/1434#issuecomment-849478261)
