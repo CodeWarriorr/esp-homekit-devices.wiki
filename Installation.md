@@ -7,23 +7,17 @@ Requisite: ESPTool must be installed in your system. [Installation on macOS](htt
 1. Download [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin)
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
 device button while connecting).
-3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in
-your device:
+3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
 
     Flash the new firmware:
 
     ```shell
     export ESPPORT=/dev/<your_ESPPort>
     esptool.py erase_flash
+    esptool.py --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
     ```
 
     _Normally, your ESPPort will be something like /dev/cu.usbserial-0000_
-
-    Repeat Step 2.
-
-    ```shell
-    esptool.py --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
-    ```
 
 4. You must configure WiFi network, and you can configure your JSON string.
 **At this step, Some devices need additional power to work, and must be
