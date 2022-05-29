@@ -1045,7 +1045,7 @@ service object.
 | Headers | `"e"` | `"Content-type: text/html\r\n"` | string | Headers of HTTP request
 | URL | `"u"` | `"/"` | string | URL of HTTP request
 | Content | `"c"` | none | string | Content to send
-| Wait for response | `"w"` | `0` | integer | Wait for a response when a TCP/HTTP request is sent
+| Wait for response | `"w"` | `0` | float | Time to wait for a response when a TCP/HTTP request is sent
 
 Send Network request actions can be used to initiate a TCP or UDP request to a
 specified target host and URL when an action occurs.
@@ -1100,9 +1100,12 @@ Complete WOL example action:
 
 **NOTE:** Any content returned by a Network Send Request is ignored by the device.
 
-When using `Wait for response` with `"w":1` value, device will wait 2 seconds for a response from target 
-host, but received data will not be processed. That feature is needed for some devices
-that needs to send any kind of acknowledgment to work properly (Eg. Philips HUE Bridge).
+When using `Wait for response` with `"w":N` value, device will wait N seconds for a response from target 
+host, but received data will not be processed unless Free Monitor service is used.
+
+`"w":N` value is a float, but only one decimal can be used. Default value is `"w":0` (disabled) in normal actions, and `"w":1` in Free Monitor Service.
+
+This feature is needed for some devices that needs to send any kind of acknowledgment to work properly (Eg. Philips HUE Bridge).
 
 ### Content String Enrichment
 
