@@ -152,9 +152,10 @@ service object.
 | "m" | 15 | **Percentage margin (_default_)**
 |  | 0 - 100 | Integer value specifying percentage
 
-This option specifies the margin used to determine whether a cover is fully open
-or fully closed e.g. setting the margin to 10 results in the service stopping
-when it is closed 90% or more or when it is open 10% or less.
+This option specifies the additional working time when a cover is set to fully open
+or fully closed to recalibrate its position. For example, if opening working time is 18 seconds, and
+margin is 15% (meaning 15% of 18s = 2.7s), when cover is set to fully open, stop action will exec after 2.7s cover is fully open to
+ensure that it is at target position.
 It is an integer (no decimals) specifying the percentage.
 
 # Virtual Stop
