@@ -332,8 +332,10 @@ to get date and time information from a NTP server.
 
 Example: 
 ```json
-"ntp" : "pool.ntp.org"
+"ntp" : "time.apple.com"
 ```
+
+If configured or default NTP server fails twice, HAA will use `pool.ntp.org` as fallback server.
 
 ## Timezone
 
