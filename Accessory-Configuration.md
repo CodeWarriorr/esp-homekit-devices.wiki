@@ -970,21 +970,19 @@ state of a service:
 | Value | Definition |
 |-------|-----------|
 | `-10000` | Disable service |
-| `-10001` | **Enable service (_default_)** |
+| `-10001` | Enable service |
 | `-10002` | Toggle service state |
 | `-20000` | Disable physical controls |
-| `-20001` | **Enable physical controls (_default_)** |
+| `-20001` | Enable physical controls |
 | `-20002` | Toggle physical controls state |
 
 These internal values replace a feature present in pre `2.5.0` releases called
 **Kill Switches**. Each service can be disabled by setting its internal state
-to `-10001`. In this state no automations will work.
+to `-10000`. In this state no automations will work.
 
 A service can also have its physical controls disabled by setting
-its internal state to `-20001`. In this state no physical button/switches will
-work.
-
-**NOTE:** A service can always be managed with a HomeKit client and
+its internal state to `-20000`. In this state no physical button/switches will
+work. However, it can always be managed with a HomeKit client and
 automations will work.
 
 #### Service Notification Example
