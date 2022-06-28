@@ -6,7 +6,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Invoke setup mode](#Buttons-to-invoke-setup-mode) | `"b"` | none | array | Inputs that can be used to enter setup mode
 | [Initial delay](#Initial-delay) | `"cd"` | `0` | float | Set delay in seconds before first accessory creation
 | [HomeKit Device Category](#HomeKit-Device-Category) | `"ct"` | none | integer | Customized device category
-| [Gratuitous ARP Period](#Gratuitous-ARP-Period) | `"e"` | 60 | float | Set a custom Gratuitous ARP packet period
+| [Gratuitous ARP Period](#Gratuitous-ARP-Period) | `"e"` | `60` | float | Set a custom Gratuitous ARP packet period
 | [Binary Input Filter](#Binary-Input-Filter) | `"f"` | `20` | integer | Binary input debounce filter
 | [HomeKit Clients](#HomeKit-Clients) | `"h"` | `20` | integer | Maximum number of simultaneous HomeKit Clients
 | [Invert Status LED](#Invert-status-LED-signal) | `"i"` | `1` | integer | Invert status LED GPIO
