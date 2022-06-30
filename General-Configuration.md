@@ -695,8 +695,8 @@ The following options are supported:
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "b" | 0 | **0 bits (_default_)**
-| | 1 | 1 bit
+| "b" | 0 | 0 bits
+| | 1 | 1 bit **(_default_)**
 | | 2 | 1.5 bits
 | | 3 | 2 bits
 
