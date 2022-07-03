@@ -1263,7 +1263,7 @@ receiving device is able to capture the code e.g. to turn on some Panasonic TVs,
 the same code must be sent 5 times.
 
 The Inter-Repeat-Delay `"d"` defines the delay between repeats in milliseconds
-when `Repeats` are greater than 1. Valid values are from 1 to 65535. If none is
+when `Repeats` are greater than 1. Valid values are from 10 to 65535. If none is
 declared, default value will be 100 milliseconds.
 
 The Command `"c"` defines the actual command code to be transmitted.
