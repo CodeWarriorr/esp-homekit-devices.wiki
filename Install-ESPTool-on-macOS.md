@@ -1,6 +1,13 @@
 Open a Terminal, and launch following commands:
 
 ```shell
+python3
+```
+
+If system ask about install Developer Tools, do it.
+
+```shell
+python3 -m pip install --upgrade pip
 python3 -m pip install esptool
 ```
 
