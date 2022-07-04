@@ -1,7 +1,7 @@
 Open a Terminal, and launch following commands:
 
 ```shell
-python3
+python3 quit
 ```
 
 If system asks about install Developer Tools, do it.
