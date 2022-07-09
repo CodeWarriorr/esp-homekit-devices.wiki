@@ -503,7 +503,7 @@ Default: `"ttl" : [ 4500, 2250 ]`
 
 If period is not given, it will be same value as TTL.
 
-Setting period to a very low value such as `"ttl" : [ 4500, 300 ]` could be used as a workaround
+Setting period to a very low value such as `"ttl" : [ 4500, 120 ]` could be used as a workaround
 for networks without a good mDNS support.
 
 ## Serial Number Prefix
