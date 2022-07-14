@@ -104,10 +104,10 @@ supported by their respective authors. If you have any suggestion or issue,
 feel free to contact them in their GitHub repositories.
 - [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher)
 - [Official Flash Tools for MS Windows](https://www.espressif.com/en/support/download/other-tools)
-- [Shelly Devices OTA Version](https://github.com/arendst/mgos-to-tasmota)
+- [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota)
   - **IMPORTANT**: Until developer fixes [current issue](https://github.com/yaourdt/mgos-to-tasmota/issues/73#issuecomment-1124240911), use this way to install HAA:
     - Connect to Shelly Wifi hotspot, configure your Wifi network, and search its IP address.
-    - Install Tasmota using [mg2tasmota link](https://github.com/arendst/mgos-to-tasmota)
+    - Install Tasmota using [mg2tasmota link](https://github.com/arendst/mgos-to-tasmota#install)
     - Connect to Tasmota Wifi hotspot, and configure your Wifi network.
     - Open device IP address in a browser, go to Firmware -> Upgrade by file upload, and use [tasmota2haa.bin.gz](https://github.com/RavenSystem/haa/releases/latest/download/tasmota2haa.bin.gz) file.
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki)
