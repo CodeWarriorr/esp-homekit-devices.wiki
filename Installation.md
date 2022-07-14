@@ -109,7 +109,7 @@ feel free to contact them in their GitHub repositories.
     - Connect to Shelly Wifi hotspot, configure your Wifi network, and search its IP address.
     - Install Tasmota using [mg2tasmota link](https://github.com/yaourdt/mgos-to-tasmota)
     - Connect to Tasmota Wifi hotspot, and configure your Wifi network.
-    - Open device IP address in a browser, go to Firmware -> Upgrade by file upload, and use [fullhaaboot.bin.gz](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin.gz) file.
+    - Open device IP address in a browser, go to Firmware -> Upgrade by file upload, and use [tasmota2haa.bin.gz](https://github.com/RavenSystem/haa/releases/latest/download/tasmota2haa.bin.gz) file.
 - [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki)
 - [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher)
 - [Sonoff DIY mode](https://github.com/RavenSystem/esp-homekit-devices/issues/1434#issuecomment-849478261)
