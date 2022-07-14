@@ -104,18 +104,20 @@ supported by their respective authors. If you have any suggestion or issue,
 feel free to contact them in their GitHub repositories.
 - [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher)
 - [Official Flash Tools for MS Windows](https://www.espressif.com/en/support/download/other-tools)
+- [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki)
+- [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher)
+- [Sonoff DIY mode](https://github.com/RavenSystem/esp-homekit-devices/issues/1434#issuecomment-849478261)
 - [Shelly Devices OTA Version](https://github.com/yaourdt/mgos-to-tasmota)
   - **IMPORTANT**: Until developer fixes [current issue](https://github.com/yaourdt/mgos-to-tasmota/issues/73#issuecomment-1124240911), use this way to install HAA:
     - Connect to Shelly Wifi hotspot, configure your Wifi network, and search its IP address.
     - Install Tasmota using [mg2tasmota link](https://github.com/arendst/mgos-to-tasmota#install)
     - Connect to Tasmota Wifi hotspot, and configure your Wifi network.
-    - Open device IP address in a browser, go to Firmware -> Upgrade by file upload, and use [tasmota2haa.bin.gz](https://github.com/RavenSystem/haa/releases/latest/download/tasmota2haa.bin.gz) file.
-- [Tuya-Convert OTA Version](https://github.com/ct-Open-Source/tuya-convert/wiki)
-- [vglucas' HomeKitFlasher Tool (MS Windows)](https://github.com/vglucas/HomeKitFlasher)
-- [Sonoff DIY mode](https://github.com/RavenSystem/esp-homekit-devices/issues/1434#issuecomment-849478261)
+    - Install HAA from Tasmota.
+- Tasmota to HAA: Open device IP address in a web browser, go to `Firmware` -> `Upgrade by file upload`, and use [tasmota2haa.bin.gz](https://github.com/RavenSystem/haa/releases/latest/download/tasmota2haa.bin.gz) file.
 
-When you do a fresh install of HAA using OTA, remember to do a complete power cycle to reboot all
-additional hardware of device.
+When you do a fresh install of HAA using OTA, remember to do a complete power cycle to reboot all additional hardware of device.
+
+**IMPORTANT:** Revert to original firmware using OTA is NOT possible from HAA because sign security system. A wired connection is needed.
 
 # HomeKit setup
 
