@@ -18,6 +18,7 @@
 
 **Service [Types](Service-Types)**<br>
 [Air Quality](Air-Quality)<br>
+[Battery](Battery)<br>
 [Data History](Data-History)<br>
 [Fan](Fan)<br>
 [Free Monitor](Free-Monitor)<br>
