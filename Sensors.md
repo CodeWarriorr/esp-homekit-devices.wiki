@@ -12,7 +12,7 @@ defined here along with their available options.
 | 11 | Filter Change Sensor*
 | 12 | Motion Sensor
 
-* Filter Change Sensor (11) is incompatible with a main service and it should be declared as extra service.
+\*Filter Change Sensor (11) is incompatible with a main service and it should be declared as extra service.
 
 The following configuration is available for sensors:
 
