@@ -3,29 +3,29 @@ defined here along with their available options.
 
 | Type | Service Type |
 |:----:|:------------|
-| 5 | Contact Sensor
-| 6 | Occupancy Sensor
-| 7 | Leak Sensor
-| 8 | Smoke Sensor
-| 9 | Carbon Monoxide Sensor
-| 10 | Carbon Dioxide Sensor
-| 11 | Filter Change Sensor*
-| 12 | Motion Sensor
+| `5` | Contact Sensor
+| `6` | Occupancy Sensor
+| `7` | Leak Sensor
+| `8` | Smoke Sensor
+| `9` | Carbon Monoxide Sensor
+| `10` | Carbon Dioxide Sensor
+| `11` | Filter Change Sensor*
+| `12` | Motion Sensor
 
-\*Filter Change Sensor (11) is incompatible with a main service and it should be declared as extra service.
+\*Filter Change Sensor is incompatible with a main service and it should be declared as extra service.
 
 The following configuration is available for sensors:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning service to previous state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
+| [Actions](#Actions) | `"0"`, `"1"`, etc. | The actions performed by the service
+| [Digital Inputs](#Digital-Inputs) | `"b"` | GPIOs that invoke specific actions
+| [Inching Time](Accessory-Configuration#Inching-Time) | `"i"` | Time period before returning service to previous state
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | `"xa"` | Enable / Disable execution of service actions on boot
 | [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
@@ -70,8 +70,8 @@ A sensor has two actions.
 <!-- markdownlint-disable MD013 -->
 | Action | State | Description |
 |:------:|:------|:------------|
-| "0" | Deactivated | This action should be performed when sensor is deactivated. This is the default action on boot.
-| "1" | Activated | This action should be performed when sensor is activated
+| `"0"` | Deactivated | This action should be performed when sensor is deactivated. This is the default action on boot.
+| `"1"` | Activated | This action should be performed when sensor is activated
 <!-- markdownlint-enable MD013 -->
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
@@ -83,13 +83,13 @@ The list of notifications `"m"` supported by a sensor are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0 | **Sensor DEACTIVATED (_default_)**
-| 1 | Sensor ACTIVATED
-| 2 | Sensor status only DEACTIVATED
-| 3 | Sensor status only ACTIVATED
-| 4 | Toggle current state
-| 5 | Toggle status only
-| -1 | Reset inching timer
+| `0` | **Sensor DEACTIVATED (_default_)**
+| `1` | Sensor ACTIVATED
+| `2` | Sensor status only DEACTIVATED
+| `3` | Sensor status only ACTIVATED
+| `4` | Toggle current state
+| `5` | Toggle status only
+| `-1` | Reset inching timer
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -100,10 +100,10 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | All locked
-| | 1 | Service unlocked. Physical controls locked
-| | 2 | Service locked. Physical controls unlocked
-| | 3 | **All unlocked (_default_)**
+| `"ks"` | `0` | All locked
+| | `1` | Service unlocked. Physical controls locked
+| | `2` | Service locked. Physical controls unlocked
+| | `3` | **All unlocked (_default_)**
 
 # State and Status Inputs
 
@@ -112,11 +112,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "f0" | Perform action "0" (_Deactivate_)
-| "f1" | Perform action "1" (_Activate_)
+| `"f0"` | Perform action `"0"` (_Deactivate_)
+| `"f1"` | Perform action `"1"` (_Activate_)
 ||
-| "g0" | Set service state to _Deactivated_
-| "g1" | Set service state to _Activated_
+| `"g0"` | Set service state to _Deactivated_
+| `"g1"` | Set service state to _Activated_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
@@ -128,11 +128,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "p0" | Perform action "0" (_Deactivate_)
-| "p1" | Perform action "1" (_Activate_)
+| `"p0"` | Perform action `"0"` (_Deactivate_)
+| `"p1"` | Perform action `"1"` (_Activate_)
 ||
-| "q0" | Set service state to _Deactivated_
-| "q1" | Set service state to _Activated_
+| `"q0"` | Set service state to _Deactivated_
+| `"q1"` | Set service state to _Activated_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
@@ -141,4 +141,4 @@ more detail.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | Sensor State
+| `0` | Sensor State
