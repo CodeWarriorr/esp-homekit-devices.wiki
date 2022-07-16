@@ -24,7 +24,7 @@ The following configuration is available for sensors:
 | [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
 | [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
 | [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [History Data Characteristics](#History-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -135,7 +135,7 @@ The supported list is:
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
 
-# Historical Data Characteristics
+# History Data Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
