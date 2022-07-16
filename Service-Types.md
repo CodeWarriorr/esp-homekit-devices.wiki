@@ -32,6 +32,7 @@ one of the predefined types and then refer to the type specific information.
 | | `55` | [Security System](Security-System)
 | | `60` | [TV Service](TV-Service)
 | | `65` | [Fan](Fan)
+| | `70` | [Battery](Battery)
 | | `75` | [Power Measure](Power-Measure)
 | | `80` | [Free Monitor](Free-Monitor)
 | | `81` | [Free Monitor Accumulative](Free-Monitor)
