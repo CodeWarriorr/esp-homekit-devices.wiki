@@ -1369,7 +1369,7 @@ _"4e6f77"_ 100ms later.
 |:----:|:-----:|:---|
 | `"h"` | `0` | Service is not added to HomeKit
 |  | `1` | **Service visible to HomeKit (_default_)**
-|  | `2` | Service is hidden in Apple Home App, but is showed in [**HAA Home Manager**](HAA-Home-Manager) and compatible Apps. It must be placed into an Extra Service Array `"es":[...]`.
+|  | `2` | Service is hidden in Apple Home App, but is showed in [**HAA Home Manager**](HAA-Home-Manager) and compatible Apps. It must be used with Services into [Extra Services](#Extra-Services) array.
 
 If this option is set to `0` the service will become invisible to HomeKit
 but will still function as a service.
