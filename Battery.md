@@ -7,6 +7,8 @@ This service was implemented in firmware version `1.8.0`
 |:----:|:------------|
 | `70` | Battery
 
+Battery Service is incompatible with a main service and it should be declared as extra service.
+
 The following configuration is available:
 
 <!-- markdownlint-disable MD013 -->
