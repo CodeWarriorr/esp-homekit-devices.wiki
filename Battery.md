@@ -15,7 +15,7 @@ The following configuration is available:
 | [Low Battery Threshold](#Low-Battery-Threshold) | `"l"` | Sets low battery threshold value
 | [Actions](#Actions) | `"0"`, `"1"` | The actions performed by the service
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
-| [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
+| [Service Notifications](#Service-Notifications) | `"m"` | Notification send by another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
