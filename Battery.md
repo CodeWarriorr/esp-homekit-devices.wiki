@@ -1,1 +1,76 @@
-TO-DO
+A battery service with "low battery" threshold.
+
+This service was implemented in firmware version `1.8.0`
+<!-- FIXME: Remove this line after December 2022 -->
+
+| Type | Service Type |
+|:----:|:------------|
+| `70` | Battery
+
+The following configuration is available:
+
+<!-- markdownlint-disable MD013 -->
+| Section | Key | Description |
+|---------|:-----:|-------------|
+| [Low Battery Threshold](#Low-Battery-Threshold) | `"l"` | Set low battery threshold value
+| [Actions](#Actions) | `"0"`, `"1"` | The actions performed by the service
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Data History Characteristics](#Data-History-Characteristics) ||
+<!-- markdownlint-enable MD013 -->
+
+# Low Battery Threshold
+
+
+
+# Actions
+
+These actions are onkly related to LOW battery threshold, and will be triggered when its state changes.
+<!-- markdownlint-disable MD013 -->
+| Key | Action | Description |
+|:----:|:-------|:------------|
+| `"0"` | No LOW battery |
+| `"1"` | LOW battery |
+<!-- markdownlint-enable MD013 -->
+
+# Service Notifications
+
+The list of Service Notifications `"m"` values supported are:
+
+| Value | Notification |
+|:-----:|:------------|
+| `0` to `100` | Set remaining battery value
+| `-100` to `-1` | Increase battery value
+| `-200` to `-101` | Decrease battery value (-100)
+
+See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
+section for details of how to configure these notifications.
+
+# Wildcard Actions
+
+Wildcard Actions `"y[n]"` are supported by this service.
+The supported list is:
+
+| Key | Action |
+|:------:|:-----|
+| `"y0"` | Trigger action when service reaches a specific battery value
+
+Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
+more detail.
+
+# Initial Lock State
+
+The Initial Lock State about Service and Physical controls.
+
+| Key  | Value | Notification |
+| :---:|:-----:|:------------|
+| `"ks"` | `0` | All locked
+| | `3` | **All unlocked (_default_)**
+
+# Data History Characteristics
+
+| Characteristic | Description |
+|:------:|:-----|
+| `0` | Battery % value
+| `1` | Low battery threshold
