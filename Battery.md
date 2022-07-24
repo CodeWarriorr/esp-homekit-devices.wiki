@@ -1,4 +1,4 @@
-A battery service with "low battery" threshold. Battery level must be set using Free Monitor or [Service Notifications](#Service-Notifications).
+A battery service with "low battery" threshold. Battery level must be set using [Free Monitor](https://github.com/RavenSystem/esp-homekit-devices/wiki/Free-Monitor) or [Service Notifications](#Service-Notifications).
 
 This service was implemented in firmware version `1.8.0`
 <!-- FIXME: Remove this line after December 2022 -->
