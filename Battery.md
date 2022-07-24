@@ -44,9 +44,9 @@ The list of Service Notifications `"m"` values supported are:
 
 | Value | Notification |
 |:-----:|:------------|
-| `0` to `100` | Set remaining battery value
-| `-100` to `-1` | Increase battery value
-| `-200` to `-101` | Decrease battery value (-100)
+| `0` to `100` | Set remaining battery level
+| `-100` to `-1` | Increase battery level
+| `-200` to `-101` | Decrease battery level (-100)
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -58,7 +58,7 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| `"y0"` | Trigger action when service reaches a specific battery value
+| `"y0"` | Trigger action when service reaches a specific battery level
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
