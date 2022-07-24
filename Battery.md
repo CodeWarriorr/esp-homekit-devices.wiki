@@ -26,6 +26,8 @@ The following configuration is available:
 |:----:|:------:|------| -----------
 | `"l"` | `20` | integer | Sets low battery threshold value
 
+When battery level changes, if new value is equal or under this, low battery status will be enabled. And disabled when battery level is over the threshold.
+
 # Actions
 
 These actions are onkly related to LOW battery threshold, and will be triggered when its state changes.
