@@ -18,7 +18,7 @@ The following configuration is available for fans:
 | [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"q[n]"` & `"p[n]"` | Ping inputs that manage service state
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
-| [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent by another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Initial State](#Initial-State) | `"s"` | State a switch service enters on boot
 | [Speed Step](#Speed-Step) | `"e"` | Change in speed for each speed increment action
