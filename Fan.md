@@ -101,7 +101,7 @@ The list of Service Notifications `"m"` values supported are:
 | `1` to `100` | Set fan target speed
 | `-100` to `-1` | Increase fan target speed
 | `-200` to `-101` | Decrease fan target speed (-100)
-| `-201` | Resent inching timer
+| `-201` | Reset inching timer
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
