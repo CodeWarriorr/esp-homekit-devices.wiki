@@ -12,7 +12,7 @@ The following configuration is available:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Low Battery Threshold](#Low-Battery-Threshold) | `"l"` | Set low battery threshold value
+| [Low Battery Threshold](#Low-Battery-Threshold) | `"l"` | Sets low battery threshold value
 | [Actions](#Actions) | `"0"`, `"1"` | The actions performed by the service
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
@@ -22,7 +22,9 @@ The following configuration is available:
 
 # Low Battery Threshold
 
-
+| Key | Default | Type | Description
+|:----:|:------:|------| -----------
+| `"l"` | `20` | integer | Sets low battery threshold value
 
 # Actions
 
