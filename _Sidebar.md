@@ -14,7 +14,7 @@
 [About](Configuration)<br>
 [General](General-Configuration)<br>
 [Accessory](Accessory-Configuration)<br>
-| [Actions](Accessory-Configuration#Actions)<br>
+| [Actions](https://github.com/RavenSystem/esp-homekit-devices/wiki/Accessory-Configuration#Actions)<br>
 
 **Service [Types](Service-Types)**<br>
 [Air Quality](Air-Quality)<br>
