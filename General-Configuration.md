@@ -725,7 +725,7 @@ Available Device events are:
 | [First WiFi Connection](#Device-Actions) | "2" | Actions to occur after first WiFi connection
 | [WiFi Reconnection](#Device-Actions) | "3" | Actions to occur on a WiFi reconnection
 | [WiFi Disconnection](#Device-Actions) | "4" | Actions to occur on a WiFi disconnection
-| [WiFi Disconnection After Retry](#Device-Actions) | "5" | Actions to occur after 120 seconds without a WiFi reconnection
+| [WiFi Disconnection After Retry](#Device-Actions) | "5" | Actions to occur after 10 minutes without a WiFi reconnection
 | New WiFi Channel | "6" | Actions to occur when WiFi channel has changed
 | New IP Address | "7" | Actions to occur when IP address has changed
 <!-- markdownlint-enable MD013 -->
