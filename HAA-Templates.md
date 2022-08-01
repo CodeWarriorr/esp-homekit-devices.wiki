@@ -1,4 +1,4 @@
-### [JSON Devices Database](Devices-Database)
+### [MEPLHAA Script Devices Database](Devices-Database)
 
 
 #### EXAMPLE TO LEARN: HomeKit Switch with UART output, inverted status LED, relay on GPIO 12, button connected to GPIO 0 and toggle connected to GPIO 14:
@@ -8,7 +8,7 @@
 `{"c":{"o":1,"l":13},"a":[{"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]},"b":[{"g":0},{"g":14},{"g":14,"t":0}]}]}`
 
 ```json
-{                 <- Start of JSON
+{                 <- Start of MEPLHAA Script
   "c": {          <- General config section
     "o": 1,       <- Enable UART log output
     "l": 13,      <- Enable status LED at GPIO 13
@@ -51,14 +51,14 @@
       ]           <- End of buttons array
     }             <- End of first accessory
   ]               <- End of accessories array
-}                 <- End of JSON
+}                 <- End of MEPLHAA Script
 ```
 
 #### EXAMPLE TO LEARN: Dummy Switch and Dummy Outlet, and nothing more:
 * `{"a":[{"t":1},{"t":2}]}`
 
 ```json
-{                 <- Start of JSON
+{                 <- Start of MEPLHAA Script
   "a": [          <- Accessory section. Must be an array
     {             <- First accessory
       "t": 1      <- Accessory type Switch
@@ -67,6 +67,5 @@
       "t": 2      <- Accessory type Outlet
     }             <- End of second accessory
   ]               <- End of accessories array
-}                 <- End of JSON
+}                 <- End of MEPLHAA Script
 ```
-
