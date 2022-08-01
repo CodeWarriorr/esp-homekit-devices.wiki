@@ -233,7 +233,7 @@ declare all information that I2C device needs.
 
 Commands will be sent to I2C device in same order as declared in `"in"` array.
 
-If an I2C device is accessed from several Free Monitor Services, `"in"` array must be placed at first of them in JSON declaration.
+If an I2C device is accessed from several Free Monitor Services, `"in"` array must be placed at first of them in MEPLHAA script.
 
 # I2C Trigger Command
 
