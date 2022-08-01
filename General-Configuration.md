@@ -158,8 +158,7 @@ The binary input filter `"f"` can be set to any integer value between 10 (soft)
 and 255 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
-**NOTE: The binary input filter value is used for all binary inputs defined in the JSON
-configuration.**
+**NOTE: The binary input filter value is used for all binary inputs defined in the MEPLHAA script.**
 
 ## Custom Hostname
 
@@ -309,7 +308,7 @@ Use `"g":` with MCP23017 index and GPIO number. For example: GPIO 4 of channel B
 
 To call a GPIO from a MCP23017 interface, you must use normal `"g":` key of `"r":` array. 
 ESP8266 GPIOs are from 0 to 16, but MCP23017 GPIOs are used in this format: `"g":XYY`
-  - X: is the index of MCP interface in JSON declaration.
+  - X: is the index of MCP interface in MEPLHAA script.
   - YY: is the number of GPIO, from 00 to 15. Channel A GPIOs are from 00 to 07; and channel B, from 08 to 15.
 
 For example, to set to HIGH GPIO 4 of third declared MCP interface:
