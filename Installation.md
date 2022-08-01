@@ -19,7 +19,7 @@ device button while connecting).
 
     _Normally, your ESPPort will be something like /dev/cu.usbserial-0000_
 
-4. You must configure WiFi network, and you can configure your JSON string.
+4. You must configure WiFi network, and you can configure your MEPLHAA Script.
 **At this step, Some devices need additional power to work, and must be
 connected to mains instead USB adapter.**
 To configure WiFi settings, device generates its own WiFi in AP mode. You must
@@ -39,7 +39,7 @@ as your needs and click Save.
 6. To finish initial setup, click Save button and wait about 10 minutes until
 process finish (While installation is working, device doesn't show anything,
 and buttons don't work). After that, LED turns on for a couple of seconds and,
-if you configured a JSON string, you will be able to add your accessory to your
+if you configured a MEPLHAA Script, you will be able to add your accessory to your
 HomeKit ecosystem using Home App.
 
 **_Note:_** _If installation fails, you must start all process again from step 2._
@@ -89,7 +89,7 @@ Tuning custom server options, it is possible to install a specified version of H
 
 Where `<version>` is number in format `a.b.c`
 
-Older versions could be incompatible with actual, then you should save a copy of JSON
+Older versions could be incompatible with actual, then you should save a copy of MEPLHAA script
 before installing.
 
 # Installing BETA versions
@@ -121,7 +121,7 @@ When you do a fresh install of HAA using OTA, remember to do a complete power cy
 
 # HomeKit setup
 
-Once you configure your JSON string in Home Accessory Architect firmware using
+Once you configure your MEPLHAA script in Home Accessory Architect firmware using
 its [Setup Mode](Home-Accessory-Architect#setup-mode), you will can pair your
 device with HomeKit.
 
