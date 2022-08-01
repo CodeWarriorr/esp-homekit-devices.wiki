@@ -46,16 +46,15 @@ And don't forget to subscribe to YouTube Channel:
 
 [![downloads](https://img.shields.io/github/downloads/RavenSystem/haa/total.svg)](Home-Accessory-Architect)
 
-It is an advanced firmware that lets you to configure any kind of device using
-a JSON string.
+It is an advanced firmware that lets you to configure any kind of device using a MEPLHAA Script.
 
 ## Documentation
 
 Documentation was originally written by [@WizBangCrash](https://github.com/WizBangCrash).
 
-## Community JSONs
+## Community MEPLHAA Scripts
 
-There are many JSONs in [Wiki Database](https://github.com/RavenSystem/esp-homekit-devices/wiki/Devices-Database), but users can submit their own JSONs here: [JSONs Collection](https://github.com/RavenSystem/esp-homekit-devices/discussions/categories/json-collection)
+There are many MEPLHAA scripts in [Wiki Database](https://github.com/RavenSystem/esp-homekit-devices/wiki/Devices-Database), but users can submit their own MEPLHAA Scripts here: [MEPLHAA Scripts Collection](https://github.com/RavenSystem/esp-homekit-devices/discussions/categories/json-collection)
 
 ## Helping and Supporting
 
@@ -89,7 +88,7 @@ Before opening a new issue, check if there is another of same topic.
 To open a new issue, is important to provide all possible information about it:
 - Detailed steps to reproduce it.
 - Used device.
-- JSON String.
+- MEPLHAA Script.
 - HAA version.
 - iOS/iPadOS version.
 - A .txt file with logs. Read [how to capture logs from your device](https://github.com/RavenSystem/esp-homekit-devices/wiki/Build-instructions#capture-logs)
