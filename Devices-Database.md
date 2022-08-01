@@ -1,4 +1,4 @@
-|Vendor|Model|Functions|GPIOs and notes|JSON|
+|Vendor|Model|Functions|GPIOs and notes| MEPLHAA script |
 |:-----|:----|:--------|:--------------|:---|
 |Bawoo| RGBW Lightbulb|Color lightbulb||`{"a":[{"t":30,"g":[14,12,13,4],"fa":[1,1,1,4],"ld":[0,1,0,1],"mp":0.9}]}`|
 |Geekbes|4AC+4USB Power Strip|Outlet and Switch||`{"c":{"l":1,"b":[{"g":3,"t":5}]},"a":[{"t":2,"0":{"r":[{"g":5}]},"1":{"r":[{"g":5,"v":1}]},"es":[{"t":2,"0":{"r":[{"g":4}]},"1":{"r":[{"g":4,"v":1}]}},{"t":2,"0":{"r":[{"g":12}]},"1":{"r":[{"g":12,"v":1}]}},{"t":2,"0":{"r":[{"g":13}]},"1":{"r":[{"g":13,"v":1}]}},{"0":{"r":[{"g":14}]},"1":{"r":[{"g":14,"v":1}]}}]}]}`|
