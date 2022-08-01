@@ -1,7 +1,7 @@
 When browsing to a device in setup mode you will be presented with a web page
 similar to the following:
 
-![Basic Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Initial_Setup_Mode_Page.jpg)
+![Basic Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Initial_Setup_Mode_Page.jp)
 
 **NOTE: "⟲ WiFi Networks" will search for & show a list of networks
 discoverable by your device**
