@@ -15,10 +15,10 @@ This mode is used to configure the device and you can perform the following:
 - [WiFi mode](#WiFi-mode) 
 - [IR Capture GPIO](#IR-Capture-GPIO) 
 - [Change WiFi Network](#Change-WiFi-Network)
-- [Input / Edit JSON configuration string](#Inputting-Configuration)
+- [Input / Edit MEPLHAA script](#Inputting-Configuration)
 - [Custom server for updates](#Custom-server-for-updates)
 
-_**NOTE: If an invalid JSON string or no JSON string is detected during boot,
+_**NOTE: If an invalid MEPLHAA script or no script is detected during boot,
 the device will enter setup mode automatically.**_
 
 # Entering Setup Mode
@@ -98,7 +98,7 @@ connection until it becomes available again.
 
 # Inputting Configuration
 
-Device configuration is set by inputting a JSON configuration string into the
+Device configuration is set by inputting a MEPLHAA script into the
 Setup Mode page. See the section on [Configuration](Configuration) for details
 on how to create the configuration string.
 
@@ -109,7 +109,7 @@ for `Save` to be pressed.
 
 # Reset HomeKit ID
 
-When you make edits to your JSON configuration that involve changes to the
+When you make edits to your MEPLHAA script that involve changes to the
 accessory type or number of used accessories you will have to remove & re-add
 your device from HomeKit and the Home App.
 
