@@ -1,17 +1,15 @@
-To configure your device, it is necessary to create a JSON string that contains
-all information about accessories, GPIOs, buttons, relays, sensors, LEDs,
-displays...
+To configure your device, it is necessary to declare all functions using a **MEPLHAA** (Marvelous Esoteric Programming Language for Home Accessory Architect) script with all information about accessories, GPIOs, buttons, relays, sensors, LEDs, displays...
 
-The JSON data has two sections:
+The MEPLHAA data has two sections:
 
 | Section | Key | Description |
 |---------|:-----:|-------------|
 | [Config](General-Configuration) | `"c"` | Section containing all the objects & name / value pairs for configuration of the device |
 | [Accessories](Accessory-Configuration) | `"a"` | Section containing all the accessory objects controlled by the device |
 
-## JSON Layout
+## MEPLHAA Layout
 
-The JSON configuration is made of up two distinct sections:
+The MEPLHAA script is made of up two distinct sections:
 
 ```json
 {
@@ -27,11 +25,11 @@ The JSON configuration is made of up two distinct sections:
 Refer to the [Config](General-Configuration) and [Accessories](Accessory-Configuration)
 for details on the options available for each of these sections.
 
-_**JSON can be written in multiple lines, but it is highly recommended to use
+_**MEPLHAA script can be written in multiple lines, but it is highly recommended to use
 only a single line because it will result in a smaller in size and use less
 device memory.**_
 
-**NOTE: _If you make changes in your JSON that involve accessory types,
+**NOTE: _If you make changes in your MEPLHAA script that involve accessory types,
 number of used accessories or change the order of them, you must check
 [Reset HomeKit ID](Setup-Mode#Reset-HomeKit-ID) from within setup mode
 and remove your device from HomeKit; and then you must pair it again._**
@@ -40,9 +38,9 @@ and remove your device from HomeKit; and then you must pair it again._**
 
 Also, you can use the deprecated tool [Maximilian Beck](https://github.com/glumb) developed:
 
-**[JSON Configurator Tool (Deprecated)](https://github.com/glumb/haa-configurator)**
+**[MEPLHAA Configurator Tool (Deprecated)](https://github.com/glumb/haa-configurator)**
 
 Not all keys are mandatory, and default values will be applied when optional
 keys are not present. You can use a [JSON validator](https://duckduckgo.com/?q=json+validator)
-to check your string.
+to check your MEPLHAA script.
 
