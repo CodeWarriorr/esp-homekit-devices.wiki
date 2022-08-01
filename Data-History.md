@@ -9,7 +9,7 @@ numeric value from any characteristic of any service, even from hidden services.
 
 A NTP server is required in order to this service works.
 
-This service can be declared as a main service of an accessory, however, it is recommended to setup it into extra services array, but it must be declared in JSON after target service.
+This service can be declared as a main service of an accessory, however, it is recommended to setup it into extra services array, but it must be declared in MEPLHAA script after target service.
 
 The following configuration is available:
 
