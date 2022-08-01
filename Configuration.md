@@ -1,4 +1,7 @@
-To configure your device, it is necessary to declare all functions using a **MEPLHAA** (Marvelous Esoteric Programming Language for Home Accessory Architect) script with all information about accessories, GPIOs, buttons, relays, sensors, LEDs, displays...
+To configure your device, it is necessary to declare all functions using a **MEPLHAA** script.
+
+MEPLHAA, Marvelous Esoteric Programming Language for Home Accessory Architect, is a declarative script language that uses JSON syntax to 
+setup and configure all information about accessories, GPIOs, buttons, relays, sensors, LEDs... that device will use, and how.
 
 The MEPLHAA data has two sections:
 
