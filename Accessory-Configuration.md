@@ -797,8 +797,7 @@ have not been shown**
 ```
 
 In this example the third action `"2"` is the same as the second action `"0"`.
-Using the `"a"` shortcut to copy an action reduces the size of the JSON
-configuration string.
+Using the `"a"` shortcut to copy an action reduces the size of the MEPLHAA script.
 
 ### Actions Example 4
 
@@ -844,7 +843,7 @@ copy action is present within an service definition then no other action types
 can be present.
 
 If you have two or more service actions that do the same thing then a copy
-action can be used as a shortcut to reduce memory for the JSON configuration data.
+action can be used as a shortcut to reduce memory for the MEPLHAA script.
 The value defined in the key is a reference to another action to copy e.g.
 `"3": { "a": 0}` is a shortcut for action `"3"` to copy action `"0"`.
 
