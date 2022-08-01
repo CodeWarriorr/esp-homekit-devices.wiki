@@ -100,11 +100,11 @@ connection until it becomes available again.
 
 Device configuration is set by inputting a MEPLHAA script into the
 Setup Mode page. See the section on [Configuration](Configuration) for details
-on how to create the configuration string.
+on how to create the script.
 
 ![Basic Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Configured_Setup_Mode_Page.jpg)
 
-The above image shows Setup Mode with a configuration string entered and ready
+The above image shows Setup Mode with a MEPLHAA script entered and ready
 for `Save` to be pressed.
 
 # Reset HomeKit ID
