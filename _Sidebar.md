@@ -33,7 +33,7 @@
 [Power Measure](Power-Measure)<br>
 [Security System](Security-System)<br>
 [Stateless Button & Doorbell](Stateless-Button)<br>
-[Switch](Switches)<br>
+[Switch & Outlet](Switches)<br>
 [Temperature & Humidity](Temperature-and-Humidity-Sensors)<br>
 [TV Service](TV-Service)<br>
 [Water Valve](Water-Valve)<br>
