@@ -44,6 +44,7 @@ This service can get data from different source types. This key indicates that t
 | `"n"` |  `1`  | [Free](#1-Free) **(_default_)**
 |       |  `2`  | [Pulse Frequency](#2-Pulse-Frequency)
 |       |  `3`  | [Pulse Width](#3-Pulse-Width)
+|       |  `5`  | [Math Operations](#5-Math-Operations)
 |       |  `10` | [ADC](#10-and-11-ADC)
 |       |  `11` | [Inverted ADC](#10-and-11-ADC)
 |       |  `15` | [Network request with text response](#15-16-and-17-Network-Requests)
@@ -89,6 +90,57 @@ Example of a Occupancy Sensor service with Free Monitor reading values from a HC
   ]}
 ]}
 ```
+
+## 5: Math Operations
+
+This type is able to read data from other characteristics from other services, and to do different math operations with all data. It can read values from current date and time, and it can generate random numbers too.
+
+All operations must be defined with a `"dt":[...]` array. Each operation always uses 3 datas, then `"dt"` array will have always a multiple of 3 elements.
+
+Structure for N operations:
+`"dt" : [ x1, y1, z1, x2, y2, z2, x3, y3, z3, ..., xN, yN, zN]`
+
+| Data | Description
+|:----:|:--------------
+|  `x` | Operation type
+|  `y` | Service number or special data source
+|  `z` | Characteristic number or immediate fixed value
+
+| Operation type | Description
+|:--------------:|:-------------
+|       `0`      | None: Set Current value to `0`. It can be used only at first place
+|       `1`      | Addition: `Current value + Read value`
+|       `2`      | Subtraction: `Current value - Read value`
+|       `3`      | Inverted Subtraction: `Read value - Current value`
+|       `4`      | Multiplication: `Current value * Read value`
+|       `5`      | Division: `Current value / Read value`
+|       `6`      | Inverted Division: `Read value / Current value`
+|       `7`      | Module (Only integer parts): `Current value % Read value`
+|       `8`      | Inverted Module (Only integer parts): `Read value % Current value`
+|       `9`      | Power: `Current value ^ Read value`
+|      `10`      | Inverted Power: `Read value ^ Current value`
+|      `11`      | Inverse: `1 / Current value`
+|      `12`      | Absolute of Current value
+
+`Service number` is the index of the service where is the source characteristic to read value. It must be an absolute index, meaning that negative values or 7000 + index relative values can not be used.
+
+`Characteristic number` is the index of the source characteristic from the selected service to read value.
+
+If Service number is 0 or a negative value, it is a Special Data Source, and this table will be used:
+
+| Source Number | Description
+|:-------------:|:------------
+|       `0`     | Immediate value: `Characteristic number` will be the exact Read value to be used
+|      `-1`     | Use current time HOUR as Read value
+|      `-2`     | Use current time MINUTE as Read value
+|      `-3`     | Use current time SECOND as Read value
+|      `-4`     | Use current date DAY OF WEEK (from 0 to 6) as Read value
+|      `-5`     | Use current date DAY OF MONTH as Read value
+|      `-6`     | Use current date MONTH as Read value
+|      `-7`     | Use current date DAY OF YEAR as Read value
+|      `-8`     | Use current date YEAR as Read value
+|      `-9`     | Use current date DAYLIGHT SAVING (0 or 1) as Read value
+|     `-10`     | Use a random number as Read value
 
 ## 10 and 11: ADC
 
