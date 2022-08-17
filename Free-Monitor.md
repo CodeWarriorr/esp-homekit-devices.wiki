@@ -142,6 +142,8 @@ If Service number is 0 or a negative value, it is a Special Data Source, and thi
 |      `-9`     | Use current date DAYLIGHT SAVING (0 or 1) as Read value
 |     `-10`     | Use a random number as Read value
 
+If `Source Number` doesn't need a `Characteristic number`, use a value of `0`. Anyways, this value is useless and it will be ignored.
+
 ## 10 and 11: ADC
 
 Raw values come from Analog Pin (ADC). Those raw values are from `0` to `1023`. 
