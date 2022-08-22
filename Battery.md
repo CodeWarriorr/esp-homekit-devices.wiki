@@ -22,7 +22,7 @@ The following configuration is available:
 | [Data History Characteristics](#Data-History-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
-Example of a switch with a Battery Service taking values from a Free Monitor Service using ADC pin:
+Example of a switch with a Battery Service taking values from a Free Monitor Service using ADC pin. Low battery threshold is set to 25%:
 ```json
 {
   "a":[
