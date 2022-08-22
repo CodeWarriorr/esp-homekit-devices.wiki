@@ -95,6 +95,8 @@ Example of a Occupancy Sensor service with Free Monitor reading values from a HC
 
 This type is able to read data from other characteristics from other services, and to do different math operations with all data. It can read values from current date and time, and it can generate random numbers too.
 
+Math Operations was introduced in firmware version `11.0 Peregrine`
+
 All operations must be defined with a `"dt":[...]` array. Each operation always uses 3 datas, then `"dt"` array will have always a multiple of 3 elements.
 
 Structure for N operations:
