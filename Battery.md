@@ -23,7 +23,7 @@ The following configuration is available:
 <!-- markdownlint-enable MD013 -->
 
 Example of a switch with a Battery Service taking values from a Free Monitor Service using ADC pin:
-```
+```json
 {
   "a":[
     {
