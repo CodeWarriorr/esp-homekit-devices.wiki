@@ -38,6 +38,7 @@ Example of a switch with a Battery Service taking values from a Free Monitor Ser
       "t"  : 80,
       "h"  : 0,
       "n"  : 10,
+      "j"  : 5,
       "ff" : 0.09775171066,
       "tg" : [ 2, 0 ]
     }
