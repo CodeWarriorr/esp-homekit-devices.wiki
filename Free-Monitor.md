@@ -140,7 +140,7 @@ If Service number is 0 or a negative value, it is a Special Data Source, and thi
 |      `-7`     | Use current date DAY OF YEAR as Read value
 |      `-8`     | Use current date YEAR as Read value
 |      `-9`     | Use current date DAYLIGHT SAVING (0 or 1) as Read value
-|     `-10`     | Use a random number as Read value
+|     `-10`     | Use an integer random number as Read value, from `0` to given `Characteristic number`
 
 If `Source Number` doesn't need a `Characteristic number`, use a value of `0`. Anyways, this value is useless and it will be ignored.
 
