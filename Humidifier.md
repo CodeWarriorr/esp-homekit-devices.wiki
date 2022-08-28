@@ -28,7 +28,7 @@ The following configuration is available:
 | [Deadband Humidity Force Idle](#Deadband-Humidity-Force-Idle) | "df" | Deadband/Hysteresis of humidifier to exec Force Idle Actions
 | [Deadband Humidity Soft On](#Deadband-Humidity-Soft-On) | "ds" | Deadband/Hysteresis of humidifier to exec Soft On Actions
 | [Delay time to process](#Delay-time-to-process) | "dl" | Time in seconds to wait for process humidifier logic
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Service Characteristics](#Service-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Actions
@@ -283,14 +283,14 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 | | 5 | Last state before restart
 | | 6 | Opposite to last state before restart
 
-# Historical Data Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | * Current Temperature
-| 1 | * Current Humidity
-| 2 | On / Off
-| 3 | Current Humidifier/Dehumidifier State
-| 4 | Target Humidifier/Dehumidifier State
-| 5 | Humidifier target humidity
-| 6 | Dehumidifier target humidity
+| `0` | * Current Temperature
+| `1` | * Current Humidity
+| `2` | On / Off
+| `3` | Current Humidifier/Dehumidifier State
+| `4` | Target Humidifier/Dehumidifier State
+| `5` | Humidifier target humidity
+| `6` | Dehumidifier target humidity
