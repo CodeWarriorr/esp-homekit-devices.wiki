@@ -33,7 +33,7 @@ The following configuration is available:
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications received from another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when service reaches a target value
-| [Data History Characteristics](#Data-History-Characteristics) ||
+| [Service Characteristics](#Service-Characteristics) ||
 
 # Free Monitor Type
 
@@ -447,7 +447,7 @@ The supported list is:
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
-# Data History Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
