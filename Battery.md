@@ -19,7 +19,7 @@ The following configuration is available:
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent by another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
-| [Data History Characteristics](#Data-History-Characteristics) ||
+| [Service Characteristics](#Service-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 Example of a switch with a Battery Service taking values from a Free Monitor Service using ADC pin. Low battery threshold is set to 25%:
@@ -98,7 +98,7 @@ The Initial Lock State about Service and Physical controls.
 | `"ks"` | `0` | All locked
 | | `3` | **All unlocked (_default_)**
 
-# Data History Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
