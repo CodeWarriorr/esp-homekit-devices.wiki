@@ -140,10 +140,9 @@ The device will remove any previously stored SSID and password then reboot.
 As no WiFi settings will be available on reboot the device will immediately
 enter `Setup Mode`.
 
-# Update all now
+# Firmware Update
 
-A manual request for an OTA update can be performed by enabling the `OTA Update`
-option and then clicking `Save`.
+A manual request for an OTA update can be performed by enabling this option and then clicking `Save`.
 The device will then check the configured OTA repository for an updated firmware,
 download it if available and then restart.
 
