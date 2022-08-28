@@ -107,6 +107,18 @@ on how to create the script.
 The above image shows Setup Mode with a MEPLHAA script entered and ready
 for `Save` to be pressed.
 
+# Pairings
+
+Information about number of users that have been paired with device using HomeKit.
+
+# Add Extra Pairing
+
+When device is paired with HomeKit, enabling this option will allow to pair device again with other HomeKit user. Device will can be managed by all paired users.
+
+# Remove All Extra Pairings
+
+This will remove all paired users added after initial pairing.
+
 # Reset HomeKit ID
 
 When you make edits to your MEPLHAA script that involve changes to the
