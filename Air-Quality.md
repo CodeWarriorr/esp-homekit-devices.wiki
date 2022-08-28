@@ -19,7 +19,7 @@ The following configuration is available:
 | [Extra Data](#Extra-Data) | `"dt"` | Array to enable extra characteristics with more info
 | [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent from another service
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
-| [Data History Characteristics](#Data-History-Characteristics) ||
+| [Service Characteristics](#Service-Characteristics) ||
 
 Example:
 ```json
@@ -88,7 +88,7 @@ The Initial Lock State about Service.
 | `"ks"` | `0` | Service locked
 | | `1` | Service unlocked
 
-# Data History Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
