@@ -125,7 +125,7 @@ When you make edits to your MEPLHAA script that involve changes to the
 accessory type or number of used accessories you will have to remove & re-add
 your device from HomeKit and the Home App.
 
-Setting this option will reset the HomeKit ID used by the device when you press
+Setting this option will reset the HomeKit ID and all pairings used by the device when you press
 `Save`.
 
 When making changes to a device that requires the HomeKit ID to be reset follow
@@ -143,6 +143,8 @@ You can remove all current settings and reformat the flash area where settings a
 stored by enabling the `Reset Settings` option and clicking `Save`.
 This option is useful if you are experiencing problems with upgrading TUYA or
 Mongoose installations.
+
+HomeKit ID and pairings will not be removed.
 
 # Remove WiFi Settings
 
