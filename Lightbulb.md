@@ -13,38 +13,38 @@ press button. To stop, press it again once.
 
 | Type | Service Type |
 |:----:|:------------|
-|  30  | Lightbulb
+| `30` | Lightbulb
 
 The following configuration is available for lightbulbs:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Type](#Type) | "ty" | Type of lightbulb
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Digital Inputs](#Digital-Inputs) | "b" | GPIOs that invoke specific actions
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target value
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Initial State](#Initial-State) | "s" | State a lightbulb service enters on boot
-| [GPIOs](#RGBW-GPIO-Channels) | "g" | GPIO pins for colour controls
-| [NRZ Protocol](#NRZ-Protocol) | "nrz" | NRZ Protocol to use
-| [Color Map](#Color-Map) | "cm" | Set order of colors for some lightbulb types
-| [Channels](#Channels) | "n" | Number of channels
-| [LED coordinates](#LED-coordinates) | "ca" | XY chromaticity coordinates for each LED
-| [Flux array](#Flux-array) | "fa" | Each channel will be rescaled by the entry in the flux array
-| [Color matching](#Color-matching) | "rgb" & "cmy" | To calibrate colors
-| [White point](#White-point) | "wp" | Make colors warmer or cooler
-| [Max power](#Max-power) | "mp" | Limit the maximum LED usage
-| [Curve factor](#Curve-factor) | "cf" | 
-| [Dithering](#Dithering) | "di" | PWM dithering to avoid harmonics and noise
-| [Trailing Leading](#Trailing-Leading) | "ld" | Trailing or leading type for each channel
-| [Initial values](#Initial-values) | "it" | Brightness, hue and saturation values used at boot
-| [Colour Transition Step](#Colour-Transition-Step) | "st" | Colour step value
-| [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | "d" | Dimmer step delay
-| [Automatic Dimmer Step](#Automatic-Dimmer-Step) | "e" | Dimmer step value
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Type](#Type) | `"ty"` | Type of lightbulb
+| [Actions](#Actions) | `"0"`, `"1"` etc. | The actions performed by the service
+| [Digital Inputs](#Digital-Inputs) | `"b"` | GPIOs that invoke specific actions
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent by other services
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when a service reaches a target value
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Initial State](#Initial-State) | `"s"` | State a lightbulb service enters on boot
+| [GPIOs](#RGBW-GPIO-Channels) | `"g"` | GPIO pins for colour controls
+| [NRZ Protocol](#NRZ-Protocol) | `"nrz"` | NRZ Protocol to use
+| [Color Map](#Color-Map) | `"cm"` | Set order of colors for some lightbulb types
+| [Channels](#Channels) | `"n"` | Number of channels
+| [LED coordinates](#LED-coordinates) | `"ca"` | XY chromaticity coordinates for each LED
+| [Flux array](#Flux-array) | `"fa"` | Each channel will be rescaled by the entry in the flux array
+| [Color matching](#Color-matching) | `"rgb"` & `"cmy"` | To calibrate colors
+| [White point](#White-point) | `"wp"` | Make colors warmer or cooler
+| [Max power](#Max-power) | `"mp"` | Limit the maximum LED usage
+| [Curve factor](#Curve-factor) | `"cf"` | 
+| [Dithering](#Dithering) | `"di"` | PWM dithering to avoid harmonics and noise
+| [Trailing Leading](#Trailing-Leading) | `"ld"` | Trailing or leading type for each channel
+| [Initial values](#Initial-values) | `"it"` | Brightness, hue and saturation values used at boot
+| [Colour Transition Step](#Colour-Transition-Step) | `"st"` | Colour step value
+| [Automatic Dimmer Step Delay](#Automatic-Dimmer-Step-Delay) | `"d"` | Dimmer step delay
+| [Automatic Dimmer Step](#Automatic-Dimmer-Step) | `"e"` | Dimmer step value
+| [Service Characteristics](#Service-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example
@@ -72,17 +72,17 @@ It defines type of lightbulb based on hardware to use.
 
 | Key | Value | Description
 |:---:|:-----:|:-----------
-|"ty"| 0 | Virtual lightbulb, without any hardware management. Default channels: 1
-| | 1 | Standard PWM system. Default channels: number of GPIOs.
-| | 2 | 2 Channels PWM. One to manage brightness and other temperature color. Default channels: 2
-| | 8 | NRZ Protocol. Default channels: 3.
+|`"ty"`| `0` | Virtual lightbulb, without any hardware management. Default channels: 1
+| | `1` | Standard PWM system. Default channels: number of GPIOs.
+| | `2` | 2 Channels PWM. One to manage brightness and other temperature color. Default channels: 2
+| | `8` | NRZ Protocol. Default channels: 3.
 
 # Actions
 
 | Action | State | Description |
 |:------:|:------|:------------|
-| "0" | Off | The default action after boot unless the Initial State has been set
-| "1" | On |
+| `"0"` | Off | The default action after boot unless the Initial State has been set
+| `"1"` | On |
 
 A lightbulb has two actions. The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -190,11 +190,11 @@ Used by NRZ Protocol Lightbulb to swap channels.
 
 Definitions are:
 
-- 0: Red
-- 1: Green
-- 2: Blue
-- 3: Cool white
-- 4: Warm white
+- `0`: Red
+- `1`: Green
+- `2`: Blue
+- `3`: Cool white
+- `4`: Warm white
 
 By default, `"cm" : [ 1, 0, 2, 3, 4 ]` is used, meaning that LED order is GRB (default for WS2812B 800MHz).
 
@@ -207,11 +207,11 @@ It is possible to set number of channels manually.
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Description |
 |:---:|:-----:|:------------|
-| "n" |   1   | Single channel. Only brightness is managed. (_default_)
-|     |   2   | Dual channel. To manage colour temperature
-|     |   3   | Full color RGB
-|     |   4   | Full color RGBW
-|     |   5   | Full color RGB-CW-WW
+| `"n"` |   `1`   | Single channel. Only brightness is managed. (_default_)
+|       |   `2`   | Dual channel. To manage colour temperature
+|       |   `3`   | Full color RGB
+|       |   `4`   | Full color RGBW
+|       |   `5`   | Full color RGB-CW-WW
 <!-- markdownlint-enable MD013 -->
 
 # LED coordinates
@@ -266,8 +266,8 @@ This variable is between 0 and 1 and can be used to limit the maximum LED usage 
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "mp" | 1.00 | **(_default_)**
-| | 0.01 to 1 | Total factor applied to each PWM channel value
+| `"mp"` | `1.00` | **(_default_)**
+| | `0.01` to `1` | Total factor applied to each PWM channel value
 
 # Curve factor
 
@@ -307,8 +307,8 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "st" | 2048 | **Step the colour transition value by 2048 (_default_)**
-| | 1 to 65535 | Step value to apply to colour transitions
+| `"st"` | `3072` | Step the colour transition value by `3072` **(_default_)**
+| | `1` to `65535` | Step value to apply to colour transitions
 
 The `"st"` option defines the colour step value. This is the increment that will
 be applied to a colour value each time a step is requested, each 20ms.
@@ -320,8 +320,8 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "d" | 1.00 | **Delay between dimmer steps is 1 second (_default_)**
-| | 0.01 to 65.50 | Delay to apply between each step when dimming
+| `"d"` | `1.00` | Delay between dimmer steps is 1 second **(_default_)**
+| | `0.01` to `65.50` | Delay to apply between each step when dimming
 
 This option specifies the delay in seconds to apply between each automatic
 dimmer step.
@@ -335,9 +335,9 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "e" | 20 | **Automatically step the dimmer brightness by 20% (_default_)**
-| | 1 to 100 | Brightness percentage step to apply when dimming
-| | 0 | Disable feature
+| `"e"` | `20` | **Automatically step the dimmer brightness by 20% (_default_)**
+| | `1` to `100` | Brightness percentage step to apply when dimming
+| | `0` | Disable feature
 
 This option defines the brightness step percentage that will be applied to each
 automatic dimmer step.
@@ -350,16 +350,16 @@ The list of notifications `"m"` supported by a lightbulb are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0 | **Switch is OFF (_default_)**
-| 1 | Switch is ON
-| 2 - 102 | Change brightness from 0 to 100. Final value will be `value - 2`.
-| 301 - 400 | Reduce brightness from 1 to 100. Final value will be `value - 300`.
-| 601 - 700 | Increase brightness from 1 to 100. Final value will be `value - 600`.
-| 1000 - 1360 | Change hue from 0 to 360. Final value will be `value - 1000`.
-| 2000 - 2100 | Change saturation from 0 to 100. Final value will be `value - 2000`.
-| 3050 - 3400 | Change color temperature from 50 to 400. Final value will be `value - 3000`.
-| -1 | Start autodimmer
-| -2 | Stop autodimmer
+| `0` | **Switch is OFF (_default_)**
+| `1` | Switch is ON
+| `2` to `102` | Change brightness from 0 to 100. Final value will be `value - 2`.
+| `301` to `400` | Reduce brightness from 1 to 100. Final value will be `value - 300`.
+| `601` to `700` | Increase brightness from 1 to 100. Final value will be `value - 600`.
+| `1000` to `1360` | Change hue from 0 to 360. Final value will be `value - 1000`.
+| `2000` to `2100` | Change saturation from 0 to 100. Final value will be `value - 2000`.
+| `3050` to `3400` | Change color temperature from 50 to 400. Final value will be `value - 3000`.
+| `-1` | Start autodimmer
+| `-2` | Stop autodimmer
 
 Service notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
@@ -382,10 +382,10 @@ The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
-| "f0" | Lightbulb off
-| "f1" | Lightbulb on
-| "f2" | Increase brightness by 10%
-| "f3" | Decrease brightness by 10%
+| `"f0"` | Lightbulb off
+| `"f1"` | Lightbulb on
+| `"f2"` | Increase brightness by 10%
+| `"f3"` | Decrease brightness by 10%
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
@@ -403,7 +403,7 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when lightbulb reaches a specific brightness
+| `"y0"` | Trigger action when lightbulb reaches a specific brightness
 
 The brightness is expressed as a percentage e.g. if you want to trigger a
 wildcard action when a lightbulb reaches 20% brightness then use
@@ -418,10 +418,10 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | All locked
-| | 1 | Service unlocked. Physical controls locked
-| | 2 | Service locked. Physical controls unlocked
-| | 3 | **All unlocked (_default_)**
+| `"ks"` | `0` | All locked
+| | `1` | Service unlocked. Physical controls locked
+| | `2` | Service locked. Physical controls unlocked
+| | `3` | **All unlocked (_default_)**
 
 # Initial State
 
@@ -429,11 +429,11 @@ The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
 
-# Historical Data Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | On / Off
-| 1 | Brightness
-| 2 | Hue or Color temperature
-| 3 | Saturation
+| `0` | On / Off
+| `1` | Brightness
+| `2` | Hue or Color temperature
+| `3` | Saturation
