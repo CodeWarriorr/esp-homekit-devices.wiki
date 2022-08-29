@@ -75,9 +75,9 @@ about hardware...
 
 ### Here you can ask for help and share experiences with other users who use my firmwares (English, Spanish, Italian and Russian channels):
 
-[Join Official Community Chat](https://discord.gg/v8hyxj2)
+[Join Official Community Chat](https://discord.com/servers/esp-homekit-devices-594630635696553994)
 
-[![Discord Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.gg/v8hyxj2)
+[![Discord Chat](https://img.shields.io/discord/594630635696553994?style=social)](https://discord.com/servers/esp-homekit-devices-594630635696553994)
 
 ## Issues
 
