@@ -721,6 +721,7 @@ Available Action Types are:
 | [Network Request Action](#Send-Network-Request-Actions) | `"h"` | Send Network Request
 | [IR Action](#Send-IR-Code-Actions) | `"i"` | Send IR codes
 | [UART Actions](#UART-Actions) | `"u"` | Send commands via serial port
+| [Set Characteristic Actions](#Set-Characteristic-Actions) | `"c"` | Read value from a service characteristic and write it in other
 <!-- markdownlint-enable MD013 -->
 
 **NOTE: Within an action the copy action type `"a"` is mutually exclusive to
@@ -1361,6 +1362,22 @@ used 9600 baud, no parity bits and 0 stop bits (`"s":9600,"p":0,"b":0`).
 To turn off the device the string _"48656c6c6f20576f726c64"_ must be sent to it.
 To turn on the device the string _"537769746368204f6666"_, followed by
 _"4e6f77"_ 100ms later.
+
+## Set Characteristic Actions
+
+Set Characteristic Actions were introduced in firmware version `11.1.0 Peregrine`
+
+Read value from a source service characteristic and write it in a target service characteristic, even if types are different.
+
+<!-- markdownlint-disable MD013 -->
+| Option | Key | Type | Description
+|--------|:----:|------| -----------
+| `[ Ss, Sc, Ts, Tc ]` | | array | Each action is an array of 4 elements.
+| [Source Service](#Target-Service-number) | `Ss` |  integer | Source Service index
+| Source Characteristic | `Sc`  | integer | Source Characteristic index
+| [Target Service](#Target-Service-number) | `Ts` |  integer | Target Service index
+| Target Characteristic | `Tc`  | integer | Target Characteristic index
+<!-- markdownlint-enable MD013 -->
 
 # HomeKit Visibility
 
