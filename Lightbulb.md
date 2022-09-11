@@ -307,7 +307,7 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| `"st"` | `3072` | Step the colour transition value by `3072` **(_default_)**
+| `"st"` | `4096` | Step the colour transition value by `4096` **(_default_)**
 | | `1` to `65535` | Step value to apply to colour transitions
 
 The `"st"` option defines the colour step value. This is the increment that will
