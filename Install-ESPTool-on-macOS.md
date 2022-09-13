@@ -13,5 +13,5 @@ python3 -m pip install esptool
 
 In order to launch `esptool.py`, you must add it to `PATH`, or exec directly with this:
 ```shell
-~/Library/Python/3.8/bin/esptool.py
+~/Library/Python/3.9/bin/esptool.py
 ```
