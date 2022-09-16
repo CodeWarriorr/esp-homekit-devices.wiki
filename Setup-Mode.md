@@ -169,14 +169,28 @@ the setup webpage has not been loaded in a browser within 90 seconds.
 If setup web page is loaded, device will restart automatically after 15 minutes, 
 or try to update if auto OTA updates is enabled.
 
-**NOTE: The search is only performed if the original firmware was installed
-using the OTA procedure.**
+# Flash Mode
 
-# IR Capture GPIO
+This option shows the current flash mode used by ESP8266 chip to communicate with flash chip.
 
-When you want to capture IR codes, you can select here which GPIO has IR receiver connected. 
-Device will reboot and launch IR Capture Tool. You can see result of captures using UART0
-connection. When you finish, reboot device and it will run HAA normal mode.
+You can read about different modes here: [Espressif SPI Flash Modes](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html)
+
+To change flash mode, you must use setup mode from HAA Installer.
+
+**IMPORTANT:** If you select an unsupported mode, device will be bricked and it will need to be flashed again with wires.
+
+| ID | Flash Mode
+|:--:|:------------
+| `0`| QIO
+| `1`| QOUT
+| `2`| DIO
+| `3`| DOUT (Default)
+
+# IR/RF Capture GPIO
+
+When you want to capture IR codes, you can select here which GPIO has IR/RF receiver connected. 
+Device will reboot and launch IR/RF Capture Tool. You can see result of captures using UART0
+connection or network logs. When you finish, reboot device and it will run HAA normal mode.
 
 # Custom server for updates
 
