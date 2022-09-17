@@ -1019,7 +1019,7 @@ System actions are defined by the `"s"` key array within a service object.
 |:----:|:-----:|:---
 | `"a"` | `0` | Reboot the device
 | | `1` | Enter device setup mode
-| | `2` | Search for OTA firmware update (only if firmware installed via OTA method)
+| | `2` | Search for OTA firmware update
 | | `3` | Disconnect and reconnect to Wifi
 | | `4` | Reconnect to Wifi resetting network interface
 
