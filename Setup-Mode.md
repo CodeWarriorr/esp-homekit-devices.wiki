@@ -169,9 +169,9 @@ the setup webpage has not been loaded in a browser within 90 seconds.
 If setup web page is loaded, device will restart automatically after 15 minutes, 
 or try to update if auto OTA updates is enabled.
 
-# Flash Mode
+# Flash
 
-This option shows the current flash mode used by ESP8266 chip to communicate with flash chip.
+This option shows the flash chip ID and the current flash mode used by ESP8266 chip to communicate with flash chip.
 
 You can read about different modes here: [Espressif SPI Flash Modes](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html)
 
@@ -179,12 +179,14 @@ To change flash mode, you must use setup mode from HAA Installer.
 
 **IMPORTANT:** If you select an unsupported mode, device will be bricked and it will need to be flashed again with wires.
 
-| ID | Flash Mode
-|:--:|:------------
-| `0`| QIO
-| `1`| QOUT
-| `2`| DIO
-| `3`| DOUT (Default)
+Check out (Flash Modes Database)[Flash-Modes-Database] to see if your device and flash ID is listed.
+
+| Flash Mode
+|:------------
+| QIO
+| QOUT
+| DIO
+| DOUT (Default)
 
 # IR/RF Capture GPIO
 
