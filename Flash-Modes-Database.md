@@ -1,5 +1,5 @@
-| Device             | Flash ID | Mode
-|:-------------------|:---------|:------
+| Device             | Flash ID | Fastest Mode
+|:-------------------|:---------|:------------
 | ESP8285 chips      | All      | DOUT
 | ESP-01S            | 14325e   | DOUT
 | ESP-01S            | 14605e   | QIO
