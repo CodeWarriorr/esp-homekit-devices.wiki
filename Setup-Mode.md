@@ -179,7 +179,7 @@ To change flash mode, you must use setup mode from HAA Installer.
 
 **IMPORTANT:** If you select an unsupported mode, device will be bricked and it will need to be flashed again with wires.
 
-Check out (Flash Modes Database)[Flash-Modes-Database] to see if your device and flash ID is listed.
+Check out [Flash Modes Database](Flash-Modes-Database) to see if your device and flash ID is listed.
 
 | Flash Mode
 |:------------
