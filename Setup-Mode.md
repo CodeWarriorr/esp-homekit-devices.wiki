@@ -19,7 +19,7 @@ This mode is used to configure the device and you can perform the following:
 
 - [Reset HomeKit ID](#Reset-HomeKit-ID)
 - [Remove WiFi Settings](#Remove-WiFi-Settings)
-- [Update all now](#Update-all-now)
+- [Firmware Update](#Firmware-Update)
 - [Auto OTA Updates](#Auto-OTA-Updates)
 - [WiFi mode](#WiFi-mode) 
 - [IR Capture GPIO](#IR-Capture-GPIO) 
@@ -59,10 +59,6 @@ web browser by connecting to its IP address or HAA auto-configured hostname
 e.g. `http://192.168.1.45:4567` or `http://HAA-123BC7:4567` (Note: some routers may
 require you to use the .local domain `http://HAA-123CB7.local:4567` or if you have
 set your local domain then use this instead).
-
-The [Update all now](#Update-all-now) & [Auto OTA Updates](#Auto-OTA-Updates)
-options are only valid if you installed the initial firmware using the
-[OTA method](Installation#Installation-with-OTA).
 
 If you load setup web page, device will restart automatically after 15 minutes 
 (or try to update if auto OTA updates is enabled).
@@ -217,8 +213,7 @@ In order to use your own web server the `Custom server for updates` and `Port`
 fields need to be filled in with details of the URL to retrieve the files from.
 You also have the option of selecting a secure connection.
 
-When using either the [Update all now](#Update-all-now) & [Auto OTA Updates](#Auto-OTA-Updates)
-the device will attempt to retrieve its firmware updates from the custom server
+When using [Firmware Update](#Firmware-Update), the device will attempt to retrieve its firmware updates from the Update Server
 if specified or GitHub if these fields are left blank.
 
 Firmware can also be downgraded by placing an older copy of the files on your
