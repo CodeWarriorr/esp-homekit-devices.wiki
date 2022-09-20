@@ -2,6 +2,7 @@
 |:-------------------|:---------|:------------
 | ESP8285 chips      | All      | DOUT
 | ESP-01S            | 14325e   | DOUT
+| ESP-01S            | 14301c   | Unknown
 | ESP-01S            | 14605e   | QIO
 | ESP-01S            | 1460ba   | DOUT
 | ESP-12F            | 164020   | QIO
