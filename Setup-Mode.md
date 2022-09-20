@@ -32,7 +32,7 @@ This mode is used to configure the device and you can perform the following, dep
 - [Input / Edit MEPLHAA script](#Inputting-Configuration)
 - [Update Server](#Update-Server)
 
-Once `Save` button is pressed, device will boot with current firmware in normal mode, resuming operations. This mean that is setup was from HAA Installer, device will enter in update process.
+Once `Save` button is pressed, device will boot with current firmware in normal mode, resuming operations. This mean that if setup was from HAA Installer, device will start the update process.
 
 _**NOTE: If an invalid MEPLHAA script or no script is detected during boot,
 the device will enter setup mode automatically.**_
