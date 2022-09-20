@@ -1,7 +1,16 @@
-When browsing to a device in setup mode you will be presented with a web page
-similar to the following:
+HAA uses 3 different firmwares with 3 different setups. Each firmware has specific functions:
+
+| Firmware      | Setup Color | Description
+|:--------------|:-----------:|:--------------
+| HAA MAIN      | White       | Main firmware with HomeKit capabilities
+| HAA OTA       | Blue        | Installer of HAA MAIN and HAA BOOT
+| HAA BOOT      | Orange      | Installer of HAA OTA
+
+Different setup pages are:
 
 ![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_white.png)
+![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_blue.png)
+![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_orange.png)
 
 **NOTE: "⟲ WiFi Networks" will search for & show a list of networks
 discoverable by your device**
