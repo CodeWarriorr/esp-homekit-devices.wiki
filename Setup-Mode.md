@@ -27,7 +27,7 @@ This mode is used to configure the device and you can perform the following, dep
 - [Auto OTA Updates](#Auto-OTA-Updates)
 - [WiFi mode](#WiFi-mode)
 - [Flash](#Flash)
-- [IR Capture GPIO](#IR-Capture-GPIO) 
+- [IR/RF Capture GPIO](#IRRF-Capture-GPIO) 
 - [Change WiFi Network](#Change-WiFi-Network)
 - [Input / Edit MEPLHAA script](#Inputting-Configuration)
 - [Update Server](#Update-Server)
