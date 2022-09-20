@@ -15,10 +15,14 @@ Different setup pages are:
 **NOTE: "⟲ WiFi Networks" will search for & show a list of networks
 discoverable by your device**
 
-This mode is used to configure the device and you can perform the following:
+This mode is used to configure the device and you can perform the following, depending of running firmware and setup web color:
 
+- [Add Extra Pairing](#Add-Extra-Pairing)
+- [Remove All Extra Pairings](#Remove-All-Extra-Pairings)
 - [Reset HomeKit ID](#Reset-HomeKit-ID)
+- [Reset Settings](#Reset-Settings)
 - [Remove WiFi Settings](#Remove-WiFi-Settings)
+- [Installer Setup](Installer-Setup)
 - [Firmware Update](#Firmware-Update)
 - [Auto OTA Updates](#Auto-OTA-Updates)
 - [WiFi mode](#WiFi-mode) 
@@ -158,6 +162,11 @@ You can remove any currently saved WiFi settings by enabling the
 The device will remove any previously stored SSID and password then reboot.
 As no WiFi settings will be available on reboot the device will immediately
 enter `Setup Mode`.
+
+# Installer Setup
+
+Enabling this option, device will boot with Installer firmware HAA OTA in setup mode, allowing to
+modify options of Blue Setup.
 
 # Firmware Update
 
