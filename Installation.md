@@ -52,7 +52,7 @@ firmware OTA.
 For security reasons, HAA OTA Installer can only install oficial signed firmwares to prevent 
 unwanted installations of malicious or hacked files. 
 
-![OTA Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/Initial_Setup_Mode_Page.jpg)
+![HAA BOOT Config image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_orange.png)
 
 # Using a custom server for OTA updates
 
