@@ -172,7 +172,7 @@ modify options of Blue Setup.
 # Firmware Update
 
 A manual request for an OTA update can be performed by enabling this option and then clicking `Save`.
-The device will then check the configured OTA repository for an updated firmware,
+The device will then boot with HAA Installer firmware and will check the configured OTA repository for an updated firmware,
 download it if available and then restart.
 
 # Auto OTA Updates
