@@ -5,4 +5,5 @@
 | ESP-01S            | 14605e   | QIO
 | ESP-12F            | 164020   | QIO
 | ESP-12F            | 16405e   | QIO
+| ESPDuino           | 1640e0   | QIO
 
