@@ -25,11 +25,12 @@ This mode is used to configure the device and you can perform the following, dep
 - [Installer Setup](Installer-Setup)
 - [Firmware Update](#Firmware-Update)
 - [Auto OTA Updates](#Auto-OTA-Updates)
-- [WiFi mode](#WiFi-mode) 
+- [WiFi mode](#WiFi-mode)
+- [Flash](#Flash)
 - [IR Capture GPIO](#IR-Capture-GPIO) 
 - [Change WiFi Network](#Change-WiFi-Network)
 - [Input / Edit MEPLHAA script](#Inputting-Configuration)
-- [Custom server for updates](#Custom-server-for-updates)
+- [Update Server](#Update-Server)
 
 _**NOTE: If an invalid MEPLHAA script or no script is detected during boot,
 the device will enter setup mode automatically.**_
@@ -191,7 +192,7 @@ This option shows the flash chip ID and the current flash mode used by ESP8266 c
 
 You can read about different modes here: [Espressif SPI Flash Modes](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html)
 
-To change flash mode, you must use setup mode from HAA Installer.
+To change flash mode, you must use setup mode from any HAA Installer (HAA OTA or HAA BOOT).
 
 **IMPORTANT:** If you select an unsupported mode, device will be bricked and it will need to be flashed again with wires.
 
@@ -210,7 +211,7 @@ When you want to capture IR codes, you can select here which GPIO has IR/RF rece
 Device will reboot and launch IR/RF Capture Tool. You can see result of captures using UART0
 connection or network logs. When you finish, reboot device and it will run HAA normal mode.
 
-# Custom server for updates
+# Update Server
 
 By default a device flashed with the OTA version of HAA will retrieve its
 firmware updates from the [RavenSystem/haa](https://github.com/RavenSystem/haa)
