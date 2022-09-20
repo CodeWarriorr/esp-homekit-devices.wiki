@@ -6,7 +6,6 @@
 | ESP-12F            | 164020   | QIO
 | ESP-12F            | 16405e   | QIO
 | ESPDuino           | 1640e0   | QIO
-| Shelly 1           | 1540ef   | QIO
-| Shelly 1           | 15701c   | QOUT
-| Shelly 1PM         | 15701c   | Unknown
+| Shelly             | 1540ef   | QIO
+| Shelly             | 15701c   | QOUT
 
