@@ -40,9 +40,8 @@ as your needs and click Save.
 
 6. To finish initial setup, click Save button and wait about 10 minutes until
 process finish (While installation is working, device doesn't show anything,
-and buttons don't work). After that, LED turns on for a couple of seconds and,
-if you configured a MEPLHAA Script, you will be able to add your accessory to your
-HomeKit ecosystem using Home App.
+and buttons don't work). After that, if you configured a MEPLHAA Script, you will be able to add your accessory to your
+HomeKit ecosystem using Home App; if there is not script, device will boot in setup mode.
 
 **_Note:_** _If installation fails, you must start all process again from step 2._
 
