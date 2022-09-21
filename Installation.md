@@ -19,8 +19,6 @@ device button while connecting).
 
     _Normally, your ESPPort will be something like /dev/cu.usbserial-00000000_
 
-**IMPORTANT:** You can replace `-fm dout` with `-fm qio` to use SPI QIO flash mode to double speed of flash chip on supported hardware.
-
 4. You must configure WiFi network, and you can configure your MEPLHAA Script.
 **At this step, Some devices need additional power to work, and must be
 connected to mains instead USB adapter.**
