@@ -1,21 +1,4 @@
-HAA uses 3 different firmwares with 3 different setups. Each firmware has specific functions:
-
-| Firmware      | Setup Color | Description
-|:--------------|:-----------:|:--------------
-| HAA MAIN      | White       | Main firmware with HomeKit capabilities
-| HAA OTA       | Blue        | Installer of HAA MAIN and HAA BOOT
-| HAA BOOT      | Orange      | Installer of HAA OTA
-
-Different setup pages are:
-
-![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_white.png)
-![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_blue.png)
-![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_orange.png)
-
-**NOTE: "⟲ WiFi Networks" will search for & show a list of networks
-discoverable by your device**
-
-This mode is used to configure the device and you can perform the following, depending of running firmware and setup web color:
+Setup mode is used to configure the device and you can perform the following, depending of running firmware and setup web color:
 
 - [Add Extra Pairing](#Add-Extra-Pairing)
 - [Remove All Extra Pairings](#Remove-All-Extra-Pairings)
@@ -36,6 +19,23 @@ Once `Save` button is pressed, device will boot with current firmware in normal 
 
 _**NOTE: If an invalid MEPLHAA script or no script is detected during boot,
 the device will enter setup mode automatically.**_
+
+**NOTE: "⟲ WiFi Networks" will reload web page and search for & show a list of networks
+discoverable by your device**
+
+HAA uses 3 different firmwares with 3 different setups. Each firmware has specific functions:
+
+| Firmware      | Setup Color | Description
+|:--------------|:-----------:|:--------------
+| HAA MAIN      | White       | Main firmware with HomeKit capabilities
+| HAA OTA       | Blue        | Installer of HAA MAIN and HAA BOOT
+| HAA BOOT      | Orange      | Installer of HAA OTA
+
+Different setup pages are:
+
+![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_white.png)
+![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_blue.png)
+![HAA Setup Mode image](https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/setup_orange.png)
 
 # Entering Setup Mode
 
