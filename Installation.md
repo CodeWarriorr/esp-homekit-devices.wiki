@@ -1,4 +1,4 @@
-**[Go to Third-Party Installation Tools](https://github.com/RavenSystem/esp-homekit-devices/wiki/Installation#third-party-installation-tools)**
+**[Go to Third-Party Installation Tools](#third-party-installation-tools)**
 
 # Installing HAA
 
@@ -117,6 +117,19 @@ feel free to contact them in their GitHub repositories.
 When you do a fresh install of HAA using OTA, remember to do a complete power cycle to reboot all additional hardware of device.
 
 **IMPORTANT:** Revert to original firmware using OTA is NOT possible from HAA due to its sign security system. A wired connection is needed.
+
+## Flash Parameters
+
+If you are using a [Third-Party Installation Tool](#third-party-installation-tools), it is important that you use these parameters in order to flash device right:
+
+| Parameter    | Value
+|:-------------|:----------
+| Baudrate     | 115200
+| Flash Size   | 1MB (8Mbit)
+| Flash Mode   | DOUT (See [Flash Modes Database](Flash-Modes-Database))
+| SPI Speed    | 40MHz
+| Crystal Freq.| 26M
+| File         | fullhaaboot.bin at `0x0`
 
 # HomeKit setup
 
