@@ -116,7 +116,7 @@ feel free to contact them in their GitHub repositories.
 
 When you do a fresh install of HAA using OTA, remember to do a complete power cycle to reboot all additional hardware of device.
 
-**IMPORTANT:** Revert to original firmware using OTA is NOT possible from HAA due to its sign security system. A wired connection is needed.
+**IMPORTANT:** Revert to original firmware using OTA is NOT possible from HAA due to its sign security system and the lack of reflash boot sector feature. A wired connection is needed.
 
 ## Flash Parameters
 
