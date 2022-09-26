@@ -34,7 +34,7 @@ http://192.168.4.1:4567
 ```
 
 A setup web page appears showing you all configuration options. Configure them 
-as your needs and click Save.
+as your needs and click Save. Remember to configure [Flash mode](Setup-Mode#Flash). 
 
 6. To finish initial setup, click Save button and wait about 10 minutes until
 process finish (While installation is working, device doesn't show anything,
