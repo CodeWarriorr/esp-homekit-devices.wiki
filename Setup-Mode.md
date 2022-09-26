@@ -28,8 +28,8 @@ HAA uses 3 different firmwares with 3 different setups. Each firmware has specif
 | Firmware      | Setup Color | Description
 |:--------------|:-----------:|:--------------
 | HAA MAIN      | White       | Main firmware with HomeKit capabilities
-| HAA OTA       | Blue        | Installer of HAA MAIN and HAA BOOT
-| HAA BOOT      | Orange      | Installer of HAA OTA
+| OTA MAIN      | Blue        | Installer of HAA MAIN and HAA BOOT
+| HAA BOOT      | Orange      | Installer of OTA MAIN
 
 Different setup pages are:
 
@@ -168,7 +168,7 @@ enter `Setup Mode`.
 
 # Installer Setup
 
-Enabling this option, device will boot with Installer firmware HAA OTA in setup mode, allowing to
+Enabling this option, device will boot with Installer firmware OTA MAIN in setup mode, allowing to
 modify options of Blue Setup.
 
 # Firmware Update
@@ -194,7 +194,7 @@ This option shows the flash chip ID and the current flash mode used by ESP8266 c
 
 You can read about different modes here: [Espressif SPI Flash Modes](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html)
 
-To change flash mode, you must use setup mode from any HAA Installer (HAA OTA or HAA BOOT).
+To change flash mode, you must use setup mode from any HAA Installer (OTA MAIN or HAA BOOT).
 
 **IMPORTANT:** If you select an unsupported mode, device will be bricked and it will need to be flashed again with wires.
 
@@ -219,7 +219,7 @@ By default a device flashed with the OTA version of HAA will retrieve its
 firmware updates from the [RavenSystem/haa](https://github.com/RavenSystem/haa)
 GitHub account.
 
-Since HAA OTA v3.0.0 the option has been available for the device to retrieve
+Since HAA Installer v3.0.0 the option has been available for the device to retrieve
 its firmware files from a web server of your choice (local or remote) instead of
 using the GitHub server.
 
