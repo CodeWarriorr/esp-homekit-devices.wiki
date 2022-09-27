@@ -5,6 +5,7 @@ All devices with an ESP8285 chip supports only DOUT mode because flash is integr
 | Device             | Flash ID | Fastest Mode
 |:-------------------|:---------|:------------
 | ESP8285 chips      | All      | DOUT
+| DoHome             | 144051   | Unknown
 | ESP-01S            | 14325e   | DOUT
 | ESP-01S            | 14301c   | Unknown
 | ESP-01S            | 14605e   | QIO
