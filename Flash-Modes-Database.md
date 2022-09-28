@@ -11,7 +11,6 @@ All devices with an ESP8285 chip supports only DOUT mode because flash is integr
 | ESP-01S            | 14605e   | QIO
 | ESP-01S            | 1460ba   | DOUT
 | ESP-01S            | 1640ef   | QIO
-| ESP-12F            | 1540c8   | Unknown
 | ESP-12F            | 16400e   | QIO
 | ESP-12F            | 164020   | QIO
 | ESP-12F            | 16405e   | QIO
@@ -20,6 +19,7 @@ All devices with an ESP8285 chip supports only DOUT mode because flash is integr
 | Shelly             | 15701c   | QOUT
 | Shelly             | 1620c2   | Unknown
 | Teckin SP22        | 1440a1   | QIO
+| TYWE3S             | 1540c8   | Unknown
 | Wemos              | 1640c8   | DIO
 
 | ESP8285 Devices    | Flash ID
