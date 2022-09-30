@@ -2,22 +2,22 @@ A HomeKit Lock Mechanism service.
 
 | Type | Service Type |
 |:----:|:------------|
-| 4 | Lock Mechanism
+| `4` | Lock Mechanism
 
 The following configuration is available for lock mechanisms:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Inching Time](Accessory-Configuration#Inching-Time) | "i" | Time period before returning first mechanism to previous state
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | "q[n]" & "p[n]" | Ping inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [Initial State](#Initial-State) | "s" | State a lock service enters on boot
-| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | "xa" | Enable / Disable execution of service actions on boot
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Actions](#Actions) | `"0"`, `"1"`, etc. | The actions performed by the service
+| [Inching Time](Accessory-Configuration#Inching-Time) | `"i"` | Time period before returning first mechanism to previous state
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
+| [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"q[n]"` & `"p[n]"` | Ping inputs that manage service state
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent by other services
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [Initial State](#Initial-State) | `"s"` | State a lock service enters on boot
+| [Actions on Boot](Accessory-Configuration#Execution-of-Actions-on-Boot) | `"xa"` | Enable / Disable execution of service actions on boot
+| [Service Characteristics](#Service-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example of single lock mechanism
@@ -47,8 +47,8 @@ A lock mechanism has the following actions.
 
 | Key | Action | Description |
 |:------:|:------|:------------|
-| "0" | UNLOCK | **Unlock the mechanism (_default_)**
-| "1" | LOCK | Lock the mechanism
+| `"0"` | UNLOCK | **Unlock the mechanism (_default_)**
+| `"1"` | LOCK | Lock the mechanism
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -59,13 +59,13 @@ The list of notifications `"m"` supported by a lock mechanism are as follows:
 
 | Value | Notification | Description 
 |:-----:|:------------|:---------
-| 0 | UNLOCK | **Unlock the mechanism (_default_)**
-| 1 | LOCK | Lock the mechanism
-| 2 | UNLOCK Status | Change status only to unlock
-| 3 | LOCK Status | Change status only to lock
-| 4 | Toggle state | Toggle current lock state
-| 5 | Toggle status | Toggle current lock status only
-| -1 | Reset inching timer
+| `0` | UNLOCK | **Unlock the mechanism (_default_)**
+| `1` | LOCK | Lock the mechanism
+| `2` | UNLOCK Status | Change status only to unlock
+| `3` | LOCK Status | Change status only to lock
+| `4` | Toggle state | Toggle current lock state
+| `5` | Toggle status | Toggle current lock status only
+| `-1` | Reset inching timer
 
 Service notifications can be included as part of an action definition.
 When an action occurs any one of the above notifications can be sent to
@@ -81,11 +81,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "f0" | Perform action "0" (_Unlock_)
-| "f1" | Perform action "1" (_Lock_)
+| `"f0"` | Perform action "0" (_Unlock_)
+| `"f1"` | Perform action "1" (_Lock_)
 ||
-| "g0" | Set service state to _Unlock_
-| "g1" | Set service state to _Lock_
+| `"g0"` | Set service state to _Unlock_
+| `"g1"` | Set service state to _Lock_
 
 Refer to [State Inputs](Accessory-Configuration#Fixed-State-Inputs) for
 more detail and examples.
@@ -97,11 +97,11 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "p0" | Perform action "0" (_Unlock_)
-| "p1" | Perform action "1" (_Lock_)
+| `"p0"` | Perform action "0" (_Unlock_)
+| `"p1"` | Perform action "1" (_Lock_)
 ||
-| "q0" | Set service state to _Unlock_
-| "q1" | Set service state to _Lock_
+| `"q0"` | Set service state to _Unlock_
+| `"q1"` | Set service state to _Lock_
 
 Refer to [ICMP Ping Inputs](Accessory-Configuration#ICMP-Ping-Inputs) for
 more detail.
@@ -112,10 +112,10 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | All locked
-| | 1 | Service unlocked. Physical controls locked
-| | 2 | Service locked. Physical controls unlocked
-| | 3 | **All unlocked (_default_)**
+| `"ks"` | `0` | All locked
+| | `1` | Service unlocked. Physical controls locked
+| | `2` | Service locked. Physical controls unlocked
+| | `3` | **All unlocked (_default_)**
 
 # Initial State
 
@@ -124,14 +124,14 @@ Refer to [Initial State](Accessory-Configuration#Initial-State) for more details
 
 | Key | State | Description |
 |:----:|:-----:|:------------|
-| "s" | 0 | UNLOCKED
-| | 1 | **LOCKED (_default_)**
-| | 4 | Defined by fixed state inputs
-| | 5 | Last state before restart
-| | 6 | Opposite to last state before restart
+| `"s"` | `0` | UNLOCKED
+| | `1` | **LOCKED (_default_)**
+| | `4` | Defined by fixed state inputs
+| | `5` | Last state before restart
+| | `6` | Opposite to last state before restart
 
-# Historical Data Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
-| 1 | Lock Target State
+| `1` | Lock Target State
