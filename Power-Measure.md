@@ -12,7 +12,7 @@ To declare a power measuring service type,
 
 | Type | Service Type |
 |:----:|:------------|
-|  75  | Power measure
+| `75` | Power measure
 
 Below are details on how to setup and use the power measurement capabilities.
 
@@ -21,18 +21,18 @@ The following configuration options are available for power measure:
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Chip Type](#Chip-Type) | "n" | Chip type configuration
-| [Chip Data](#Chip-Data) | "dt" | Chip configuration data array
-| [Reading Period](#Reading-Period) | "j" | Period in seconds between readings
-| [Voltage Factor](#Factors-and-Offsets) | "vf" | Voltage factor adjustment
-| [Voltage Offset](#Factors-and-Offsets) | "vo" | Voltage offset adjustment
-| [Current Factor](#Factors-and-Offsets) | "cf" | Current factor adjustment
-| [Current Offset](#Factors-and-Offsets) | "co" | Current offset adjustment
-| [Power Factor](#Factors-and-Offsets) | "pf" | Power factor adjustment
-| [Power Offset](#Factors-and-Offsets) | "po" | Power offset adjustment
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when an service reaches a target value
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Chip Type](#Chip-Type) | `"n"` | Chip type configuration
+| [Chip Data](#Chip-Data) | `"dt"` | Chip configuration data array
+| [Reading Period](#Reading-Period) | `"j"` | Period in seconds between readings
+| [Voltage Factor](#Factors-and-Offsets) | `"vf"` | Voltage factor adjustment
+| [Voltage Offset](#Factors-and-Offsets) | `"vo"` | Voltage offset adjustment
+| [Current Factor](#Factors-and-Offsets) | `"cf"` | Current factor adjustment
+| [Current Offset](#Factors-and-Offsets) | `"co"` | Current offset adjustment
+| [Power Factor](#Factors-and-Offsets) | `"pf"` | Power factor adjustment
+| [Power Offset](#Factors-and-Offsets) | `"po"` | Power offset adjustment
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent by other services
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
+| [Service Characteristics](#Service-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example 1
@@ -270,7 +270,7 @@ the _real power_ value
 cf = (real power value / real voltage value) / (sensor value average * 10)
 ```
 
-# Historical Data Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
