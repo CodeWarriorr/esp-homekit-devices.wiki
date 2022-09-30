@@ -3,21 +3,21 @@ are grouped here.
 
 | Type | Service Type |
 |:----:|:------------|
-| 50 | Light Sensor
+| `50` | Light Sensor
 
 The following configuration is available:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Wildcard Actions](#Wildcard-Actions) | "y[n]" | Perform an action when a service reaches a target lux value
-| [Sensor Type](#Sensor-Type) | "n" | Type of sensor attached to service
-| [Configuration Data Array](#Configuration-Data) | "dt" |
-| [Resistor Value](#Resistor-Value) | "re" | 
-| [Power Value](#Power-Value) | "po" | 
-| [Sensor Polling Time](#Sensor-Polling-Time) | "j" | Frequency sensor is read
-| [Light Sensor Factor](#Light-Sensor-Factor) | "f" | Correction factor to apply
-| [Light Sensor Offset](#Light-Sensor-Offset) | "o" | Correction offset to apply
+| [Wildcard Actions](#Wildcard-Actions) | `"y[n]` | Perform an action when a service reaches a target lux value
+| [Sensor Type](#Sensor-Type) | `"n"` | Type of sensor attached to service
+| [Configuration Data Array](#Configuration-Data) | `"dt"` |
+| [Resistor Value](#Resistor-Value) | `"re"` | 
+| [Power Value](#Power-Value) | `"po"` | 
+| [Sensor Polling Time](#Sensor-Polling-Time) | `"j"` | Frequency sensor is read
+| [Light Sensor Factor](#Light-Sensor-Factor) | `"f"` | Correction factor to apply
+| [Light Sensor Offset](#Light-Sensor-Offset) | `"o"` | Correction offset to apply
 | [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
@@ -45,9 +45,9 @@ Sensor type is defined by the `"n"` key contained within the service object.
 <!-- markdownlint-disable MD013 -->
 | Key | Type | Description |
 |:---:|:----:|:-------------|
-| "n" | 0 | ADC
-|     | 1 | ADC
-|     | 2 | BH1750. Requires I2C bus declaration
+| `"n"` | `0` | ADC
+|     | `1` | ADC
+|     | `2` | BH1750. Requires I2C bus declaration
 <!-- markdownlint-enable MD013 -->
 
 # Configuration Data
@@ -58,8 +58,8 @@ Array with information about sensor. For BH1750, `"dt"` key must be in this form
 Code Address as follow:
 | Addr Pin | Address |
 |:--------:|:-------:|
-| LOW / GND | 35
-| HIGH / VCC | 92
+| LOW / GND | `35`
+| HIGH / VCC | `92`
 
 # Resistor Value
 
@@ -76,8 +76,8 @@ service object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "j" | 3 | **Sensor is polled every 3 seconds (_default_)**
-| | 0.1 to 65535 | Float specifying the number of seconds between polls
+| `"j"` | `3` | **Sensor is polled every 3 seconds (_default_)**
+| | `0.1` to `65535` | Float specifying the number of seconds between polls
 
 A light sensor is polled on a regular basis to read the
 latest values. These values are then posted to HomeKit. If this option is not
@@ -90,8 +90,8 @@ object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "f" | 1 | **No factor is applied (_default_)**
-| | -∞ < 0.0 > +∞ | factor is applied to lux value read
+| `"f"` | `1` | **No factor is applied (_default_)**
+| | `-∞` to `+∞` | factor is applied to lux value read
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
@@ -103,8 +103,8 @@ object.
 
 | Key | Value | Description |
 |:-----:|:----:|:------------|
-| "o" | 0.0 | **No offset is applied (_default_)**
-| | -∞ < 0.0 > +∞ | Offset is added to lux value read
+| `"o"` | `0.0` | **No offset is applied (_default_)**
+| | `-∞` to `+∞` | Offset is added to lux value read
 
 The option uses is a floating point value, accurate to 1 decimal place e.g. 1.1
 
@@ -115,7 +115,7 @@ The supported list is:
 
 | Key | Action |
 |:------:|:-----|
-| "y0" | Trigger action when service reaches a specific lux value
+| `"y0"` | Trigger action when service reaches a specific lux value
 
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
@@ -124,4 +124,4 @@ more detail.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | * Current light level
+| `0` | * Current light level
