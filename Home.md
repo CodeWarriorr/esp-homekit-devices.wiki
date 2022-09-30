@@ -18,8 +18,7 @@ HomeKit characteristics will be considered (Those that work with stock Apple
 Home App), and custom HomeKit characteristics that use third-party Apps will
 be rejected.
 
-In addition to this firmware, you can obtain [**HAA Home Manager**](HAA-Home-Manager)
-, the perfect App companion
+In addition to this firmware, you can obtain [**HAA Home Manager**](HAA-Home-Manager), the perfect App companion
 to manage your HAA devices, with batch updates, enable setup mode, and other extra features: 
 
 <p align="center"><a href="https://apps.apple.com/app/id1556105121"><img src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/badge-app-store.png"></a></p>
