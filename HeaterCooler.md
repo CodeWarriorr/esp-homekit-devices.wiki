@@ -13,7 +13,7 @@ The following configuration is available:
 | [Actions](#Actions) | `"0"`, `"1"`, etc. | The actions performed by the service
 | [Digital Inputs](#Digital-Inputs) | `"b"` | GPIOs that invoke specific actions
 | [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications sent by other services
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"q[n]"` & `"p[n]"` | Ping inputs that manage service state
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
