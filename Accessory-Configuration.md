@@ -132,7 +132,7 @@ to cause service actions `"0"` & `"1"` to be triggered.
 | `"g"` | none | integer | [Binary Input GPIO](#Binary-Input-GPIO)
 | `"p"` |   `1`  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
 | `"i"` |   `0`  | integer | [Inverted Binary Input](#Inverted-Binary-Input)
-| `"f"` |   `4`  | integer | [Binary Input Filter](#Binary-Input-Filter)
+| `"f"` |   `5`  | integer | [Binary Input Filter](#Binary-Input-Filter)
 | `"t"` |   `1`  | integer | [Press Type](#Press-Type)
 | `"m"` |   `0`  | integer | [Mode](#Mode)
 
