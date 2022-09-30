@@ -18,7 +18,7 @@ The following configuration is available:
 | [Sensor Polling Time](#Sensor-Polling-Time) | `"j"` | Frequency sensor is read
 | [Light Sensor Factor](#Light-Sensor-Factor) | `"f"` | Correction factor to apply
 | [Light Sensor Offset](#Light-Sensor-Offset) | `"o"` | Correction offset to apply
-| [Historical Data Characteristics](#Historical-Data-Characteristics) ||
+| [Service Characteristics](#Service-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
 # Example 1
@@ -120,7 +120,7 @@ The supported list is:
 Refer to [Wildcard Actions](Accessory-Configuration#Wildcard-Actions) for
 more detail.
 
-# Historical Data Characteristics
+# Service Characteristics
 
 | Characteristic | Description |
 |:------:|:-----|
