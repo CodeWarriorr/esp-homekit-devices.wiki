@@ -1,7 +1,7 @@
 # ESP HomeKit Devices
 <!-- markdownlint-disable MD026 -->
 
-Add native HomeKit support, OTA updates and some custom settings to any device
+Add native HomeKit support, OTA updates and a lot of custom settings to any device
 with an ESP8266 microcontroller (ESP8266EX and ESP8285 chips). This means that bridges like HomeBridge are not necessary.
 
 This project uses a modified version of the Apple HomeKit accessory server library
