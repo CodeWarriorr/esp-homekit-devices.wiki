@@ -12,7 +12,7 @@ Requisite: [ESPTool](https://github.com/espressif/esptool) must be installed in 
 
     ```shell
     python3 -m esptool erase_flash
-    python3 -m esptool write_flash -b 115200 -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
+    python3 -m esptool -b 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
     ```
 
 4. You must configure WiFi network, and you can configure your MEPLHAA Script.
