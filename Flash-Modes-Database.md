@@ -8,6 +8,7 @@ All devices with an ESP8285 chip supports only DOUT mode because flash is integr
 | DoHome             | 144051   | Unknown
 | ESP-01S            | 14325e   | DOUT
 | ESP-01S            | 14301c   | Unknown
+| ESP-01S            | 1440e0   | Unknown
 | ESP-01S            | 14605e   | QIO
 | ESP-01S            | 1460ba   | DOUT
 | ESP-01S            | 1640ef   | QIO
