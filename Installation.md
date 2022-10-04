@@ -2,12 +2,12 @@
 
 # Installing HAA
 
-Requisite: ESPTool must be installed in your system. [Installation on macOS](https://github.com/RavenSystem/esp-homekit-devices/wiki/Install-ESPTool-on-macOS)
+Requisite: [ESPTool](https://github.com/espressif/esptool) must be installed in your system. [Installation on macOS](https://github.com/RavenSystem/esp-homekit-devices/wiki/Install-ESPTool-on-macOS)
 
 1. Download [fullhaaboot.bin](https://github.com/RavenSystem/haa/releases/latest/download/fullhaaboot.bin)
 2. Connect your device to your FTDI adapter in flash-mode (Normally hold down
 device button while connecting).
-3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
+3. Use ESPTool to flash it in your device:
 
     Flash the new firmware with SPI DOUT mode (most compatible):
 
