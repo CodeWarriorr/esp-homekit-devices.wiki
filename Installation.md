@@ -12,12 +12,9 @@ device button while connecting).
     Flash the new firmware with SPI DOUT mode (most compatible):
 
     ```shell
-    export ESPPORT=/dev/<your_ESPPort>
-    esptool.py erase_flash
-    esptool.py --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
+    python3 -m esptool erase_flash
+    python3 -m esptool --baud 115200 write_flash -fs 1MB -fm dout -ff 40m 0x0 fullhaaboot.bin
     ```
-
-    _Normally, your ESPPort will be something like /dev/cu.usbserial-00000000_
 
 4. You must configure WiFi network, and you can configure your MEPLHAA Script.
 **At this step, Some devices need additional power to work, and must be
