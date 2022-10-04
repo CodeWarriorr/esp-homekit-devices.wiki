@@ -30,7 +30,7 @@ http://192.168.4.1:4567
 ```
 
 A setup web page appears showing you all configuration options. Configure them 
-as your needs and click Save. Remember to configure [Flash mode](Setup-Mode#Flash). 
+as your needs and click Save. Remember to configure [SPI Flash mode](Setup-Mode#Flash). 
 
 6. To finish initial setup, click Save button and wait about 10 minutes until
 process finish (While installation is working, device doesn't show anything,
@@ -122,7 +122,7 @@ If you are using a [Third-Party Installation Tool](#third-party-installation-too
 |:-------------|:----------
 | Baudrate     | 115200
 | Flash Size   | 1MB (8Mbit)
-| Flash Mode   | DOUT (See [Flash Modes Database](Flash-Modes-Database))
+| Flash Mode   | DOUT (See [SPI Flash Modes Database](Flash-Modes-Database))
 | SPI Speed    | 40MHz
 | Crystal Freq.| 26M
 | File         | fullhaaboot.bin at `0x0`
