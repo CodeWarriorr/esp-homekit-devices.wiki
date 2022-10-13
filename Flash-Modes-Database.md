@@ -31,7 +31,7 @@ All devices with an ESP8285 chip supports only DOUT mode because flash is integr
 |:-------------------|:-----------
 | Gosund             | 144051
 | Sonoff             | 14325e
-| Sonoff             | 1440a1
+| Sonoff             | 144051
 
 Depending of fastest compatible SPI mode, available modes are:
 
