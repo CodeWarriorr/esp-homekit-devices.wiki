@@ -194,11 +194,11 @@ This option shows the flash chip ID and the current flash mode used by ESP8266 c
 
 You can read about different modes here: [Espressif SPI Flash Modes](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html)
 
-To change flash mode, you must use setup mode from any HAA Installer (OTA MAIN or HAA BOOT).
+To change SPI flash mode, you must use setup mode from any HAA Installer (OTA MAIN or HAA BOOT).
 
 **IMPORTANT:** If you select an unsupported mode, device will be bricked and it will need to be flashed again with wires.
 
-Check out [Flash Modes Database](Flash-Modes-Database) to see if your device and flash ID is listed.
+Check out [SPI Flash Modes Database](Flash-Modes-Database) to see if your device and flash ID is listed.
 
 | Flash Mode
 |:------------
