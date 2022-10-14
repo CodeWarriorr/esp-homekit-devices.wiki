@@ -5,15 +5,7 @@
 Add native HomeKit support, OTA updates and a lot of custom settings to any device
 with an ESP8266 microcontroller (ESP8266EX and ESP8285 chips). This means that servers like Home Assistant or bridges like HomeBridge are not necessary.
 
-This project uses a modified version of the Apple HomeKit accessory server library
-[ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from
-[@MaximKulkin](https://github.com/maximkulkin) for
-[ESP-OPEN-RTOS](https://github.com/SuperHouse/esp-open-rtos).
-And it uses a modified version of the OTA update system
-[Life-Cycle-Manager (LCM)](https://github.com/HomeACcessoryKid/life-cycle-manager)
-from [@HomeACessoryKid](https://github.com/HomeACcessoryKid).
-
-This work is focused on any device that uses an ESP8266 chip (ESP8266EX and ESP8285), like Sonoff,
+This work is focused on any device that uses an ESP8266 chip, like Sonoff,
 Shelly, and custom devices. Any suggestion is welcome, but only official Apple
 HomeKit characteristics will be considered (Those that work with stock Apple
 Home App), and custom HomeKit characteristics that use third-party Apps will
@@ -28,6 +20,7 @@ And don't forget to subscribe to YouTube Channel:
 
 <p align="center"><a href="https://www.youtube.com/channel/UCRumJzAoAnQ7dUpSnSUuuJw"><img width="40%" src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/YouTube_logo.png"></a></p>
 
+###### This project uses a very modified version of the Apple HomeKit accessory server library [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) and a very modified version of the OTA update system [Life-Cycle-Manager](https://github.com/HomeACcessoryKid/life-cycle-manager).
 <!-- markdownlint-disable MD013 -->
 <img src="https://raw.githubusercontent.com/AchimPieters/ESP8266-HomeKit-Fountain-light/master/Images/apple_logo.png" width="20"/>
 
