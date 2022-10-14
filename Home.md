@@ -3,7 +3,7 @@
 <p align="center"><img width="300" src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/works-with-apple-home.svg"></p>
 
 Add native HomeKit support, OTA updates and a lot of custom settings to any device
-with an ESP8266 microcontroller (ESP8266EX and ESP8285 chips). This means that bridges like HomeBridge are not necessary.
+with an ESP8266 microcontroller (ESP8266EX and ESP8285 chips). This means that servers like Home Assistant or bridges like HomeBridge are not necessary.
 
 This project uses a modified version of the Apple HomeKit accessory server library
 [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) from
