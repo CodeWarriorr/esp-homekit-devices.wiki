@@ -7,7 +7,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Initial delay](#Initial-delay) | `"cd"` | `0` | float | Set delay in seconds before first accessory creation
 | [HomeKit Device Category](#HomeKit-Device-Category) | `"ct"` | none | integer | Customized device category
 | [Gratuitous ARP Period](#Gratuitous-ARP-Period) | `"e"` | `60` | float | Set a custom Gratuitous ARP packet period
-| [Binary Input Filter](#Binary-Input-Filter) | `"f"` | `20` | integer | Binary input debounce filter
+| [Binary Input Filter](#Binary-Input-Filter) | `"f"` | `10` | integer | Binary input debounce filter
 | [HomeKit Clients](#HomeKit-Clients) | `"h"` | `20` | integer | Maximum number of simultaneous HomeKit Clients
 | [Invert Status LED](#Invert-status-LED-signal) | `"i"` | `1` | integer | Invert status LED GPIO
 | [I2C Bus](#I2C-Bus) | `"ic"` | none | array | I2C bus declaration
@@ -152,10 +152,10 @@ To understand more about defining binary inputs refer to
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "f" | 20 | **Soft debounce (_default_)**
+| "f" | 10 | **Soft debounce (_default_)**
 
 The binary input filter `"f"` can be set to any integer value between 10 (soft)
-and 255 (hard) to avoid interference such as debounce from the input when a button
+and 2550 (hard) to avoid interference such as debounce from the input when a button
 pressed.
 
 **NOTE: The binary input filter value is used for all binary inputs defined in the MEPLHAA script.**
