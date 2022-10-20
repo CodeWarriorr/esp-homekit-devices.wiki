@@ -94,7 +94,7 @@ about how to configure custom server to use BETA versions channel.
 
 # Third-Party Installation Tools
 
-Following software can be use to install HAA firmware. It is developed and
+Following software can be use to install HAA firmware. They are developed and
 supported by their respective authors. If you have any suggestion or issue,
 feel free to contact them in their GitHub repositories.
 - [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher)
