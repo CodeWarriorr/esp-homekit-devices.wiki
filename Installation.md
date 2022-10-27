@@ -144,7 +144,7 @@ In your iOS device, open Home App and follow normal steps to add a new accessory
 ![Pairing code image](https://i.imgur.com/C2FdT39.jpg)
 
 ```shell
-021-82-017
+02188-2017
 ```
 
 Pairing setup takes about 30 seconds.
