@@ -272,16 +272,8 @@ The Initial Lock State about Service and Physical controls.
 # Initial State
 
 The Initial State key is supported by this service.
-Refer to [Initial State](Accessory-Configuration#Initial-State) for more details.
-
-| Key | State | Description |
-|:----:|:-----:|:------------|
-| `"s"` | `0` | **OFF (_default_)**
-| | `1` | Humidifier
-| | `2` | Dehumidifier
-| | `4` | Defined by fixed state inputs
-| | `5` | Last state before restart
-| | `6` | Opposite to last state before restart
+Refer to [Initial State](Accessory-Configuration#Initial-State) for details
+of the available values.
 
 # Service Characteristics
 
