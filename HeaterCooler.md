@@ -1,9 +1,9 @@
-A HomeKit HeaterCooler service. It requires a compatible sensor.
+A HomeKit Heater Cooler service.
 
 | Type | Service Type |
 |:----:|:------------|
-| `21` | HeaterCooler
-| `25` | HeaterCooler with humidity sensor
+| `21` | Heater Cooler
+| `25` | Heater Cooler with humidity sensor
 
 The following configuration is available:
 
