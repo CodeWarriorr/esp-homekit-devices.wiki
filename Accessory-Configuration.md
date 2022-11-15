@@ -438,7 +438,7 @@ been unlocked.
 
 # Initial State
 
-Initial state is defined by the `"s"` key contained within the accessory object.
+Initial state is defined by the `"s"` key contained within the service object.
 
 | Key | State | Description |
 |:----:|:-----:|:------------|
