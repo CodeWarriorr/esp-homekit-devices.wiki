@@ -17,7 +17,8 @@ The following configuration is available:
 | [ICMP Ping Inputs](#ICMP-Ping-Inputs) | `"q[n]"` & `"p[n]"` | Ping inputs that manage service state
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
-| [Initial State](#Initial-State) | `"s"` | State an service enters on boot
+| [Initial State](#Initial-State) | `"s"` | State a service enters on boot
+| [Initial Mode](#Initial-Mode) | `"e"` | Mode a service enters on boot
 | [Sensor GPIO](#Sensor-GPIO) | `"g"` | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | `"n"` | Type of sensor attached to service
 | [Sensor Polling Time](#Sensor-Polling-Time) | `"j"` | How often the humidity sense is read
