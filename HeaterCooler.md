@@ -375,7 +375,7 @@ Initial mode is defined by the `"e"` key contained within the service object.
 | `"e"` | `0` | Auto
 | | `1` | Heat
 | | `2` | Cool
-| | `3` | ** Last mode before restart  (_default_)**
+| | `3` | Last mode before restart **(_default_)**
 
 # Service Characteristics
 
