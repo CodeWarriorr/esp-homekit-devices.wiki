@@ -18,6 +18,7 @@ The following configuration is available:
 | [Wildcard Actions](#Wildcard-Actions) | `"y[n]"` | Perform an action when an service reaches a target value
 | [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
 | [Initial State](#Initial-State) | `"s"` | State an service enters on boot
+| [Initial Mode](#Initial-Mode) | `"e"` | Mode an service enters on boot
 | [Sensor GPIO](#Sensor-GPIO) | `"g"` | GPIO line sensor is attached to
 | [Sensor Type](#Sensor-Type) | `"n"` | Type of sensor attached to service
 | [Sensor Polling Time](#Sensor-Polling-Time) | `"j"` |How often the temperature sense is read
@@ -364,6 +365,17 @@ The Initial Lock State about Service and Physical controls.
 The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
+
+# Initial Mode
+
+Initial mode is defined by the `"e"` key contained within the service object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| `"e"` | `0` | Auto
+| | `1` | Heat
+| | `2` | Cool
+| | `3` | ** Last mode before restart  (_default_)**
 
 # Service Characteristics
 
