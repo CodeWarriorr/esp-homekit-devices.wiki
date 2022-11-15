@@ -275,6 +275,17 @@ The Initial State key is supported by this service.
 Refer to [Initial State](Accessory-Configuration#Initial-State) for details
 of the available values.
 
+# Initial Mode
+
+Initial mode is defined by the `"e"` key contained within the service object.
+
+| Key | State | Description |
+|:----:|:-----:|:------------|
+| `"e"` | `0` | Auto
+| | `1` | Humidifier
+| | `2` | Dehumidifier
+| | `3` | Last mode before restart **(_default_)**
+
 # Service Characteristics
 
 | Characteristic | Description |
