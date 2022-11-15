@@ -24,7 +24,7 @@
 [Free Monitor](Free-Monitor)<br>
 [Garage Door](Garage-Door)<br>
 [HAA iAirZoning](HAA-iAirZoning)<br>
-[HeaterCooler](HeaterCooler)<br>
+[Heater Cooler](HeaterCooler)<br>
 [Humidifier](Humidifier)<br>
 [Light Sensor](Light-Sensor)<br>
 [Lightbulb](Lightbulb)<br>
