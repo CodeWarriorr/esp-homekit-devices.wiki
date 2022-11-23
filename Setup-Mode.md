@@ -93,7 +93,7 @@ Depending of your network, you can select a Wifi mode connection:
 BSSIDs with same SSID.
 
 Roaming modes: These are useful when Wifi network has several APs with same SSID, or 
-network is a "commercial mesh" without roaming support (802.11v, 802.11r, 802.11k...):
+network is a Wifi system without roaming support (802.11v, 802.11r, 802.11k...):
 
 - **Passive roaming**: device will scan for Wifi networks at boot connecting to BSSID with best RSSI; 
 and when it disconnects, it will search and connect to BSSID with best RSSI.
