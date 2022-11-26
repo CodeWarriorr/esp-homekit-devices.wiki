@@ -3,9 +3,9 @@ are grouped here.
 
 | Type | Service Type |
 |:----:|:------------|
-| 22 | Temperature Sensor
-| 23 | Humidity Sensor
-| 24 | Temperature & Humidity Sensors
+| `22` | Temperature Sensor
+| `23` | Humidity Sensor
+| `24` | Temperature & Humidity Sensors
 
 The following configuration is available for temperature and humidity sensors:
 
