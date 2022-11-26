@@ -3,18 +3,18 @@ the type of press placed on the button.
 
 | Type | Service Type |
 |:----:|:------------|
-| 3 | Stateless Button
-| 13 | Stateless Button + Doorbell
+| `3` | Stateless Button
+| `13` | Stateless Button + Doorbell
 
 The following configuration is available for stateless buttons and doorbells:
 
 <!-- markdownlint-disable MD013 -->
 | Section | Key | Description |
 |---------|:-----:|-------------|
-| [Actions](#Actions) | "0", "1" etc. | The actions performed by the service
-| [Initial Lock State](#Initial-Lock-State) | "ks" | Lock state at boot
-| [State & Status Inputs](#State-and-Status-Inputs) | "f[n]" & "g[n]" | Inputs that manage service state
-| [Service Notifications](#Service-Notifications) | "m" | Notifications to send to another service
+| [Actions](#Actions) | `"0"`, `"1"` etc. | The actions performed by the service
+| [Initial Lock State](#Initial-Lock-State) | `"ks"` | Lock state at boot
+| [State & Status Inputs](#State-and-Status-Inputs) | `"f[n]"` & `"g[n]"` | Inputs that manage service state
+| [Service Notifications](#Service-Notifications) | `"m"` | Notifications to send to another service
 | [Historical Data Characteristics](#Historical-Data-Characteristics) ||
 <!-- markdownlint-enable MD013 -->
 
@@ -47,9 +47,9 @@ A stateless button has three actions.
 
 | Action | Press | Description |
 |:------:|:------|:------------|
-| "0" | Single | **(_default_)**
-| "1" | Double |
-| "2" | Long |
+| `"0"` | Single | **(_default_)**
+| `"1"` | Double |
+| `"2"` | Long |
 
 The [Digital Outputs](Accessory-Configuration#Digital-Outputs)
 `"r": [{}]` for each should be configured to attain the desired state.
@@ -60,9 +60,9 @@ The list of notifications `"m"` supported by a stateless button are as follows:
 
 | Value | Notification |
 |:-----:|:------------|
-| 0 | **Single press (_default_)**
-| 1 | Double press
-| 2 | Long press
+| `0` | **Single press (_default_)**
+| `1` | Double press
+| `2` | Long press
 
 See the general [Service Notifications](Accessory-Configuration#Service-Notifications)
 section for details of how to configure these notifications.
@@ -73,10 +73,10 @@ The Initial Lock State about Service and Physical controls.
 
 | Key  | Value | Notification |
 | :---:|:-----:|:------------|
-| "ks" | 0 | All locked
-| | 1 | Service unlocked. Physical controls locked
-| | 2 | Service locked. Physical controls unlocked
-| | 3 | **All unlocked (_default_)**
+| "ks" | `0` | All locked
+| | `1` | Service unlocked. Physical controls locked
+| | `2` | Service locked. Physical controls unlocked
+| | `3` | **All unlocked (_default_)**
 
 # State and Status Inputs
 
@@ -85,9 +85,9 @@ The supported list is:
 
 | Key | Required State |
 |:------:|:-----|
-| "f0" | Single press
-| "f1" | Double press
-| "f2" | Long press
+| `"f0"` | Single press
+| `"f1"` | Double press
+| `"f2"` | Long press
 
 Refer to [State Inputs](Accessory-Configuration#State-Inputs) for
 more detail and examples.
@@ -96,5 +96,5 @@ more detail and examples.
 
 | Characteristic | Description |
 |:------:|:-----|
-| 0 | Triggered event
-| 1 | Triggered Doorbell
+| `0` | Triggered event
+| `1` | Triggered Doorbell
