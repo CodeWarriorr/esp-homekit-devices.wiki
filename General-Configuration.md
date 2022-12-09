@@ -196,7 +196,7 @@ boot, the name will be `HAA-XXXXXX`.**
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "e" | `1.5` to `382.5` | **60 Seconds (_default_)**
+| `"e"` | `1.5` to `382.5` | **60 Seconds (_default_)**
 
 HAA sends a Gratuitous ARP packet (GARP) each 60 seconds, by default, to prevent ARP spoofing attacks and keep WiFi connectivity. Using a very low value, like `"e":3`, could help to keep WiFi connectivity and avoid disconnections in noise environments.
 
@@ -204,7 +204,7 @@ HAA sends a Gratuitous ARP packet (GARP) each 60 seconds, by default, to prevent
 
 | Key | Value | Description |
 |:----:|:-----:|:---|
-| "q" | 1 to 2000 | **305 Hz (_default_)**
+| `"q"` | `1` to `2000` | **305 Hz (_default_)**
 
 This option enables the setting of a custom PWM frequency in Hz. The value can
 be set from 1 to 2000. The default is 305 Hz.
