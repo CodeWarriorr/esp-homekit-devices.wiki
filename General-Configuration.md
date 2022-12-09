@@ -240,7 +240,13 @@ Depending of how Zero-Cross hardware works, it is necessary to select correct in
 
 ## HAA Setup Service
 
-Determines accessory number where HAA Setup Service will be placed. This service is only compatible with [HAA Home Manager](https://github.com/RavenSystem/esp-homekit-devices/wiki/HAA-Home-Manager) App, to update, enable setup mode, reboot...
+Determines Accessory number (not Service) where HAA Setup Service will be placed. This service is only compatible with [HAA Home Manager](https://github.com/RavenSystem/esp-homekit-devices/wiki/HAA-Home-Manager) App, to update, enable setup mode, reboot...
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| `"s"` | `1` | **Put at first Accessory(_default_)**
+|     | `0` | Removes HAA Setup Service
+|     | `N` | Put at Accessory number N
 
 By default, service is placed at first accessory. But in some cases it is useful to put it in other accessory, for example, when first accessory has a TV Service, that is not showed in HomeKit third-party Apps.
 
