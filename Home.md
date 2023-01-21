@@ -31,7 +31,7 @@ And don't forget to subscribe to YouTube Channel:
 
 ###### The HomeKit Accessory Protocol Specification (Non-Commercial Version) can be downloaded from the [HomeKit Apple Developer page.](https://developer.apple.com/apple-home/)
 
-###### Copyright © 2019-2022 Apple Inc. All rights reserved.
+###### Copyright © 2019-2023 Apple Inc. All rights reserved.
 <!-- markdownlint-enable MD001 -->
 <!-- markdownlint-enable MD013 -->
 
