@@ -364,7 +364,7 @@ These actions will occur only if there is a working NTP server to get current da
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | "tt" | [ [ A, h, m, W, D, M ], ... ] | Array of arrays with all [device actions](#Device-actions) and timetable declarations
-|  | A | [Device action](#Device-actions) to exec, from "0" to "50"
+|  | A | [Device action](#Device-actions) to exec, from `0` to `50`
 |  | h | Hour, from 0 to 23
 |  | m | Minute, from 0 to 59
 |  | W | Day of the week, from 0 (Sunday) to 6 (Saturday)
