@@ -596,8 +596,14 @@ When using your device to transmit infra-red commands to control other devices
 you need to, **as a minimum**, set the `"t"` option to define the GPIO
 pin that the infra-red transmitter is connected to.
 
-The `"j"` option is used to invert the state of the IR Tx LED GPIO pin.
-A value of `1` inverts the GPIO and `0` (_default_) is non-inverting.
+The `"j"` option is used to invert the state of the IR Tx LED GPIO pin and configure open-drain HIGH output.
+
+| Key | Value | Description |
+|:----:|:-----:|:---|
+| `"j"` | `0` | Do not invert **(_default_)**
+| | `1` | Invert
+| | `2` | Do not invert and set as open-drain
+| | `3` | Invert and set as open-drain
 
 The `"x"` option allows you to define the frequency in Kilohertz (KHz) that the
 IR LED flashes. The default is 38KHz.
