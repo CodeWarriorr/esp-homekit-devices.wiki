@@ -136,9 +136,12 @@ This array is used to define configuration of desired chip.
 <!-- markdownlint-disable MD013 -->
 | Chip | Value | Description |
 |:------:|:------|:------------|
-| HLW8012/BL0937 | "dt" : [ CF, CF1, Sel ] | GPIOs needed. If Only CF if used you can use `"dt": [ CF ]`
-| ADE7953 | "dt" : [ I2C Bus, Chip Address (decimal) ] | I2C Bus declaration is needed
+| HLW8012/BL0937 | `"dt" : [ CF, CF1, Sel ]` | GPIOs needed. If Only CF if used you can use `"dt": [ CF ]`
+| ADE7953 | `"dt" : [ I2C Bus, Chip Address (decimal) ]` | I2C Bus declaration is needed
 <!-- markdownlint-enable MD013 -->
+
+Adding a value of 100 to `CF` or `CF1` GPIO number will enable its internal pull-up resistor.
+Adding a value of 100 to `Sel` GPIO number will declare GPIO as open-drain.
 
 # Reading Period
 
