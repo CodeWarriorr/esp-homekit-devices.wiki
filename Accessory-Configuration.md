@@ -859,7 +859,7 @@ The binary output array is defined by the `"r"` key within a service object.
 | [Output GPIO](#output-gpio) | `"g"` | none | integer | GPIO changed on result of an action
 | [Inching](#Inching) | `"i"` | none | float | Time period before returning pin to previous state
 | [Value](#Value ) | `"v"` | `0` | integer | Binary level to apply to the output GPIO
-| Initial value | `"n"` | `0` | integer | Initial value when is declared for first time
+| Initial value | `"n"` | `0` | integer | Initial value when is declared for first time and open-drain options
 
 The binary output array contains a list of GPIO level changes to perform when
 an action is invoked e.g. Set GPIO 12 low `{"g": 12, "v": 0}` or set
@@ -871,6 +871,13 @@ this case the binary output array will have multiple entries in its list e.g.
 
 Each defined action has an array of binary outputs `"r"` e.g. relays, LEDs etc.
 These outputs have a number of different configuration options defined below.
+
+| Initial Value | Value | Description
+|:--------------:|:-----:|:---
+|     `"n"` | 0 | GPIO is LOW **(_Default_)**
+|           | 1 | GPIO is HIGH
+|           | 2 | GPIO is LOW and Open-Drain
+|           | 3 | GPIO is HIGH and Open-Drain
 
 ### Output GPIO
 
