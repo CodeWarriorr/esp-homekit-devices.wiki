@@ -876,8 +876,8 @@ These outputs have a number of different configuration options defined below.
 |:--------------:|:-----:|:---
 |     `"n"` | 0 | GPIO is LOW **(_Default_)**
 |           | 1 | GPIO is HIGH
-|           | 2 | GPIO is LOW and Open-Drain
-|           | 3 | GPIO is HIGH and Open-Drain
+|           | 2 | GPIO is LOW and set as open-drain
+|           | 3 | GPIO is HIGH and set as open-drain
 
 ### Output GPIO
 
