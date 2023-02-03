@@ -108,7 +108,14 @@ The rules for setting these channels with a PWM Lightbulb type are as follows:
 
 Mixing up this order will result in anomalous colors, so first verify these are correct.
 
-Adding a value of `100` to GPIO number will declare it as inverted.
+Adding a multiple of `100` to GPIO number will change GPIO behavior (Note that NRZ has a different setup).
+
+| Value to add | Description
+|:------------:|:-----------
+| `0`          | Normal
+| `100`        | Inverted
+| `200`        | Normal and open-drain
+| `300`        | Inverted and open-drain
 
 NRZ Protocol type uses declaration as follow:
 
@@ -119,6 +126,8 @@ NRZ Protocol type uses declaration as follow:
 <!-- markdownlint-enable MD013 -->
 
 Different NRZ Lightbulbs can be declared using same GPIO but different LED ranges.
+
+Adding a value of `100` to NRZ GPIO number will declare GPIO as open-drain.
 
 # NRZ Protocol
 
