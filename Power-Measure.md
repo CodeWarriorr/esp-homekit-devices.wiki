@@ -125,6 +125,8 @@ enabled for sending readings to an influx databas, showing data in [**HAA Home M
 |  | 1 | HLW8012/BL0937 with Sel1 GPIO HIGH to read current
 |  | 2 | ADE7953 Channel A
 |  | 3 | ADE7953 Channel B
+|  | 4 | Virtual Service with calculated consumption
+|  | 5 | Virtual Service
 <!-- markdownlint-enable MD013 -->
 
 # Chip Data
