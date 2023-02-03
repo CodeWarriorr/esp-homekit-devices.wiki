@@ -9,7 +9,7 @@ This section is optional, and default values will be used if you don't use it.
 | [Gratuitous ARP Period](#Gratuitous-ARP-Period) | `"e"` | `60` | float | Set a custom Gratuitous ARP packet period
 | [Binary Input Filter](#Binary-Input-Filter) | `"f"` | `10` | integer | Binary input debounce filter
 | [HomeKit Clients](#HomeKit-Clients) | `"h"` | `20` | integer | Maximum number of simultaneous HomeKit Clients
-| [Invert Status LED](#Invert-status-LED-signal) | `"i"` | `1` | integer | Invert status LED GPIO
+| [Invert Status LED](#Invert-status-LED-signal) | `"i"` | `3` | integer | Invert status LED GPIO and open-drain options
 | [I2C Bus](#I2C-Bus) | `"ic"` | none | array | I2C bus declaration
 | [MCP23017 Interface](#MCP23017-Interface) | `"mc"` | none | array | MCP23017 GPIO Expansion interface
 | [NTP Server](#NTP-Server) | `"ntp"` | Gateway IP Address | string | NTP Server to get current date and time
@@ -111,7 +111,9 @@ devices, the LED is usually connected to GPIO 13 e.g. `{"l": 13}`
 | Key | Value | Description |
 |:----:|:-----:|:---|
 | `"i"` | `0` | Do not invert
-| | `1` | **Invert (_default_)**
+| | `1` | Invert
+| | `2` | Do not invert and set as open-drain
+| | `3` | Invert and set as open-drain **(_default_)**
 
 Set the activation level for the LED GPIO output. On a Sonoff device the LED
 GPIO is usually active low, so you will need to invert the output of the GPIO
