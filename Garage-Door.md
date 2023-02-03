@@ -138,9 +138,8 @@ This option specifies the time allowed for the garage door to detect an obstruct
 when door open/close sensors are used.
 It is an integer (no decimals).
 
-By default this option is disabled. When enabled the timer begins once the
-[Door Working Time](#Door-Working-Time) has expired. The service then has the
-defined number of seconds to report an obstruction is detected.
+By default this option is disabled. When enabled, the timer begins when and wait until sensor detects movement, and once the
+[Door Working Time](#Door-Working-Time) has expired. The service then has the defined number of seconds to report an obstruction is detected.
 
 # Virtual Stop
 
