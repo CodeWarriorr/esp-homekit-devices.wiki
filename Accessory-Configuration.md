@@ -130,7 +130,7 @@ to cause service actions `"0"` & `"1"` to be triggered.
 | Key | Default | Type | Description
 |:----:|:------:|------| -----------
 | `"g"` | none | integer | [Binary Input GPIO](#Binary-Input-GPIO)
-| `"p"` |   `0`  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
+| `"p"` |   `1`  | integer | [Internal Pull-Up Resistor](#Internal-Pull-Up-Resistor)
 | `"i"` |   `0`  | integer | [Inverted Binary Input](#Inverted-Binary-Input)
 | `"f"` |   `5`  | integer | [Binary Input Filter](#Binary-Input-Filter)
 | `"t"` |   `1`  | integer | [Press Type](#Press-Type)
@@ -170,8 +170,8 @@ number the input is connected to. If you want to use ESP8266 ADC as binary input
 
 | Key | Value | Description
 |:----:|:-----:|:---
-| `"p"` | `0` | No pull-up resistor required
-| | `1` | **Enable pull-up resistor on GPIO input (_default_)**
+| `"p"` | `0` | No internal pull-up resistor used
+| | `1` | Enable internal pull-up resistor on GPIO input **(_default_)**
 
 Depending on the hardware attached to a GPIO there may be a need for
 enabling an internal pull-up resistor. The `"p"` option can be used to enable /
