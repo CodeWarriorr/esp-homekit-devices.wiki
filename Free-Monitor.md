@@ -267,12 +267,12 @@ It is an array to declare information about I2C communication. This information 
 All values must be in numeric decimal format:
 
 ```
-"ic" : [ bus, device address, register 1, register 2, ... ]
+"ic" : [ bus, device address, register byte 1, register byte 2, ... ]
 ```
 
 - `bus`: HAA I2C bus. Can be `0` or `1`. See [I2C Bus declaration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration#I2C-Bus) in [General Configuration](https://github.com/RavenSystem/esp-homekit-devices/wiki/General-Configuration).
 - `device address`: I2C address used by device, from `0` to `127`. Many I2C devices have options to customize it.
-- `registers`: These are the register addresses used to read the target value. Each register is an address from `0` to `255`. If there is not registers needed, declare only `bus` and `device address`.
+- `register bytes`: These are the register bytes used to read the target value. Each register byte is a number from `0` to `255`. If there is not register bytes needed, declare only `bus` and `device address`.
 
 # I2C Initial Commands
 
@@ -280,12 +280,12 @@ Typically, I2C devices need an initial setup in order to be configured and work.
 declare all information that I2C device needs.
 
 ```
-"in" : [ [ length, register 1, register 2, ..., value 1, value 2, ... ], [...], ... ]
+"in" : [ [ length, register byte 1, register byte 2, ..., value byte 1, value byte 2, ... ], [...], ... ]
 ```
 
 - `length`: Number of registers to write. If none register is used, set it to `0`.
-- `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`. They are optional.
-- `values`: Values to be written. Each must be a decimal number from `0` to `255`.
+- `register bytes`: Register bytes to write values. Each must be a decimal number from `0` to `255`. They are optional.
+- `value bytes`: Value bytes to be written. Each must be a decimal number from `0` to `255`.
 
 Commands will be sent to I2C device in same order as declared in `"in"` array.
 
@@ -296,13 +296,13 @@ If an I2C device is accessed from several Free Monitor Services, `"in"` array mu
 It is needed when I2C Trigger Command is used.
 
 ```
-"it" : [ delay, length, register 1, register 2, ..., value 1, value 2, ... ]
+"it" : [ delay, length, register byte 1, register byte 2, ..., value byte 1, value byte 2, ... ]
 ```
 
 - `delay`: Seconds to wait after send trigger command and before read new value.
 - `length`: Number of registers to write. If none register is used, set it to `0`.
-- `registers`: Register addresses to write values. Each must be a decimal number from `0` to `255`. They are optional.
-- `values`: Values to be written. Each must be a decimal number from `0` to `255`.
+- `register bytes`: Register bytes to write values. Each must be a decimal number from `0` to `255`. They are optional.
+- `value bytes`: Value bytes to be written. Each must be a decimal number from `0` to `255`.
 
 # I2C Value Offset
 
