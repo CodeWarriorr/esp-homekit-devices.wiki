@@ -57,7 +57,7 @@ To do it, you must access to web UI Setup and set following info:
 - Custom server for updates: Hostname or IP address of your server, followed of path. Ex: mynas/haa_updates
 Last lash must **not** be pressent.
 - Port: Port used by server. Default: 443.
-- Secure connection: If checked, server must use HTTPS with SSL or TLS protocol. Default: yes.
+- HTTPS: If checked, server must use HTTPS with SSL or TLS protocol. Default: yes.
 
 Don't worry about using a non-SSL web server, because all necessary files are signed and
 verified by hardcoded public key of firmware.
