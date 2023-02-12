@@ -283,7 +283,7 @@ declare all information that I2C device needs.
 "in" : [ [ length, register byte 1, register byte 2, ..., value byte 1, value byte 2, ... ], [...], ... ]
 ```
 
-- `length`: Number of registers to write. If none register is used, set it to `0`.
+- `length`: Number of register bytes to write. If none is used, set it to `0`.
 - `register bytes`: Register bytes to write values. Each must be a decimal number from `0` to `255`. They are optional.
 - `value bytes`: Value bytes to be written. Each must be a decimal number from `0` to `255`.
 
@@ -300,7 +300,7 @@ It is needed when I2C Trigger Command is used.
 ```
 
 - `delay`: Seconds to wait after send trigger command and before read new value.
-- `length`: Number of registers to write. If none register is used, set it to `0`.
+- `length`: Number of register bytes to write. If none is used, set it to `0`.
 - `register bytes`: Register bytes to write values. Each must be a decimal number from `0` to `255`. They are optional.
 - `value bytes`: Value bytes to be written. Each must be a decimal number from `0` to `255`.
 
