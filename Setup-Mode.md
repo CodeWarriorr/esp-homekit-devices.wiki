@@ -179,7 +179,7 @@ download it if available and then restart.
 
 # Auto OTA Updates
 
-DEPRECATED in HAA v11.3.0
+DEPRECATED and REMOVED in HAA v11.3.0
 
 Enabling the `Auto OTA Updates` option causes the firmware to search for an OTA
 update from the configured OTA repository every time the setup mode is selected and
