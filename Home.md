@@ -20,7 +20,6 @@ And don't forget to subscribe to YouTube Channel:
 
 <p align="center"><a href="https://www.youtube.com/channel/UCRumJzAoAnQ7dUpSnSUuuJw"><img width="40%" src="https://raw.githubusercontent.com/RavenSystem/ravensystem-media/master/YouTube_logo.png"></a></p>
 
-###### This project uses a very modified version of the Apple HomeKit accessory server library [ESP-HomeKit](https://github.com/maximkulkin/esp-homekit) and a very modified version of the OTA update system [Life-Cycle-Manager](https://github.com/HomeACcessoryKid/life-cycle-manager).
 <!-- markdownlint-disable MD013 -->
 <img src="https://raw.githubusercontent.com/AchimPieters/ESP8266-HomeKit-Fountain-light/master/Images/apple_logo.png" width="20"/>
 
